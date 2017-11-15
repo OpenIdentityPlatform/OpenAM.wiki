@@ -1,2 +1,5 @@
-https://docs.google.com/presentation/d/1JzCpqpJZGqvTfMgQlMFOMk0eyRRykkDEVWe2QGiilKc/edit?usp=sharing
-
+* [Проект решения: Авторизация доступа к публичной сети WiFi Open Access Manager (OpenAM)](https://docs.google.com/presentation/d/1JzCpqpJZGqvTfMgQlMFOMk0eyRRykkDEVWe2QGiilKc/edit?usp=sharing)
+    * [Схема балансировки DNS Round Robin](https://docs.google.com/drawings/d/1u4cCOp7NGlt66je30RgACpl3hROrwX03WlHNeEo7Pag/edit?usp=sharing)
+    * [Схема авторизации доступа в публичную сеть WiFi](https://www.lucidchart.com/invitations/accept/3d8e6d58-596f-4cfc-8bcb-e6e9daaf1ffe)
+    * [Схема аутентификаци через SMS](https://www.lucidchart.com/invitations/accept/0f808407-66df-4ee9-afef-4e46ab2c58e1)
+    * [Схема аутентификации доступа через "Госуслуги"](https://www.lucidchart.com/invitations/accept/53716814-22b7-4894-a9d2-ae5aeca3ea90)
