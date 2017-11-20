@@ -1,1 +1,1 @@
-Welcome to the OpenAM wiki!
+<img alt="OpenAM Logo" src="https://github.com/OpenIdentityPlatform/OpenAM/raw/master/logo.png" width="300"/>
