@@ -1,3 +1,4 @@
+* [Техническое задание: Авторизация доступа к публичной сети WiFi Open Access Manager (OpenAM)](https://docs.google.com/document/d/1j3KgwFz2QJj0ftHc8rHr-ge_X8NNB-KFG2lLRadlKZQ/edit?usp=sharing)
 * [Проект решения: Авторизация доступа к публичной сети WiFi Open Access Manager (OpenAM)](https://docs.google.com/presentation/d/1JzCpqpJZGqvTfMgQlMFOMk0eyRRykkDEVWe2QGiilKc/edit?usp=sharing)
     * [Схема балансировки DNS Round Robin](https://docs.google.com/drawings/d/1u4cCOp7NGlt66je30RgACpl3hROrwX03WlHNeEo7Pag/edit?usp=sharing)
     * [Схема авторизации доступа в публичную сеть WiFi](https://www.lucidchart.com/invitations/accept/3d8e6d58-596f-4cfc-8bcb-e6e9daaf1ffe)
