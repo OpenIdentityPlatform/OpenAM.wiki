@@ -1,1 +1,11 @@
- 
+ ### [README](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md)
+* [OpenAM License](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/LICENSE.md)
+* [OpenAM Downloads](https://github.com/OpenIdentityPlatform/OpenAM/releases/latest)
+* [OpenAM Support](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md#support-and-mailing-list-information)
+* [OpenDJ Bug tracking](https://github.com/OpenIdentityPlatform/OpenAM/issues)
+* [OpenDJ Contributing](https://github.com/OpenIdentityPlatform/OpenAM/pulls)
+### [[Documentation]]
+
+### [[How-To]]
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md#how-to-build)
+* [Run OpenAM from Docker](https://hub.docker.com/r/openidentityplatform/openam/)
