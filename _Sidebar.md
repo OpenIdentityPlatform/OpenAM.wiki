@@ -1,2 +1,2 @@
-[README](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md)
-[LICENSE](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/LICENSE.md)
+* [README](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md)
+* [LICENSE](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/LICENSE.md)
