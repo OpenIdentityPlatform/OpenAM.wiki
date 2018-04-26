@@ -65,3 +65,5 @@ You should now be able to authenticate automatically, as long as the cookie exis
 >Default: a random 256-bit secret key.
 >
 >[[ssoadm]] attribute: **openam-auth-persistent-cookie-hmac-key**
+
+other [[Authentication modules]]
