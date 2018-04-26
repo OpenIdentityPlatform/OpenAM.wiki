@@ -2,7 +2,7 @@
 
 > If Secure Cookie is enabled [[Configuration > Servers and Sites > Default Server Settings > Security]] > Cookie, the [[Persistent Cookie module]] only works over HTTPS.
 
-![Configuration > Servers and Sites > Default Server Settings > Security > Cookie](/images/Configuration > Servers and Sites > Default Server Settings > Security > Cookie.png)
+![Configuration > Servers and Sites > Default Server Settings > Security > Cookie](../images/Configuration%20%3E%20Servers%20and%20Sites%20%3E%20Default%20Server%20Settings%20%3E%20Security%20%3E%20Cookie.png)
 
 Before you begin, make sure a public key alias is defined in AM. The [[Persistent Cookie module]] encrypts a [[JSON Web Token (JWT)]] using a public key from the AM keystore. The keystore must be configured under [[Realms > Realm Name > Authentication > All Core Settings > Security]] > Persistent Cookie Encryption Certificate Alias. If the keystore changes and the default test key is no longer present, the public key alias must be updated to reflect the change, otherwise the module will fail. Similarly, in multi-instance deployments, the keypair must be available on all AM instances.
 
