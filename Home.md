@@ -6,7 +6,8 @@
 * [OpenAM Bug tracking](https://github.com/OpenIdentityPlatform/OpenAM/issues)
 * [OpenAM Contributing](https://github.com/OpenIdentityPlatform/OpenAM/pulls)
 ### [[Documentation]]
-
+* [[Installation Guide]]
+* [[Administration Guide]]
 ### [[How-To]]
 * [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md#how-to-build)
 * [Run OpenAM from Docker](https://hub.docker.com/r/openidentityplatform/openam/)
