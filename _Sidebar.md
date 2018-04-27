@@ -2,5 +2,6 @@
 * [License](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/LICENSE.md)
 * [Downloads](https://github.com/OpenIdentityPlatform/OpenAM#downloads)
 * [[How-To]] 
-* [[Installation Guide]]
-* [[Administration Guide]]
+* [[Documentation]]
+  * [[Installation Guide]]
+  * [[Administration Guide]]
