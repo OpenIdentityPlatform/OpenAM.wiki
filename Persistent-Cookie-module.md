@@ -18,10 +18,6 @@ The [[Persistent Cookie module]] belongs with a second module in an [[Authentica
 
 ![Module Instances > Persistent Cookie > Chain](images/Module%20Instances-Persistent%20Cookie-Chain.png)
 
-Select the [[Realms]] > **Realm Name** > [[Authentication]] > [[All core Settings]] and locate settings for the [[Authentication Post Processing Classes]]. Set the Class Name to **org.forgerock.openam.authentication.modules.persistentcookie.PersistentCookieAuthModulePostAuthenticationPlugin**, as shown in the following figure:
-
-![Module Instances > Persistent Cookie > PersistentCookieAuthModulePostAuthenticationPlugin](images/Module%20Instances-Persistent%20Cookie-PersistentCookieAuthModulePostAuthenticationPlugin.png)
-
 You should now be able to authenticate automatically, as long as the cookie exists for the associated domain.
 
 >[[ssoadm]] service name: **iPlanetAMAuthPersistentCookieService**
