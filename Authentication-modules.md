@@ -26,6 +26,7 @@
 * [[OpenID Connect id_token bearer module]]
 * [[Persistent Cookie module]]
 * [[RADIUS module]]
+* [[reCaptcha module]]
 * [[SAE module]]
 * [[SAML2 module]]
 * [[Windows Desktop SSO module]]
