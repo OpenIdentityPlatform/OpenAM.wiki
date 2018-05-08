@@ -8,7 +8,8 @@ To use this module, at first you should receive recevie ReCaptcha's **key** and 
 
 ## Setup Authentication Module Gobally
 To configure the [[reCaptcha module]] globally in the AM console, navigate to [[Configuration]] > [[Authentication]], and then, click **ReCaptcha**.
-Module settings are shown on the picture below
+Module settings are shown on the picture below:
+![ReCaptcha Settings](images/recaptcha/recaptcha-settings.png)
 
 ## Setup Authentication Chain
 
