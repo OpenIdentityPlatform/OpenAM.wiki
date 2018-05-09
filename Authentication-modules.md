@@ -32,3 +32,5 @@
 * [[Windows Desktop SSO module]]
 * [[Windows NT module]]
 * [[WSSAuth module]]
+
+How-to [[Write a custom authentication module]] 
