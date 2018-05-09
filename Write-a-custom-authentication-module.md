@@ -1,5 +1,7 @@
 # Creating a Custom Authentication Module
 
+Source code: [OpenAM Sample Custom Authentication Module](https://github.com/OpenIdentityPlatform/OpenAM/tree/master/openam-samples/custom-authentication-module)
+
 OpenAM comes complete with a wide variety of built-in custom [[authentication modules]], but sometimes customer requirements step outside the functionality provided by the built-in modules. In these instances, it is time to consider writing your own custom authentication module. The OpenAM developer can use the source of the built-in modules as their starting point or start from scratch. If the customer requirement is a very close match to existing functionality then using a built-in module as a starting point will be a good idea. The OpenAM developer should start from scratch if the customer requirements does not match any of the built-in modules.
 In this HowTo we look at how to create and configure custom authentication modules.
 
