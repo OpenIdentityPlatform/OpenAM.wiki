@@ -1,0 +1,1 @@
+* [Run OpenAM from Docker](https://hub.docker.com/r/openidentityplatform/openam/)
