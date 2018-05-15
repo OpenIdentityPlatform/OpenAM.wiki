@@ -1,0 +1,5 @@
+* [[Login via Facebook OAuth2 Identity Provider]]
+* [[Login via MSLiveID OAuth2 Identity Provider]]
+* [[Login via VK OAuth2 Identity Provider]]
+* [[Login via Odnoklassniki OAuth2 Identity Provider]]
+* [[Login via "Госуслуги РФ" OAuth2 Identity Provider]]
