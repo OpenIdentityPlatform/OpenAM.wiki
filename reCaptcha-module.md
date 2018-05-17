@@ -39,3 +39,13 @@ Google's ReCaptcha JavaScript library URL
 Google's ReCaptcha verification endpoint
 
 [[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.verifyUrl**
+
+### ReCaptcha Verify URL connect timeout
+Google's ReCaptcha verification endpoint connect timeout (default 1500 ms)
+
+[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.connect.timeout**
+
+### ReCaptcha Verify URL read timeout
+Google's ReCaptcha verification endpoint read timeout (default 2500 ms)
+
+[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.read.timeout**
