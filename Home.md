@@ -6,6 +6,7 @@
 * [OpenAM Bug tracking](https://github.com/OpenIdentityPlatform/OpenAM/issues)
 * [OpenAM Contributing](https://github.com/OpenIdentityPlatform/OpenAM/pulls)
 ### [[Documentation]]
+* [[Quick Start Guide]]
 * [[Installation Guide]]
 * [[Administration Guide]]
 * [[Developers Guide]]
