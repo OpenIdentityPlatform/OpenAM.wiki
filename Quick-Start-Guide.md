@@ -1,4 +1,4 @@
-## Praparations
+## Preparations
 ### Install Docker
 Install Docker for your platform, if you did not do this before, from https://docs.docker.com/install/#supported-platforms.
 
@@ -14,7 +14,7 @@ Your hosts file should contain following line:
 
 ## OpenAM Configuration
 
-### Runing OpenAM Image
+### Running OpenAM Image
 
 Download lantest Docker file form [releases page]( https://github.com/OpenIdentityPlatform/OpenAM/releases) to openam folder. For example, /home/user/docker-quickstart/openam.
 Build OpenAM Docker Image executing following command:
@@ -89,7 +89,7 @@ Click __General__ tab to return to main menu.
 
 Navigate to __Configure -> Global Services -> Platform -> Cookie Domain__.
 
-Set cookie doman to _.example.com_, save your settings.
+Set cookie domain to _.example.com_, save your settings.
 
 
 ## Apache HTTP Server Configuration
@@ -129,5 +129,5 @@ And then run image
 docker run -it --name apache_agent -p 80:80 -h example.com --shm-size 2G --link=openam  apache_agent
 ```
 
-Open in browser link http://example.com, and you will be redirected to OpenAM Authetication. After authentication you should see default Apace HTTP Server page
+Open in browser link http://example.com, and you will be redirected to OpenAM Authentication. After authentication you should see default Apache HTTP Server page
 ![Apache Default Page](images/quickstart/apache-default.png)
