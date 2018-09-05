@@ -22,9 +22,10 @@ Then select module, you've just created from module list and enter following set
 |Proxy URL| _[Your OpenAM URL]/oauth2c/OAuthProxy.jsp_ for example: https://openam.example.com/openam/oauth2c/OAuthProxy.jsp |
 |Account Provider|org.forgerock.openam.authentication.modules.common.mapping.DefaultAccountProvider|
 |Account Mapper|org.forgerock.openam.authentication.modules.common.mapping.JsonAttributeMapper|
-|Account Mapper Configuration|Attribute configuration that will be used to map the account of the user authenticated in the OAuth 2.0 Provider to the local data store in the OpenAM. Example: <br>id=facebook-id <br> email=mail|
+|Account Mapper Configuration|Attribute configuration that will be used to map the account of the user authenticated in the OAuth 2.0 Provider to the local data store in the OpenAM. Example: <br>uid=uid|
 |Attribute Mapper| org.forgerock.openam.authentication.modules.common.mapping.JsonAttributeMapper |
-|Attribute Mapper Configuration| Attribute configuration that will be used to map the user info obtained from the OAuth 2.0 Provider to the local user data store in the OpenAM. Example: <br> last_name=sn<br>last_name=facebook-lname<br>email=mail<br>first_name=givenname<br>first_name=facebook-fname<br>name=cn<br>email=facebook-email<br>id=facebook-id |
+|Attribute Mapper Configuration| Attribute configuration that will be used to map the user info obtained from the OAuth 2.0 Provider to the local user data store in the OpenAM. Example: <br> first_name=cn<br>last_name=givenName|
+|Custom Properties| Add Oddnoklassniki Application Key as __ok-public-key__ property, for examplpe <br> __ok-public-key=AAAAAAAAAAAAAA__|
 
 You can setup remaining attributes on your own, depending your authentication process requirement and press __Save__ and then __Back to Authentication__
 
@@ -35,7 +36,7 @@ Your authentication chain should look like this:
 
 |Instance|Criteria|Options|
 |--------|--------|-------|
-|facebook|Required|&nbsp;|
+|ok|Required|&nbsp;|
 
 ### Test your Authentication Chain
-Goto [Your OpenAM URL]/UI/Login?org=[your org]&service=[facebook auth chain], for example, http://example.openam.com/openam/UI/Login?org=/&service=facebook and you should see facebook authentication dialog
+Goto [Your OpenAM URL]/UI/Login?org=[your org]&service=[ok auth chain], for example, http://example.openam.com/openam/UI/Login?org=/&service=ok and you should see Odnoklassniki authentication dialog
