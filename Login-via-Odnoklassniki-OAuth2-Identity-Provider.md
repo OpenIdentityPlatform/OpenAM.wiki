@@ -6,7 +6,7 @@ Create Odnoklassniki application as described here https://apiok.ru/dev/app/crea
 Login into console. Goto __Access Control__ then select target realm. Goto __Authentication__
 #### Create Authentication Module
 Under section __Module Instances__ create new __Authentication Module__.
-Enter new module instance name, for example __facebook__. Authentication module type is __OAuth 2.0 / OpenID Connect__
+Enter new module instance name, for example __odnoklassniki__. Authentication module type is __OAuth 2.0 / OpenID Connect__
 
 Then select module, you've just created from module list and enter following settings:
 
@@ -30,13 +30,13 @@ Then select module, you've just created from module list and enter following set
 You can setup remaining attributes on your own, depending your authentication process requirement and press __Save__ and then __Back to Authentication__
 
 #### Create Authentication Chain
-Under section __Authentication Chaining__ create new Authentication Chain, enter its name, for example, __facebook__ and add recently created module __facebook__
+Under section __Authentication Chaining__ create new Authentication Chain, enter its name, for example, __odnoklassniki__ and add recently created module __odnoklassniki__
 
 Your authentication chain should look like this:
 
 |Instance|Criteria|Options|
 |--------|--------|-------|
-|ok|Required|&nbsp;|
+|odnoklassniki|Required|&nbsp;|
 
 ### Test your Authentication Chain
-Goto [Your OpenAM URL]/UI/Login?org=[your org]&service=[ok auth chain], for example, http://example.openam.com/openam/UI/Login?org=/&service=ok and you should see Odnoklassniki authentication dialog
+Goto [Your OpenAM URL]/UI/Login?org=[your org]&service=[ok auth chain], for example, http://example.openam.com/openam/UI/Login?org=/&service=odnoklassniki and you should see Odnoklassniki authentication dialog
