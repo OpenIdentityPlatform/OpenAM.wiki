@@ -16,18 +16,10 @@ Your hosts file should contain following line:
 
 ### Running OpenAM Image
 
-Download lantest Docker file form [releases page]( https://github.com/OpenIdentityPlatform/OpenAM/releases) to openam folder. For example, /home/user/docker-quickstart/openam.
-Build OpenAM Docker Image executing following command:
+Run OpenAM image
 ```sh
-docker build -t openam -f Dockerfile-OpenAM /home/user/openam-quickstart/openam/Dockerfile /home/user/openam-quickstart/openam/
+docker run -h openam.example.com -p 8080:8080 --name openam openidentityplatform/openam
 ```
-
-Then run OpenAM image
-```sh
-docker run -it --name openam -p 8080:8080 -h openam.example.com -v /home/user/openam-quickstart/openam/openamconf:/root/openam openam
-```
-
-So, your OpenAM will store its configuration in _/home/user/docker-quickstart/openam/openamconf_ and you'll do not need to configure OpenAM after container restart.
 
 ### Basic OpenAM Setup
 Open your browser, goto url http://openam.example.com:8080/openam.
