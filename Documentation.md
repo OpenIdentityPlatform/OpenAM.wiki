@@ -1,4 +1,5 @@
-* [[Quick Start Guide]]
-* [[Installation Guide]]
-* [[Administration Guide]]
-* [[Developers Guide]]
+* [[Quick Start Guide]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenAM/old/OpenAM-13.5-Getting-Started.pdf))
+* [[Installation Guide]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenAM/old/OpenAM-13.5-Install-Guide.pdf))
+* [[Administration Guide]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenAM/old/OpenAM-13.5-Admin-Guide.pdf))
+* [[Developers Guide]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenAM/old/OpenAM-13.5-Dev-Guide.pdf))
+* [[Deployment Planning]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenAM/old/OpenAM-13.5-Deployment-Planning.pdf))
