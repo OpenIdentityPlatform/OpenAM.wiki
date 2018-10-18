@@ -8,7 +8,7 @@ At first you need to add your to your _hosts_ file aliases
 _openam.example.com_ - for OpenAm and _example.com_ for Apache Http Server.
 Your hosts file should contain following line:
 
-```
+```bash
 127.0.0.1    localhost openam.example.com www.example.com
 ```
 
@@ -17,7 +17,7 @@ Your hosts file should contain following line:
 ### Running OpenAM Image
 
 Run OpenAM image
-```sh
+```bash
 docker run -h openam.example.com -p 8080:8080 --name openam openidentityplatform/openam
 ```
 
@@ -112,12 +112,12 @@ Set ENV PA_PASSWORD as you previously set for your WebAgent in OpenMm
 
 Build Apache Docker image
 
-```sh
+```bash
 docker build -t apache_agent -f /home/user/openam-quickstart/apache/Dockerfile /home/user/openam-quickstart/apache/
 ```
 
 And then run image
-```sh
+```bash
 docker run -it --name apache_agent -p 80:80 -h example.com --shm-size 2G --link=openam  apache_agent
 ```
 
