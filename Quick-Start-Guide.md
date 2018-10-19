@@ -65,7 +65,7 @@ Then, in left menu, go to  __Applications -> Web Agents__ and create new Agent
 
 ![OpenAM Web Agents](images/quickstart/openam-console-webagents.png)
 
-Set name as you wish, for example WebAgent, set agent password.
+Set name as you wish, for example `apache_agent`, set agent password.
 
 ![OpenAM Create Web Agent](images/quickstart/openam-console-webagents-create.png)
 
@@ -107,7 +107,7 @@ RUN cat /tmp/pwd.txt
 RUN /usr/web_agents/apache24_agent/bin/agentadmin --s "/usr/local/apache2/conf/httpd.conf" "http://openam.example.com:8080/openam" "http://example.com:80" "/" "apache_agent" "/tmp/pwd.txt" --acceptLicence --changeOwner
 ```
 
-Set ENV PA_PASSWORD as you previously set for your WebAgent in OpenMm
+Set ENV PA_PASSWORD as you previously set for your WebAgent in OpenAm
 
 
 Build Apache Docker image
