@@ -113,7 +113,7 @@ Set ENV PA_PASSWORD as you previously set for your WebAgent in OpenAm
 Build Apache Docker image
 
 ```bash
-docker build -t apache_agent -f /home/user/openam-quickstart/apache/Dockerfile /home/user/openam-quickstart/apache/
+docker build --network=host -t apache_agent -f /home/user/openam-quickstart/apache/Dockerfile /home/user/openam-quickstart/apache/
 ```
 
 And then run image
