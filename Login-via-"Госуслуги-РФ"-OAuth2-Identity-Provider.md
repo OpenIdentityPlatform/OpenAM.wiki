@@ -46,7 +46,7 @@ Your authentication chain should look like this:
 
 |Instance|Criteria|Options|
 |--------|--------|-------|
-|facebook|Required|&nbsp;|
+| esia |Required|&nbsp;|
 
 ### Test your Authentication Chain
-Goto [Your OpenAM URL]/UI/Login?org=[your org]&service=[facebook auth chain], for example, http://example.openam.com/openam/UI/Login?org=/&service=esia and you should see ESIA authentication dialog
+Goto [Your OpenAM URL]/UI/Login?org=[your org]&service=[esia auth chain], for example, http://example.openam.com/openam/UI/Login?org=/&service=esia and you should see ESIA authentication dialog
