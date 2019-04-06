@@ -1,9 +1,9 @@
 # How to Use Apache Cassandra as User DataStore in OpenAM
 
 ## Introduction
-One of the perfomance bottlenecks of authentication is User DataStore. This becomes noticeable when the total number of user accounts exceeds (?) and at busy hour number of connections excceds (?).
+One of the performance bottlenecks of authentication is User DataStore. This becomes noticeable when the total number of user accounts exceeds (?) and at busy hour number of connections excceds (?).
 
-To maintain acceptable perfomance, the most obvious solution is to scale User DataStore horisontally or vertically. But with increasing amount of data, DataStore scaling does not affect perfomance.
+To maintain acceptable perfomance, the most obvious solution is to scale User DataStore horisontally or vertically. But with increasing amount of data, DataStore scaling does not affect performance.
 
 With authentication system increasing load on the authentication system, the most obvious solution is to scale horizontally or vertically the number of user repository nodes.
 
@@ -255,7 +255,7 @@ GRANT MODIFY ON b2c_users.realm TO openam;
 GRANT SELECT ON b2c_users.user TO openam;
 GRANT MODIFY ON b2c_users.user TO openam;
 ```
-This script creates keyspace `b2c_users`, tables and grants openam role accees to this tables.
+This script creates keyspace `b2c_users`, tables and grants `openam` role accees to this tables.
 
 To make sure, that Apache Cassandra `openam` role have access to this tables run following command in cqlsh console:
 ```
@@ -271,7 +271,7 @@ cassandra@cqlsh> LIST ALL;
 
 ## OpenAM Setup
 
-Open OpenAM adminitstration console, goto `Realms` select target realm, then goto `DataStores` and create new DataStore.
+Open OpenAM administration console, goto `Realms` select target realm, then goto `DataStores` and create new DataStore.
 
 ![OpenAM Create Cassandra DataStore](images/cassandra/create-datastore.png)
 
@@ -281,8 +281,8 @@ Then setup following settins:
 
 |Setting|Value|
 |-------|---------------------------------------------------|
-|Servers|all cassandra node names, for example `cassandra-1`|
-|User name|Cassandra role, that have access to cassandra tables, for exampe `openam`|
+|Servers|Cassandra node names, for example `cassandra-1`|
+|User name|Cassandra role, that have access to cassandra tables, for example `openam`|
 |Password| Cassandra role password, for example `openam`|
 |Password (confirm)| `openam`|
 |Keyspace| Cassandra keyspace for this realm `b2c_users`|
