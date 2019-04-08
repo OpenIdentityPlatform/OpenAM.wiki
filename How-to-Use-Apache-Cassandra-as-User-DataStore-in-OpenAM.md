@@ -1,7 +1,7 @@
 # How to Use Apache Cassandra as User DataStore in OpenAM
 
 ## Introduction
-One of the performance bottlenecks of authentication is User DataStore. This becomes noticeable when the total number of user accounts exceeds (?) and at busy hour number of connections excceds (?).
+One of the performance bottlenecks of authentication is User DataStore. This becomes noticeable when the total number of user accounts exceeds `4 000 000`.
 
 To maintain acceptable perfomance, the most obvious solution is to scale User DataStore horisontally or vertically. But with increasing amount of data, DataStore scaling does not affect performance.
 
