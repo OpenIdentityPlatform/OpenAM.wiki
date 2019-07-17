@@ -1,11 +1,3 @@
----
-layout: home
-landing-title: "How to Setup WebAuthn Authentication in OpenAM"
-landing-title2: "How to Setup WebAuthn Authentication and Registration in OpenAM"
-description: "How to Setup WebAuthn Authentication in OpenAM"
-keywords: 'WebAuthn, Authentication, Registration, Login, OpenAM, Access Management, Authentication, Authorization, Single Sign On,  Open Identity Platform'
----
-
 # How to Setup WebAuthn Authentication in OpenAM
 
 Original article: [https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Use-Apache-Cassandra-as-User-DataStore-in-OpenAM](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Use-Apache-Cassandra-as-User-DataStore-in-OpenAM)
