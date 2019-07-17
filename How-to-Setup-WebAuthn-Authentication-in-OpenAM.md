@@ -42,11 +42,11 @@ For example there is a `/users` realm in OpenAM that need to be protected with W
 ### Setup WebAuthn Registration Module
 
 In OpenAM console, navigate to `/users` realm and create new WebAuthn Registration Authentication module:
-![OpenAM Create WebAuthn Registration Authentication Module](images/webauthn/webauthn-registration-new.png)
+![OpenAM Create WebAuthn Registration Authentication Module](images/webauthn/webauthn-registration-new.png){:class="col-md-6 d-block"}
 
 Setup required settings:
 
-![OpenAM  WebAuthn Registration Authentication Module Settings](images/webauthn/webauthn-registration-settings.png)
+![OpenAM  WebAuthn Registration Authentication Module Settings](images/webauthn/webauthn-registration-settings.png){:class="col-md-6 d-block"}
 
 
 | Setting | Description |
