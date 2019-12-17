@@ -1,5 +1,3 @@
-# How To Run OpenAM on Kubernetes
-
 ## Preface
 
 This article describes how to deploy [OpenAM](https://github.com/OpenIdentityPlatform/OpenAM) with embedded [OpenDJ](https://github.com/OpenIdentityPlatform/OpenDJ) on Kubernetes.
