@@ -88,7 +88,7 @@ Set cookie domain to _.example.com_, save your settings.
 Create Dockerfile in your  _/home/user/openam-quickstart/apache/_ folder with following content
 
 ```dockerfile
-FROM httpd:2.4
+FROM httpd:2.4.39
 
 ENV PA_PASSWORD password
 
