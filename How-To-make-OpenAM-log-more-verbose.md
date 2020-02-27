@@ -1,1 +1,0 @@
-To make OpenAM log more verbose please add -Dcom.iplanet.services.debug.level=message to Tomcat's setenv.sh file. Hope this will help to figure out the cause of the problem
