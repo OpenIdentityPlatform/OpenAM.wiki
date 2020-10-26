@@ -357,6 +357,43 @@ Open `openig-config/routes/10-secured.json` file and add three filters:
   }
 ```
 
+If you would like to proxy requests to all other urls without authentication, create route file Open `openig-config/routes/99-default.json`
+with the following contents 
+
+`98-bypass.json`
+```json
+{
+    "name": "${matches(request.uri.path, '^/')}",
+    "condition": "${matches(request.uri.path, '^/')}",
+    "monitor": true,
+    "timer": true,
+    "handler": {
+      "type": "Chain",
+      "config": {
+        "filters": [
+  
+        ],
+        "handler": "EndpointHandler"
+      }
+    },
+    "heap": [
+      {
+        "name": "EndpointHandler",
+        "type": "DispatchHandler",
+        "config": {
+          "bindings": [
+            {
+              "handler": "ClientHandler",
+              "capture": "all",
+              "baseURI": "${system['secured']}"
+            }
+          ]
+        }
+      }
+    ]
+  }
+```
+
 ### Check if everything works
 
 Open http://openig.example.org:8081/secured in a browser
