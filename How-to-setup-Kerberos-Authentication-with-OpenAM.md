@@ -6,3 +6,57 @@ You have Windows Server and users in the Active directory. Also, you have instal
 
 # Windows setup
 Create an account for Kerberos authentication in the Active Directory. When creating an account, set checkboxes “User cannot change password” и “Password never expires enabled” as shown in the picture below.
+
+![Kerberos Account Settings](images/kerberos/kerberos-account.png)
+
+In user account properties in Account tab in Account Options enable checkbox “This account supports Kerberos AES-256 bit encryption”
+
+On the domain controller create keytab file openamKerberos.keytab in a current directory. To do this, execute the following command in the Windows terminal:
+
+```
+ktpass -out openamKerberos.keytab -princ HTTP/openam.example.com@AD.EXAMPLE.COM -pass +rndPass -maxPass 256 -mapuser openamKerberos -crypto AES256-SHA1 -ptype KRB5_NT_PRINCIPAL
+```
+
+In this command in `-princ` parameter openam.example.com - is your OpenAM hostname and EXAMPLE.COM - your Active Directory domain name, should be uppercase.
+
+Copy openamKerberos.keytab file to a directory, where OpenAM could read the file.
+
+On your firewall open network access form OpenAM to TCP/UDP ad.example.com:88
+
+Check keytab file on OpenAM machine:
+
+```
+$ klist -k -t openamKerberos.keytab
+Keytab name: FILE:openamKerberos.keytab
+KVNO Timestamp Principal
+---- ------------------- ------------------------------------------------------
+0 01.01.1970 03:00:00 HTTP/openam.example.com@AD.EXAMPLE.COM
+```
+
+# OpenAM Configuration
+## Create a realm
+Create, if you did not before, a separate realm for your active directory user, for example, `/staff`
+
+Go to the realm and create an Active Directory User Datastore. If all settings are correct, Active Directory users should appear in the “Subjects” tab in `/staff` realm. More detailed info provided in the article https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-To-Setup-Active-Directory-Authenticaion-In-OpenAM
+
+## Setup Authentication Module
+In `/staff` realm go to the Authentication tab and create a new authentication module with Windows Desktop SSO type.
+
+![SSO Kerberos New Authentication Module](images/kerberos/sso-module-new.png)
+
+Edit created `sso` authentication module settings.
+
+Set service principal, as set in `ktpass` command. Keytab file name should be `openamKerberos.keytab` file location on the OpenAM server. Set Kerberos Realm,  Kerberos Server Name, and Trusted Kerberos realms according to your settings.
+
+![SSO Serveros Authentication Module Settings](images/kerberos/sso-module-settings.png)
+
+## Setup Authentication Chain
+Create an Authentication chain sso with the new module as shown on a picture below and save it.
+
+![SSO Serveros Authentication Module Settings](images/kerberos/sso-auth-chain.png)
+
+# Test Solution
+On a Windows machine, authenticate with your Active Directory account and go to http://openam.example.com:8080/openam/XUI/#login/&realm=/staff&service=sso  for XUI or http://openam.example.com:8080/openam/UI/Login?org=/staff&service=sso for legacy UI.
+
+You should be seamlessly authenticated with an Active Directory account without prompting credentials.
+
