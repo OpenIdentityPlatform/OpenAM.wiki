@@ -1,3 +1,13 @@
+# Table of Contents
+- [Introduction](#introduction)
+- [Prerequisites](#prerequisites)
+- [Windows setup](#windows-setup)
+- [OpenAM Configuration](#openam-configuration)
+  * [Create a realm](#create-a-realm)
+  * [Setup Authentication Module](#setup-authentication-module)
+  * [Setup Authentication Chain](#setup-authentication-chain)
+- [Test Solution](#test-solution)
+
 # Introduction
 There are several ways how enterprise users can authenticate in enterprise applications. If there are many enterprise applications users should authenticate into each application and enter login and password. Even applications use the same user account, it is painful to enter credentials every time. A solution is to use a single sign (SSO) technology. For Windows user it is Kerberos. With Kerberos, users could authenticate to web applications seamlessly using their Active Directory accounts.
 
