@@ -1,0 +1,199 @@
+
+<h1>Начальная схема хранения данных</h1>
+<table>
+<tbody>
+<tr>
+<th>Тип данных</th>
+<th>Метод хранения</th>
+<th>Способ обеспечения отказоустойчивости</th>
+<th colspan="1">Недостатки</th></tr>
+<tr>
+<td>Конфигурация OpenAM</td>
+<td rowspan="3">OpenDJ (localhost:1389)</td>
+<td rowspan="3">мастер-мастер репликация<span>&nbsp;</span></td>
+<td colspan="1">Обновление конфигурации на одной ноде затрагивает все ноды путем репликации.</td></tr>
+<tr>
+<td>CTS- Core Token Service (сессии)</td>
+<td rowspan="2">
+<p>Нагрузка синхронизации записи обрабатывается на всех нодах.</p>
+<p>Нагрузка чтения с одной ноды ограничена производительностью одной ноды.</p>
+<p>Отказ репликации может привести к переходу остальных нод в режим read-only</p></td></tr>
+<tr>
+<td>Репозитории учетных данных (кроме AD)</td></tr></tbody></table>
+<h1>Схема хранения данных для количества учетных данных &gt;5 млн</h1>
+<table>
+<tbody>
+<tr>
+<th>Тип данных</th>
+<th>Метод хранения</th>
+<th>Способ обеспечения отказоустойчивости</th>
+<th colspan="1">Недостатки</th></tr>
+<tr>
+<td>Конфигурация OpenAM</td>
+<td>OpenDJ (localhost:1389)</td>
+<td>локальное независимое хранение в составе поставки (war файле)</td>
+<td colspan="1">Обновление конфигурации на одной ноде не затрагивает все ноды (ноды полностью независимы)</td></tr>
+<tr>
+<td>CTS- Core Token Service (сессии)</td>
+<td rowspan="2">Кластер Cassandra (tcp:9042)</td>
+<td rowspan="2">Кластер без единой точки отказа с геораспределением и распредением по rack</td>
+<td rowspan="2">
+<p>Нагрузка синхронизации записи обрабатывается только на нодах с требуемым уровнем репликации</p>
+<p>Нагрузка чтения с одной ноды не ограничена производительностью одной ноды а распределяется в соответствии с уровнем репликации.</p>
+<p>Отказ нод не приводит к остановке в соотвествии с уровнем репликации</p></td></tr>
+<tr>
+<td>Репозитории учетных данных (кроме AD)</td></tr></tbody></table>
+<p><span style="font-size: 20.0px;">План миграции</span></p>
+<ol>
+<li>Планирование аппаратных ресурсов кластера окружения</li>
+<li>Развертывание кластера в соответствии с требуемым уровнем отказоустойчивости</li>
+<li>Предоставление сетевого доступа OpenAM-&gt; tcp:9042</li>
+<li>Поэтапная миграция (может производится раздельно):
+<ol>
+<li><span>Переключение &quot;CTS- Core Token Service (сессии)&quot;</span></li>
+<li><span><span>Переключение &quot;Репозитории учетных данных (кроме AD)&quot; с миграцией унаследованных данных</span></span></li>
+<li><span><span><span>Переключение &quot;Конфигурация OpenAM&quot;</span></span></span></li></ol></li></ol>
+<h2>Планирование уровня отказоустойчивости</h2>
+<h3>Датацентр</h3>
+<p>Определяет гео-распределенную отказоустойчивость хранения данных. &nbsp;</p>
+<ul>
+<li>Минимальное количество датацентров: 1</li>
+<li>Рекомендуемое количество датацентров:&nbsp;
+<ul>
+<li>не менее двух&nbsp;</li>
+<li>не менее количества датацентров, используемых для серверов приложений (OpenAM)</li></ul></li>
+<li>Допустимые режимы работы датацентров:
+<ul>
+<li>Горячий резерв: используется для обработки данных&nbsp;для серверов приложений (OpenAM)</li>
+<li>Холодный резерв: не используется для обработки данных&nbsp;для серверов приложений (OpenAM)</li></ul></li></ul>
+<h3>Rack</h3>
+<p>Минимальная единица обеспечения отказоустойчивости внутри датацентра для распределения данных внутри датацентра, имеющая:</p>
+<ul>
+<li>Отдельный массив дисковой подсистемы&nbsp;</li>
+<li>Отдельный гипервизор виртуализации (хостовая система)</li></ul>
+<p>Расчет количества:</p>
+<ul>
+<li>Минимальное количество внутри горячего датацентра: 1, но не менее уровня репликации внутри датацентра</li>
+<li>Минимальное количество внутри холодного датацентра: 1, но не менее уровня репликации внутри датацентра</li></ul>
+<h3>Нода</h3>
+<div>Определяет единицу хранения информации и нагрузки внутри rack датацентра</div>
+<h2>Пример рекомендуемой минимальной конфигурации &nbsp;</h2>
+<h3>Тестовый</h3>
+<table>
+<tbody>
+<tr>
+<th>Датацентр</th>
+<th colspan="1">Тип</th>
+<th colspan="1">Количество копий</th>
+<th>Rack</th>
+<th colspan="1">% данных</th>
+<th>Нода</th>
+<th colspan="1">% данных</th></tr>
+<tr>
+<td>dc01</td>
+<td colspan="1">горячий</td>
+<td colspan="1">1</td>
+<td>rack01</td>
+<td colspan="1">100%</td>
+<td>dc01-rack01-node01</td>
+<td colspan="1">100%</td></tr></tbody></table>
+<h3>Продуктивный</h3>
+<table>
+<tbody>
+<tr>
+<th>Датацентр</th>
+<th colspan="1">Тип</th>
+<th colspan="1">Количество копий</th>
+<th>Rack</th>
+<th colspan="1">% данных</th>
+<th>Нода</th>
+<th colspan="1"><span>% данных</span></th></tr>
+<tr>
+<td>dc01</td>
+<td colspan="1">горячий</td>
+<td colspan="1">1</td>
+<td>rack01</td>
+<td colspan="1" style="text-align: center;">100%</td>
+<td><span>dc01-rack01-</span>node01</td>
+<td colspan="1" style="text-align: center;">50%</td></tr>
+<tr>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1" style="text-align: center;">&nbsp;</td>
+<td colspan="1"><span>dc01-rack01-</span><span>node02</span></td>
+<td colspan="1" style="text-align: center;"><span>50%</span></td></tr>
+<tr>
+<td>&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">1</td>
+<td><span>rack02</span></td>
+<td colspan="1" style="text-align: center;"><span>100%</span></td>
+<td><span>dc01-rack02-</span><span>node01</span></td>
+<td colspan="1" style="text-align: center;"><span>50%</span></td></tr>
+<tr>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1" style="text-align: center;">&nbsp;</td>
+<td colspan="1"><span>dc01-rack02-</span><span>node02</span></td>
+<td colspan="1" style="text-align: center;"><span>50%</span></td></tr>
+<tr>
+<td><span>dc02</span></td>
+<td colspan="1"><span>горячий</span></td>
+<td colspan="1">1</td>
+<td><span>rack01</span></td>
+<td colspan="1" style="text-align: center;"><span>100%</span></td>
+<td><span>dc02-rack01-</span><span>node01</span></td>
+<td colspan="1" style="text-align: center;"><span>50%</span></td></tr>
+<tr>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1" style="text-align: center;">&nbsp;</td>
+<td colspan="1"><span>dc02-rack01-</span><span>node02</span></td>
+<td colspan="1" style="text-align: center;"><span>50%</span></td></tr>
+<tr>
+<td>&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">1</td>
+<td><span>rack02</span></td>
+<td colspan="1" style="text-align: center;"><span>100%</span></td>
+<td><span>dc02-rack02-</span><span>node01</span></td>
+<td colspan="1" style="text-align: center;"><span>50%</span></td></tr>
+<tr>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1">&nbsp;</td>
+<td colspan="1" style="text-align: center;">&nbsp;</td>
+<td colspan="1"><span>dc02-rack02-</span><span>node02</span></td>
+<td colspan="1" style="text-align: center;"><span>50%</span></td></tr></tbody></table>
+<p>&nbsp;</p>
+<p>Допускается:</p>
+<ul>
+<li>Увеличение количества датацентров без остановки обслуживания</li>
+<li>Увеличение количества rack без остановки обслуживания</li>
+<li>Увеличение количества нод без остановки обслуживания</li>
+<li>Изменение количества копий данных внутри датацентра без остановки обслуживания</li></ul>
+<h2>Требования к аппаратным ресурсам одной ноды</h2>
+<table>
+<tbody>
+<tr>
+<th colspan="1">Окружение</th>
+<th>CPU</th>
+<th>RAM</th>
+<th>Disk</th></tr>
+<tr>
+<td colspan="1">Тестовое</td>
+<td>&gt;=2</td>
+<td>&gt;=8</td>
+<td>16G HDD</td></tr>
+<tr>
+<td colspan="1">Продуктивное</td>
+<td>&gt;=8</td>
+<td>&gt;=32 ballon=off</td>
+<td>64G SSD RAID</td></tr></tbody></table>
