@@ -11,6 +11,14 @@ Your hosts file should contain following line:
 ```bash
 127.0.0.1    localhost openam.example.com www.example.com
 ```
+To add the above line to the hosts file on Windows:
+1.	Press the Windows key.
+2.	Type Notepad in the search field.
+3.	In the search results, right-click Notepad and select Run as administrator.
+4.	From Notepad, open the following file: c:\Windows\System32\Drivers\etc\hosts.
+5.	Make the necessary changes to the file.
+6.	Select File > Save to save your changes
+
 
 ## OpenAM Configuration
 
