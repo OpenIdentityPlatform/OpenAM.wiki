@@ -134,6 +134,7 @@ And then run image
 docker run -it --name apache_agent -p 80:80 -h example.com --shm-size 2G --link=openam  apache_agent
 ```
 Change apache_agent to httpd in the above command.
+apache_agent is not available on docker hub.
 
 Open in browser link http://example.com, and you will be redirected to OpenAM Authentication. After authentication you should see default Apache HTTP Server page
 ![Apache Default Page](images/quickstart/apache-default.png)
