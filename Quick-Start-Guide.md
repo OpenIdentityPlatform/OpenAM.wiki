@@ -28,6 +28,7 @@ Run OpenAM image
 ```bash
 docker run -h openam.example.com -p 8080:8080 --name openam openidentityplatform/openam
 ```
+Change the name in the above command if you run into errors saying the container is already in use.
 
 ### Basic OpenAM Setup
 Open your browser, goto url http://openam.example.com:8080/openam.
@@ -132,6 +133,7 @@ And then run image
 ```bash
 docker run -it --name apache_agent -p 80:80 -h example.com --shm-size 2G --link=openam  apache_agent
 ```
+Change apache_agent to httpd in the above command.
 
 Open in browser link http://example.com, and you will be redirected to OpenAM Authentication. After authentication you should see default Apache HTTP Server page
 ![Apache Default Page](images/quickstart/apache-default.png)
