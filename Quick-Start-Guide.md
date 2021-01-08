@@ -54,7 +54,7 @@ After configuration successfully created, press __Proceed to Login__ or open htt
 
 In administration console select realm, then go to __Authorization -> Policy Sets__, select __Default Policy Set__ and add new Policy
 
-Set Policy Name as you wish, Resource Type set URL, and add new Resource _\*://example:com/*?*_ and click __Create__ to save new policy.
+Set Policy Name as you wish, Resource Type set URL, and add new Resource _\*://example.com:\*/*?\*_ and click __Create__ to save new policy.
 
 ![OpenAM Console New Policy](images/quickstart/openam-console-newpolicy.png)
 
