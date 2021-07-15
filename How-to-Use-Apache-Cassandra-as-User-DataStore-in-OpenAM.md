@@ -9,267 +9,41 @@ With authentication system increasing load on the authentication system, the mos
 
 Another alternative solution is to use storage specifically designed for working with large amounts of data. On of such storages is [Apache Cassandra](https://cassandra.apache.org/). It has proved itself as high-availability and high-performance datastore.
 
+# Prepare Apache Cassandra 
+
+Allow materialized views for Cassandra 4+ (in version 3 enabled by default) in conf/cassandra.yaml:
+```yaml
+# Enables materialized view creation on this node.
+# Materialized views are considered experimental and are not recommended for production use.
+enable_materialized_views: true
+```
+
 ## Prepare Apache Cassandra to use as User DataStore
 
-At first you need to create a role in Apache Cassandra, which will have access to OpenAM user accounts.
-For example:
-```sql
-CREATE ROLE openam WITH LOGIN = true AND PASSWORD = 'openam';
+Сreate the corresponding Keyspaces and tables, for each OpenAM realm, from template [import.cql](https://raw.githubusercontent.com/OpenIdentityPlatform/OpenAM/master/openam-cassandra/openam-cassandra-datastore/src/test/resources/cassandra/import.cql)  
+```bash
+bin/cqlsh -f import.cql
+```
+## Prepare Apache Cassandra to use as CTS
+
+Сreate the corresponding Keyspaces and tables, for OpenAM CTS, from template [schema.cqlsh](https://raw.githubusercontent.com/OpenIdentityPlatform/OpenAM/master/openam-cassandra/openam-cassandra-cts/src/test/resources/schema.cqlsh)  
+```bash
+bin/cqlsh -f schema.cqlsh
 ```
 
-Next you need to create the corresponding Keyspaces and tables, for each OpenAM realm. For example, for realm `b2c/users` script will be like this.
 
-```sql
-CREATE KEYSPACE b2c_users WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '1'}   AND durable_writes = true;
+# OpenAM Setup
 
-CREATE TABLE b2c_users.rowindexdata (
-    id int,
-    value text,
-    key text,
-    time timestamp,
-    PRIMARY KEY (id, value, key)
-) WITH CLUSTERING ORDER BY (value ASC, key ASC)
-    AND bloom_filter_fp_chance = 0.01
-    AND comment = ''
-    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy'}
-    AND compression = {'sstable_compression': 'org.apache.cassandra.io.compress.LZ4Compressor'}
-    AND dclocal_read_repair_chance = 0.1
-    AND default_time_to_live = 0
-    AND gc_grace_seconds = 864000
-    AND max_index_interval = 2048
-    AND memtable_flush_period_in_ms = 0
-    AND min_index_interval = 128
-    AND read_repair_chance = 0.0
-    AND speculative_retry = '99.0PERCENTILE';
-
-CREATE TABLE b2c_users.realm (
-    uid text PRIMARY KEY,
-    cospriority set<text>,
-    "iplanet-am-session-add-session-listener-on-all-sessions" set<text>,
-    "iplanet-am-session-destroy-sessions" set<text>,
-    "iplanet-am-session-get-valid-sessions" set<text>,
-    "iplanet-am-session-max-caching-time" set<text>,
-    "iplanet-am-session-max-idle-time" set<text>,
-    "iplanet-am-session-max-session-time" set<text>,
-    "iplanet-am-session-quota-limit" set<text>,
-    "iplanet-am-session-service-status" set<text>,
-    "iplanet-am-user-account-life" set<text>,
-    "iplanet-am-user-admin-start-dn" set<text>,
-    "iplanet-am-user-alias-list" set<text>,
-    "iplanet-am-user-auth-config" set<text>,
-    "iplanet-am-user-auth-modules" set<text>,
-    "iplanet-am-user-failure-url" set<text>,
-    "iplanet-am-user-federation-info" set<text>,
-    "iplanet-am-user-federation-info-key" set<text>,
-    "iplanet-am-user-login-status" set<text>,
-    "iplanet-am-user-password-reset-force-reset" set<text>,
-    "iplanet-am-user-password-reset-options" set<text>,
-    "iplanet-am-user-password-reset-question-answer" set<text>,
-    "iplanet-am-user-success-url" set<text>,
-    "objectClass" set<text>,
-    "serviceName" set<text>,
-    "sunIdentityServerDiscoEntries" set<text>
-) WITH bloom_filter_fp_chance = 0.01
-    AND comment = ''
-    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy'}
-    AND compression = {'sstable_compression': 'org.apache.cassandra.io.compress.LZ4Compressor'}
-    AND dclocal_read_repair_chance = 0.1
-    AND default_time_to_live = 0
-    AND gc_grace_seconds = 864000
-    AND max_index_interval = 2048
-    AND memtable_flush_period_in_ms = 0
-    AND min_index_interval = 128
-    AND read_repair_chance = 0.0
-    AND speculative_retry = '99.0PERCENTILE';
-CREATE INDEX servicename ON b2c_users.realm ("serviceName");
-CREATE INDEX objectclass2 ON b2c_users.realm ("objectClass");
-
-CREATE TABLE b2c_users.user (
-    uid text PRIMARY KEY,
-    ad set<text>,
-    "adminRole" set<text>,
-    "assignedDashboard" set<text>,
-    "authorityRevocationList" set<text>,
-    balance set<text>,
-    birthday set<text>,
-    bonus set<text>,
-    businesscategory set<text>,
-    "caCertificate" set<text>,
-    cn set<text>,
-    "comstar-b2c-login" set<text>,
-    "comstar-b2c-password" set<text>,
-    customer set<text>,
-    destinationindicator set<text>,
-    "devicePrintProfiles" set<text>,
-    displayname set<text>,
-    "distinguishedName" set<text>,
-    dn set<text>,
-    "employeeNumber" set<text>,
-    employeetype set<text>,
-    envelope set<text>,
-    generateid set<text>,
-    "givenName" set<text>,
-    h2o set<text>,
-    imsi set<text>,
-    "inetUserHttpURL" set<text>,
-    "inetUserStatus" set<text>,
-    "iplanet-am-auth-config" set<text>,
-    "iplanet-am-session-add-session-listener-on-all-sessions" set<text>,
-    "iplanet-am-session-destroy-sessions" set<text>,
-    "iplanet-am-session-get-valid-sessions" set<text>,
-    "iplanet-am-session-max-caching-time" set<text>,
-    "iplanet-am-session-max-idle-time" set<text>,
-    "iplanet-am-session-max-session-time" set<text>,
-    "iplanet-am-session-quota-limit" set<text>,
-    "iplanet-am-session-service-status" set<text>,
-    "iplanet-am-user-account-life" set<text>,
-    "iplanet-am-user-admin-start-dn" set<text>,
-    "iplanet-am-user-alias-list" set<text>,
-    "iplanet-am-user-auth-config" set<text>,
-    "iplanet-am-user-auth-modules" set<text>,
-    "iplanet-am-user-failure-url" set<text>,
-    "iplanet-am-user-federation-info" set<text>,
-    "iplanet-am-user-federation-info-key" set<text>,
-    "iplanet-am-user-login-status" set<text>,
-    "iplanet-am-user-password-reset-force-reset" set<text>,
-    "iplanet-am-user-password-reset-options" set<text>,
-    "iplanet-am-user-password-reset-question-answer" set<text>,
-    "iplanet-am-user-success-url" set<text>,
-    mail set<text>,
-    manager set<text>,
-    "memberOf" set<text>,
-    "modifyTimestamp" set<text>,
-    o set<text>,
-    "objectClass" set<text>,
-    orderid set<text>,
-    ou set<text>,
-    personalaccountnumber set<text>,
-    po set<text>,
-    "postalAddress" set<text>,
-    "preferredLocale" set<text>,
-    preferredlanguage set<text>,
-    preferredtimezone set<text>,
-    service set<text>,
-    services set<text>,
-    sn set<text>,
-    "sun-fm-saml2-nameid-info" set<text>,
-    "sun-fm-saml2-nameid-infokey" set<text>,
-    "sunAMAuthInvalidAttemptsData" set<text>,
-    "sunIdentityMSISDNNumber" set<text>,
-    "sunIdentityServerDiscoEntries" set<text>,
-    "sunIdentityServerPPAddressCard" set<text>,
-    "sunIdentityServerPPCommonNameAltCN" set<text>,
-    "sunIdentityServerPPCommonNameCN" set<text>,
-    "sunIdentityServerPPCommonNameFN" set<text>,
-    "sunIdentityServerPPCommonNameMN" set<text>,
-    "sunIdentityServerPPCommonNamePT" set<text>,
-    "sunIdentityServerPPCommonNameSN" set<text>,
-    "sunIdentityServerPPDemographicsAge" set<text>,
-    "sunIdentityServerPPDemographicsBirthDay" set<text>,
-    "sunIdentityServerPPDemographicsDisplayLanguage" set<text>,
-    "sunIdentityServerPPDemographicsLanguage" set<text>,
-    "sunIdentityServerPPDemographicsTimeZone" set<text>,
-    "sunIdentityServerPPEmergencyContact" set<text>,
-    "sunIdentityServerPPEmploymentIdentityAltO" set<text>,
-    "sunIdentityServerPPEmploymentIdentityJobTitle" set<text>,
-    "sunIdentityServerPPEmploymentIdentityOrg" set<text>,
-    "sunIdentityServerPPEncryPTKey" set<text>,
-    "sunIdentityServerPPFacadeGreetSound" set<text>,
-    "sunIdentityServerPPFacadeMugShot" set<text>,
-    "sunIdentityServerPPFacadeNamePronounced" set<text>,
-    "sunIdentityServerPPFacadeWebSite" set<text>,
-    "sunIdentityServerPPFacadegreetmesound" set<text>,
-    "sunIdentityServerPPInformalName" set<text>,
-    "sunIdentityServerPPLegalIdentityAltIdType" set<text>,
-    "sunIdentityServerPPLegalIdentityAltIdValue" set<text>,
-    "sunIdentityServerPPLegalIdentityDOB" set<text>,
-    "sunIdentityServerPPLegalIdentityGender" set<text>,
-    "sunIdentityServerPPLegalIdentityLegalName" set<text>,
-    "sunIdentityServerPPLegalIdentityMaritalStatus" set<text>,
-    "sunIdentityServerPPLegalIdentityVATIdType" set<text>,
-    "sunIdentityServerPPLegalIdentityVATIdValue" set<text>,
-    "sunIdentityServerPPMsgContact" set<text>,
-    "sunIdentityServerPPSignKey" set<text>,
-    tariff set<text>,
-    tariffid set<text>,
-    tdid set<text>,
-    tdn set<text>,
-    "telephoneNumber" set<text>,
-    terminal set<text>,
-    "time-balance-actual" set<text>,
-    "time-change-password" set<text>,
-    "userCertificate" set<text>,
-    "userPassword" set<text>,
-    "confirmUseOAuth" set<text>,
-    "oauth-token-access" set<text>,
-    "oauth-token-refresh" set<text>,
-    "session-success" set<text>,
-    "session-failed" set<text>
-) WITH bloom_filter_fp_chance = 0.01
-     AND comment = ''
-    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy'}
-    AND compression = {'sstable_compression': 'org.apache.cassandra.io.compress.LZ4Compressor'}
-    AND dclocal_read_repair_chance = 0.1
-    AND default_time_to_live = 5184000
-    AND gc_grace_seconds = 864000
-    AND max_index_interval = 2048
-    AND memtable_flush_period_in_ms = 0
-    AND min_index_interval = 128
-    AND read_repair_chance = 0.0
-    AND speculative_retry = '99.0PERCENTILE';
-CREATE INDEX telephonenumber ON b2c_users.user ("telephoneNumber");
-CREATE INDEX service2terminal ON b2c_users.user (terminal);
-CREATE INDEX cn ON b2c_users.user (cn);
-CREATE INDEX iplanet_am_user_federation_info_key ON b2c_users.user ("iplanet-am-user-federation-info-key");
-CREATE INDEX objectclass ON b2c_users.user ("objectClass");
-CREATE INDEX envelope ON b2c_users.user (envelope);
-CREATE INDEX generateid ON b2c_users.user (generateid);
-CREATE INDEX comstar_b2c_login ON b2c_users.user ("comstar-b2c-login");
-CREATE INDEX iplanet_am_user_alias_list ON b2c_users.user ("iplanet-am-user-alias-list");
-CREATE INDEX sunidentitymsisdnnumber ON b2c_users.user ("sunIdentityMSISDNNumber");
-CREATE INDEX sun_fm_saml2_nameid_infokey ON b2c_users.user ("sun-fm-saml2-nameid-infokey");
-CREATE INDEX memberof ON b2c_users.user ("memberOf");
-CREATE INDEX givenName ON b2c_users.user ("givenName");
-CREATE INDEX personalaccountnumber ON b2c_users.user (personalaccountnumber);
-CREATE INDEX manager ON b2c_users.user ("manager");
-
-CREATE TABLE b2c_users.rowindexschema (
-    id int PRIMARY KEY,
-    name text
-) WITH bloom_filter_fp_chance = 0.01
-    AND comment = ''
-    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy'}
-    AND compression = {'sstable_compression': 'org.apache.cassandra.io.compress.LZ4Compressor'}
-    AND dclocal_read_repair_chance = 0.1
-    AND default_time_to_live = 0
-    AND gc_grace_seconds = 864000
-    AND max_index_interval = 2048
-    AND memtable_flush_period_in_ms = 0
-    AND min_index_interval = 128
-    AND read_repair_chance = 0.0
-    AND speculative_retry = '99.0PERCENTILE';
-
-GRANT SELECT ON b2c_users.realm TO openam;
-GRANT MODIFY ON b2c_users.realm TO openam;
-
-GRANT SELECT ON b2c_users.user TO openam;
-GRANT MODIFY ON b2c_users.user TO openam;
-```
-This script creates keyspace `b2c_users`, tables and grants `openam` role accees to this tables.
-
-To make sure, that Apache Cassandra `openam` role have access to this tables run following command in cqlsh console:
-```
-cassandra@cqlsh> LIST ALL;
-
- role   | username | resource                | permission
---------+----------+-------------------------+------------
- openam |   openam | <table b2c_users.realm> |     SELECT
- openam |   openam | <table b2c_users.realm> |     MODIFY
- openam |   openam |  <table b2c_users.user> |     SELECT
- openam |   openam |  <table b2c_users.user> |     MODIFY
+Please add cassandra contact-points info in bin/setenv.sh and restart OpenAM:
+```bash
+export CATALINA_OPTS=" ... \
+-Ddatastax-java-driver.basic.contact-points.0=ip1:9042 \
+-Ddatastax-java-driver.basic.contact-points.1=ip2:9042 \
+-Ddatastax-java-driver.basic.load-balancing-policy.local-datacenter=datacenter1 \
+"
 ```
 
-## OpenAM Setup
+## OpenAM create DataStore
 
 Open OpenAM administration console, goto `Realms` select target realm, then goto `DataStores` and create new DataStore.
 
@@ -281,11 +55,11 @@ Then setup following settins:
 
 |Setting|Value|
 |-------|---------------------------------------------------|
-|Servers|Cassandra node names, for example `cassandra-1`|
-|User name|Cassandra role, that have access to cassandra tables, for example `openam`|
-|Password| Cassandra role password, for example `openam`|
-|Password (confirm)| `openam`|
-|Keyspace| Cassandra keyspace for this realm `b2c_users`|
+|Servers|don't use (leave blank)|
+|User name|don't use (leave blank)|
+|Password| don't use (leave blank)|
+|Password (confirm)| don't use (leave blank)|
+|Keyspace| Cassandra keyspace for this realm `realm_name`|
 
 ### Plugin configuration
 
@@ -317,11 +91,27 @@ You can check datastore. Goto `Subjects -> Users` and create new user account. F
 Click `Save` and make sure, this record exists in Cassandra:
 
 ```
-cassandra@cqlsh:b2c_users> SELECT uid, cn, sn FROM b2c_users.user ;
+cassandra@cqlsh:realm_name> SELECT * FROM realm_name.values ;
 
- uid  | cn           | sn
-------+--------------+---------
- john | {'John Doe'} | {'Doe'}
-
-(1 rows)
 ```
+
+## OpenAM use CTS
+
+Please add cassandra external CTS settings in bin/setenv.sh:
+```bash
+export CATALINA_OPTS=" ... \
+-Dorg.forgerock.openam.sm.datalayer.module.CTS_ASYNC=org.openidentityplatform.openam.cassandra.CTSAsyncConnectionModule  \
+-Dorg.forgerock.openam.sm.datalayer.module.CTS_MAX_SESSION_TIMEOUT_WORKER=org.openidentityplatform.openam.cassandra.CTSConnectionModule  \
+-Dorg.forgerock.openam.sm.datalayer.module.CTS_SESSION_IDLE_TIMEOUT_WORKER=org.openidentityplatform.openam.cassandra.CTSConnectionModule  \
+-Dorg.forgerock.openam.sm.datalayer.module.CTS_EXPIRY_DATE_WORKER=org.openidentityplatform.openam.cassandra.CTSConnectionModule  \
+-Dorg.forgerock.services.cts.store.root.suffix=cts.tokens  \
+"
+```
+
+restart OpenAM, login and check session info in Cassandra
+
+```
+cassandra@cqlsh:cts> SELECT * FROM cts.tokens ;
+
+```
+
