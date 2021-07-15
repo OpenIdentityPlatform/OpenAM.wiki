@@ -3,11 +3,11 @@
 ## Introduction
 One of the performance bottlenecks of authentication is User DataStore. This becomes noticeable when the total number of user accounts exceeds `4 000 000`.
 
-To maintain acceptable perfomance, the most obvious solution is to scale User DataStore horisontally or vertically. But with increasing amount of data, DataStore scaling does not affect performance.
+To maintain acceptable performance, the most obvious solution is to scale User DataStore horizontally or vertically. But with an increasing amount of data, DataStore scaling does not affect performance.
 
-With authentication system increasing load on the authentication system, the most obvious solution is to scale horizontally or vertically the number of user repository nodes.
+With the increasing load on the authentication system, the most obvious solution is to scale horizontally or vertically the number of user repository nodes.
 
-Another alternative solution is to use storage specifically designed for working with large amounts of data. On of such storages is [Apache Cassandra](https://cassandra.apache.org/). It has proved itself as high-availability and high-performance datastore.
+Another alternative solution is to use storage specifically designed for working with large amounts of data. One of such storages is [Apache Cassandra](https://cassandra.apache.org/). It has proved itself as a high-availability and high-performance datastore.
 
 # Prepare Apache Cassandra 
 
@@ -34,7 +34,7 @@ bin/cqlsh -f schema.cqlsh
 
 # OpenAM Setup
 
-Please add cassandra contact-points info in bin/setenv.sh and restart OpenAM:
+Add cassandra contact-points info in bin/setenv.sh and restart OpenAM:
 ```bash
 export CATALINA_OPTS=" ... \
 -Ddatastax-java-driver.basic.contact-points.0=ip1:9042 \
@@ -49,7 +49,7 @@ Open OpenAM administration console, goto `Realms` select target realm, then goto
 
 ![OpenAM Create Cassandra DataStore](images/cassandra/create-datastore.png)
 
-Then setup following settins:
+Then setup following settings:
 
 ### Server settings
 
@@ -82,22 +82,22 @@ Then setup following settins:
 |-------|---------------------------------------------------|
 |Attribute Name for Group Membership|memberOf|
 
-Then click `Save` button
+Click the `Save` button
 
-You can check datastore. Goto `Subjects -> Users` and create new user account. For example:
+You can check datastore. Goto `Subjects -> Users` and create a new user account. For example:
 
 ![OpenAM Create Cassandra User Account](images/cassandra/create-user.png)
 
-Click `Save` and make sure, this record exists in Cassandra:
+Click `Save` and make sure, the record exists in Cassandra:
 
 ```
 cassandra@cqlsh:realm_name> SELECT * FROM realm_name.values ;
 
 ```
 
-## OpenAM use CTS
+## OpenAM CTS Setup
 
-Please add cassandra external CTS settings in bin/setenv.sh:
+Add cassandra external CTS settings in bin/setenv.sh:
 ```bash
 export CATALINA_OPTS=" ... \
 -Dorg.forgerock.openam.sm.datalayer.module.CTS_ASYNC=org.openidentityplatform.openam.cassandra.CTSAsyncConnectionModule  \
@@ -114,4 +114,3 @@ restart OpenAM, login and check session info in Cassandra
 cassandra@cqlsh:cts> SELECT * FROM cts.tokens ;
 
 ```
-
