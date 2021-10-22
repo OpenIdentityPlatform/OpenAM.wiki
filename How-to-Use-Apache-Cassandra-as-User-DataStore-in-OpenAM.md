@@ -40,6 +40,9 @@ export CATALINA_OPTS=" ... \
 -Ddatastax-java-driver.basic.contact-points.0=ip1:9042 \
 -Ddatastax-java-driver.basic.contact-points.1=ip2:9042 \
 -Ddatastax-java-driver.basic.load-balancing-policy.local-datacenter=datacenter1 \
+-Ddatastax-java-driver.advanced.auth-provider.class=PlainTextAuthProvider \
+-Ddatastax-java-driver.advanced.auth-provider.username=user \
+-Ddatastax-java-driver.advanced.auth-provider.password=password \
 "
 ```
 
