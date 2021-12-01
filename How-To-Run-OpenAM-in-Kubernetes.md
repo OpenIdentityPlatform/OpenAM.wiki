@@ -82,6 +82,9 @@ spec:
           protocol: TCP
         - containerPort: 50389
           protocol: TCP
+        env:
+          - name: CATALINA_OPTS
+            value: "-Xmx2048m -server -Dcom.iplanet.services.configpath=/home/openam/openam -Dcom.sun.identity.configuration.directory=/home/openam/openam"
         livenessProbe:
           failureThreshold: 3
           httpGet:
