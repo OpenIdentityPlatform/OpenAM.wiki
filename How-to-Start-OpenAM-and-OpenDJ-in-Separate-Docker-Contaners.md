@@ -1,8 +1,8 @@
 ## Requeirements
 
-To repordce steps in the following article, Docker and Docker Compose should be installed.
+To reproduce steps in the following article, Docker and Docker Compose should be installed.
 
-Sample configuration used in the following acticle could be found [here](https://github.com/maximthomas/openidentityplatform-docker)
+The sample configuration used in the following article could be found [here](https://github.com/maximthomas/openidentityplatform-docker)
 
 ## OpenAM Perparation
 
@@ -74,12 +74,12 @@ openidentityplatform-docker-opendj-1  | OpenDJ is started
 
 ### OpenAM Configuration
 
-After OpenAM and OpenDJ started, open OpenAM url in the browser, for example [http://auth.example.com:8080/openam](http://auth.example.com:8080/openam)
+After OpenAM and OpenDJ are started, open OpenAM URL in the browser, for example [http://auth.example.com:8080/openam](http://auth.example.com:8080/openam)
 
 OpenAM configuration window should appear:
 ![OpenAM Configuration Start](images/openam-opendj-docker/openam-conf-start.png)
 
-Select Custom Configuraion and press Create New Configuration. Read and accept the licence agreement.
+Select Custom Configuration and press Create New Configuration. Read and accept the license agreement.
 
 Enter and confirm amAdmin password, then press the Next button.
 
@@ -96,17 +96,17 @@ On the Configuration Data Store Settings step set the following settings:
 * Set **Port** to 1389 as specified for OpenDJ Docker container
 * Set OpenDJ password as specified for OpenDJ Docker container as well (`password` by default).
 
-If you changed base DN for OpenDJ, set required Root Suffix as well.
+If you changed base DN for OpenDJ, set the required Root Suffix as well.
 
 Then press the Next button.
 
 ![OpenAM Configuration 3 Data Store Settings](images/openam-opendj-docker/openam-conf3-datastore.png)
 
-On the User datastore setting set OpenDJ password as has been set in the previous step and press the Next button.
+On the User datastore settings set OpenDJ password as it has been set in the previous step and press the Next button.
 
 ![OpenAM Configuration 5 User Data Store Settings](images/openam-opendj-docker/openam-conf4-userdatastore.png)
 
-If this instance is behind the load balancer, set the site configuratuin settings, if it's not, just press the Next button.
+If this instance is behind a load balancer, set the site configuration settings. If it's not, just press the Next button.
 
 On the Step 6: Default Policy Agent User, enter and confirm default policy agent password and press the Next button.
 
