@@ -31,6 +31,7 @@ For local development and testing, you can use U2F emulators:
 * For Linux: U2F emulator written in Rust [https://github.com/danstiner/rust-u2f](https://github.com/danstiner/rust-u2f)
 * For Mac: U2F Emulator by GitHub [https://github.com/github/SoftU2F](https://github.com/danstiner/rust-u2f)
 
+**WebAuthn works in classic UI (enabled with `XUI.enable=false` system property)**
 
 ## Setting up Authentication modules
 
