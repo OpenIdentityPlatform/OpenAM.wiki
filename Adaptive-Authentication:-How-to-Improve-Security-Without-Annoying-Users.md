@@ -1,5 +1,3 @@
-# Adaptive Authentication: How to Improve Security Without Annoying Users
-
 - [Introduction](#introduction)
 - [How Adaptive Authentication Works](#how-adaptive-authentication-works)
 - [Adaptive Authentication Factors](#adaptive-authentication-factors)
