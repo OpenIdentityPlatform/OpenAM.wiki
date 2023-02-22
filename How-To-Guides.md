@@ -3,9 +3,17 @@
 * [How to Add Authorization and Protect Your Application With OpenAM and OpenIG Stack](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Add-Authorization-and-Protect-Your-Application-With-OpenAM-and-OpenIG-Stack)
 * [How to Customise OpenAM](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Customise-OpenAM)
 * [How to disable XUI by default](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-disable-XUI-by-default)
-* [How to make OpenAM log more verbose][(https://github.com/OpenIdentityPlatform/OpenAM#how-to-build](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-make-OpenAM-log-more-verbose))
+* [How to make OpenAM log more verbose](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-make-OpenAM-log-more-verbose)
 * [How To Run OpenAM in Kubernetes](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-To-Run-OpenAM-in-Kubernetes)
 * [How to Setup 2FA with Google Authenticator in OpenAM](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Setup-2FA-with-Google-Authenticator-in-OpenAM)
 * [How To Setup Active Directory Authentication In OpenAM](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-To-Setup-Active-Directory-Authentication-In-OpenAM)
 * [How to setup Kerberos Authentication with OpenAM](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-setup-Kerberos-Authentication-with-OpenAM)
 * [How to Setup WebAuthn Authentication in OpenAM](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Setup-WebAuthn-Authentication-in-OpenAM)
+
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
+
