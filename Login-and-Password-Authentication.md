@@ -1,4 +1,3 @@
-- [Login and Password Authentication](#login-and-password-authentication)
 - [Introduction](#introduction)
 - [Implementation](#implementation)
 - [Pros and Cons](#pros-and-cons)
