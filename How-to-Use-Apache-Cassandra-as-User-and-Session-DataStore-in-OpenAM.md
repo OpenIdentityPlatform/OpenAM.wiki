@@ -1,4 +1,4 @@
-# How to Use Apache Cassandra as User DataStore in OpenAM
+# How to Use Apache Cassandra as User and Session DataStore in OpenAM
 
 ## Introduction
 One of the performance bottlenecks of authentication is User DataStore. This becomes noticeable when the total number of user accounts exceeds `4 000 000`.
