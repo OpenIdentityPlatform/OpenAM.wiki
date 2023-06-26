@@ -14,4 +14,4 @@
 * [Migrate OpenAM to Apache Cassandra without Single Point of Failure](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Migrate-OpenAM-to-Apache-Cassandra-without-Single-Point-of-Failure)
 * [OpenAM Monitoring Using Prometheus](https://github.com/OpenIdentityPlatform/OpenAM/wiki/OpenAM-Monitoring-Using-Prometheus)
 * [Creating a Custom Authentication Module](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Write-a-custom-authentication-module)
-* [How to Create Custom OpenAM DataStore Integration] (https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Create-Custom-OpenAM-DataStore-Integration)
+* [How to Create Custom OpenAM DataStore Integration](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Create-Custom-OpenAM-DataStore-Integration)
