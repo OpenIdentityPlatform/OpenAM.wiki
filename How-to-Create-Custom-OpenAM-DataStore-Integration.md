@@ -14,9 +14,9 @@ We will write together MongoDB integration to authenticate users in MongoDB data
 
 ## Custom IdRepo Implementation
 
-To write your own integration with a custom datasource you should extend [com.sun.identity.idm.IdRepo](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/openam-core/src/main/java/com/sun/identity/idm/IdRepo.java) abstract class.
+To write your own integration with a custom data source you should extend [com.sun.identity.idm.IdRepo](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/openam-core/src/main/java/com/sun/identity/idm/IdRepo.java) abstract class.
 
-To simplify the example our repository will be only able to show users and authentcaite against database.
+To simplify the example our repository will be only able to show users, and authenticate against database.
 
 Lets create `org.openidentityplatform.openam.mongodb.Repo` that extends `com.sun.identity.idm.IdRepo` class. Override `getSupportedOperations`, `getSupportedTypes` and `supportsAuthentication` functions.
 
@@ -73,7 +73,7 @@ Then add MongoDB connection settings and override the `initialize` function.
     }
 ```
 
-Then override the functions responsible to search and retreive attributes from a database
+Override the functions responsible to search and retrieve attributes from a database:
 
 ```java
     @Override
@@ -153,7 +153,7 @@ Then override the functions responsible to search and retreive attributes from a
     }
 ```
 
-Then implemnemt authenticate function, which is responsible to authenticate users against a database. Passwords hashing is not supported, but should be implemented for productuion.
+Then implement authenticate function, which is responsible to authenticate users against a database. Password hashing is not supported, but should be implemented for production.
 
 ```java
     @Override
@@ -255,26 +255,26 @@ OpenAM MongoDM service sub-schema will look like this.
 
 ## Add Schema to OpenAM Distribution
 
-To let OpenAM know abouy new Data Source, the sub schema should be added to OpenAM `sunIdentityRepositoryService` service configuration.
-If you plan to add repository plugin to OpenAM distribution and/or make a contibuiton to [OpenAM](https://github.com/OpenIdentityPlatform/OpenAM).
-Add MongoDB sub schema to subschema list to [openam-server-only/src/main/resources/services/idRepoService.xml](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/openam-server-only/src/main/resources/services/idRepoService.xml) file.
+To let OpenAM know about the new Data Source, the subschema should be added to OpenAM `sunIdentityRepositoryService` service configuration.
+If you plan to add the repository plugin to OpenAM distribution and/or make a contribution to [OpenAM](https://github.com/OpenIdentityPlatform/OpenAM).
+Add MongoDB subschema to subschema list to [openam-server-only/src/main/resources/services/idRepoService.xml](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/openam-server-only/src/main/resources/services/idRepoService.xml) file.
 
 ## Add Schema to an Exististing OpenAM Deployment
 
-Id you have an existing OpenAM deployment, connect to OpenDJ instance for OpenAM configiration in any LDAP client Application, for example, Apache Directiory Studio and add sub schema to `sunIdentityRepositoryService` xml configuration as shown on the picture below. Then restart OpenAM instance.
+If you have an existing OpenAM deployment, connect to OpenDJ instance for OpenAM configuration in any LDAP client Application, for example, Apache Directory Studio, and add sub schema to `sunIdentityRepositoryService` xml configuration as shown in the picture below. Then restart OpenAM instance.
 
 ![Add ID Repo to OpenDJ](images/openam-idrepo/idrepo-ldap.png)
 
 ## IdRepo Plugin in Action
 
-After we have added new datastore to schema, create a new MongoDB Data Strore in OpenAM and see it in action.
+After we have added a new datastore to the schema, create a new MongoDB Data Store in OpenAM and see it in action.
 
-Run MongoDB in docker contatiner in a local environment
+Run MongoDB in docker container in a local environment:
 
 ```bash
 docker run -p 27017:27017 --name test-mongo mongo:latest
 ```
-Add couple of users to the mongodb with the following script:
+Add a couple of users to the MongoDB with the following script:
 
 ```javascript
 db = connect( 'mongodb://localhost:27017/authentication');
@@ -291,7 +291,7 @@ db.users.insertMany([
     },
 ])
 ```
-Open the OpenAM console, create a new realm `/clients`, remove the existing DataStore and add a new MongoDB DataStore to the realm.
+Open the OpenAM console, create a new realm `/clients`, remove the existing DataStore, and add a new MongoDB DataStore to the realm.
 
 ![MongoDB IdRepo](images/openam-idrepo/idrepo-mongodb.png)
 
@@ -300,7 +300,7 @@ Open the Subjects tab and see if there are user entries:
 
 ![MongoDB User Entries](images/openam-idrepo/idrepo-subjects.png)
 
-Test authentication via API, use Universal Id value as login and password from the script above.
+Test authentication via API, using Universal Id value as login and password from the script above.
 
 ```bash
 % curl --location --request POST 'http://localhost:8080/openam/json/authenticate?realm=/clients' \
@@ -312,4 +312,4 @@ Test authentication via API, use Universal Id value as login and password from t
 ```
 
 ## Conclusion
-In the following article we have developed very simple User Data Store without any modification, just to understand how it works. For a production enviromnemt password hashing connection pooling etc, should be implemented.
+In the following article, we have developed a very simple User Data Store without any modification, just to understand how it works. For a production environment password hashing connection pooling etc, should be implemented.
