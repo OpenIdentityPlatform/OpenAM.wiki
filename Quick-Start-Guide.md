@@ -4,9 +4,9 @@ Install Docker for your platform, if you did not do this before, from https://do
 
 ### Prepare Hosts File
 
-At first you need to add your to your _hosts_ file aliases
+First, you need to add to your _hosts_ file the local IP and FQDN mappings.
 _openam.example.com_ - for OpenAm and _example.com_ for Apache Http Server.
-Your hosts file should contain following line:
+Your hosts file should contain the following line:
 
 ```bash
 127.0.0.1    localhost openam.example.com www.example.com
