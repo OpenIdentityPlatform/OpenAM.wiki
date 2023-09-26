@@ -35,11 +35,11 @@ For local development and testing, you can use U2F emulators:
 
 ## Setting up Authentication modules
 
-In this example, an OpenAM realm `/users` is configured to be protected with WebAuthn authentication.
+In this example, an OpenAM realm `/clients` is configured to be protected with WebAuthn authentication.
 
 ### Set up WebAuthn Registration Module
 
-In OpenAM console, navigate to `/users` realm and create new WebAuthn Registration Authentication module:
+In OpenAM console, navigate to `/clients` realm and create new WebAuthn Registration Authentication module:
 ![OpenAM Create WebAuthn Registration Authentication Module](images/webauthn/webauthn-registration-new.png)
 
 Set up required settings:
@@ -62,7 +62,7 @@ Create new authentication chain `webauthn-registration`
 
 ### Testing WebAuthn Registration Authentication Chain
 
-Try to login using registration authentication chain and register public key for the user account. Open in browser url https://openam.example.com:8443/openam/UI/Login?org=/users&service=webauthn-registration, (change host and port to yours).
+Try to login using registration authentication chain and register public key for the user account. Open in browser url https://openam.example.com:8443/openam/UI/Login?org=/clients&service=webauthn-registration, (change host and port to yours).
 
 ![OpenAM  WebAuthn Registration User Name](images/webauthn/webauthn-registration-username.png)
 Enter User Name and then click Log In button
@@ -73,7 +73,7 @@ Insert USB Token if you have not done it before. Registration successful.
 
 ## Set up WebAuth Authentication Module
 
-In OpenAM console, navigate to `/users` realm and create new WebAuthn Authentication module:
+In OpenAM console, navigate to `/clients` realm and create new WebAuthn Authentication module:
 
 ![OpenAM Create WebAuthn Registration Authentication Module](images/webauthn/webauthn-authentication-new.png)
 
@@ -93,7 +93,7 @@ Create new authentication chain `webauthn-authentication`
 
 ### Testing WebAuthn Authentication Chain
 
-Try to login using  authentication chain and login using registered public key for the user account. Open in browser url https://openam.example.com:8443/openam/UI/Login?org=/users&service=webauthn-authentication, (change host and port to yours)
+Try to login using  authentication chain and login using registered public key for the user account. Open in browser url https://openam.example.com:8443/openam/UI/Login?org=/clients&service=webauthn-authentication, (change host and port to yours)
 
 ![OpenAM  WebAuthn Authentication User Name](images/webauthn/webauthn-authentication-username.png)
 
