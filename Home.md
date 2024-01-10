@@ -10,3 +10,9 @@
 * [[Administration Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Admin-Guide.pdf))
 * [[Developers Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Dev-Guide.pdf))
 * [[Deployment Planning]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Deployment-Planning.pdf))
+### [[How To Guides]]
+
+### Spring Boot Integraion Examples
+* [[OpenAM and Spring Boot 3 Integration via OIDC OAuth2 Protocol]]
+* [[OpenAM and Spring Boot 3 Integration via SAMLv2 Protocol]]
+* [[OpenAM and Spring Boot 3 Integration via OpenAM Cookie]]
