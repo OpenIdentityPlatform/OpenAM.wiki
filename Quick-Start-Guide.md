@@ -101,11 +101,13 @@ FROM httpd:2.4.34
 
 ENV PA_PASSWORD password
 
+RUN echo "deb [trusted=yes] http://archive.kernel.org/debian-archive/debian/ jessie main" >> /etc/apt/sources.list
+
 RUN apt-get update || true
 
-RUN apt-get install -y wget unzip
+RUN apt-get install -y curl unzip
 
-RUN wget --show-progress --progress=bar:force:noscroll --quiet --output-document=/tmp/Apache_v24_Linux_64bit_4.1.1.zip https://github.com/OpenIdentityPlatform/OpenAM-Web-Agents/releases/download/4.1.1/Apache_v24_Linux_64bit_4.1.1.zip
+RUN curl -L -o /tmp/Apache_v24_Linux_64bit_4.1.1.zip https://github.com/OpenIdentityPlatform/OpenAM-Web-Agents/releases/download/4.1.1/Apache_v24_Linux_64bit_4.1.1.zip
 
 RUN unzip /tmp/Apache_v24_Linux_64bit_4.1.1.zip -d /usr/
 
