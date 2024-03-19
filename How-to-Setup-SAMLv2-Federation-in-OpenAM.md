@@ -134,7 +134,7 @@ Select the identity provider metadata location - URL. Enter the identity provide
 
 [http://idp.acme.org:8080/openam/saml2/jsp/exportmetadata.jsp](http://idp.acme.org:8080/openam/saml2/jsp/exportmetadata.jsp)
 
-![OpenAM remote identity provider settings](./images/openam-saml/Untitled%206.png)
+![OpenAM remote identity provider settings](./images/openam-saml/6-openam-idp-settings.png)
 
 Click the `Configure` button.
 
