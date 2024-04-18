@@ -5,7 +5,7 @@ On Windows systems, the `hosts` file is located at `C:Windows/System32/drivers/e
 Next, start the OpenAM Docker container. Run the following command:
 
 ```bash
-docker run -h openam.example.org -p 8080:8080 --network openam --name openam openidentityplatform/openam
+docker run -h openam.example.org -p 8080:8080 --name openam openidentityplatform/openam
 ```
 
 There is no need to configure OpenAM manually via UI. The following command helps to automate the process:
