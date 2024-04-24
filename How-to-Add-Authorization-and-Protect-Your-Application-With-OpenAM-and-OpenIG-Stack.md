@@ -1,5 +1,3 @@
-# Table of Contents
-
 # Introduction
 
 In the following article, we will set up centralized authentication with OpenAM and set up gateway access to a test application with OpenIG. OpenIG will use an authentication session issued by OpenAM for authorization. 
