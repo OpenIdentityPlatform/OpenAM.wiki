@@ -1,3 +1,5 @@
+OpenAM 13.5 Getting Started https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Getting-Started.pdf
+
 ## Preparations
 ### Install Docker
 Install Docker for your platform, if you did not do this before, from https://docs.docker.com/install/#supported-platforms.
