@@ -13,7 +13,7 @@
 * [[Deployment Planning]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Deployment-Planning.pdf))
 
 ### How To Guides
-* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
+* [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build-openam-from-source)
 * [Config OpenAM as OAuth2 Service Provider](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Config-OpenAM-as-OAuth2-Service-Provider)
 * [How to Add Authorization and Protect Your Application With OpenAM and OpenIG Stack](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Add-Authorization-and-Protect-Your-Application-With-OpenAM-and-OpenIG-Stack)
 * [How to Customise OpenAM](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Customise-OpenAM)
