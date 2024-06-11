@@ -5,14 +5,14 @@
 * [OpenAM Bug tracking](https://github.com/OpenIdentityPlatform/OpenAM/issues)
 * [OpenAM Contributing](https://github.com/OpenIdentityPlatform/OpenAM/pulls)
 
-### [[Documentation]]
+### Documentation
 * [[Quick Start Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Getting-Started.pdf))
 * [[Installation Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Install-Guide.pdf))
 * [[Administration Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Admin-Guide.pdf))
 * [[Developers Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Dev-Guide.pdf))
 * [[Deployment Planning]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Deployment-Planning.pdf))
 
-### [[How To Guides]]
+### How To Guides
 * [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build)
 * [Config OpenAM as OAuth2 Service Provider](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Config-OpenAM-as-OAuth2-Service-Provider)
 * [How to Add Authorization and Protect Your Application With OpenAM and OpenIG Stack](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Add-Authorization-and-Protect-Your-Application-With-OpenAM-and-OpenIG-Stack)
