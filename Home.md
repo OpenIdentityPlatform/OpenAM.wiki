@@ -6,11 +6,11 @@
 * [OpenAM Contributing](https://github.com/OpenIdentityPlatform/OpenAM/pulls)
 
 ### Documentation
-* [[Quick Start Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Getting-Started.pdf))
-* [[Installation Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Install-Guide.pdf))
-* [[Administration Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Admin-Guide.pdf))
-* [[Developers Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Dev-Guide.pdf))
-* [[Deployment Planning]] ([previous](https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Deployment-Planning.pdf))
+* [[Quick Start Guide]]
+* [[Installation Guide]]
+* [[Administration Guide]]
+* [[Developers Guide]]
+* [[Deployment Planning]]
 
 ### How To Guides
 * [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM#how-to-build-openam-from-source)
