@@ -1,4 +1,5 @@
-OpenAM 13.5 Administration Guide https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Admin-Guide.pdf
+OpenAM 13.5 Administration Guide 
+>https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Admin-Guide.pdf
 
 * [[Authentication modules]]
 * How-to
