@@ -1,0 +1,1 @@
+see https://github.com/OpenIdentityPlatform/OpenAM/wiki#documentation
