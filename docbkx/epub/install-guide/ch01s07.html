@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.7. Preparing Apache Tomcat</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-apache-tomcat"/>1.7. Preparing Apache Tomcat</h1></div></div></div><p>OpenAM examples often use Apache Tomcat as the deployment container.
+  Tomcat is installed on <code class="literal">openam.example.com</code>, and listens
+  on the default ports, with no Java Security Manager enabled. The script
+  <code class="filename">/etc/init.d/tomcat</code> manages the service at system
+  startup and shutdown. This script assumes you run OpenAM as the user
+  <code class="literal">openam</code>.</p><p>OpenAM core services require a minimum JVM heap size of 1 GB, and a
+  permanent generation size of 256 MB. If you are including the embedded
+  OpenDJ directory, OpenAM requires at least a 2 GB heap, as 50% of that space
+  is allocated to OpenDJ. See <a class="xref" href="ch01s02.html" title="1.2. Preparing a Java Environment">Section 1.2, “Preparing a Java Environment”</a> for
+  details.</p><pre class="programlisting">#!/bin/sh
+#
+# tomcat
+#
+# chkconfig: 345 95 5
+# description: Manage Tomcat web application container
+CATALINA_HOME="/path/to/tomcat"
+export CATALINA_HOME
+JAVA_HOME=/path/to/jdk
+export JAVA_HOME
+CATALINA_OPTS="-server -Xmx2048m -XX:MaxPermSize=256m"
+export CATALINA_OPTS
+
+case "${1}" in
+start)
+  /bin/su openam -c "${CATALINA_HOME}/bin/startup.sh"
+  exit ${?}
+  ;;
+stop)
+  /bin/su openam -c "${CATALINA_HOME}/bin/shutdown.sh"
+  exit ${?}
+  ;;
+*)
+  echo "Usage:  $0 { start | stop }"
+  exit 1
+  ;;
+esac
+</pre></div></body></html>

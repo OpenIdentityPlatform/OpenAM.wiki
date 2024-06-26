@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.6. Client Examples</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openid-connect-examples"/>14.6. Client Examples</h1></div></div></div><p>OpenID Connect Basic and Implicit Client Profiles define how clients
+  interact with the provider to obtain end user authorization and profile
+  information. Although you can run the simple example clients mentioned in
+  this section without setting up Transport Layer Security, do not deploy
+  clients in production without securing the transport.</p><p>Code for the client examples shown here is <a class="link" href="https://github.com/markcraig/openid/" target="_blank">available online</a>.
+  Clone the example project to deploy it in the same web container as
+  OpenAM. Edit the configuration at the outset of the .js files in the project,
+  register a corresponding profile for the example client as described in
+  <a class="xref" href="ch14s04.html" title="14.4. Registering OpenID Connect Clients">Section 14.4, “Registering OpenID Connect Clients”</a>, and browse the deployment
+  URL to see the initial page.</p><div class="mediaobject" style="text-align: center"><a id="figure-openid-connect-example-start-page"/><img src="images/openid-connect-example-start-page.png" style="text-align: middle" height="360" alt="OpenID Connect Client Profiles Start Page"/></div><div class="example"><a id="openid-basic-profile-example"/><p class="title"><strong>Example 14.1. Basic Client Profile Example</strong></p><div class="example-contents"><p>OpenID Connect Basic Client Profile 1.0 is designed for web-based
+   relying parties that use the OAuth 2.0 Authorization Code grant type.
+   This grant type makes it possible for the client to get the access code
+   by using the authorization code directly, without passing through the end
+   user's browser. To protect its client secret (password), part of the
+   client must run on the server.</p><p>In the example, the Basic Client Profile Start Page describes the
+   prerequisite configuration, which must be part of the client profile stored
+   in the OpenAM realm where you set up the OpenID Provider. In OpenAM console,
+   check that the OAuth 2.0 agent profile matches the settings described.</p><div class="mediaobject" style="text-align: center"><a id="figure-openid-connect-basic-start-page"/><img src="images/openid-connect-basic-start-page.png" style="text-align: middle" height="360" alt="OpenID Connect Basic Client Profile Start Page"/></div><p>Logout of OpenAM, and click the link at the bottom of the page to
+   request authorization. The link sends an HTTP GET request asking for
+   <code class="literal">openid profile</code> scopes to the OpenID Connect provider
+   authorization URI.</p><p>If everything is configured correctly, OpenAM's OpenID Connect provider
+   has you authenticate as an end user, such as the demo user with username
+   <code class="literal">demo</code> and password <code class="literal">changeit</code>, and
+   grant (Allow) the client access to your profile.</p><p>If you successfully authenticate and allow the example client access
+   to your profile, OpenAM returns an authorization code to the example client.
+   The example client then uses the authorization code to request an access
+   token and an ID token. It shows the response to that request, and also
+   decodes the ID token to show the content and to perform some validation.
+   Finally it uses the access token to request information about the end user
+   who authenticated, and displays the result.</p><div class="mediaobject" style="text-align: center"><a id="figure-openid-connect-basic-response-page"/><img src="images/openid-connect-basic-response-page.png" style="text-align: middle" height="360" alt="OpenID Connect Basic Client Profile Response Page"/></div><p>Notice that in addition to the standard payload, the ID token indicates
+   the end user's OpenAM realm, in this case <code class="literal">"realm": "/"</code>.</p></div></div><div class="example"><a id="openid-implicit-profile-example"/><p class="title"><strong>Example 14.2. Implicit Client Profile Example</strong></p><div class="example-contents"><p>OpenID Connect Implicit Client Profile 1.0 is designed for relying
+   parties that use the OAuth 2.0 Implicit grant type. This grant type is
+   designed for clients implemented in a browser. Rather than protect a
+   client secret, the client profile must register a protected redirect URI
+   in advance with the OpenID Provider.</p><p>In the example, the Implicit Client Profile Start Page describes the
+   prerequisite configuration, which must be part of the client profile stored
+   in the OpenAM realm where you set up the OpenID Provider. In OpenAM console,
+   check that the OAuth 2.0 agent profile matches the settings described.
+   If you have already configured the agent profile for the Basic Client Profile
+   then you still need to add the redirect URI for the Implicit Client
+   Profile.</p><div class="mediaobject" style="text-align: center"><a id="figure-openid-connect-implicit-start-page"/><img src="images/openid-connect-implicit-start-page.png" style="text-align: middle" height="360" alt="OpenID Connect Implicit Client Profile Start Page"/></div><p>Logout of OpenAM, and click the link at the bottom of the page to
+   request authorization. The link sends an HTTP GET request asking for
+   <code class="literal">id_token token</code> response types and <code class="literal">openid
+   profile</code> scopes to the OpenID Connect provider authorization
+   URI.</p><p>If everything is configured correctly, OpenAM's OpenID Connect provider
+   has you authenticate as an end user, such as the demo user with username
+   <code class="literal">demo</code> and password <code class="literal">changeit</code>, and
+   grant (Allow) the client access to your profile.</p><p>If you successfully authenticate and allow the example client access
+   to your profile, OpenAM returns the access token and ID token directly in
+   the fragment (after <code class="literal">#</code>) of the redirect URI. The client
+   does not get an authorization code. The client shows the response to the
+   request, and also decodes the ID token to show the content and to perform
+   some validation (though it does not check the ID token signature). Finally
+   the client uses the access token to request information about the end user
+   who authenticated, and displays the result.</p><div class="mediaobject" style="text-align: center"><a id="figure-openid-connect-implicit-response-page"/><img src="images/openid-connect-implicit-response-page.png" style="text-align: middle" height="360" alt="OpenID Connect Implicit Client Profile Response Page"/></div><p>As for the Basic Client Profile, the ID Token indicates the end user's
+   OpenAM realm in addition to the standard information.</p></div></div></div></body></html>

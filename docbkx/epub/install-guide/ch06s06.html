@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.6. Managing CTS Tokens</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cts-token-size"/>6.6. Managing CTS Tokens</h1></div></div></div><p>There are five properties associated with token encryption, compression, and token
+   cleanup frequency. The three that are associated with encryption and compression are disabled by default.
+   The properties are as follows:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.enableEncryption</code></p><p>Supports encryption of CTS tokens.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.enableCompression</code></p><p>Enables GZip-based compression of CTS tokens.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.enableAttributeCompression</code></p><p>Supports compression over and above the GZip-based compression of CTS tokens.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.cleanupRunPeriod</code></p><p>Specifies a minimum CTS token lifetime. If there is no activity in the specified
+           time period, the token is erased. Default: 300 seconds.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.healthCheckRunPeriod</code></p><p>Sets a period of time when requests are sent to make sure the current instance of
+           OpenAM is running. Default: 60 seconds.</p></li></ul></div><p>To enable the encryption / compression options, navigate to Configuration &gt; Servers and Sites &gt;
+   Default Server Settings &gt; Advanced. In the Advanced Properties window, you should see these entries
+   in the <code class="literal">Property Name</code> column with the
+   corresponding value in the <code class="literal">Property Value</code> column. To enable them, change <code class="literal">false</code>
+   to <code class="literal">true</code> in the Property Value column associated with the desired property, and click Save.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>If you are using SFO, or if you are using an external CTS directory, be consistent with these options.
+   If you want to enable compression or encryption, you should enable all three on every instance of OpenAM
+   within a deployment or replication group: <code class="literal">com.sun.identity.session.repository.enableEncryption</code>,
+   <code class="literal">com.sun.identity.session.repository.enableCompression</code>, and
+   <code class="literal">com.sun.identity.session.repository.enableAttributeCompression</code>.</p></div></div></body></html>

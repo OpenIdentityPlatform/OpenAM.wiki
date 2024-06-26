@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>20.2. Protecting Network Access</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="protect-network-access"/>20.2. Protecting Network Access</h1></div></div></div><p>Anytime users interact with a web service, there are risks. With OpenAM, you can
+   reduce those risks by deploying different parts of OpenAM in appropriate parts of an
+   enterprise network.</p><p>To minimize risks, deploy only the core OpenAM server on systems directly connected
+        through a firewall. As a start, deploy only the core server (and the protected web application)
+        on Internet-facing servers. For instructions, see the following section from the
+        OpenAM Installation Guide, <span class="olink"><em class="citetitle">Determine Which
+        War File to Deploy</em></span>.</p><p>You can further limit what is exposed through the firewall by using one of two strategies:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Set up a distributed authentication user interface (UI) in a DMZ between firewalls.</p><p>The distributed authentication UI is essentially a small subset of the OpenAM server with
+            just enough login logic to receive user authentication requests. Those requests are forwarded
+            to the core OpenAM servers.</p><p>See <span class="olink"><em class="citetitle">Installing
+                    OpenAM Distributed Authentication</em></span> for installation
+                instructions. The following figure shows the recommended architecture.</p><div class="mediaobject" style="text-align: center"><a id="figure-securing-openam-daui"/><img src="images/securing-openam-daui.png" style="text-align: middle" height="360" alt="Exposing only the Distributed Authentication UI to the Internet"/></div></li><li class="listitem"><p>Alternatively, use a reverse proxy in front of OpenAM to allow access only to
+            the necessary URLs. The following figure shows the recommended architecture with a
+            reverse proxy.</p><div class="mediaobject" style="text-align: center"><a id="figure-securing-openam-rp"/><img src="images/securing-openam-rp.png" style="text-align: middle" height="360" alt="Exposing only a reverse proxy to the Internet"/></div><p>For access to the console, deploy the full OpenAM application<a href="#ftn.d0e20538" class="footnote" id="d0e20538"><sup class="footnote">[10]</sup></a> on
+                a separate system that is reachable only from internal systems. Do not
+                include the full OpenAM server in the load-balanced pool of OpenAM servers
+                serving applications.</p></li><li class="listitem"><p>Leave <code class="literal">ssoadm.jsp</code> disabled in production. (Advanced
+                property: <code class="literal">ssoadm.disabled=true</code>)</p></li><li class="listitem"><p>If possible in your deployment, control access to OpenAM console by
+                network address, such that administrators can only connect from well-known
+                systems and networks.</p></li><li class="listitem"><p>Restrict access to URIs that you do not use, and prevent internal
+                endpoints such as <code class="literal">/sessionservice</code> from being reachable
+                over the Internet.</p><p>For a full list of endpoints, see the OpenAM Reference Guide
+            Chapter on <span class="olink">
+            <em class="citetitle">Service Endpoints</em></span>.</p></li></ul></div><div class="footnotes"><br/><hr/><div id="ftn.d0e20538" class="footnote"><p><a href="#d0e20538" class="para"><sup class="para">[10] </sup></a>Console only deployment is no longer supported.</p></div></div></div></body></html>

@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>1.3. Setting Up the Software -  - Getting Started With OpenAM</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="Getting Started With OpenAM" />
+      <link rel="up" href="chap-first-steps.html" title="Chapter 1. Protecting a Web Site With OpenAM" />
+      <link rel="prev" href="software-you-need.html" title="1.2. Software Required To Try Out OpenAM" />
+      <link rel="next" href="try-it-out.html" title="1.4. Trying It Out" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="1.3. Setting Up the Software" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-1079";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>Getting Started With OpenAM<br />Chapter 1. Protecting a Web Site With OpenAM
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="software-you-need.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-first-steps.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="try-it-out.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="software-setup"></a>1.3. Setting Up the Software
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <p>This section includes the following procedures that detail how to
+                 set up OpenAM to protect a web page.
+            </p>
+            <div class="itemizedlist">
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p><a class="xref" href="software-setup.html#prepare-etc-hosts" title="Procedure 1.1. To Prepare Your Hosts File">Procedure 1.1, “To Prepare Your Hosts File”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="software-setup.html#install-apache-http" title="Procedure 1.2. To Install Apache HTTP Server">Procedure 1.2, “To Install Apache HTTP Server”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="software-setup.html#install-apache-tomcat" title="Procedure 1.3. To Install Apache Tomcat">Procedure 1.3, “To Install Apache Tomcat”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="software-setup.html#install-openam" title="Procedure 1.4. To Install OpenAM">Procedure 1.4, “To Install OpenAM”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="software-setup.html#configure-policy" title="Procedure 1.5. To Configure a Policy in OpenAM">Procedure 1.5, “To Configure a Policy in OpenAM”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="software-setup.html#create-web-policy-agent-profile" title="Procedure 1.6. To Create a Web Policy Agent Profile">Procedure 1.6, “To Create a Web Policy Agent Profile”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="software-setup.html#install-web-policy-agent" title="Procedure 1.7. To Install OpenAM Web Policy Agent">Procedure 1.7, “To Install OpenAM Web Policy Agent”</a></p>
+                  </li>
+               </ul>
+            </div>
+            <p>The procedures in this section are written for use on a Linux system.
+                 If you are running Microsoft Windows, adapt the examples accordingly.
+            </p>
+            <div class="procedure"><a id="prepare-etc-hosts"></a><p class="title"><strong>Procedure 1.1. To Prepare Your Hosts File</strong></p>
+               <p>OpenAM requires that you use fully qualified domain names when
+                     protecting web resources. This is because OpenAM uses <a class="link" href="http://en.wikipedia.org/wiki/HTTP_cookie" target="_blank">HTTP cookies</a>
+                     to keep track of sessions for single sign on, and setting and reading
+                     cookies depends on the server name and domain.
+               </p>
+               <p>You can get started with OpenAM however without setting up separate
+                     systems for each fully qualified domain name. Instead, give your system
+                     <code class="literal">openam.example.com</code> and <code class="literal">www.example.com</code>
+                     aliases by editing your <a class="link" href="http://en.wikipedia.org/wiki/Hosts_(file)" target="_blank">hosts file</a>.
+               </p>
+               <p>Alternatively, if you already have DNS set up, you can use that
+                     instead of using your hosts file.
+               </p>
+               <ul class="procedure">
+                  <li class="step">
+                     <p>Add the aliases to your hosts file using your preferred text
+                            editor.
+                     </p><pre class="screen">$ sudo vi /etc/hosts
+Password:
+
+### Edit /etc/hosts ###
+
+$ cat /etc/hosts | grep openam
+127.0.0.1    localhost openam.example.com www.example.com</pre></li>
+               </ul>
+            </div>
+            <div class="procedure"><a id="install-apache-http"></a><p class="title"><strong>Procedure 1.2. To Install Apache HTTP Server</strong></p>
+               <p>Apache HTTP Server is a popular web server, and one that is well
+                     supported by OpenAM's web policy agents. Apache HTTP Server might already
+                     be installed on your system, but since you are installing software only
+                     to get started with OpenAM, install the web server separately rather than
+                     modify any existing installations.
+               </p>
+               <p>Full installation instructions are available <a class="link" href="http://httpd.apache.org/docs/2.2/install.html" target="_blank">online</a>.
+                     The following steps are inspired by the <em class="citetitle">Overview for the
+                        impatient</em> for Apache HTTP Server 2.2 in the online
+                     documentation.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Make sure you have the tools installed to build Apache HTTP Server
+                            2.2 from source.
+                     </p>
+                     <p>On Linux distributions, you need development tools including the C
+                            compiler. How you install these depends on your distribution.
+                     </p>
+                     <p>This might work for Red Hat and CentOS distributions:</p><pre class="screen"># yum groupinstall 'Development Tools'</pre><p>This might work for Ubuntu distributions:</p><pre class="screen">$ sudo apt-get install build-essential checkinstall</pre></li>
+                  <li class="step">
+                     <p>Download Apache HTTP Server 2.2 sources from <a class="link" href="http://httpd.apache.org/download.cgi" target="_blank">the Apache download
+                               page</a>.
+                     </p>
+                     <p>The OpenAM web policy agent requires Apache Portable Runtime 1.3 or
+                            later, so make sure you download Apache HTTP Server 2.2.9 or later.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Extract the download.</p>
+                  </li>
+                  <li class="step">
+                     <p>Configure the sources for compilation.</p>
+                     <p>The <code class="option">--prefix</code> option can be used so that the
+                            web server is installed in a location where you can write files.
+                     </p><pre class="screen">$ cd ~/Downloads/httpd-2.2.25
+$ ./configure --prefix=/path/to/apache</pre></li>
+                  <li class="step">
+                     <p>Compile Apache HTTP Server.</p><pre class="screen">$ make</pre></li>
+                  <li class="step">
+                     <p>Install Apache HTTP Server.</p><pre class="screen">$ make install</pre></li>
+                  <li class="step">
+                     <p>Edit the configuration to set the server name to
+                            <code class="literal">www.example.com</code> and the port to one such as 8000 that
+                            the web server process can use when starting with your user ID.
+                     </p><pre class="screen">$ vi /path/to/apache/conf/httpd.conf
+$ grep 8000 /path/to/apache/conf/httpd.conf
+Listen 8000
+ServerName www.example.com:8000</pre></li>
+                  <li class="step">
+                     <p>Test that Apache HTTP Server is working.</p>
+                     <ol type="a" class="substeps">
+                        <li class="step">
+                           <p>Start the web server.</p><pre class="screen">$ /path/to/apache/bin/apachectl -k start</pre></li>
+                        <li class="step">
+                           <p>Browse to the home page, such as
+                                    <code class="literal">http://www.example.com:8000</code>.
+                           </p>
+                           <div class="mediaobject" align="center"><a id="figure-web-server-home-page"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                                 <tr>
+                                    <td align="center"><img src="images/web-server-home-page.png" align="middle" height="360" alt="Apache HTTP Server home page stating It works!" /></td>
+                                 </tr>
+                              </table>
+                              <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-web-server-home-page.html" target="longdesc">D</a>]</span></div>
+                           </div>
+                           <p>This is the page to protect with OpenAM. Make sure you have
+                                    successfully gotten to this point before you proceed.
+                           </p>
+                        </li>
+                     </ol>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-apache-tomcat"></a><p class="title"><strong>Procedure 1.3. To Install Apache Tomcat</strong></p>
+               <p>OpenAM runs as a Java web application inside an application container.
+                     Apache Tomcat is one such application container that runs on a variety of
+                     platforms. The following instructions are loosely based on the
+                     <code class="filename">RUNNING.txt</code> file delivered with Tomcat.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Make sure you have a recent Java Development Kit release installed.</p>
+                     <p>One way of checking the version of the Java Development Kit is to
+                            list the version of the <span class="command"><strong>javac</strong></span> compiler.
+                     </p><pre class="screen">$ javac -version</pre><p>If the <span class="command"><strong>javac</strong></span> compiler is not found, then either
+                            you do not have a Java Development Kit installed, or it is installed but
+                            not on your <code class="literal">PATH</code>.
+                     </p>
+                     <p>The <a href="../release-notes/java-requirements.html" class="link"><em class="citetitle">OpenAM Release
+                                  Notes</em></a> indicate what versions of Java Development Kit
+                            are supported. Supported Java Development Kit versions also work for Apache
+                            Tomcat.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Download Apache Tomcat 7 from its <a class="link" href="http://tomcat.apache.org/download-70.cgi" target="_blank">download page</a>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Extract the download.</p><pre class="screen">$ cd /path/to
+$ unzip ~/Downloads/apache-tomcat-7.0.42.zip
+$ mv apache-tomcat-7.0.42 tomcat</pre></li>
+                  <li class="step">
+                     <p>On UNIX-like systems, make the scripts in Tomcat's
+                            <code class="filename">bin/</code> directory executable.
+                     </p><pre class="screen">$ chmod +x /path/to/tomcat/bin/*.sh</pre></li>
+                  <li class="step">
+                     <p>Set the <code class="literal">JAVA_HOME</code> environment variable to the
+                            file system location of the Java Development Kit.
+                     </p>
+                     <p>On Linux, you might set <code class="literal">JAVA_HOME</code> as follows.
+                     </p><pre class="literallayout">export JAVA_HOME=/path/to/jdk</pre></li>
+                  <li class="step">
+                     <p>Edit Tomcat's <code class="filename">catalina.sh</code> script to set the
+                            <code class="literal">JAVA_HOME</code> environment variable to the file system
+                            location of the Java Development Kit, and to set the heap and permanent
+                            generation size appropriately.
+                     </p><pre class="screen">$ vi /path/to/tomcat/bin/catalina.sh
+$ grep ^JAVA_HOME /path/to/tomcat/bin/catalina.sh
+JAVA_HOME=/path/to/jdk
+$ grep ^CATALINA /path/to/tomcat/bin/catalina.sh
+CATALINA_OPTS="-Xmx1024m -XX:MaxPermSize=256m"</pre></li>
+                  <li class="step">
+                     <p>Start Tomcat.</p><pre class="screen">$ /path/to/tomcat/bin/startup.sh</pre><p>It might take Tomcat several seconds to start. When Tomcat has
+                            successfully started, you should see an informational message indicating
+                            how long startup took in the
+                            <code class="filename">/path/to/tomcat/logs/catalina.out</code> log file:
+                     </p><pre class="literallayout">INFO: Server startup in 4655 ms</pre></li>
+                  <li class="step">
+                     <p>Browse to Tomcat's home page, such as
+                            <code class="literal">http://openam.example.com:8080</code>.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-tomcat-home-page"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/tomcat-home-page.png" align="middle" height="360" alt="Apache Tomcat home page" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-tomcat-home-page.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>Apache Tomcat is going to serve the OpenAM web application. Make sure
+                            you have successfully gotten to this point before you proceed.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-openam"></a><p class="title"><strong>Procedure 1.4. To Install OpenAM</strong></p>
+               <p>OpenAM is a web application that you deploy into Apache Tomcat and then
+                     configure for use.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Download the OpenAM .war (web archive) file either from the ForgeRock
+                            <a class="link" href="http://forgerock.com/download-stack/" target="_blank"><em class="citetitle">Enterprise Downloads</em></a> page, or from the
+                            project nightly <a class="link" href="http://forgerock.org/openam.html" target="_blank"><em class="citetitle">Builds</em></a> page.
+                     </p>
+                     <p>Enterprise downloads are tested, stable releases.</p>
+                     <p>Nightly builds include the very latest features, but are not
+                            thoroughly tested. Some functionality might not be finished.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Deploy the .war file in Tomcat as <code class="filename">openam.war</code>.
+                     </p><pre class="screen">$ mv ~/Downloads/openam*.war /path/to/tomcat/webapps/openam.war</pre><p>Tomcat deploys OpenAM under the
+                            <code class="filename">/path/to/tomcat/webapps/openam/</code> directory, and you can
+                            access the web application in a browser at
+                            <code class="literal">http://openam.example.com:8080/openam/</code>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Browse to OpenAM where it is deployed in Tomcat, for example
+                            <code class="literal">http://openam.example.com:8080/openam/</code>, to configure
+                            the application.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-home-page"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-home-page.png" align="middle" height="360" alt="OpenAM home page" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-home-page.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>On the OpenAM home page, click the link to Create Default
+                            Configuration, set the Default User [amAdmin] password to
+                            <code class="literal">password</code> and the Default Policy Agent [UrlAccessAgent]
+                            password to <code class="literal">secret12</code>, and then click Create
+                            Configuration to configure OpenAM.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-default-configuration"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-default-configuration.png" align="middle" height="360" alt="OpenAM Default Configuration" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-default-configuration.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>If you were configuring OpenAM for real-world use, you would not use
+                            either of those passwords, but this is only to get started with OpenAM. The
+                            <code class="literal">amadmin</code> user is the OpenAM administrator, who is like
+                            a super user in that <code class="literal">amadmin</code> has full control over
+                            the OpenAM configuration.
+                     </p>
+                     <p>The <code class="literal">UrlAccessAgent</code> is not used in this guide.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>When you see the Configuration Complete! dialog, click the Proceed to
+                            Login link, and then log in as <code class="literal">amadmin</code> with password
+                            <code class="literal">password</code>.
+                     </p>
+                     <p>After login, OpenAM should direct you to the console at
+                            <code class="literal">http://openam.example.com:8080/openam/console</code> and then
+                            to the common tasks page.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-common-tasks"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-common-tasks.png" align="middle" height="360" alt="OpenAM Common Tasks" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-common-tasks.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>In your home directory, you find that OpenAM has stored its
+                            configuration, including the embedded OpenDJ directory server, in a
+                            folder named after the server instance, <code class="filename">~/openam/</code>. It
+                            has also added a hidden folder, <code class="filename">~/.openamcfg/</code>, with
+                            a file used by OpenAM when it starts up. If you ruin your configuration
+                            of OpenAM somehow, the quickest way to start over is to stop Tomcat,
+                            delete these two folders, and configure OpenAM again.
+                     </p>
+                     <p>OpenAM core server and OpenAM Console is now configured. Make sure
+                            you have successfully logged in to OpenAM Console before you proceed.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="configure-policy"></a><p class="title"><strong>Procedure 1.5. To Configure a Policy in OpenAM</strong></p>
+               <p>OpenAM authenticates users and then makes authorization decisions.
+                     The authorization decisions are based on access policies that indicate
+                     who can do what, when, and under what conditions. Follow these steps to
+                     create a policy that allows all authenticated users to perform an HTTP GET
+                     (for example, to browse) the Apache HTTP home page that you set up
+                     earlier.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>In OpenAM Console, click the Access Control tab, then in the Realms
+                            table click the link to / (Top Level Realm).
+                     </p>
+                     <p>OpenAM allows you to organize identities, policies, and policy agent
+                            profiles into realms as described in the <em class="citetitle">Administration
+                               Guide</em> chapter, <a href="../admin-guide/chap-realms.html" class="link"><em class="citetitle">Configuring
+                                  Realms</em></a>. For now, use the default top level realm.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the Console page for the top level realm, click the Policies tab,
+                            and then click New Policy.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Give your new policy the name <code class="literal">Authenticated users can get
+                               Apache HTTP home page</code>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the Rules table, click New, select URL Policy Agent (with
+                            resource name), click Next, and then create a rule for resource
+                            <code class="literal">http://www.example.com:8000/</code> that allows HTTP GET, and
+                            then click Finish to save your work.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-policy-rule"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-policy-rule.png" align="middle" height="360" alt="OpenAM Policy Rule" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-policy-rule.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>OpenAM applies this rule to subjects that you specify next.</p>
+                  </li>
+                  <li class="step">
+                     <p>In the Subjects table, click New, select Authenticated Users and
+                            click Next, then name your rule <code class="literal">All Authenticated Users</code>,
+                            and click Finish to save your work.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-policy-subjects"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-policy-subjects.png" align="middle" height="360" alt="OpenAM Policy Subjects" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-policy-subjects.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>Your policy now specifies who (subject) can perform what actions on
+                            what resources (rule). You can ignore Conditions and Response Providers
+                            for now.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>On the Edit Policy page, click OK to save your policy.</p>
+                     <p>Next you must create a web policy agent profile before installing
+                            the agent in Apache HTTP Server to enforce your new policy.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="create-web-policy-agent-profile"></a><p class="title"><strong>Procedure 1.6. To Create a Web Policy Agent Profile</strong></p>
+               <p>OpenAM stores profile information about policy agents centrally by
+                     default. You can then manage the policy agent profile through OpenAM Console.
+                     The policy agent can retrieve its configuration from its OpenAM profile at
+                     installation time and when it starts up, and OpenAM can notify the policy
+                     agent of changes to its configuration. Following these steps before
+                     installing the policy agent itself.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>In OpenAM Console, browse to Access Control &gt; / (Top Level Realm) &gt;
+                            Agents &gt; Web, and then click New in the Agents table.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the page to configure your new web policy agent, set the following
+                            values.
+                     </p>
+                     <div class="variablelist">
+                        <dl class="variablelist">
+                           <dt><span class="term">Name</span></dt>
+                           <dd>
+                              <p><code class="literal">WebAgent</code></p>
+                           </dd>
+                           <dt><span class="term">Password</span></dt>
+                           <dd>
+                              <p><code class="literal">password</code></p>
+                           </dd>
+                           <dt><span class="term">Configuration</span></dt>
+                           <dd>
+                              <p>Keep the default, <code class="literal">Centralized</code></p>
+                           </dd>
+                           <dt><span class="term">Server URL</span></dt>
+                           <dd>
+                              <p><code class="literal">http://openam.example.com:8080/openam</code></p>
+                           </dd>
+                           <dt><span class="term">Agent URL</span></dt>
+                           <dd>
+                              <p><code class="literal">http://www.example.com:8000</code></p>
+                              <p>8000 is the port number you set previously for Apache HTTP
+                                        Server.
+                              </p>
+                           </dd>
+                        </dl>
+                     </div>
+                     <div class="mediaobject" align="center"><a id="figure-web-agent-profile"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/web-agent-profile.png" align="middle" height="360" alt="New Web Agent Profile" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-web-agent-profile.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>Click Create to save the new web policy agent profile in OpenAM.</p>
+                     <p>Next you must install a policy agent in Apache HTTP Server to enforce
+                            your new policy.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-web-policy-agent"></a><p class="title"><strong>Procedure 1.7. To Install OpenAM Web Policy Agent</strong></p>
+               <p>OpenAM policy agents enforce policies defined in OpenAM. The agent's
+                     job is to make sure that users have the right to access resources they
+                     request. And yet the agent does not make the policy decisions. Instead, the
+                     agent calls on OpenAM for policy decisions, using the information presented
+                     by the user (or the user's client application), such as the single sign on
+                     token in the HTTP cookie that OpenAM uses to keep track of user sessions.
+                     In essence the agent is a gatekeeper for OpenAM.
+               </p>
+               <p>The agent runs inside of Apache HTTP Server as a library that the
+                     server loads at startup time. When a request comes in, the agent redirects
+                     users to OpenAM for authentication and calls on OpenAM for policy decisions
+                     as necessary.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Download the OpenAM policy agent for your version of Apache HTTP
+                            Server either from the ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank"><em class="citetitle">Enterprise Downloads</em></a> page, or from the
+                            project nightly <a class="link" href="http://forgerock.org/openam.html" target="_blank"><em class="citetitle">Builds</em></a> page.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Create a password file that the agent installer reads when first
+                            connecting to OpenAM to read its profile.
+                     </p>
+                     <p>The password file should be read-only by the user who installs
+                            the policy agent.
+                     </p><pre class="screen">$ echo password &gt; /tmp/pwd.txt
+$ chmod 400 /tmp/pwd.txt</pre><p>The password is stored encrypted after installation.</p>
+                  </li>
+                  <li class="step">
+                     <p>Make sure OpenAM is running.</p>
+                     <p>You can check for example by logging into OpenAM Console.</p>
+                  </li>
+                  <li class="step">
+                     <p>Stop Apache HTTP Server while you install the policy agent.</p><pre class="screen">$ /path/to/apache/bin/apachectl stop</pre></li>
+                  <li class="step">
+                     <p>Extract the download.</p><pre class="screen">$ cd /path/to
+$ unzip ~/Downloads/apache_v22_Linux_agent*.zip</pre></li>
+                  <li class="step">
+                     <p>Install the web policy agent in Apache HTTP Server, making sure that
+                            you provide the correct information to the installer as shown in the
+                            following example.
+                     </p><pre class="screen">$ cd /path/to/web_agents/apache22_agent/bin
+$ ./agentadmin --install
+...
+
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Apache Server Config Directory : /path/to/apache/conf
+OpenAM server URL : http://openam.example.com:8080/openam
+Agent URL : http://www.example.com:8000
+Agent Profile name : WebAgent
+Agent Profile Password file name : /tmp/pwd.txt
+
+...</pre></li>
+                  <li class="step">
+                     <p>Start Apache HTTP Server, and check that the web policy agent seems
+                            to be correctly configured.
+                     </p><pre class="screen">$ /path/to/apache/bin/apachectl -k start
+$ tail /path/to/apache/logs/error_log
+...[notice] Apache/2.2.25 (Unix) Web Policy Agent/3.0 configured -- resuming
+ normal operations</pre><p>Assuming everything up to now has worked correctly, you can now try
+                            your installation to see OpenAM in action.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="chap-first-steps.html" tabindex="1">1. Protecting a Web Site With OpenAM</a></span><ul>
+                              <li><span class="file"><a href="how-openam-helps-manage-access.html" tabindex="1">1.1. How OpenAM Helps Manage Access to Resources</a></span></li>
+                              <li><span class="file"><a href="software-you-need.html" tabindex="1">1.2. Software Required To Try Out OpenAM</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="software-setup.html" tabindex="1">1.3. Setting Up the Software</a></span></li>
+                              <li><span class="file"><a href="try-it-out.html" tabindex="1">1.4. Trying It Out</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-where-to-go-from-here.html" tabindex="1">2. Where To Go From Here</a></span><ul>
+                              <li><span class="file"><a href="user-self-service-features.html" tabindex="1">2.1. User Self-Service Features</a></span></li>
+                              <li><span class="file"><a href="sso-features.html" tabindex="1">2.2. Single Sign On</a></span></li>
+                              <li><span class="file"><a href="federation.html" tabindex="1">2.3. Standards-Based Federation</a></span></li>
+                              <li><span class="file"><a href="policy-and-xacml.html" tabindex="1">2.4. Access Policies</a></span></li>
+                              <li><span class="file"><a href="protect-any-application.html" tabindex="1">2.5. Protect Any Web Application</a></span></li>
+                              <li><span class="file"><a href="modern-api.html" tabindex="1">2.6. Modern APIs For Developers</a></span></li>
+                              <li><span class="file"><a href="getting-help.html" tabindex="1">2.7. Getting Help With Your Project</a></span></li>
+                           </ul>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

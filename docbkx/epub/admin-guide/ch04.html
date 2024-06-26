@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 4. Defining Entitlements</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-entitlements"/>Chapter 4. Defining Entitlements</h1></div></div></div><p>This chapter covers how to define entitlements for fine-grained
+ authorization to access particular resources.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-entitlements"/>4.1. About Entitlements</h1></div></div></div><a id="d0e6623" class="indexterm"/><a id="d0e6626" class="indexterm"/><a id="d0e6629" class="indexterm"/><p>OpenAM <em class="firstterm">entitlements</em> serve much the same purpose
+  as OpenAM policies, defining who has access to what, under what conditions.
+  OpenAM stores and manages policies centrally using the standard eXtensible
+  Access Control Markup Language (XACML). You can access OpenAM entitlements
+  and policy decisions using the RESTful web interface, for even lighter weight
+  policy enforcement than with OpenAM policy agents.</p><div class="itemizedlist"><p>The OpenAM entitlements service uses XACML terminology to refer to
+   the different points dealing with policy.</p><ul class="itemizedlist"><li class="listitem"><p>OpenAM serves as a <em class="firstterm">policy administration point</em>
+    (PAP) where you define, store, and manage policies. OpenAM uses the
+    configuration directory to store entitlements, whereas profiles are stored
+    in the identity repository (user data store).</p></li><li class="listitem"><p>OpenAM also serves as a <em class="firstterm">policy decision point</em>
+    (PDP), evaluating policies and issuing authorization decisions, and as a
+    <em class="firstterm">policy information point</em>, providing the information
+    needed for authorization decisions.</p></li><li class="listitem"><p>OpenAM policy agents act as <em class="firstterm">policy enforcement
+    points</em>, obtaining decisions from PDPs to protect access to
+    resources.</p></li></ul></div><p>Entitlement policies define who has who has access to what, under what
+  conditions, in the same way that other OpenAM policies define policy.
+  Entitlement policies do let you define virtual subjects and subjects based on
+  attribute lookup to determine who has access to the resources.</p><p>Entitlements apply for <em class="firstterm">applications</em>, which in
+  this context mean protected resources that share a common set of actions
+  and related policies. For example, the web agent application protects web
+  resources accessed through HTTP GET and POST actions using a web policy
+  agent to enforce decisions to allow or deny access. You can also define more
+  specific applications as demonstrated by the examples delivered with
+  OpenAM.</p><p><em class="firstterm">Delegations</em> grant specific users privileges
+  to manage policies.</p></div></div></body></html>

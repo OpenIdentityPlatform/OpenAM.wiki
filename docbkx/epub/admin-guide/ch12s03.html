@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.3. Configuring Identity Providers</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-idp"/>12.3. Configuring Identity Providers</h1></div></div></div><a id="d0e14791" class="indexterm"/><p>Once you have set up an identity provider, you can configure it
+  through the OpenAM console under Federation &gt; Entity Providers &gt;
+  <em class="replaceable"><code>Provider Name</code></em>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="idp-assertion-content"/>12.3.1. Hints for Assertion Content</h2></div></div></div><p>Use the following hints to adjust settings on the Assertion Content
+   tab page.</p><div class="variablelist"><a id="idp-signing-encryption"/><p class="title"><strong>Signing and Encryption</strong></p><dl class="variablelist"><dt><span class="term">Request/Response Signing</span></dt><dd><p>Specifies what parts of messages the identity provider requires
+      the service provider to sign digitally.</p></dd><dt><span class="term">Encryption</span></dt><dd><p>When selected, the service provider must encrypt NameID
+      elements.</p></dd><dt><span class="term">Certificate Aliases</span></dt><dd><p>Specifies aliases for certificates in the OpenAM key store that are
+      used to handle digital signatures, and to handle encrypted messages.</p><p>Specify a Key Pass if the private key password is different from
+      the key store password, which is stored encrypted in the
+      <code class="filename">.keypass</code> file for the server. For instructions
+      on working with key pairs, also see <span class="olink"><em class="citetitle">To Change the
+      Signing Key for Federation</em></span>.</p></dd></dl></div><div class="variablelist"><a id="idp-nameid-format"/><p class="title"><strong>NameID Format</strong></p><dl class="variablelist"><dt><span class="term">NameID Format List</span></dt><dd><p>Specifies the supported name identifiers for users that are shared
+      between providers for single sign on. If no name identifier is specified
+      when initiating single sign on, then the identity provider uses the first
+      one in the list.</p></dd><dt><span class="term">NameID Value List</span></dt><dd><p>Maps name identifier formats to user profile attributes. The
+      <code class="literal">persistent</code> and <code class="literal">transient</code> name
+      identifiers need not be mapped.</p></dd></dl></div><div class="variablelist"><a id="idp-authentication-context"/><p class="title"><strong>Authentication Context</strong></p><dl class="variablelist"><dt><span class="term">Mapper</span></dt><dd><p>Specifies a class that implements the
+      <code class="literal">IDPAuthnContextMapper</code> interface and sets up the
+      authentication context.</p></dd><dt><span class="term">Default Authentication Context</span></dt><dd><p>Specifies the authentication context used if no authentication
+      context specified in the request.</p></dd><dt><span class="term">Supported Contexts</span></dt><dd><p>Specifies the supported authentication contexts, where the Key
+      and Value can specify a corresponding OpenAM authentication method,
+      and the Level corresponds to an authentication module authentication
+      level.</p></dd></dl></div><div class="variablelist"><a id="idp-assertion-time"/><p class="title"><strong>Assertion Time</strong></p><dl class="variablelist"><dt><span class="term">Not-Before Time Skew</span></dt><dd><p>Grace period in seconds for the <code class="literal">NotBefore</code> time
+      in assertions.</p></dd><dt><span class="term">Effective Time</span></dt><dd><p>Validity in seconds of an assertion.</p></dd></dl></div><div class="variablelist"><a id="idp-basic-authentication"/><p class="title"><strong>Basic Authentication</strong></p><dl class="variablelist"><dt><span class="term">Enabled, User Name, Password</span></dt><dd><p>When enabled, authenticate with the specified user name and
+      password at SOAP end points.</p></dd></dl></div><div class="variablelist"><a id="idp-assertion-cache"/><p class="title"><strong>Assertion Cache</strong></p><dl class="variablelist"><dt><span class="term">Enabled</span></dt><dd><p>When enabled, cache assertions.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="idp-assertion-processing"/>12.3.2. Hints for Assertion Processing</h2></div></div></div><p>Use the following hints to adjust settings on the Assertion Processing
+   tab page.</p><div class="variablelist"><a id="idp-attribute-mapper"/><p class="title"><strong>Attribute Mapper</strong></p><dl class="variablelist"><dt><span class="term">Attribute Mapper</span></dt><dd><p>Specifies a class that implements the attribute mapping.</p><p>The default implementation attempts to retrieve the mapped attribute
+      values from the user profile first. If the attribute values are not
+      present in the user's profile, then it attempts to retrieve them from the
+      user's session.</p><p>Default: <code class="literal">com.sun.identity.saml2.plugins.DefaultIDPAttributeMapper</code></p></dd><dt><span class="term">Attribute Map</span></dt><dd><p>Maps SAML attributes to user profile attributes.</p><p>The user profile attributes used here must both be allowed in user
+      profiles, and also be specified for the identity repository. See the
+      <em class="citetitle">Developer's Guide</em> chapter, <span class="olink"><em class="citetitle">Customizing
+      Profile Attributes</em></span>, for instructions on allowing
+      additional attributes in user profiles.</p><p>To specify the list of profile attributes for an LDAP identity
+      repository, login to OpenAM Console as administrator and browse to
+      Access Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Data Stores, and
+      click the data store name to open the configuration page. Scroll down to
+      User Configuration, and edit the LDAP User Attributes list, and then
+      click Save to keep your work.</p><p>The default IDP mapping implementation allows you to add static values
+      in addition to values taken from the user profile. You add a static value
+      by enclosing the profile attribute name in double quotes
+      (<code class="literal">"</code>), as in the following examples.</p><p>To add a static SAML attribute called <code class="literal">nameID</code>
+      with a value of <code class="literal">staticNameIDValue</code> with a name format of
+      <code class="literal">urn:oasis:names:tc:SAML:2.0:attrname-format:uri</code>, add
+      the following mapping.</p><pre class="literallayout">urn:oasis:names:tc:SAML:2.0:attrname-format:uri|nameID="staticNameIDValue"</pre></dd></dl></div><div class="variablelist"><a id="idp-account-mapper"/><p class="title"><strong>Account Mapper</strong></p><dl class="variablelist"><dt><span class="term">Account Mapper</span></dt><dd><p>Specifies a class that implements <code class="literal">AccountMapper</code>
+      to map remote users to local user profiles.</p></dd></dl></div><div class="variablelist"><a id="idp-local-configuration"/><p class="title"><strong>Local Configuration</strong></p><dl class="variablelist"><dt><span class="term">Auth URL</span></dt><dd><p>URL where users are redirected to authenticate.</p></dd><dt><span class="term">Reverse Proxy URL</span></dt><dd><p>When a reverse proxy is used for SAML endpoints, it is specified here.</p></dd><dt><span class="term">External Application Logout URL</span></dt><dd><p>URL to which to send an HTTP POST including all cookies when
+      receiving a logout request. To add a user session property as a POST
+      parameter, include it in the URL query string as a
+      <code class="literal">appsessionproperty</code> parameter.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="idp-services"/>12.3.3. Hints for Services</h2></div></div></div><p>Use the following hints to adjust settings on the Services tab
+   page.</p><div class="variablelist"><a id="idp-meta-alias"/><p class="title"><strong>MetaAlias</strong></p><dl class="variablelist"><dt><span class="term">MetaAlias</span></dt><dd><p>Used to locate the providers entity identifier, specified as
+      <code class="literal">[/<em class="replaceable"><code>realm-name</code></em>]*/<em class="replaceable"><code>provider-name</code></em></code>, where neither
+      <em class="replaceable"><code>realm-name</code></em> nor
+      <em class="replaceable"><code>provider-name</code></em> can contain slash characters
+      (<code class="literal">/</code>). For example:
+      <code class="literal">/realm/sub-realm/idp</code>.</p></dd></dl></div><div class="variablelist"><a id="idp-service-attibutes"/><p class="title"><strong>IDP Service Attributes</strong></p><dl class="variablelist"><dt><span class="term">Artifact Resolution Service</span></dt><dd><p>Specifies the end point to handle artifact resolution. The Index
+      is a unique number identifier for the end point.</p></dd><dt><span class="term">Single Logout Service</span></dt><dd><p>Specifies the end points to handle single logout, depending on
+      the SAML binding selected.</p></dd><dt><span class="term">Manage NameID Service</span></dt><dd><p>Specifies the end points to handle name identifiers, depending on
+      the SAML binding selected.</p></dd><dt><span class="term">Single SignOn Service</span></dt><dd><p>Specifies the end points to handle single sign on.</p></dd></dl></div><div class="variablelist"><a id="idp-nameid-mapping"/><p class="title"><strong>NameID Mapping</strong></p><dl class="variablelist"><dt><span class="term">URL</span></dt><dd><p>Specifies the end point to handle name identifier mapping.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="idp-advanced"/>12.3.4. Hints for Advanced Settings</h2></div></div></div><p>Use the following hints to adjust settings on the Advanced tab
+   page.</p><div class="variablelist"><a id="idp-sae-configuration"/><p class="title"><strong>SAE Configuration</strong></p><dl class="variablelist"><dt><span class="term">IDP URL</span></dt><dd><p>Specifies the end point to handle Secure Attribute Exchange
+      requests.</p></dd><dt><span class="term">Application Security Configuration</span></dt><dd><p>Specifies how to handle encryption for Secure Attribute Exchange
+      operations.</p></dd></dl></div><div class="variablelist"><a id="idp-ecp-configuration"/><p class="title"><strong>ECP Configuration</strong></p><dl class="variablelist"><dt><span class="term">IDP Session Mapper</span></dt><dd><p>Specifies the class that finds a valid session from an HTTP
+      servlet request to an identity provider with a SAML Enhanced Client or
+      Proxy profile.</p></dd></dl></div><div class="variablelist"><a id="idp-session-synchronization"/><p class="title"><strong>Session Synchronization</strong></p><dl class="variablelist"><dt><span class="term">Enabled</span></dt><dd><p>When enabled, the identity provider notifies service providers
+      to log the user out when a session expires.</p></dd></dl></div><div class="variablelist"><a id="idp-finder-implementation"/><p class="title"><strong>IDP Finder Implementation</strong></p><dl class="variablelist"><dt><span class="term">IDP Finder Implementation Class</span></dt><dd><p>Specifies a class that finds the preferred identity provider to
+      handle a proxied authentication request.</p></dd><dt><span class="term">IDP Finder JSP</span></dt><dd><p>Specifies a JSP that presents the list of identity providers to
+      the user.</p></dd><dt><span class="term">Enable Proxy IDP Finder For All SPs</span></dt><dd><p>When enabled, apply the finder for all remote service
+      providers.</p></dd></dl></div><div class="variablelist"><a id="idp-relay-state-url-list"/><p class="title"><strong>Relay State URL List</strong></p><dl class="variablelist"><dt><span class="term">Relay State URL List</span></dt><dd><p>List of URLs to which to redirect users after the request has
+      been handled. Used if not specified in the service provider extended
+      metadata.</p></dd></dl></div><div class="variablelist"><a id="idp-adapter"/><p class="title"><strong>IDP Adapter</strong></p><dl class="variablelist"><dt><span class="term">IDP Adapter Class</span></dt><dd><p>Specifies a class to invoke immediately before sending a
+      SAML 2.0 response.</p></dd></dl></div></div></div></body></html>

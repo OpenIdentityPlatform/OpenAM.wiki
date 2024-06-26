@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.13. Preparing IBM WebSphere</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-ibm-websphere"/>1.13. Preparing IBM WebSphere</h1></div></div></div><p>Before you deploy OpenAM, use the Administrator console to update
+  JVM options as described in <a class="xref" href="ch01s02.html" title="1.2. Preparing a Java Environment">Section 1.2, “Preparing a Java Environment”</a>.</p><div class="orderedlist"><p>In addition, configure WebSphere to load classes from OpenAM bundled
+   libraries before loading classes from libraries delivered with WebSphere.
+   The following steps must be completed after you deploy OpenAM into
+   WebSphere.</p><ol class="orderedlist"><li class="listitem"><p>In WebSphere administration console, browse to Application &gt;
+    Application Type &gt; WebSphere enterprise applications &gt; <em class="replaceable"><code>OpenAM
+    Name</code></em> &gt; Class loading and update detection.</p></li><li class="listitem"><p>Set Class loader order &gt; Classes loaded with local class loader first
+    (parent last).</p></li><li class="listitem"><p>Set WAR class loader policy &gt; Single class loader for application.</p></li><li class="listitem"><p>Save your work.</p></li></ol></div><div class="orderedlist"><p>Furthermore when using IBM Java, add the JAXP Reference Implementation
+   .jar into the OpenAM .war file before deploying the .war into WebSphere as
+   this required library is missing otherwise.</p><ol class="orderedlist"><li class="listitem"><p>Unpack the OpenAM .war file.</p><pre class="screen">$ mkdir /tmp/openam
+$ cd /tmp/openam/
+$ jar -xf ~/Downloads/openam/</pre></li><li class="listitem"><p>Add the JAXP Reference Implementation .jar in
+    <code class="filename">WEB-INF/lib/</code>.</p><pre class="screen">$ wget http://repo1.maven.org/maven2/com/sun/xml/parsers/jaxp-ri/1.4.5/jaxp-ri-1.4.5.jar
+$ mv jaxp-ri-1.4.5.jar WEB-INF/lib/</pre></li><li class="listitem"><p>Pack up the OpenAM .war file to deploy in WebSphere.</p><pre class="screen">$ jar -cf ../openam.war *</pre></li><li class="listitem"><p>Deploy the new .war file.</p><p>In this case the .war file to deploy is
+    <code class="filename">/tmp/openam.war</code>.</p></li></ol></div></div></body></html>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.3. Configuring OpenAM For OpenID Connect Discovery</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-openid-connect-discovery"/>14.3. Configuring OpenAM For OpenID Connect Discovery</h1></div></div></div><p>In order to allow clients to discover the provider for an end user,
+  OpenAM supports OpenID Connect Discovery 1.0. In addition to discovering
+  the provider for an end user, the client can also request the OpenID
+  Connect Provider configuration.</p><p>OpenAM as OpenID Connect Provider exposes two endpoints for
+  discovery:</p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">/.well-known/webfinger</code></td></tr><tr><td><code class="literal">/.well-known/openid-configuration</code></td></tr></table><p>A client needs to be able to discover the provider for an end user. In
+  this case you should consider redirecting requests to URIs at the server root,
+  such as <code class="literal">http://www.example.com/.well-known/webfinger</code>
+  and <code class="literal">http://www.example.com/.well-known/openid-configuration</code>,
+  to these Well-Known URIs in OpenAM's space.</p><p>Discovery relies on <a class="link" href="http://tools.ietf.org/html/draft-ietf-appsawg-webfinger" target="_blank">WebFinger</a>, a protocol to discover information about people and other
+  entities using standard HTTP methods. WebFinger uses <a class="link" href="http://tools.ietf.org/html/rfc5785" target="_blank">Well-Known URIs</a>,
+  which defines the path prefix <code class="literal">/.well-known/</code> for the
+  URLs defined by OpenID Connect Discovery.</p><p>Unless you deploy OpenAM in the root context of a container listening
+  on port 80 on the primary host for your domain, clients need to find
+  the right <em class="replaceable"><code>host:port/deployment-uri</code></em> combination
+  to locate the well-known endpoints. Therefore you must manage the redirection
+  to OpenAM. If you are using WebFinger for something else than OpenID Connect
+  Discovery, then you probably also need proxy logic to route the requests.</p><p>To retrieve the provider for an end user, the client needs the
+  following.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">host</code></span></dt><dd><p>The server where the client can access the WebFinger service.</p><p>Notice that this is a host name rather than a URL to the endpoint,
+     which is why you might need to redirect clients appropriately as described
+     above.</p></dd><dt><span class="term"><code class="literal">resource</code></span></dt><dd><p>Identifies the end user that is the subject of the request.</p><p>The client must percent-encode the resource value when using it in
+     the query string of the request, so when using the "acct" URI scheme and
+     the resource is <code class="literal">acct:user@example.com</code>, then the value
+     to use is <code class="literal">acct%3Auser%40example.com</code>.</p></dd><dt><span class="term"><code class="literal">rel</code></span></dt><dd><p>URI identifying the type of service whose location is requested.</p><p>In this case <code class="literal">http://openid.net/specs/connect/1.0/issuer</code>,
+     which is <code class="literal">http%3A%2F%2Fopenid.net%2Fspecs%2Fconnect%2F1.0%2Fissuer</code>.</p></dd></dl></div><p>Ignoring the question of redirection, you can test the endpoint for the
+  demo user account (output lines folded to make them easier to read).</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/.well-known/webfinger
+ ?resource=acct%3Ademo%40example.com
+ &amp;rel=http%3A%2F%2Fopenid.net%2Fspecs%2Fconnect%2F1.0%2Fissuer"
+{
+  "subject": "acct:demo@example.com",
+  "links": [
+    {
+      "rel": "http://openid.net/specs/connect/1.0/issuer",
+      "href": "https://openam.example.com:8443/openam"
+    }
+  ]
+}</pre><p>This shows that the OpenID Connect Provider for the OpenAM demo user is
+  indeed the OpenAM server.</p><p>The client can also discover the provider configuration. Ignoring the
+  question of redirection, you can test this (output lines folded to make them
+  easier to read).</p><div class="informalexample"><pre class="screen">{
+    "response_types_supported": [
+        "id_token|org.forgerock.restlet.ext.oauth2.flow.responseTypes.IDTokenResponseType",
+        "token|org.forgerock.restlet.ext.oauth2.flow.responseTypes.TokenResponseType",
+        "code|org.forgerock.restlet.ext.oauth2.flow.responseTypes.CodeResponseType"
+    ],
+    "registration_endpoint": "https://openam.example.com:8443/openam/oauth2/connect/register",
+    "token_endpoint": "https://openam.example.com:8443/openam/oauth2/access_token",
+    "end_session_endpoint": "https://openam.example.com:8443/openam/oauth2/connect/endSession",
+    "version": "3.0",
+    "userinfo_endpoint": "https://openam.example.com:8443/openam/oauth2/userinfo",
+    "subject_types_supported": [
+        "pairwise",
+        "public"
+    ],
+    "issuer": "https://openam.example.com:8443/openam",
+    "jwks_uri": "",
+    "id_token_siging_alg_values_supported": [
+        "HmacSHA256",
+        "HmacSHA512",
+        "HmacSHA384"
+    ],
+    "check_session_iframe": "https://openam.example.com:8443/openam/oauth2/connect/checkSession",
+    "claims_supported": [
+        "phone",
+        "email",
+        "address",
+        "openid",
+        "profile"
+    ],
+    "authorization_endpoint": "https://openam.example.com:8443/openam/oauth2/authorize"
+}</pre></div></div></body></html>

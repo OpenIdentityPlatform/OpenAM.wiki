@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.4. Preparing a Configuration Data Store</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-configuration-store"/>1.4. Preparing a Configuration Data Store</h1></div></div></div><a id="d0e409" class="indexterm"/><p>OpenAM stores configuration, session, and token data in an LDAP
+  directory service. This data is private to OpenAM. In other words, OpenAM
+  controls this data and other applications should access it, if necessary,
+  only through OpenAM.</p><p>OpenAM ships with an embedded OpenDJ directory server that you can
+  install as part of the OpenAM configuration process. You can use the
+  embedded directory server to simplify evaluation. By default OpenAM installs
+  the embedded directory alongside configuration settings under the $HOME of the
+  user running OpenAM, and runs the embedded directory in the same memory space
+  as OpenAM. Before deploying OpenAM in production, measure the impact of
+  using the embedded directory not only for relatively static configuration
+  data, but also for volatile session and token data. Your tests should subject
+  OpenAM to the same load patterns you expect in production. If it looks like
+  a better choice to use an external directory service, then use one of the
+  supported external configuration stores listed in the <span class="olink"><em class="citetitle">Release
+  Notes</em></span>, such as OpenDJ.</p><p>With the embedded OpenDJ directory and the default configuration
+  settings, OpenAM connects as directory super user, bypassing access control
+  evaluation because OpenAM manages the directory as its private store. Be aware
+  that failover and replication can not be controlled when using the embedded store.</p><p>OpenAM now supports the use of the Core Token Service (CTS), with tokens
+  that can be stored in the local or external directory store. For more information,
+  see the chapter on <span class="olink">
+  <em class="citetitle">Configuring the Core Token Service</em></span>.</p><div class="itemizedlist"><p>With an external directory service, the directory administrator can
+   require OpenAM to connect with normal application credentials. In that case,
+   the directory administrator must grant OpenAM specific access.</p><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Tip</h3><p>If you are the directory administrator, and do not yet know directory
+    services very well, take some time to read the documentation for your
+    directory server, especially the documentation covering directory schema
+    and covering how to configure access to directory data.</p></div><ul class="itemizedlist"><li class="listitem"><p>OpenAM requires specific directory schema definitions for the object
+    classes and attribute types that describe its data. For the configuration
+    store, the directory administrator should let OpenAM update the directory
+    schema at configuration time.</p><p>These access rights are only required during configuration, and only
+    if the directory administrator does not add the OpenAM directory schema
+    definitions manually.</p><p>To grant the required access with OpenDJ for example, first add a
+    global access control instruction (ACI) permitting the OpenAM user to modify
+    schema definitions as in the following example where the OpenAM entry has DN
+    <code class="literal">uid=openam,ou=admins,dc=example,dc=com</code>.</p><pre class="programlisting">global-aci: (target = "ldap:///cn=schema")(targetattr = "attributeTypes ||
+  objectClasses")(version 3.0;acl "Modify schema"; allow (write)(userdn = "
+ ldap:///uid=openam,ou=admins,dc=example,dc=com");)</pre><p>Also give the OpenAM user privileges to modify the schema and write
+    to subentries such as the schema entry. Set the following attributes on
+    the OpenAM user entry.</p><pre class="programlisting">ds-privilege-name: subentry-write
+ds-privilege-name: update-schema</pre><p>See the OpenDJ documentation about <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/index/chap-privileges-acis.html" target="_blank">Configuring Privileges &amp; Access Control</a> for a more in-depth
+    explanation of how access is configured for OpenDJ.</p></li><li class="listitem"><p>When OpenAM connects to an external directory service to store its
+    data, it requires both read and write access.</p><p>With OpenDJ for example, add following ACIs to the configuration
+    base Distinguished Name (DN) entry. Adjust them as necessary if the OpenAM
+    user DN differs from
+    <code class="literal">uid=openam,ou=admins,dc=example,dc=com</code>.</p><pre class="programlisting">aci: (targetattr="*")(version 3.0;acl "Allow entry search"; allow (
+ search, read)(userdn = "ldap:///uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetattr="*")(version 3.0;acl "Modify config entry"; allow (write)(
+ userdn = "ldap:///uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetcontrol="2.16.840.1.113730.3.4.3")(version 3.0;acl "Allow
+  persistent search"; allow (search, read)(userdn = "ldap:///uid=openam
+ ,ou=admins,dc=example,dc=com");)
+aci: (version 3.0;acl "Add config entry"; allow (add)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (version 3.0;acl "Delete config entry"; allow (delete)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)</pre></li></ul></div><p>In addition, the directory administrator should index the following
+  attributes used by OpenAM.</p><div class="table"><a id="prepare-configuration-store-indexes"/><p class="title"><strong>Table 1.1. Configuration Data Store Indexes</strong></p><div class="table-contents"><table class="table" summary="Configuration Data Store Indexes" border="1"><colgroup><col/><col/></colgroup><thead><tr><th>Attribute</th><th>Indexes Required</th></tr></thead><tbody><tr><td><code class="literal">coreTokenDate01</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate02</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate03</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate04</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate05</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenExpirationDate</code></td><td>ordering</td></tr><tr><td><code class="literal">coreTokenInteger01</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger02</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger03</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger04</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger05</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger06</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger07</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger08</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger09</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger10</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString01</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString02</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString03</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString04</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString05</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString06</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString07</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString08</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString09</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString10</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString11</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString12</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString13</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString14</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString15</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenUserId</code></td><td>equality</td></tr><tr><td><code class="literal">iplanet-am-user-federation-info-key</code></td><td>equality</td></tr><tr><td><code class="literal">sun-fm-saml2-nameid-infokey</code></td><td>equality</td></tr><tr><td><code class="literal">sunxmlkeyvalue</code></td><td>equality, substring</td></tr></tbody></table></div></div></div></body></html>

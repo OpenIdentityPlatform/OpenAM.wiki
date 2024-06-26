@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.10. Resetting Forgotten Passwords</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-password-reset"/>3.10. Resetting Forgotten Passwords</h1></div></div></div><a id="d0e1599" class="indexterm"/><p>The OpenAM REST API for users provides an action for handling forgotten
+  passwords as long as the user has a valid email address in their profile.</p><p>The option is disabled by default. You can enable it in the OpenAM Console
+  globally via Configuration &gt; Global &gt; REST Security.</p><p>Alternatively, you can enable it for an individual realm under
+  Access Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Services &gt; Add &gt;
+  REST Security.</p><div class="orderedlist"><p>An example follows, showing the steps in more detail.</p><ol class="orderedlist"><li class="listitem"><p>Configure the Email Service.</p><p>In particular, you must configure the Email Service to send mail
+    allowing the user to reset the forgotten password.</p><p>You can configure the service globally in the OpenAM Console via
+    Configuration &gt; Global &gt; Email Service.</p><p>Alternatively, you can configure it for an individual realm under
+    Access Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Services.</p></li><li class="listitem"><p>Perform an HTTP POST on <code class="literal">/json/users?_action=forgotPassword</code>
+    with the user's ID.</p><p>Notice that authentication is not required.</p><pre class="screen">curl --request POST --header "Content-Type: application/json"
+ --data '{"username":"demo"}'
+ https://openam.example.com:8443/openam/json/users?_action=forgotPassword
+{}</pre><p>On success, the response is an empty JSON object <code class="literal">{}</code>
+    as shown in the example.</p></li><li class="listitem"><p>OpenAM looks up the email address in the user profile, and sends an
+    email message that includes a URL as in the following example.</p><pre class="literallayout">https://openam.example.com:8443/openam/json/confirmation/forgotPassword?confirmationId=jrUZ3E7CK4UQJM5jnDHGNKH1UaQ=&amp;tokenId=M8cVqWqbKtCtpd/UqEAr0x25fxA=&amp;username=demo</pre></li><li class="listitem"><p>Intercept the HTTP GET request to this URL when the user clicks the
+    link.</p><p>Your application must use the confirmation link to construct an HTTP
+    POST to <code class="literal">/json/users?_action=forgotPasswordReset</code> from the
+    query string parameters as shown in the following example.</p><p>Your POST includes the new password as the value of the "userpassword"
+    field in the JSON payload.</p><pre class="screen">$ curl --request POST --header "Content-Type: application/json"
+ --data '{"username":"demo",
+     "userpassword":"password",
+     "tokenId":"M8cVqWqbKtCtpd/UqEAr0x25fxA=",
+     "confirmationId":"jrUZ3E7CK4UQJM5jnDHGNKH1UaQ="}'
+ https://openam.example.com:8443/openam/json/users?_action=forgotPasswordReset
+{
+    "name": "demo",
+    "realm": "/",
+    "uid": [
+        "demo"
+    ],
+    "mail": [
+        "demo@example.com"
+    ],
+    "sn": [
+        "demo"
+    ],
+    "userPassword": [
+        "{SSHA}zgeBu4yOAy1i9QAgnldMCzW8LWX36ViVj9leig=="
+    ],
+    "cn": [
+        "demo"
+    ],
+    "inetUserStatus": [
+        "Active"
+    ],
+    "objectClass": [
+        "devicePrintProfilesContainer",
+        "person",
+        "sunIdentityServerLibertyPPService",
+        "inetorgperson",
+        "sunFederationManagerDataStore",
+        "iPlanetPreferences",
+        "iplanet-am-auth-configuration-service",
+        "organizationalperson",
+        "sunFMSAML2NameIdentifier",
+        "inetuser",
+        "forgerock-am-dashboard-service",
+        "iplanet-am-managed-person",
+        "iplanet-am-user-service",
+        "sunAMAuthAccountLockout",
+        "top"
+    ],
+    "universalid": [
+        "id=demo,ou=user,dc=openam,dc=forgerock,dc=org"
+    ]
+}</pre><p>On success, the response is the JSON representation of the user
+    profile with the new password hashed according to the password storage
+    scheme for the identity repository.</p></li></ol></div><p>At this point the user can authenticate with the new password.</p></div></body></html>

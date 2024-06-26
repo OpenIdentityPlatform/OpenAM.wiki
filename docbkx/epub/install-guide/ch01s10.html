@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.10. Preparing OpenAM &amp; JBoss AS 7 / EAP 6</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-jboss-7"/>1.10. Preparing OpenAM &amp; JBoss AS 7 / EAP 6</h1></div></div></div><p>Some preparation is required to deploy OpenAM on JBoss AS 7 / EAP 6. </p><p>The following instructions provide guidance for both standalone and domain deployments.
+    OpenAM must be able to store its configuration between restarts. The procedures listed here are
+    workarounds for JBoss AS 7.1.2 / 7.1.3, and the corresponding versions of JBoss EAP (6.0.0, 6.0.1).
+    Workarounds are also needed for JBoss EAP 6.1.0/6.1.1.
+    To identify the versions of JBoss EAP that have been built from JBoss
+    AS, see the following article on <a class="link" href="https://access.redhat.com/site/articles/112673" target="_blank"><em class="citetitle">JBoss Enterprise Application Platform Component Details</em></a>.</p><p>Once JBoss has been configured, you can then prepare OpenAM for deployment, by making a few changes
+    to the contents of the OpenAM <code class="filename">.war</code> archive.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch01s10.html#prep-jboss-710-711" title="Procedure 1.1. To Prepare JBoss AS 7.1.0 / 7.1.1">Procedure 1.1, “To Prepare JBoss AS 7.1.0 / 7.1.1”</a></p></li><li class="listitem"><p><a class="xref" href="ch01s10.html#prep-jboss-600-601" title="Procedure 1.2. Alternative Method: To Prepare JBoss EAP 6.0.0 and 6.0.1">Procedure 1.2, “Alternative Method: To Prepare JBoss EAP 6.0.0 and 6.0.1”</a></p></li><li class="listitem"><p><a class="xref" href="ch01s10.html#prep-jboss-61x" title="Procedure 1.3. To Prepare JBoss EAP 6.1.0 and 6.1.1">Procedure 1.3, “To Prepare JBoss EAP 6.1.0 and 6.1.1”</a></p></li><li class="listitem"><p><a class="xref" href="ch01s10.html#prep-jboss-for-openam" title="Procedure 1.4. To Prepare JBoss for OpenAM">Procedure 1.4, “To Prepare JBoss for OpenAM”</a></p></li><li class="listitem"><p><a class="xref" href="ch01s10.html#prep-openam-for-jboss" title="Procedure 1.5. To Prepare OpenAM for JBoss">Procedure 1.5, “To Prepare OpenAM for JBoss”</a></p></li></ul></div><div class="procedure"><a id="prep-jboss-710-711"/><p class="title"><strong>Procedure 1.1. To Prepare JBoss AS 7.1.0 / 7.1.1</strong></p><p>For JBoss AS 7.1.0 / 7.1.1, you need to make changes to the <code class="filename">module.xml</code>
+                file in the <code class="filename">/path/to/jboss/modules/sun/jdk/main</code> directory, as well as changes
+                to a configuration file associated with JBoss standalone or domain modes.</p><ol class="procedure"><li class="step"><p>Stop JBoss</p></li><li class="step"><p>Update the <code class="filename">module.xml</code> file associated with the container. You can
+                    find this file a directory such as <code class="filename">/path/to/jboss/modules/sun/jdk/main</code>.</p></li><li class="step"><p>In the same <code class="filename">module.xml</code> file, add the Sun x509 security module path
+                    (<code class="literal">sun/security/x509</code>).</p><p>The following example shows an excerpt of the revised file for JBoss AS 7.1.0.</p><pre class="programlisting">&lt;path name="com/sun/security/auth"/&gt;
+&lt;path name="com/sun/security/auth/login"/&gt;
+&lt;path name="com/sun/security/auth/module"/&gt;
+&lt;path name ="sun/security/x509"/&gt; &lt;!-- path added here --&gt;
+&lt;path name="sun/misc"/&gt;</pre></li><li class="step"><p>When using <span class="command"><strong>ssoadm</strong></span> or the distributed
+                    authentication service (DAS), also add the following path to the aforementioned
+                    <code class="filename">module.xml</code> file.</p><pre class="literallayout">&lt;path name="com/sun/org/apache/xerces/internal/dom" /&gt;</pre></li><li class="step"><a id="jboss711-disable-conflicts"/><p>Disable modules that conflict with OpenAM REST libraries. All jaxrs
+                    references need to be removed from the configuration. The file that you modify
+                    depends on whether you are running JBoss in standalone or domain mode.</p><ul class="stepalternatives">
+                    <li class="step"><p>The following example is based on JBoss 7.1.0 standalone mode. Remember to
+                            remove all subsystems and extension tags associated with <code class="literal">urn:jboss:domain:jaxrs:1.0</code>.</p><pre class="screen">$ vi /path/to/jboss/standalone/configuration/standalone.xml
+&lt;extension module="org.jboss.as.ejb3"/&gt;
+-  &lt;extension module="org.jboss.as.jaxrs"/&gt;
+....
+-  &lt;subsystem xmlns="urn:jboss:domain:jaxrs:1.0"/&gt;
+&lt;subsystem xmlns="urn:jboss:domain:jca:1.1"&gt;</pre></li>
+                    <li class="step"><p>The following example is based on JBoss 7.1.0 for a managed domain.</p><pre class="screen">$ vi /path/to/jboss7/domain/configuration/domain.xml
+&lt;extension module="org.jboss.as.ejb3"/&gt;
+-  &lt;extension module="org.jboss.as.jaxrs"/&gt;
+....
+-  &lt;subsystem xmlns="urn:jboss:domain:jaxrs:1.0"/&gt;
+&lt;subsystem xmlns="urn:jboss:domain:jca:1.1"&gt;</pre></li>
+                </ul></li><li class="step"><a id="jboss711-delete-webservices"/><p>In either the <code class="filename">standalone.xml</code> or <code class="filename">domain.xml</code>
+                    files, you will also need to delete <code class="literal">org.jboss.as.webservices</code> references.
+                    Depending on the file, this includes one or more groups of <code class="literal">subsystem</code> lines
+                    such as:</p><pre class="screen">&lt;subsystem xmlns="urn:jboss:domain:webservices:1.1"/&gt;
+....
+&lt;/subsystem&gt;</pre></li><li class="step"><p>You are now ready to prepare OpenAM as described in <a class="xref" href="ch01s10.html#prep-openam-for-jboss" title="Procedure 1.5. To Prepare OpenAM for JBoss">Procedure 1.5, “To Prepare OpenAM for JBoss”</a>.</p></li></ol></div><div class="procedure"><a id="prep-jboss-600-601"/><p class="title"><strong>Procedure 1.2. Alternative Method: To Prepare JBoss EAP 6.0.0 and 6.0.1</strong></p><p>JBoss EAP 6.0.0 and 6.0.1 are built from JBoss AS 7.1.2 and 7.1.3, respectively. The same techniques
+                described in the <a class="xref" href="ch01s10.html#prep-jboss-710-711" title="Procedure 1.1. To Prepare JBoss AS 7.1.0 / 7.1.1">Procedure 1.1, “To Prepare JBoss AS 7.1.0 / 7.1.1”</a> section work here as well. One alternative
+                method is available, as described in this section.</p><ol class="procedure"><li class="step"><p>Stop JBoss.</p></li><li class="step"><p>Update the <code class="filename">openam.war</code> before deploying OpenAM.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Create a temporary directory and expand the <code class="filename">openam.war</code>.</p><pre class="screen"> $ mkdir /tmp/openam ; cd /tmp/openam
+                            $ jar xvf /path/to/</pre></li><li class="listitem"><p>Create a new <code class="filename">jboss-deployment-structure.xml</code> file in the
+                            <code class="filename">WEB-INF</code> subdirectory so that it appears as follows, and save
+                            the change.</p><pre class="screen">$ vi WEB-INF/jboss-deployment-structure.xml</pre><pre class="programlisting">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+ &lt;jboss-deployment-structure xmlns="urn:jboss:deployment-structure:1.2"&gt;
+  &lt;deployment&gt;
+   &lt;exclusions&gt;
+    &lt;module name="sun.jdk" /&gt;
+   &lt;/exclusions&gt;
+   &lt;exclude-subsystems&gt;
+    &lt;subsystem name="jaxrs" /&gt;
+    &lt;subsystem name="webservices" /&gt;
+   &lt;/exclude-subsystems&gt;
+  &lt;dependencies&gt;
+   &lt;module name="sun.jdk" &gt;
+    &lt;imports&gt;
+     &lt;exclude-set&gt;
+&lt;path name="com/sun/org/apache/xml/internal/security/transforms/implementations"/&gt;
+     &lt;/exclude-set&gt;
+    &lt;/imports&gt;
+   &lt;/module&gt;
+   &lt;system&gt;
+    &lt;paths&gt;
+     &lt;path name="sun/security/x509" /&gt;
+     &lt;path name="com/sun/org/apache/xpath/internal" /&gt;
+     &lt;path name="com/sun/org/apache/xerces/internal/dom" /&gt;
+     &lt;path name="com/sun/org/apache/xml/internal/utils" /&gt;
+    &lt;/paths&gt;
+   &lt;/system&gt;
+  &lt;/dependencies&gt;
+ &lt;/deployment&gt;
+&lt;/jboss-deployment-structure&gt;</pre></li><li class="listitem"><p>Rebuild the <code class="filename">openam.war</code> file.</p><pre class="screen">$ jar cvf ../openam.war *</pre></li></ol></div></li><li class="step"><p>You will want to make at least one more change to the <code class="filename">openam.war</code> file before
+                    deployment, as described in <a class="xref" href="ch01s10.html#prep-openam-for-jboss" title="Procedure 1.5. To Prepare OpenAM for JBoss">Procedure 1.5, “To Prepare OpenAM for JBoss”</a>.</p></li><li class="step"><p>You do not need to make any of the other changes to XML files described in this section.
+                    As JBoss EAP 6.0.0 and 6.0.1 was built from JBoss AS 7.1.2 and AS 7.1.3, respectively, this
+                    procedure may also work on those versions of JBoss.</p></li></ol></div><div class="procedure"><a id="prep-jboss-61x"/><p class="title"><strong>Procedure 1.3. To Prepare JBoss EAP 6.1.0 and 6.1.1</strong></p><ol class="procedure"><li class="step"><p>For JBoss EAP 6.1.0 / 6.1.1, follow <a class="xref" href="ch01s10.html#jboss711-disable-conflicts" title="Step 5">Step 5</a>
+                and <a class="xref" href="ch01s10.html#jboss711-delete-webservices" title="Step 6">Step 6</a> from
+                    <a class="xref" href="ch01s10.html#prep-jboss-710-711" title="Procedure 1.1. To Prepare JBoss AS 7.1.0 / 7.1.1">Procedure 1.1, “To Prepare JBoss AS 7.1.0 / 7.1.1”</a>.</p></li><li class="step"><p>However, you still need to review <a class="xref" href="ch01s10.html#prep-jboss-for-openam" title="Procedure 1.4. To Prepare JBoss for OpenAM">Procedure 1.4, “To Prepare JBoss for OpenAM”</a> and
+                    <a class="xref" href="ch01s10.html#prep-openam-for-jboss" title="Procedure 1.5. To Prepare OpenAM for JBoss">Procedure 1.5, “To Prepare OpenAM for JBoss”</a> to make sure the JVM and directories are
+                    configured appropriately.</p></li></ol></div><div class="procedure"><a id="prep-jboss-for-openam"/><p class="title"><strong>Procedure 1.4. To Prepare JBoss for OpenAM</strong></p><p>The default JBoss settings for JVM do not give sufficient memory to OpenAM. This procedure
+                documents one method that you can use to modify JBoss. Other methods described in <a class="link" href="http://www.jboss.org/jbossas/docs" target="_blank">
+               <em class="citetitle">JBoss Main Documentation Page</em></a>.</p><ol class="procedure"><li class="step"><p>Stop JBoss.</p></li><li class="step"><p>Open an appropriate JBoss configuration file. This procedure describes the use of the
+                    <code class="filename">standalone.conf</code> file in the <code class="filename">/path/to/jboss/bin</code>
+                    directory for JBoss in standalone mode.</p></li><li class="step"><p>Check the JVM settings associated with <code class="literal">JAVA_OPTS</code>. For JBoss AS 7.1.0 and AS 7.1.1,
+                    you should change the JVM heap size to <code class="literal">-Xmx1024m</code>. The default JVM heap size and permanent
+                    generation settings for later versions of JBoss may already exceed recommended values (-Xmx1024m,
+                    -XX:MaxPermSize=256m). If you are using the embedded version of OpenDJ, the minimum heap size may
+                    be higher. For details on the JVM options to use, see <a class="xref" href="ch01s02.html" title="1.2. Preparing a Java Environment">Section 1.2, “Preparing a Java Environment”</a>.</p></li><li class="step"><p>Set the following JVM <code class="literal">JAVA_OPTS</code> setting in the same file.</p><pre class="programlisting">-Dorg.apache.tomcat.util.http.ServerCookie.ALWAYS_ADD_EXPIRES=true</pre><p>Make sure that headers include the <code class="literal">Expires</code>
+                    attribute rather than only <code class="literal">Max-Age</code>, as some versions
+                    of Internet Explorer do not support <code class="literal">Max-Age</code>.</p></li><li class="step"><p>Now deploy the <code class="filename">openam.war</code> file into the appropriate JBoss deployment directory.
+                    The directory varies depending on whether you are running in standalone or domain mode.</p></li><li class="step"><p>You do not need to make any of the other changes to XML files described in this section.
+                    As JBoss EAP 6.0.0 and 6.0.1 was built from JBoss AS 7.1.2 and AS 7.1.3, respectively, this
+                    procedure may also work on those versions of JBoss.</p></li></ol></div><div class="procedure"><a id="prep-openam-for-jboss"/><p class="title"><strong>Procedure 1.5. To Prepare OpenAM for JBoss</strong></p><p>To take full advantage of JBoss with OpenAM, you should make a couple of changes to the
+                OpenAM <code class="filename">war</code> file. One problem is that JBoss will deploy applications from
+                different temporary directories every time you restart the container, which would require
+                reconfiguring OpenAM. To avoid this issue, take the following steps:</p><ol class="procedure"><li class="step"><p>If you have not already done so, create a temporary directory and
+                    expand the <code class="filename">openam.war</code>.</p><pre class="screen"> $ cd /tmp
+$ mkdir /tmp/openam ; cd /tmp/openam
+$ jar xvf ~/Downloads/</pre></li><li class="step"><p>Update the <code class="literal"># configuration.dir=</code> line in the
+                    <code class="filename">bootstrap.properties</code> file so that it appears as follows,
+                    and save the change.</p><pre class="screen">$ vi WEB-INF/classes/bootstrap.properties
+# This property should also be used when the system user that
+# is running the web/application server process does not have
+# a home directory. i.e. System.getProperty("user.home") returns
+# null.
+
+configuration.dir=$HOME/openamJboss</pre></li><li class="step"><p>Rebuild the <code class="filename">openam.war</code> file.</p><pre class="screen">$ jar cvf ../openam.war *</pre></li></ol></div></div></body></html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 5. Configuring Realms</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-realms"/>Chapter 5. Configuring Realms</h1></div></div></div><a id="d0e6738" class="indexterm"/><p>This chapter shows how to configure OpenAM <em class="firstterm">realms</em>,
+ which are used to group configuration and identities together. For example,
+ you might have one realm for OpenAM administrators and agents, and another
+ realm for users. In this two-realm setup, the OpenAM administrator can
+ login to the administrative realm to manage the services, but cannot
+ authenticate as OpenAM administrator to the realm that protects web sites
+ with HR and financial information.</p><p>OpenAM associates a realm with at least one identity repository and
+ authentication process. OpenAM also associates the realm with authorization
+ policies and entitlements for users, and privileges for administrators. Each
+ realm can have its own configuration for services.</p><p>When you first configure OpenAM, OpenAM sets up the default
+ <code class="literal">/ (Top Level Realm)</code>, containing OpenAM configuration
+ data, and allowing authentication using the identity repository you choose
+ during initial configuration. The top level realm might hold the overall
+ configuration for Example.com for instance.</p><p>You create new realms to subdivide authentication, and authorization,
+ and to delegate management of sub-realms. For example, your organization
+ might require separate realms for payroll, human resources, and IT management
+ domains and their applications.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch05.html#create-new-realm" title="Procedure 5.1. To Create a New Realm">Procedure 5.1, “To Create a New Realm”</a></p></li><li class="listitem"><p><a class="xref" href="ch05.html#delegate-realm-administration" title="Procedure 5.2. To Delegate Administration">Procedure 5.2, “To Delegate Administration”</a></p></li><li class="listitem"><p><a class="xref" href="ch05.html#delegate-policy-to-realm" title="Procedure 5.3. To Delegate Policy Management">Procedure 5.3, “To Delegate Policy Management”</a></p></li><li class="listitem"><p><a class="xref" href="ch05.html#realm-data-store" title="Procedure 5.4. To Configure a Data Store for a Realm">Procedure 5.4, “To Configure a Data Store for a Realm”</a></p></li><li class="listitem"><p><a class="xref" href="ch05.html#agent-redirect-login-to-realm" title="Procedure 5.5. To Configure a Web or J2EE Agent For Login to a Realm">Procedure 5.5, “To Configure a Web or J2EE Agent For Login to a Realm”</a></p></li></ul></div><div class="procedure"><a id="create-new-realm"/><p class="title"><strong>Procedure 5.1. To Create a New Realm</strong></p><a id="d0e6774" class="indexterm"/><p>You can create a new realm through the OpenAM console as described
+  below, or by using the <span class="command"><strong>ssoadm create-realm</strong></span> command.</p><ol class="procedure"><li class="step"><p>Login to the OpenAM console as OpenAM Administrator,
+   <code class="literal">amadmin</code>.</p></li><li class="step"><p>On the Access Control tab &gt; Realms table, click New... to open
+   the New Realm page, where you configure the realm.</p><p>If you configure the realm to be inactive, then users cannot use
+   it to authenticate or be granted access to protected resources.</p><p>Realm/DNS aliases must follow standard FQDN conventions, such as
+   <code class="literal">hr.example.com</code> or
+   <code class="literal">pay.example.com</code>.</p></li><li class="step"><p>Save your work after defining the configuration for the new realm.</p></li></ol></div><p>You configure a realm through the console starting from the Access
+ Control tab &gt; Realms table. By default the new realm inherits configuration
+ from the global configuration. The default identity repository is the one you
+ choose when configuring OpenAM after deployment. The default authentication
+ mechanism corresponds to that identity repository as well. You can, however,
+ constrain authentication to rely on different data stores, and set policy
+ for agents to define authorization in the realm.</p><div class="procedure"><a id="delegate-realm-administration"/><p class="title"><strong>Procedure 5.2. To Delegate Administration</strong></p><a id="d0e6811" class="indexterm"/><p>You can delegate administration in a realm. OpenAM grants
+  administrative capabilities to members of groups having administrative
+  privileges.</p><p>You can grant privileges through the OpenAM console as described
+  below, or by using the <span class="command"><strong>ssoadm add-privileges</strong></span> command.</p><ol class="procedure"><li class="step"><p>On the Access Control tab &gt; Realms table, click the realm
+   for which you want to delegate administration to view the realm
+   configuration.</p></li><li class="step"><p>On the Privileges tab, click the name of the group to whom you intend
+   to grant access.</p></li><li class="step"><p>Select the administrative privileges to delegate for the realm,
+   and then save your work.</p><div class="variablelist"><p>When using the <span class="command"><strong>ssoadm add-privileges</strong></span> command,
+    the privilege names are as follow.</p><dl class="variablelist"><dt><span class="term"><code class="literal">AgentAdmin</code></span></dt><dd><p>Read and write access to all configured Agents</p></dd><dt><span class="term"><code class="literal">EntitlementRestAccess</code></span></dt><dd><p>REST calls for Policy Evaluation</p></dd><dt><span class="term"><code class="literal">FederationAdmin</code></span></dt><dd><p>Read and write access to all federation metadata configurations</p></dd><dt><span class="term"><code class="literal">LogAdmin</code></span></dt><dd><p>Read and write access to all log files</p></dd><dt><span class="term"><code class="literal">LogRead</code></span></dt><dd><p>Read access to all log files</p></dd><dt><span class="term"><code class="literal">LogWrite</code></span></dt><dd><p>Write access to all log files</p></dd><dt><span class="term"><code class="literal">PolicyAdmin</code></span></dt><dd><p>Read and write access only for policy properties</p></dd><dt><span class="term"><code class="literal">PrivilegeRestAccess</code></span></dt><dd><p>REST calls for managing entitlements</p></dd><dt><span class="term"><code class="literal">PrivilegeRestReadAccess</code></span></dt><dd><p>REST calls for searching entitlements</p></dd><dt><span class="term"><code class="literal">RealmAdmin</code></span></dt><dd><p>Read and write access to all realm and policy properties</p></dd></dl></div></li></ol></div><div class="procedure"><a id="delegate-policy-to-realm"/><p class="title"><strong>Procedure 5.3. To Delegate Policy Management</strong></p><a id="d0e6909" class="indexterm"/><p>When you delegate access management for a realm, you might want to
+  delegate policy management. You can delegate policy management by creating a
+  referral.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+   <em class="replaceable"><code>Realm Name</code></em> &gt; Policies, where
+   <em class="replaceable"><code>Realm Name</code></em> is the realm <span class="emphasis"><em>from
+   which</em></span> you intend to delegate policy.</p></li><li class="step"><p>Click the New Referral... button in the Policies table.</p></li><li class="step"><p>In the New Referral screen, provide at minimum a name for the
+   referral.</p></li><li class="step"><p>
+    Set up Rules to identify the resources that the Referral applies to.
+   </p><p>
+    When defining Rules to match resources,
+    specify Resource Names as you would for Policies.
+   </p><p>
+    For example, you specify a URL Policy Agent rule to create policies
+    for all resources under <code class="literal">http://example.com/</code>
+    by creating rules for <code class="literal">http://example.com/</code>,
+    for <code class="literal">http://example.com/*</code>,
+    and also for <code class="literal">http://example.com/*?*</code>.
+
+    When used at the end of a rule
+    <code class="literal">*</code> matches one or more characters,
+    rather than zero or more characters.
+   </p></li><li class="step"><p>Set up referrals to identify the realms <span class="emphasis"><em>to which</em></span>
+   to delegate policy management.</p><p>You can delegate to peer realms or sub realms (child realms), but
+   not to parent realms.</p></li><li class="step"><p>Save your work.</p><p>At this point you can let the realm administrator know that she
+   can create policies in her realm for the resources you specified in the
+   rules of the referral.</p></li></ol></div><div class="procedure"><a id="realm-data-store"/><p class="title"><strong>Procedure 5.4. To Configure a Data Store for a Realm</strong></p><p>When you first set up a realm, the new realm inherits the data store
+  from the parent realm. Yet, if your administrators are in one realm and
+  your users in another, your new child realm might retrieve users from
+  a different data store.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+   <em class="replaceable"><code>Realm Name</code></em> &gt; Data Stores.</p></li><li class="step"><p>Click New... in the Data Stores table to create a data store
+   profile, and to provide the information needed to connect to the
+   data store.</p></li><li class="step"><p>In the first screen, name the data store and select the type
+   of data store to use.</p><p>Most data stores are directory services, though the Database
+   Repository lets you connect to an SQL database through JDBC.</p></li><li class="step"><p>In the second screen, provide information on how to connect
+   to your data store, and then click Finish to save your work.</p><p>See the <span class="olink">chapter on
+   authentication</span> for hints on connecting to
+   <span class="olink">Active Directory</span>,
+   <span class="olink">LDAP directory</span>, and
+   <span class="olink">JDBC</span> data
+   sources.</p></li><li class="step"><p>Click the Subjects tab, and make sure the connection to your
+   new data store is working, by searching for a known identity.</p><p>By default the Subjects list only retrieves 100 entries from the
+   data store. Narrow your search if you do not see the identity you are
+   looking for in the list.</p></li><li class="step"><p>If you no longer need the connection to the inherited data store
+   <span class="emphasis"><em>in this realm</em></span>, then you can delete its entry in the
+   Data Stores table.</p><p>Also, once you change the data store for a realm, you might
+   opt to change the <span class="olink">authentication module
+   configuration</span> as described in the chapter on authentication to use
+   your realm data store, rather than the inherited settings.</p></li></ol></div><div class="procedure"><a id="agent-redirect-login-to-realm"/><p class="title"><strong>Procedure 5.5. To Configure a Web or J2EE Agent For Login to a Realm</strong></p><p>You might choose to configure your agent in one realm, yet
+  have your real users authenticate through another realm. In this case,
+  you want your agents to redirect users to authenticate to their realm,
+  rather than the agent realm.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+   <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; <em class="replaceable"><code>Web
+   or J2EE Agent Type</code></em> &gt; <em class="replaceable"><code>Agent Name</code></em>
+   &gt; OpenAM Services.</p></li><li class="step"><p>Add login and logout URLs, including the realm in the query
+   string.</p><div class="itemizedlist"><p>For example, if your <em class="replaceable"><code>Realm Name</code></em> is
+    <code class="literal">hr</code>, and you access OpenAM at
+    <code class="literal">http://openam.example.com:8080/openam</code>:</p><ul class="itemizedlist"><li class="listitem"><p>Login URL:
+     <code class="literal">http://openam.example.com:8080/openam/UI/Login?realm=hr</code></p></li><li class="listitem"><p>Logout URL:
+     <code class="literal">http://openam.example.com:8080/openam/UI/Logout?realm=hr</code></p></li></ul></div></li><li class="step"><p>Save your work.</p></li></ol></div></div></body></html>

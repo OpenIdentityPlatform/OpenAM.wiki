@@ -1,0 +1,497 @@
+'\" t
+.\"     Title: configurator.jar
+.\"    Author: 
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: 06/26/2024
+.\"    Manual: OpenAM Command Line Tools
+.\"    Source: OpenAM
+.\"  Language: English
+.\"
+.TH "CONFIGURATOR\&.JAR" "1" "06/26/2024" "OpenAM" "OpenAM Command Line Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+configurator.jar \- install or upgrade OpenAM using a configuration file
+.SH "SYNOPSIS"
+.HP \w'\fBconfigurator\&.jar\fR\ 'u
+\fBconfigurator\&.jar\fR {options}
+.SH "DESCRIPTION"
+.PP
+This executable \&.jar file, , lets you perform silent installation, configuring a deployed OpenAM server by applying settings from a configuration file\&.
+.SH "OPTIONS"
+.PP
+The following options are supported\&.
+.PP
+\fB\-f | \-\-file \fR\fB\fIconfiguration\-file\fR\fR
+.RS 4
+Configure a deployed OpenAM web application archive using the specified configuration file\&. Installation and upgrade configuration files are described in the sections below\&.
+.RE
+.PP
+\fB\-? | \-\-help\fR
+.RS 4
+Display the usage message\&.
+.RE
+.SH "INSTALLATION CONFIGURATION FILE"
+.PP
+Base your configuration on the
+sampleconfiguration
+file delivered with OpenAM, and using the hints in this section, or the comments included in the file\&.
+.PP
+\fBServer Properties\fR
+.PP
+These properties pertain to the OpenAM server instance\&.
+.PP
+SERVER_URL
+.RS 4
+URL to the web container where you want OpenAM to run, such as
+http://openam\&.example\&.com:8080
+.RE
+.PP
+DEPLOYMENT_URI
+.RS 4
+URI where you want to deploy OpenAM on the web container, such as
+/openam
+.RE
+.PP
+BASE_DIR
+.RS 4
+Configuration directory where OpenAM stores files and embedded configuration directory servers, such as
+$HOME/openam
+.RE
+.PP
+locale
+.RS 4
+The user locale, such as
+en_GB
+.RE
+.PP
+PLATFORM_LOCALE
+.RS 4
+The locale of the OpenAM server, such as
+en_US
+.RE
+.PP
+AM_ENC_KEY
+.RS 4
+The password encryption key, which must be the same on all servers in a multi\-server installation, such as
+O6QWwHPO4os+zEz3Nqn/2daAYWyiFE32\&. If left blank, installing OpenAM generates a random password encryption key that you can later view in OpenAM console under Configuration > Servers and Sites >
+\fIServer Name\fR
+> Security\&.
+.RE
+.PP
+ADMIN_PWD
+.RS 4
+Password of the OpenAM administrator user
+amadmin, which must be at least 8 characters in length and must match that of other servers in a multiserver deployment
+.RE
+.PP
+AMLDAPUSERPASSWD
+.RS 4
+Password of the default policy agent
+UrlAccessAgent, which must be at least 8 characters in length and must not be the same as the value of
+ADMIN_PWD
+.RE
+.PP
+COOKIE_DOMAIN
+.RS 4
+Name of the trusted DNS domain OpenAM returns to a browser when it grants a session ID to a user, such as
+\&.example\&.com
+.RE
+.PP
+\fBConfiguration Store Properties\fR
+.PP
+These properties pertain to the directory server where OpenAM stores its configuration\&.
+.PP
+DATA_STORE
+.RS 4
+Type of the configuration data store\&. The value
+embedded
+means set up OpenAM with an embedded, OpenDJ based configuration store\&. The value
+dirServer
+means an external directory server, such as OpenDJ, or Sun Java System Directory Server\&. If you set this to
+dirServer, and the configuration store contains the configuration of other OpenAM servers, then the server is added to the existing multiserver installation\&.
+.RE
+.PP
+DIRECTORY_SSL
+.RS 4
+To use LDAP without SSL, set this to
+SIMPLE\&. To use LDAP with SSL, set this to
+SSL\&.
+.RE
+.PP
+DIRECTORY_SERVER
+.RS 4
+Fully qualified domain name of the configuration store directory server host, such as
+opendj\&.example\&.com
+.RE
+.PP
+DIRECTORY_PORT
+.RS 4
+LDAP or LDAPS port number for the configuration store directory server, such as 389 or 636
+.RE
+.PP
+DIRECTORY_ADMIN_PORT
+.RS 4
+Administration port number for the configuration store directory server, such as 4444
+.RE
+.PP
+DIRECTORY_JMX_PORT
+.RS 4
+Java Management eXtension port number, such as
+1689, used with the OpenDJ embedded configuration store
+.RE
+.PP
+ROOT_SUFFIX
+.RS 4
+Root suffix distinguished name (DN) for the configuration store, such as
+o=openam
+.RE
+.PP
+DS_DIRMGRDN
+.RS 4
+Distinguished name of the directory manager of the configuration store, such as
+cn=Directory Manager
+.RE
+.PP
+DS_DIRMGRPASSWD
+.RS 4
+Password for the directory manager of the configuration store
+.RE
+.PP
+\fBUser Data Store Properties\fR
+.PP
+These properties pertain to the directory server where OpenAM stores user profiles\&. If you do not include these properties, or you leave these properties commented out, then OpenAM uses the same directory server as it uses for the configuration store\&.
+.PP
+USERSTORE_TYPE
+.RS 4
+The type of directory server used\&. Valid values include the following\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+LDAPv3ForOpenDS: ForgeRock 0penDJ or Sun OpenDS
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+LDAPv3ForAD: Active Directory with host and port settings
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+LDAPv3ForADDC: Active Directory with a Domain Name setting
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+LDAPv3ForADAM: Active Directory Application Mode
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+LDAPv3ForODSEE: Sun Java System Directory Server
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+LDAPv3ForTivoli: IBM Tivoli Directory Server
+.RE
+.RE
+.PP
+USERSTORE_SSL
+.RS 4
+To use LDAP without SSL, set this to
+SIMPLE\&. To use LDAP with SSL, set this to
+SSL\&.
+.RE
+.PP
+USERSTORE_DOMAINNAME
+.RS 4
+If
+USERSTORE_TYPE
+is
+LDAPv3ForADDC, you set this to the Active Directory Domain Name, such as
+ad\&.example\&.com, and then set only the
+USERSTORE_SSL,
+USERSTORE_MGRDN, and
+USERSTORE_PASSWD
+additional parameters\&. This lets Active Directory use DNS to retrieve service locations\&. Otherwise, do not use\&.
+.RE
+.PP
+USERSTORE_HOST
+.RS 4
+Fully qualified domain name of the user data store directory server, such as
+opendj\&.example\&.com
+.RE
+.PP
+USERSTORE_PORT
+.RS 4
+Port number of the user data store\&. Default for LDAP is 389, and for LDAP over SSL is 636\&.
+.RE
+.PP
+USERSTORE_SUFFIX
+.RS 4
+Root suffix distinguished name for the user data in the directory, such as
+dc=example,dc=com
+.RE
+.PP
+USERSTORE_MGRDN
+.RS 4
+Distinguished name of the directory manager of the user data store, such as
+cn=Directory Manager
+.RE
+.PP
+USERSTORE_PASSWD
+.RS 4
+Password for the directory manager of the user data store
+.RE
+.PP
+\fBSite Properties\fR
+.PP
+These properties pertain when you configure multiple OpenAM servers in a site deployment, where a load balancer spreads request across multiple servers\&. Use the
+DS_EMB_REPL*
+and
+existingserverid
+properties only for the second and subsequent servers in a site configuration\&.
+.PP
+LB_SITE_NAME
+.RS 4
+The name of the OpenAM site
+.RE
+.PP
+LB_PRIMARY_URL
+.RS 4
+The load balancer URL for the site, such as
+http://lb\&.example\&.com:80/openam\&.
+.RE
+.PP
+LB_SESSION_HA_SFO
+.RS 4
+Whether to enable session persistence and failover for the site\&. Default:
+false
+.RE
+.PP
+DS_EMB_REPL_FLAG
+.RS 4
+Enable use of the embedded configuration store by setting this parameter to
+embReplFlag, only if the
+DATA_STORE
+parameter is set to
+embedded\&. Use the other
+DS_EMB_REPL*
+parameters in this section to set up configuration store data replication\&.
+.RE
+.PP
+DS_EMB_REPL_REPLPORT1
+.RS 4
+Replication port number for the new OpenAM server you are installing, such as 58989
+.RE
+.PP
+DS_EMB_REPL_HOST2
+.RS 4
+Host name of an existing OpenAM server housing the configuration store directory server with which to replicate, such as
+openam1\&.example\&.com
+.RE
+.PP
+DS_EMB_REPL_ADMINPORT2
+.RS 4
+Administration port number for the configuration store directory server used by the existing OpenAM server, such as 4444
+.RE
+.PP
+DS_EMB_REPL_REPLPORT2
+.RS 4
+Replication port number for the configuration store directory server used by the existing OpenAM server, such as 50899
+.RE
+.PP
+existingserverid
+.RS 4
+Full URL of the existing OpenAM server, such as
+http://server1\&.example\&.com:8080/openam
+.RE
+.SH "UPGRADE CONFIGURATION FILE"
+.PP
+Base your configuration on the
+sampleconfiguration
+file delivered with OpenAM, and using the hints in this section, or the comments included in the file\&.
+.PP
+\fBUpgrade Properties\fR
+.PP
+SERVER_URL
+.RS 4
+URL to the web container where OpenAM runs, such as
+http://openam\&.example\&.com:8080
+.RE
+.PP
+DEPLOYMENT_URI
+.RS 4
+URI where OpenAM is deployed on the web container, such as
+/openam
+.RE
+.SH "EXAMPLES"
+.PP
+The following example shows a configuration file to install a server with an external user data store\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+# Server properties, AM_ENC_KEY="" means generate random key
+SERVER_URL=http://openam\&.example\&.com:8080
+DEPLOYMENT_URI=/openam
+BASE_DIR=$HOME/openam
+locale=en_US
+PLATFORM_LOCALE=en_US
+AM_ENC_KEY=
+ADMIN_PWD=change3me
+AMLDAPUSERPASSWD=secret12
+COOKIE_DOMAIN=\&.example\&.com
+
+# Embedded configuration data store
+DATA_STORE=embedded
+DIRECTORY_SSL=SIMPLE
+DIRECTORY_SERVER=openam\&.example\&.com
+DIRECTORY_PORT=50389
+DIRECTORY_ADMIN_PORT=4444
+DIRECTORY_JMX_PORT=1689
+ROOT_SUFFIX=o=openam
+DS_DIRMGRDN=cn=Directory Manager
+DS_DIRMGRPASSWD=chang3me
+
+# External OpenDJ based user data store
+USERSTORE_TYPE=LDAPv3ForOpenDS
+USERSTORE_SSL=SIMPLE
+#USERSTORE_DOMAINNAME=ad\&.example\&.com 
+USERSTORE_HOST=opendj\&.example\&.com
+USERSTORE_PORT=389
+USERSTORE_SUFFIX=dc=example,dc=com
+USERSTORE_MGRDN=cn=Directory Manager
+USERSTORE_PASSWD=secret12
+
+# Uncomment to specify the site for the first server in a site configuration
+#LB_SITE_NAME=lb
+#LB_PRIMARY_URL=http://lb\&.example\&.com:80/openam
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+The following example shows a configuration file to install the second server in a site configuration\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+# Server properties, AM_ENC_KEY from first server
+SERVER_URL=http://server2\&.example\&.com:8080
+DEPLOYMENT_URI=/openam
+BASE_DIR=$HOME/openam
+locale=en_US
+PLATFORM_LOCALE=en_US
+AM_ENC_KEY=O6QWwHPO4os+zEz3Nqn/2daAYWyiFE32
+ADMIN_PWD=change3me
+AMLDAPUSERPASSWD=secret12
+COOKIE_DOMAIN=\&.example\&.com
+
+# Embedded configuration data store
+DATA_STORE=embedded
+DIRECTORY_SSL=SIMPLE
+DIRECTORY_SERVER=server2\&.example\&.com
+DIRECTORY_PORT=50389
+DIRECTORY_ADMIN_PORT=4444
+DIRECTORY_JMX_PORT=1689
+ROOT_SUFFIX=o=openam
+DS_DIRMGRDN=cn=Directory Manager
+DS_DIRMGRPASSWD=chang3me
+
+# External OpenDJ based user data store
+USERSTORE_TYPE=LDAPv3ForOpenDS
+USERSTORE_SSL=SIMPLE
+#USERSTORE_DOMAINNAME=ad\&.example\&.com 
+USERSTORE_HOST=opendj\&.example\&.com
+USERSTORE_PORT=389
+USERSTORE_SUFFIX=dc=example,dc=com
+USERSTORE_MGRDN=cn=Directory Manager
+USERSTORE_PASSWD=secret12
+
+# Site properties
+LB_SITE_NAME=lb
+LB_PRIMARY_URL=http://lb\&.example\&.com:80/openam
+DS_EMB_REPL_FLAG=embReplFlag
+DS_EMB_REPL_REPLPORT1=58989
+DS_EMB_REPL_HOST2=server1\&.example\&.com
+DS_EMB_REPL_ADMINPORT2=4444
+DS_EMB_REPL_REPLPORT2=50889
+existingserverid=http://server1\&.example\&.com:8080/openam
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+The following example shows a configuration file to upgrade an OpenAM server\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+SERVER_URL=https://openam\&.example\&.com:8080
+DEPLOYMENT_URI=/openam
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2013 ForgeRock AS
+.br

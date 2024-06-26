@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 18. Tuning OpenAM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-tuning"/>Chapter 18. Tuning OpenAM</h1></div></div></div><a id="d0e19356" class="indexterm"/><p>This chapter covers key OpenAM tunings to ensure smoothly performing
+ access and federation management services, and to maximize throughput while
+ minimizing response times.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>The recommendations provided here are guidelines for your testing
+  rather than hard and fast rules for every situation. Said another way, the
+  fact that a given setting is configurable implies that no one setting is
+  right in all circumstances.</p><p>The extent to which performance tuning advice applies depends to a large
+  extent on your requirements, on your workload, and on what resources you have
+  available. Test suggestions before rolling them out into production.</p></div><p>As a rule of thumb, an OpenAM server in production with a 3 GB heap can
+ handle 100,000 sessions. Although you might be tempted to use a larger heap
+ with a 64-bit JVM, smaller heaps are easier to manage. Thus, rather than
+ scaling single servers up to increase the total number of simultaneous
+ sessions, consider scaling out by adding more servers instead. The suggestions
+ that follow pertain to production servers.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="tuning-openam-server"/>18.1. OpenAM Server Settings</h1></div></div></div><p>OpenAM has a number of settings that can be tuned to increase
+  performance.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="tuning-general-settings"/>18.1.1. General Settings</h2></div></div></div><p>The following general points apply.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Set debug level to <code class="literal">error</code>.</p></li><li class="listitem"><p>Disable session failover debugging.</p></li><li class="listitem"><p>Set container-level logging to a low level such as
+     <code class="literal">error</code> or <code class="literal">severe</code>.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="tuning-ldap-settings"/>18.1.2. LDAP Settings</h2></div></div></div><p>Tune both your LDAP data stores and also your LDAP authentication
+   modules.</p><p>To change LDAP data store settings, browse to Access Control &gt;
+   <em class="replaceable"><code>Realm Name</code></em> &gt; Data Stores &gt;
+   <em class="replaceable"><code>Data Store Name</code></em> in the OpenAM console.
+   Each data store has its own connection pool and therefore each data store
+   needs its own tuning.</p><div class="table"><a id="tuning-ldap-data-store-settings"/><p class="title"><strong>Table 18.1. LDAP Data Store Settings</strong></p><div class="table-contents"><table class="table" summary="LDAP Data Store Settings" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Property</th><th>Default Value</th><th>Suggestions</th></tr></thead><tbody><tr><td>LDAP Connection Pool Minimum Size</td><td>1</td><td>
+        <p>The minimum LDAP connection pool size; a good tuning value
+        for this property is 10.</p>
+        <p>(<code class="literal">sun-idrepo-ldapv3-config-connection_pool_min_size</code>)</p>
+       </td></tr><tr><td>LDAP Connection Pool Maximum Size</td><td>10</td><td>
+        <p>The maximum LDAP connection pool size; a high tuning value
+        for this property is 65, though you might well be able to reduce this
+        for your deployment. Ensure your LDAP server can cope with the maximum
+        number of clients across all the OpenAM servers.</p>
+        <p>(<code class="literal">sun-idrepo-ldapv3-config-connection_pool_max_size</code>)</p>
+       </td></tr></tbody></table></div></div><p>To change connection pool settings for the LDAP authentication module,
+   browse to Configuration &gt; Authentication &gt; Core in the OpenAM
+   console.</p><div class="table"><a id="tuning-ldap-authentication-module-settings"/><p class="title"><strong>Table 18.2. LDAP Authentication Module Setting</strong></p><div class="table-contents"><table class="table" summary="LDAP Authentication Module Setting" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Property</th><th>Default Value</th><th>Suggestions</th></tr></thead><tbody><tr><td>Default LDAP Connection Pool Size</td><td>1:10</td><td>
+        <p>The minimum and maximum LDAP connection pool used by the
+        LDAP authentication module. This should be tuned to 10:65 for
+        production.</p>
+        <p>(<code class="literal">iplanet-am-auth-ldap-connection-pool-default-size</code>)</p>
+       </td></tr></tbody></table></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="tuning-notification-settings"/>18.1.3. Notification Settings</h2></div></div></div><p>OpenAM has two thread pools used to send notifications to clients. The
+   Service Management Service thread pool can be tuned in OpenAM console under
+   Configuration &gt; Servers and Sites &gt; Default Server Settings &gt;
+   SDK.</p><div class="table"><a id="tuning-sms-notifications"/><p class="title"><strong>Table 18.3. SMS Notification Setting</strong></p><div class="table-contents"><table class="table" summary="SMS Notification Setting" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Property</th><th>Default Value</th><th>Suggestions</th></tr></thead><tbody><tr><td>Notification Pool Size</td><td>10</td><td>
+        <p>This is the size of the thread pool used to send notifications.
+        In production this value should be fine unless lots of
+        clients are registering for SMS notifications.</p>
+        <p>(<code class="literal">com.sun.identity.sm.notification.threadpool.size</code>)</p>
+       </td></tr></tbody></table></div></div><p>The session service has its own thread pool to send notifications.
+   This is configured under Configuration &gt; Servers and Sites &gt; Default
+   Server Settings &gt; Session.</p><div class="table"><a id="tuning-session-service-notifications"/><p class="title"><strong>Table 18.4. Session Service Notification Settings</strong></p><div class="table-contents"><table class="table" summary="Session Service Notification Settings" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Property</th><th>Default Value</th><th>Suggestions</th></tr></thead><tbody><tr><td>Notification Pool Size</td><td>10</td><td>
+        <p>This is the size of the thread pool used to send notifications.
+        In production this should be around 25-30.</p>
+        <p>(<code class="literal">com.iplanet.am.notification.threadpool.size</code>)</p>
+       </td></tr><tr><td>Notification Thread Pool Threshold</td><td>5000</td><td>
+        <p>This is the maximum number of notifications in the queue waiting
+        to be sent. The default value should be fine in the majority of
+        installations.</p>
+        <p>(<code class="literal">com.iplanet.am.notification.threadpool.threshold</code>)</p>
+       </td></tr></tbody></table></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="tuning-session-settings"/>18.1.4. Session Settings</h2></div></div></div><p>The session service has additional properties to tune, which are
+   configured under Configuration &gt; Servers and Sites &gt; Default
+   Server Settings &gt; Session.</p><div class="table"><a id="tuning-session-service-settings"/><p class="title"><strong>Table 18.5. Session Settings</strong></p><div class="table-contents"><table class="table" summary="Session Settings" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Property</th><th>Default Value</th><th>Suggestions</th></tr></thead><tbody><tr><td>Maximum Sessions</td><td>5000</td><td>
+        <p>In production this value can safely be set into the 100,000s.
+        The maximum session limit is really controlled by the maximum size of
+        the JVM heap which must be tuned appropriately to match the expected
+        number of concurrent sessions.</p>
+        <p>(<code class="literal">com.iplanet.am.session.maxSessions</code>)</p>
+       </td></tr><tr><td>Sessions Purge Delay</td><td>0</td><td>
+        <p>This should be zero to ensure sessions are purged immediately.</p>
+        <p>(<code class="literal">com.iplanet.am.session.purgedelay</code>)</p>
+       </td></tr></tbody></table></div></div></div></div></div></body></html>

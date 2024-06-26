@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><title>OpenAM Web Policy Agent Release Notes</title><link rel="stylesheet" type="text/css" href="docbook.css"/><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"/><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"/><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"/><script src="sh/js/shCore.js" type="text/javascript"/><script src="sh/js/shBrushAci.js" type="text/javascript"/><script src="sh/js/shBrushBash.js" type="text/javascript"/><script src="sh/js/shBrushCsv.js" type="text/javascript"/><script src="sh/js/shBrushHttp.js" type="text/javascript"/><script src="sh/js/shBrushJava.js" type="text/javascript"/><script src="sh/js/shBrushJScript.js" type="text/javascript"/><script src="sh/js/shBrushLDIF.js" type="text/javascript"/><script src="sh/js/shBrushPlain.js" type="text/javascript"/><script src="sh/js/shBrushProperties.js" type="text/javascript"/><script src="sh/js/shBrushXml.js" type="text/javascript"/><script src="sh/js/shAll.js" type="text/javascript"/><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/><meta name="description" content="Notes covering prerequisites, fixes, known issues for OpenAM web policy agents. OpenAM provides open source Authentication, Authorization, Entitlement and Federation software."/></head><body><div xml:lang="en" class="db-book" id="web-agent-release-notes"><div class="titlepage"><div><div><h1 class="db-title">OpenAM Web Policy Agent Release Notes</h1></div><div><h2 class="db-subtitle">Version ${agentsDocTargetVersion}</h2></div><div><div class="db-authorgroup"><div class="db-author"><h3 class="db-author"><span class="db-firstname">Mark </span> <span class="db-surname">Craig</span></h3></div><div class="db-author"><h3 class="db-author"><span class="db-firstname">Gene </span> <span class="db-surname">Hirayama</span></h3></div><div class="db-author"><h3 class="db-author"><span class="db-firstname">Mike </span> <span class="db-surname">Jang</span></h3><div xml:lang="en" class="db-affiliation"><span class="db-orgname">ForgeRock AS<br/></span><div class="db-address"><p><br/>
+    <span class="db-street">33 New Montgomery St.</span><br/>
+    <span class="db-otheraddr">Suite 1500</span><br/>
+    <span class="db-city">San Francisco</span>, <span class="db-state">CA</span> <span class="db-postcode">94105</span><br/>
+    <span class="db-country">USA</span><br/>
+    <span class="db-phone">+1 415-599-1100 (US)</span><br/>
+    <code class="db-uri">www.forgerock.com</code><br/>
+   </p></div></div></div></div></div><div><p class="db-releaseinfo">${softwareReleaseDate}</p></div><div><p class="db-copyright">Copyright © 2011-2015 ForgeRock AS.</p></div><div><a href="legalnotice.xhtml">Legal Notice</a></div><div><p class="db-pubdate">${publicationDate}</p></div><div><div class="db-abstract"><div class="abstract-title">Abstract</div><p>Notes covering prerequisites, fixes, known issues for OpenAM web policy
+   agents. OpenAM provides open source Authentication, Authorization,
+   Entitlement and Federation software.</p></div></div></div><hr/></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="chapter"><a href="#chap-web-agents">1. Web Policy Agents ${agentsDocTargetVersion}</a></span></li><li><span class="chapter"><a href="#chap-feedback">2. How to Report Problems &amp; Provide Feedback</a></span></li></ul></div><section xml:lang="en" class="db-chapter" id="chap-web-agents"><div class="titlepage"><div><div><h1 class="title">Chapter 1. Web Policy Agents ${agentsDocTargetVersion}</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="section"><a href="#what-new-web-agents">1.1. New in Web Policy Agents ${agentsDocTargetVersion}</a></span></li><li><span class="section"><a href="#product-documentation">1.2. OpenAM Web Policy Agent Documentation</a></span></li><li><span class="section"><a href="#before-you-start-web-agents">1.3. Before You Install OpenAM Web Policy Agents</a></span></li><li><span class="section"><a href="#upgrade-install">1.4. Upgrading &amp; Installing Web Policy Agents</a></span></li><li><span class="section"><a href="#web-agent-compatibility">1.5. Web Policy Agent Compatibility</a></span></li><li><span class="section"><a href="#web-agent-issues">1.6. Web Policy Agents Fixes, Limitations, &amp; Known Issues</a></span></li></ul></div><div class="db-important"><h3 class="title">Important</h3><p>
+   OpenAM Web Policy Agents ${agentsDocTargetVersion} is a maintenance release
+   that resolves a number of issues, including security issues.
+  </p><p>
+   It is strongly recommended that you update to this release
+   to make your deployment more secure,
+   and to take advantage of important functional fixes.
+  </p><p>
+   ForgeRock customers can contact support for help and further information.
+  </p></div><section class="db-section" id="what-new-web-agents"><div class="titlepage"><div><div><h2 class="title">1.1. New in Web Policy Agents ${agentsDocTargetVersion}</h2></div></div></div><p>
+   The following new settings have been added to this release:
+  </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p><span class="db-bold"><strong>OPENAM-4265</strong></span>.
+     Improved IIS site support.
+     If the agent module is enabled for a site that does not have a corresponding
+     <code class="db-literal">Instance_{siteid}</code> directory, the request will not be interrupted
+     by the agent and will continue to other IIS modules, including <code class="db-literal">.net</code>.
+     For more information, see
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4265" target="_blank">OPENAM-4265</a>.
+    </p></li><li class="db-listitem"><p><span class="db-bold"><strong>OPENAM-4888</strong></span>.
+     Introduces one new setting in
+     the bootstrap file: <code class="db-literal">com.forgerock.agents.nss.shutdown = on | off</code>.
+     Default is <code class="db-literal">on</code> (not set) and indicates that the agent tries
+     to close NSS connections.
+     For more information, see
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4888" target="_blank">OPENAM-4888</a>.
+    </p></li></ul></div></section><section class="db-section" id="product-documentation"><div class="titlepage"><div><div><h2 class="title">1.2. OpenAM Web Policy Agent Documentation</h2></div></div></div><div class="db-itemizedlist"><p>
+     You can read the following additional
+     <a class="db-link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/" target="_blank">product documentation for OpenAM policy agents 3.3.0</a>
+     online at <a class="db-link" href="http://docs.forgerock.org/" target="_blank">http://docs.forgerock.org/</a>.
+    </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/web-release-notes/" target="_blank">OpenAM Web Policy Agent 3.3.0 Release Notes</a>
+     </p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/web-install-guide/" target="_blank">OpenAM Web Policy Agent 3.3.0 Installation Guide</a></p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/web-reference/" target="_blank">OpenAM Web Policy Agent 3.3.0 Reference</a>
+     </p></li></ul></div></section><section class="db-section" id="before-you-start-web-agents"><div class="titlepage"><div><div><h2 class="title">1.3. Before You Install OpenAM Web Policy Agents</h2></div></div></div><div class="toc"><ul class="toc"><li><span class="section"><a href="#java-requirements-web-agents">1.3.1. Web Agents Java Requirements</a></span></li><li><span class="section"><a href="#browser-requirements-web-agents">1.3.2. Web Agents Browsers Tested</a></span></li><li><span class="section"><a href="#web-server-requirements-web-agents">1.3.3. Web Server Requirements</a></span></li><li><span class="section"><a href="#platform-requirements-web-agents">1.3.4. Web Agents Platform Requirements</a></span></li><li><span class="section"><a href="#hardware-requirements-web-agents">1.3.5. Web Agents Hardware Requirements</a></span></li><li><span class="section"><a href="#special-requests">1.3.6. Special Requests</a></span></li></ul></div><p>This section covers software and hardware prerequisites for installing
+  and running OpenAM web policy agents.</p><section class="db-section" id="java-requirements-web-agents"><div class="titlepage"><div><div><h3 class="title">1.3.1. Web Agents Java Requirements</h3></div></div></div><p> ForgeRock recommends the most recent update of the supported version of
+   Java to ensure you have the latest security fixes.</p><p>All web policy agents except those associated with 
+   Microsoft IIS require a Java 6 or 7 runtime environment for installation.
+   ForgeRock recommends the most recent update of Java 6 or 7 to ensure you
+   have the latest security fixes.</p><p>ForgeRock has tested this release with Oracle Java SE JDK.</p></section><section class="db-section" id="browser-requirements-web-agents"><div class="titlepage"><div><div><h3 class="title">1.3.2. Web Agents Browsers Tested</h3></div></div></div><div class="db-itemizedlist"><p>ForgeRock has tested this web policy agent release with the following
+    web browsers.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Chrome release 16 and later</p></li><li class="db-listitem"><p>Firefox 3.6 and later</p></li><li class="db-listitem"><p>Internet Explorer 7 and later</p></li></ul></div></section><section class="db-section" id="web-server-requirements-web-agents"><div class="titlepage"><div><div><h3 class="title">1.3.3. Web Server Requirements</h3></div></div></div><div class="db-itemizedlist"><p>Web policy agents support the following web servers.</p><ul class="db-itemizedlist"><li class="db-listitem"><p/></li><li class="db-listitem"><p/></li><li class="db-listitem"><p/></li></ul></div></section><section class="db-section" id="platform-requirements-web-agents"><div class="titlepage"><div><div><h3 class="title">1.3.4. Web Agents Platform Requirements</h3></div></div></div><p>Apache HTTP web policy agents run on Linux 2.6.18 or later,
+    and on Oracle Solaris 10 or later.</p><p>The Microsoft IIS 6 web policy agent has been tested on Windows Server
+    2003.</p><p>The Microsoft IIS 7 web policy agent has been tested on Windows Server
+    2008 R2.</p><p>The Microsoft IIS 8 web policy agent has been tested on Windows Server
+    2012.</p><p>
+     Before installing web policy agents on Linux,
+     make sure the system can run <span class="db-command"><strong>gcc</strong></span> 4.4.7.
+     <code class="db-literal">libc.so.6</code> must be available
+     and it must support the GLIBC_2.3 ABI.
+     You can check this by running the following command:
+     <span class="db-command"><strong>strings libc.so.6 | grep GLIBC_2</strong></span>.
+     Also, <code class="db-literal">libstdc++.so.6</code> must be available
+     and it must support GLIBCXX_3.4 and CXXABI_1.3.
+     You can check this by running the following commands:
+     <span class="db-command"><strong>strings libstdc++.so.6 | grep GLIBCXX_3</strong></span>
+     and <span class="db-command"><strong>strings libstdc++.so.6 | grep CXXABI_1</strong></span>.
+    </p><p>Before installing web policy agents on Solaris 10, make sure you have
+    applied the latest shared library patch for C++, at least 119963-16 on SPARC,
+    or 119964-12 on x86.</p></section><section class="db-section" id="hardware-requirements-web-agents"><div class="titlepage"><div><div><h3 class="title">1.3.5. Web Agents Hardware Requirements</h3></div></div></div><p>You can deploy OpenAM web policy agents on any hardware supported for
+    the combination of software required.</p><p>ForgeRock has tested this release on x86 and x64 based systems,
+    and also on Solaris SPARC systems.</p></section><section class="db-section" id="special-requests"><div class="titlepage"><div><div><h3 class="title">1.3.6. Special Requests</h3></div></div></div><p>
+     <span class="db-strong"><strong>If you have a special request regarding support
+     for a combination not listed here, contact ForgeRock at
+     <a class="db-link" href="mailto:info@forgerock.com" target="_top">info@forgerock.com</a>.</strong></span>
+    </p></section></section><section class="db-section" id="upgrade-install"><div class="titlepage"><div><div><h2 class="title">1.4. Upgrading &amp; Installing Web Policy Agents</h2></div></div></div><p>
+   ForgeRock recommends that you update web policy agents to this release.
+   If you are installing OpenAM web policy agents for the first time,
+   you can use the same installation instructions as for 3.3.0.
+  </p><div class="db-procedure" id="upgrade-from-earlier-release"><div class="procedure-title">Procedure 1.1. To Upgrade From Web Policy Agents 3.3</div><ol class="db-procedure" type="1"><li class="db-step"><p>
+     Back up the policy agent installation and configuration directories.
+    </p><p>
+     Also back up the configuration if it is stored centrally in OpenAM.
+    </p></li><li class="db-step"><p>
+     Redirect client traffic away from the protected application.
+    </p></li><li class="db-step"><p>
+     Stop the web server where the policy agent is installed.
+    </p></li><li class="db-step"><p>
+     Remove the old policy agent as described in the
+     <a class="db-link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/web-install-guide/" target="_blank"><em class="db-citetitle">Web Policy Agent Installation Guide</em></a>.
+    </p><p>
+     If the uninstallation process has changed, refer to the version of the
+     <em class="db-citetitle">Web Policy Agent Installation Guide</em> that corresponds
+     to your web policy agent.
+    </p></li><li class="db-step"><p>
+     Install the new policy agent using the existing configuration.
+    </p></li><li class="db-step"><p>
+     Start the web server where the policy agent is installed.
+    </p><p>
+     For new features, the policy agent uses the default configuration
+     until you make changes.
+    </p></li><li class="db-step"><p>Validate that the policy agent is performing as expected.</p></li><li class="db-step"><p>
+     Allow client traffic to flow to the protected application.
+    </p></li></ol></div><div class="db-procedure" id="install-fresh"><div class="procedure-title">Procedure 1.2. To Install Web Policy Agents</div><p>
+    If you have not yet installed and configured Web Policy Agents,
+    then install this release instead of 3.3.0.
+   </p><ol class="db-procedure" type="1"><li class="db-step"><p>
+     Download and unzip the policy agents.
+    </p><p>
+     Find a link to the OpenAM download page from
+     <a class="db-link" href="http://forgerock.com/download-stack/" target="_blank">http://forgerock.com/download-stack/</a>.
+    </p></li><li class="db-step"><p>
+     Follow the instructions in the
+     <a class="db-link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/web-install-guide/" target="_blank"><em class="db-citetitle">OpenAM Web Policy Agent 3.3.0 Installation Guide</em></a>.
+    </p></li></ol></div></section><section class="db-section" id="web-agent-compatibility"><div class="titlepage"><div><div><h2 class="title">1.5. Web Policy Agent Compatibility</h2></div></div></div><div class="toc"><ul class="toc"><li><span class="section"><a href="#web-agent-major-changes">1.5.1. Important Changes to Web Policy Agent Functionality</a></span></li><li><span class="section"><a href="#web-agent-deprecated">1.5.2. Deprecated Functionality</a></span></li><li><span class="section"><a href="#web-agent-removed">1.5.3. Removed Functionality</a></span></li></ul></div><p>
+    This section concerns OpenAM Web Policy Agents ${agentsDocTargetVersion}.
+   </p><section class="db-section" id="web-agent-major-changes"><div class="titlepage"><div><div><h3 class="title">1.5.1. Important Changes to Web Policy Agent Functionality</h3></div></div></div><div class="db-itemizedlist"><p>
+      The following changes are new in OpenAM Web Policy Agents ${agentsDocTargetVersion}.
+     </p><ul class="db-itemizedlist"><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4265" target="_blank">OPENAM-4265</a>
+       introduces improved IIS site support.
+       If the agent module is enabled for a site that does not have a corresponding
+       <code class="db-literal">Instance_{siteid}</code> directory, the request will not be interrupted
+       by the agent and will continue to other IIS modules, including <code class="db-literal">.net</code>.
+      </p><p>
+       This change however does not add support for multiple sites and/or multiple
+       processes in IIS. We only support one configuration/site per agent dll (instance).
+       Also, directories should be removed from the <code class="db-literal">web_agents</code>
+       directory.
+      </p></li><li class="db-listitem"><p>
+       <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4629" target="_blank">OPENAM-4629</a>
+       introduces two net settings. The first is
+       <code class="db-literal">com.forgerock.agents.init.retry.wait</code>, which
+       sets the wait time (in seconds) between retries.
+       Default (not set) value is 0.
+      </p><p>
+       The second setting is
+       <code class="db-literal">com.forgerock.agents.init.retry.wait</code>, which
+       sets the wait time (in seconds) between retries.
+       Default (not set) value is 0.
+      </p><p>
+       If <code class="db-literal">Hot-Swap Enabled = no</code>, then
+       both properties have no value.
+      </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4888" target="_blank">OPENAM-4888</a>
+        introduces one new setting in
+        the bootstrap file: <code class="db-literal">com.forgerock.agents.nss.shutdown = on | off</code>.
+        Default is <code class="db-literal">on</code> (not set) and indicates that the agent tries
+        to close NSS connections.
+       </p></li></ul></div><div class="db-itemizedlist"><p>
+      The following change was listed in OpenAM Web Policy Agents 3.3.3.
+     </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+       On Linux, library requirements have changed.
+       Make sure the system can run <span class="db-command"><strong>gcc</strong></span> 4.4.7.
+       <code class="db-literal">libc.so.6</code> must be available
+       and it must support the GLIBC_2.3 ABI.
+       You can check this by running the following command:
+       <span class="db-command"><strong>strings libc.so.6 | grep GLIBC_2</strong></span>.
+       Also, <code class="db-literal">libstdc++.so.6</code> must be available
+       and it must support GLIBCXX_3.4 and CXXABI_1.3.
+       You can check this by running the following commands:
+       <span class="db-command"><strong>strings libstdc++.so.6 | grep GLIBCXX_3</strong></span>
+       and <span class="db-command"><strong>strings libstdc++.so.6 | grep CXXABI_1</strong></span>.
+      </p></li></ul></div><div class="db-itemizedlist"><p>
+      The following changes were listed in OpenAM web policy agents 3.3.1 and later.
+     </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+       Consistency has been improved in how OpenAM policy rules match resources.
+       Policy rules are now interpreted more consistently
+       in line with the documentation,
+       and more consistently across platforms and across self and subtree modes.
+       Before you upgrade, consider how these changes affect policy rules.
+      </p><div class="db-itemizedlist"><p>
+        Although the changes introduced by the improvements affect mainly edge cases,
+        they do impact deployments relying on previous, inconsistent behaviors.
+        The following points describe how OpenAM and policy agents behave
+        following upgrade from OpenAM 11.0.0 and web policy agents 3.3.0
+        to OpenAM 11.0.1 and web policy agents 3.3.1 or later.
+       </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+         Policy agents configured to use subtree mode behave
+         as they did prior to 3.3.0.
+        </p></li><li class="db-listitem"><p>
+         If you created your policies with OpenAM 11.0.0 and web policy agents 3.3.0,
+         then note that trailing slashes are no longer stripped from resource names
+         (<a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3509" target="_blank">OPENAM-3509</a>,
+         <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3667" target="_blank">OPENAM-3667</a>).
+        </p><p>
+         In order to match a trailing slash, your rule must end in a slash,
+         or a slash followed by a wildcard.
+        </p></li><li class="db-listitem"><p>
+         When policy agents are configured to use self mode,
+         trailing wildcards, except after <code class="db-literal">?</code>,
+         match zero or more characters.
+        </p></li><li class="db-listitem"><p>
+         When policy agents are configured to use self mode,
+         previously a trailing wildcard after a slash, <code class="db-literal">/*</code>,
+         matched one or more characters, whereas it now matches zero or more.
+         This means that a resource ending in <code class="db-literal">/</code>
+         previously would not match a rule ending in <code class="db-literal">/*</code>,
+         whereas it now does.
+        </p><p>
+         If you already have two rules to allow access,
+         one ending in <code class="db-literal">/</code> and the other in <code class="db-literal">/*</code>,
+         then you have nothing to do.
+         Only the latter rule is now required.
+        </p><p>
+         If however you have only rules ending in <code class="db-literal">/*</code>
+         and intend these to deny access to resources ending in <code class="db-literal">/</code>,
+         then add rules ending in <code class="db-literal">/</code>
+         specifically to deny access to resources ending in <code class="db-literal">/</code>.
+        </p></li><li class="db-listitem"><p>
+         When web policy agents are configured to use self mode,
+         trailing wildcards after <code class="db-literal">?</code>
+         match <span class="db-emphasis"><em>one</em></span> or more characters.
+         This means that a resource with a trailing <code class="db-literal">?</code>
+         no longer matches a rule of the form <code class="db-literal">/*?*</code>,
+         whereas it would have matched with earlier versions.
+        </p><p>
+         To match the behavior of previous releases,
+         when using self mode with resources having empty query strings,
+         add additional rules without trailing wildcards as in <code class="db-literal">/*?</code>
+         before you upgrade OpenAM.
+        </p></li></ul></div><p>
+       This is the only compatibility change since release 3.3.0.
+      </p></li></ul></div><div class="db-itemizedlist"><p>
+      The following changes were listed for OpenAM Web Policy Agents 3.3.0.
+     </p><ul class="db-itemizedlist"><li class="db-listitem"><p>IIS web policy agents no longer rely on the Windows registry to
+      determine where to find configuration settings. Instead, IIS agents
+      determine the relative location of their configuration properties files
+      based on the location of the web policy agent DLL, and on the Site ID set
+      by IIS at runtime.</p><p>The cleanest upgrade path is to uninstall the previous version of
+      the IIS agent, and then install the new version of the IIS agent.</p></li><li class="db-listitem"><p>Naming URL validation was introduced after release 3.0.4. The initial
+      implementation of naming URL validation for web policy agents enabled
+      validation by default. Naming URL validation is now fully disabled by
+      default. You can adjust this setting by using the bootstrap configuration
+      property,
+      <code class="db-literal">com.forgerock.agents.ext.url.validation.level</code>.</p></li><li class="db-listitem"><p>The default policy evaluation mode for new policy agent profiles is
+      now self rather than subtree, in order to better scale for large numbers of
+      policy rules.</p><p>Upgrade does not change existing policy agent profile configurations,
+      however. If you want to adopt the new default setting for existing policy
+      agents, you must change the setting manually.</p><p>For web policy agents, set
+      <code class="db-literal">com.sun.identity.agents.config.fetch.from.root.resource=false</code>.</p></li></ul></div></section><section class="db-section" id="web-agent-deprecated"><div class="titlepage"><div><div><h3 class="title">1.5.2. Deprecated Functionality</h3></div></div></div><p>
+     Support for Microsoft IIS 6 is deprecated,
+     and likely to be removed in a future release.
+    </p></section><section class="db-section" id="web-agent-removed"><div class="titlepage"><div><div><h3 class="title">1.5.3. Removed Functionality</h3></div></div></div><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>The web policy agent bootstrap property
+      <code class="db-literal">com.forgerock.agents.ext.url.validation.disable</code>
+      introduced in release 3.1.0 has been superseded by the bootstrap property
+      <code class="db-literal">com.forgerock.agents.ext.url.validation.level</code>.</p></li><li class="db-listitem"><p>Web policy agent support for Apache HTTP Server 2.0 is no longer
+      provided in this release.</p></li><li class="db-listitem"><p>Web policy agent support for Oracle iPlanet Web Proxy Server
+      (formerly Sun Java System Web Proxy Server) is no longer provided
+      in this release.</p></li></ul></div></section></section><section class="db-section" id="web-agent-issues"><div class="titlepage"><div><div><h2 class="title">1.6. Web Policy Agents Fixes, Limitations, &amp; Known Issues</h2></div></div></div><div class="toc"><ul class="toc"><li><span class="section"><a href="#web-agent-fixes">1.6.1. Key Fixes</a></span></li><li><span class="section"><a href="#web-agent-limitations">1.6.2. Limitations</a></span></li><li><span class="section"><a href="#web-agent-known-issues">1.6.3. Known Issues</a></span></li></ul></div><p>
+   OpenAM web policy agent issues are tracked at
+   <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM" target="_blank">https://bugster.forgerock.org/jira/browse/OPENAM</a>.
+  </p><div class="db-important"><h3 class="title">Important</h3><p>
+    Starting with policy agents version 3.3.1 and OpenAM version 11.0.1,
+    OpenAM web policy agents address backward compatibility with earlier agents.
+    For details, make sure that you read
+    <a class="db-xref" href="#web-agent-major-changes" title="1.5.1. Important Changes to Web Policy Agent Functionality">Section 1.5.1, “Important Changes to Web Policy Agent Functionality”</a>.
+   </p></div><section class="db-section" id="web-agent-fixes"><div class="titlepage"><div><div><h3 class="title">1.6.1. Key Fixes</h3></div></div></div><p>
+    The following bugs were fixed in release ${agentsDocTargetVersion}.
+    For details, see the
+    <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM" target="_blank">OpenAM issue tracker</a>.
+   </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-889" target="_blank">OPENAM-889</a>: Agent should recover if the agent session gets invalid</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3325" target="_blank">OPENAM-3325</a>: IIS7 PA might crash when logout url is not available</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3692" target="_blank">OPENAM-3692</a>: WPA build script should not depend on products.xml</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4166" target="_blank">OPENAM-4166</a>: Notification queue processor does not start in custom apache mpm configuration</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4265" target="_blank">OPENAM-4265</a>: Support for multiple app pools within a single IIS site/server instance</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4285" target="_blank">OPENAM-4285</a>: WPA local audit log file is not rotating</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4414" target="_blank">OPENAM-4414</a>: Apache Policy Agent does not complete cleanup / logout</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4428" target="_blank">OPENAM-4428</a>: IIS7 WPA post data preservation module does not return HTTP 501 error for POST with invalid Content-Type</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4629" target="_blank">OPENAM-4629</a>: Web policy agent 3.3.3 fails to connect to OpenAM when http starts first, doesn't continuously try to reconnect</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4851" target="_blank">OPENAM-4851</a>: SJSWS WPA notification processor exits with incorrect SAF exit code </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4888" target="_blank">OPENAM-4888</a>: Apache WPA might fail to recycle its worker process when any other Apache HTTPD module is using NSS/NSPR</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-5068" target="_blank">OPENAM-5068</a>: WPA ignores notenforced.url.attributes.enable parameter while clearing http headers/cookies</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-5288" target="_blank">OPENAM-5288</a>: WPA might fail to connect to IPv6 only host with PR_ADDRESS_NOT_AVAILABLE_ERROR error</p></li></ul></div></section><section class="db-section" id="web-agent-limitations"><div class="titlepage"><div><div><h3 class="title">1.6.2. Limitations</h3></div></div></div><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>Web policy agents for IIS do not support Web gardens nor
+      multi-process mode.</p></li><li class="db-listitem"><p>If you are running an Apache Web agent on RHEL 6 (CentOS 6), and
+      are also running SELinux in enforcing mode, Apache may fail to restart
+      with a 'Permission denied' message, with a pointer to a file in the
+      <code class="db-filename">/path/to/web_agents/apache2x_agent/lib</code> directory.
+      SELinux expects most library files to be configured with a
+      <code class="db-literal">lib_t</code> label; you can set that up with the
+      <span class="db-command"><strong>chcon -t lib_t /path/to/web_agents/apache2x_agent/lib/*.so</strong></span>
+      and <span class="db-command"><strong>semanage fcontext -a -t lib_t /path/to/web_agents/apache2x_agent/lib/*.so</strong></span>
+      commands.</p></li></ul></div></section><section class="db-section" id="web-agent-known-issues"><div class="titlepage"><div><div><h3 class="title">1.6.3. Known Issues</h3></div></div></div><p>
+    The following important known issues remained open
+    at the time release ${agentsDocTargetVersion} became available.
+    For details and information on other issues, see the
+    <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM" target="_blank">OpenAM issue tracker</a>.
+   </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-308" target="_blank">OPENAM-308</a>: IIS6 Policy Web Agent doesn't support multiple sites correctly</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-404" target="_blank">OPENAM-404</a>: Policy agent should remove duplicate response headers</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1503" target="_blank">OPENAM-1503</a>: Cookies configured in OpenAM not reset after logout</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1520" target="_blank">OPENAM-1520</a>: Apache 2.2 WPA 3.0.4.5 causes Apache to hang</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1521" target="_blank">OPENAM-1521</a>: Cookie Hijacking Prevention does not work properly under FireFox</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1889" target="_blank">OPENAM-1889</a>: Sun Web Server policy agent: Wrong password in combination with naming service failover causes internal error on OpenAM</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1927" target="_blank">OPENAM-1927</a>: Silent Installation does not work for Apache2.4/Suse11</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2974" target="_blank">OPENAM-2974</a>: agentadmin should allow to configure multiple instances for the same agent on the same host</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3875" target="_blank">OPENAM-3875</a>: 'Encode URL's Special Characters' in Web Agent does not consistently encode the / charater</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4360" target="_blank">OPENAM-4360</a>: WPA does not create agent profile automatically when OpenAM is running with HTTPS</p></li></ul></div></section></section></section><section xml:lang="en" class="db-chapter" id="chap-feedback"><div class="titlepage"><div><div><h1 class="title">Chapter 2. How to Report Problems &amp; Provide Feedback</h1></div></div></div><p>If you have questions regarding OpenAM policy agents which are not
+ answered by the documentation, there is a discussions section
+ <a class="db-link" href="https://github.com/OpenIdentityPlatform/OpenAM/discussions" target="_blank">https://github.com/OpenIdentityPlatform/OpenAM/discussions</a>
+ where you are likely to find an answer.</p><p>If you have found issues or reproducible bugs within OpenAM
+  policy agents, report them in <a class="db-link" href="https://github.com/OpenIdentityPlatform/OpenAM/issues" target="_blank">https://github.com/OpenIdentityPlatform/OpenAM/issues</a>.</p><div class="db-itemizedlist"><p>When requesting help with a problem, include the following
+  information:</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Description of the problem, including when the problem occurs and
+   its impact on your operation</p></li><li class="db-listitem"><div class="db-itemizedlist"><p>Description of the environment, including the following
+    information:</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Machine type</p></li><li class="db-listitem"><p>Operating system and version</p></li><li class="db-listitem"><p>Web server or container and version</p></li><li class="db-listitem"><p>Java version</p></li><li class="db-listitem"><p>OpenAM policy agent and version</p></li><li class="db-listitem"><p>Any patches or other software that might be affecting the problem</p></li></ul></div></li><li class="db-listitem"><p>Steps to reproduce the problem</p></li><li class="db-listitem"><p>Any relevant access and error logs, stack traces, or core dumps</p></li></ul></div></section></div></body></html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.5. Configuring Circles of Trust</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-cot"/>12.5. Configuring Circles of Trust</h1></div></div></div><a id="d0e15541" class="indexterm"/><p>Once you have set up a circle of trust, you can configure it
+  through the OpenAM console under Federation &gt; Circle of Trust &gt;
+  <em class="replaceable"><code>Circle of Trust Name</code></em>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Name</span></dt><dd><p>String to refer to the circle of trust.</p></dd><dt><span class="term">Description</span></dt><dd><p>Short description of the circle of trust.</p></dd><dt><span class="term">IDFF Writer Service URL</span></dt><dd><p>Liberty Identity Federation Framework service that writes identity
+     provider entity identifiers to Common Domain cookies after successful
+     authentication, used in identity provider discovery. Example:
+     <code class="literal">http://www.disco.example:8080/openam/idffwriter</code>.</p></dd><dt><span class="term">IDFF Reader Service URL</span></dt><dd><p>Liberty Identity Federation Framework service that reads identity
+     provider entity identifiers from Common Domain cookies, used in identity
+     provider discovery. Example:
+     <code class="literal">http://www.disco.example:8080/openam/transfer</code>.</p></dd><dt><span class="term">SAML2 Writer Service URL</span></dt><dd><p>SAML 2.0 service that writes identity provider entity identifiers
+     to Common Domain cookies after successful authentication, used in identity
+     provider discovery. Example:
+     <code class="literal">http://www.disco.example:8080/openam/saml2writer</code>.</p></dd><dt><span class="term">SAML2 Reader Service URL</span></dt><dd><p>SAML 2.0 service that reads identity provider entity identifiers
+     from Common Domain cookies, used in identity provider discovery. Example:
+     <code class="literal">http://www.disco.example:8080/openam/saml2reader</code>.</p></dd><dt><span class="term">Status</span></dt><dd><p>Whether this circle of trust is operational.</p></dd><dt><span class="term">Realm</span></dt><dd><p>Name of the realm participating in this circle of trust.</p></dd><dt><span class="term">Entity Providers</span></dt><dd><p>Known hosted and remote identity and service providers participating
+     in this circle of trust.</p></dd></dl></div></div></body></html>

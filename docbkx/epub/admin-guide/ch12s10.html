@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.10. Managing Federated Accounts</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="federation-linking-accounts"/>12.10. Managing Federated Accounts</h1></div></div></div><a id="d0e16625" class="indexterm"/><p>Identity providers and service providers must be able to communicate
+  about users. Yet in some cases the identity provider can choose to communicate
+  a minimum of information about an authenticated user, with no user account
+  maintained on the service provider side. In other cases the identity provider
+  and service provider can choose to link user accounts in a persistent way, in
+  a more permanent way, or even in automatic fashion by using some shared value
+  in the user's profiles such as an email address or by dynamically creating
+  accounts on the service provider when necessary. OpenAM supports all these
+  alternatives.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="transient-federation"/>12.10.1. Using Transient Federation Identifiers</h2></div></div></div><p>OpenAM allows you to link accounts using transient name identifiers,
+   where the identity provider shares a temporary identifier with the service
+   provider for the duration of the user session. Nothing is written to the
+   user profile.</p><p>Transient identifiers are useful where the service is anonymous, and
+   all users have similar access on the service provider side.</p><p>To use transient name identifiers, specify the name ID format
+   <code class="literal">urn:oasis:names:tc:SAML:2.0:nameid-format:transient</code> when
+   initiating single sign on.</p><p>The examples below work in an environment where the identity provider
+   is <code class="literal">www.idp.example</code> and the service provider is
+   <code class="literal">www.sp.example</code>. Both providers have deployed OpenAM on port
+   8080 under deployment URI <code class="literal">/openam</code>.</p><p>To initiate single sign on from the service provider, access the
+   following URL with at least the query parameters shown.</p><pre class="literallayout">http://www.sp.example:8080/openam/saml2/jsp/spSSOInit.jsp?
+ idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+ &amp;metaAlias=/sp
+ &amp;NameIDFormat=urn:oasis:names:tc:SAML:2.0:nameid-format:transient</pre><p>For a complete list of query parameters, see <a class="xref" href="ch12s08.html#spssoinit-parameters" title="spSSOInit.jsp Parameters"><code class="filename">spSSOInit.jsp</code> Parameters</a>.</p><p>To initiate single sign on from the identity provider, access the
+   following URL with at least the query parameters shown.</p><pre class="literallayout">http://www.idp.example:8080/openam/saml2/jsp/idpSSOInit.jsp?
+ spEntityID=http%3A%2F%2Fwww.sp.example%3A8080%2Fopenam
+ &amp;metaAlias=/idp
+ &amp;NameIDFormat=urn:oasis:names:tc:SAML:2.0:nameid-format:transient</pre><p>For a complete list of query parameters, see <a class="xref" href="ch12s08.html#idpssoinit-parameters" title="idpSSOInit.jsp Parameters"><code class="filename">idpSSOInit.jsp</code> Parameters</a>.</p><p>The accounts are only linked for the duration of the session. Once the
+   user logs out for example the accounts are no longer linked.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="persistent-federation"/>12.10.2. Using Persistent Federation Identifiers</h2></div></div></div><p>OpenAM lets you use persistent pseudonym identifiers to federate user
+   identities, linking accounts on the identity provider and service provider
+   with a SAML persistent identifier.</p><p>Persistent identifiers are useful for establishing links between
+   otherwise unrelated accounts.</p><p>The examples below work in an environment where the identity provider
+   is <code class="literal">www.idp.example</code> and the service provider is
+   <code class="literal">www.sp.example</code>. Both providers have deployed OpenAM on port
+   8080 under deployment URI <code class="literal">/openam</code>.</p><p>To initiate single sign on from the service provider, access the
+   following URL with at least the query parameters shown.</p><pre class="literallayout">http://www.sp.example:8080/openam/saml2/jsp/spSSOInit.jsp?
+ idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+ &amp;metaAlias=/sp
+ &amp;NameIDFormat=urn:oasis:names:tc:SAML:2.0:nameid-format:persistent</pre><p>For a complete list of query parameters, see <a class="xref" href="ch12s08.html#spssoinit-parameters" title="spSSOInit.jsp Parameters"><code class="filename">spSSOInit.jsp</code> Parameters</a>.</p><p>To initiate single sign on from the identity provider, access the
+   following URL with at least the query parameters shown.</p><pre class="literallayout">http://www.idp.example:8080/openam/saml2/jsp/idpSSOInit.jsp?
+ spEntityID=http%3A%2F%2Fwww.sp.example%3A8080%2Fopenam
+ &amp;metaAlias=/idp
+ &amp;NameIDFormat=urn:oasis:names:tc:SAML:2.0:nameid-format:persistent</pre><p>For a complete list of query parameters, see <a class="xref" href="ch12s08.html#idpssoinit-parameters" title="idpSSOInit.jsp Parameters"><code class="filename">idpSSOInit.jsp</code> Parameters</a>.</p><p>On successful login, the accounts are persistently linked, with
+   persistent identifiers stored in the user's accounts on the identity provider
+   and the service provider.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="change-federation"/>12.10.3. Changing Federation of Persistently Linked Accounts</h2></div></div></div><p>OpenAM implements the SAML 2.0 Name Identifier Management profile,
+   allowing you to change a persistent identifier that has been set to federate
+   accounts, and also to terminate federation for an account.</p><p>When user accounts are stored in an LDAP directory server, name
+   identifier information is stored on the
+   <code class="literal">sun-fm-saml2-nameid-info</code> and
+   <code class="literal">sun-fm-saml2-nameid-infokey</code> attributes of a user's
+   entry.<a href="#ftn.d0e16722" class="footnote" id="d0e16722"><sup class="footnote">[7]</sup></a> You can retrieve the name identifier value
+   by checking the value of
+   <code class="literal">sun-fm-saml2-nameid-infokey</code>.</p><p>For example, if the user's entry in the directory shows
+   <code class="literal">sun-fm-saml2-nameid-infokey:
+   http://www.idp.example:8080/openam|http://www.sp.example:8080/openam|
+   XyfFEsr6Vixbnt0BSqIglLFMGjR2</code>, then the name identifier is
+   <code class="literal">XyfFEsr6Vixbnt0BSqIglLFMGjR2</code>.</p><p>You can use this identifier to initiate a change request from the
+   service provider as in the following example.</p><pre class="literallayout">http://www.sp.example:8080/openam/saml2/jsp/spMNIRequestInit.jsp?
+ idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+ &amp;metaAlias=/sp
+ &amp;requestType=NewID
+ &amp;IDPProvidedID=XyfFEsr6Vixbnt0BSqIglLFMGjR2</pre><p>If desired, you can substitute <code class="literal">openam/SPMniInit</code>
+   for <code class="literal">openam/saml2/jsp/spMNIRequestInit.jsp</code></p><p>You can also initiate the change request from the identity provider
+   as in the following example.</p><pre class="literallayout">http://www.idp.example:8080/openam/saml2/jsp/idpMNIRequestInit.jsp?
+ spEntityID=http%3A%2F%2Fwww.sp.example%3A8080%2Fopenam
+ &amp;metaAlias=/idp
+ &amp;requestType=NewID
+ &amp;SPProvidedID=XyfFEsr6Vixbnt0BSqIglLFMGjR2</pre><p>If desired, you can substitute <code class="literal">openam/IDPMniInit</code>
+   for <code class="literal">openam/saml2/jsp/idpMNIRequestInit.jsp</code></p><div class="variablelist"><a id="idpmnirequestinit-parameters"/><p class="title"><strong><code class="filename">idpMNIRequestInit.jsp</code> Parameters</strong></p><dl class="variablelist"><dt><span class="term"><code class="literal">spEntityID</code></span></dt><dd><p>(Required) Use this parameter to indicate the remote service
+      provider. Make sure you URL encode the value. For example, specify
+      <code class="literal">spEntityID=http://www.sp.example:8080/openam</code> as
+      <code class="literal">spEntityID=http%3A%2F%2Fwww.sp.example%3A8080%2Fopenam</code>.</p></dd><dt><span class="term"><code class="literal">metaAlias</code></span></dt><dd><p>(Required) Use this parameter to specify the local alias for the
+      provider, such as <code class="literal">metaAlias=/myRealm/idp</code>. This
+      parameter takes the format
+      <code class="literal">/<em class="replaceable"><code>realm-name</code></em>/<em class="replaceable"><code>provider-name</code></em></code> as described in <a class="xref" href="ch12s03.html#idp-meta-alias" title="MetaAlias">MetaAlias</a>. You do not repeat the slash for
+      the top level realm, for example <code class="literal">metaAlias=/idp</code>.</p></dd><dt><span class="term"><code class="literal">requestType</code></span></dt><dd><p>(Required) Type of manage name ID request, either
+      <code class="literal">NewID</code> to change the ID, or <code class="literal">Terminate</code>
+      to remove the information that links the accounts on the identity provider
+      and service provider.</p></dd><dt><span class="term"><code class="literal">SPProvidedID</code></span></dt><dd><p>(Required if <code class="literal">requestType=NewID</code>) Name identifier
+      in use as described above.</p></dd><dt><span class="term"><code class="literal">affiliationID</code></span></dt><dd><p>(Optional) Use this parameter to specify a SAML affiliation
+      identifier.</p></dd><dt><span class="term"><code class="literal">binding</code></span></dt><dd><p>(Optional) Use this parameter to indicate what binding to use for
+      the operation. The full, long name format is required for this parameter
+      to work.</p><div class="itemizedlist"><p>The value must be one of the following.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST</code></p></li><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect</code></p></li><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:SOAP</code></p></li></ul></div></dd><dt><span class="term"><code class="literal">relayState</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+      when the process is complete. Make sure you URL encode the value. For
+      example, <code class="literal">relayState=http%3A%2F%2Fforgerock.com</code>
+      takes the user to <code class="literal">http://forgerock.com</code>.</p></dd></dl></div><div class="variablelist"><a id="spmnirequestinit-parameters"/><p class="title"><strong><code class="filename">spMNIRequestInit.jsp</code> Parameters</strong></p><dl class="variablelist"><dt><span class="term"><code class="literal">idpEntityID</code></span></dt><dd><p>(Required) Use this parameter to indicate the remote identity
+      provider. Make sure you URL encode the value. For example, specify
+      <code class="literal">idpEntityID=http://www.idp.example:8080/openam</code> as
+      <code class="literal">idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam</code>.</p></dd><dt><span class="term"><code class="literal">metaAlias</code></span></dt><dd><p>(Required) Use this parameter to specify the local alias for the
+      provider, such as <code class="literal">metaAlias=/myRealm/sp</code>. This parameter
+      takes the format <code class="literal">/<em class="replaceable"><code>realm-name</code></em>/<em class="replaceable"><code>provider-name</code></em></code> as described in <a class="xref" href="ch12s04.html#sp-meta-alias" title="MetaAlias">MetaAlias</a>. You do not repeat the slash for the
+      top level realm, <code class="literal">metaAlias=/sp</code>.</p></dd><dt><span class="term"><code class="literal">requestType</code></span></dt><dd><p>(Required) Type of manage name ID request, either
+      <code class="literal">NewID</code> to change the ID, or <code class="literal">Terminate</code>
+      to remove the information that links the accounts on the identity provider
+      and service provider.</p></dd><dt><span class="term"><code class="literal">IDPProvidedID</code></span></dt><dd><p>(Required if <code class="literal">requestType=NewID</code>) Name identifier
+      in use as described above.</p></dd><dt><span class="term"><code class="literal">affiliationID</code></span></dt><dd><p>(Optional) Use this parameter to specify a SAML affiliation
+      identifier.</p></dd><dt><span class="term"><code class="literal">binding</code></span></dt><dd><p>(Optional) Use this parameter to indicate what binding to use for
+      the operation. The full, long name format is required for this parameter
+      to work.</p><div class="itemizedlist"><p>The value must be one of the following.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST</code></p></li><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect</code></p></li><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:SOAP</code></p></li></ul></div></dd><dt><span class="term"><code class="literal">relayState</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+      when the process is complete. Make sure you URL encode the value. For
+      example, <code class="literal">relayState=http%3A%2F%2Fforgerock.com</code>
+      takes the user to <code class="literal">http://forgerock.com</code>.</p></dd></dl></div><p>You can terminate federation as described in <a class="xref" href="ch12s10.html#terminate-federation" title="12.10.4. Terminating Federation of Persistently Linked Accounts">Section 12.10.4, “Terminating Federation of Persistently Linked Accounts”</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="terminate-federation"/>12.10.4. Terminating Federation of Persistently Linked Accounts</h2></div></div></div><p>OpenAM lets you terminate account federation, where the accounts have
+   been linked with a persistent identifier as described in <a class="xref" href="ch12s10.html#persistent-federation" title="12.10.2. Using Persistent Federation Identifiers">Section 12.10.2, “Using Persistent Federation Identifiers”</a>.</p><p>The examples below work in an environment where the identity provider
+   is <code class="literal">www.idp.example</code> and the service provider is
+   <code class="literal">www.sp.example</code>. Both providers have deployed OpenAM on port
+   8080 under deployment URI <code class="literal">/openam</code>.</p><p>To initiate the process of terminating account federation from the
+   service provider, access the following URL with at least the query
+   parameters shown.</p><pre class="literallayout">http://www.sp.example:8080/openam/saml2/jsp/spMNIRequestInit.jsp?
+ idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+ &amp;metaAlias=/sp
+ &amp;requestType=Terminate</pre><p>To initiate the process of terminating account federation from the
+   identity provider, access the following URL with at least the query
+   parameters shown.</p><pre class="literallayout">http://www.idp.example:8080/openam/saml2/jsp/idpMNIRequestInit.jsp?
+ spEntityID=http%3A%2F%2Fwww.sp.example%3A8080%2Fopenam
+ &amp;metaAlias=/idp
+ &amp;requestType=Terminate</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="auto-federation"/>12.10.5. Configuring Auto-Federation</h2></div></div></div><p>OpenAM lets you configure the service provider to link an account
+   based on an attribute value from the identity provider. When you know
+   the user accounts on both the identity provider and the service provider
+   share a common attribute value, such as an email address or other unique
+   user identifier, you can use this method to link accounts without user
+   interaction. See <a class="xref" href="ch12s10.html#auto-federate-based-on-attribute" title="Procedure 12.13. To Auto-Federate Accounts Based on an Attribute Value">Procedure 12.13, “To Auto-Federate Accounts Based on an Attribute Value”</a>.</p><p>OpenAM also lets you map users on the identity provider temporarily to
+   a single anonymous user account on the service provider, in order to
+   exchange attributes about the user without a user-specific account on the
+   service provider. This approach can be useful when the service provider
+   either needs no user-specific account to provide a service, or when you
+   do not want to retain a user profile on the service provider but instead
+   you make authorization decisions based on attribute values from the identity
+   provider. See <a class="xref" href="ch12s10.html#auto-federate-using-anonymous" title="Procedure 12.14. To Auto-Federate Using a Single Service Provider Account">Procedure 12.14, “To Auto-Federate Using a Single Service Provider Account”</a>.</p><p>OpenAM further allows you to use attributes from the identity provider
+   to create accounts dynamically on the service provider. When using this
+   method, you should inform the user and obtain consent to create the account
+   if necessary. See <a class="xref" href="ch12s10.html#auto-federate-with-dynamic-creation" title="Procedure 12.15. To Auto-Federate With Dynamic Service Provider Account Creation">Procedure 12.15, “To Auto-Federate With Dynamic Service Provider Account Creation”</a>.</p><div class="procedure"><a id="auto-federate-based-on-attribute"/><p class="title"><strong>Procedure 12.13. To Auto-Federate Accounts Based on an Attribute Value</strong></p><p>The following steps demonstrate how to auto-federate accounts based
+    on an attribute value that is the same in both accounts.</p><p>Perform the following steps on the hosted identity provider(s), and
+    again on the hosted service provider(s).</p><ol class="procedure"><li class="step"><p>Login to the OpenAM console as administrator.</p></li><li class="step"><p>Browse to Federation &gt; <em class="replaceable"><code>hosted-provider-name</code></em> &gt; Assertion Processing.</p></li><li class="step"><p>If the attribute to use for auto-federation is not yet in the
+     attribute map, add the attribute mapping, and then Save your work.</p></li><li class="step"><p>On the hosted service provider, under Auto Federation, select
+     Enabled and enter the local attribute name in the Attribute field, and
+     then Save your work.</p></li></ol></div><div class="procedure"><a id="auto-federate-using-anonymous"/><p class="title"><strong>Procedure 12.14. To Auto-Federate Using a Single Service Provider Account</strong></p><p>The following steps demonstrate how to auto-federate using a single
+    anonymous user account on the service provider.</p><p>Perform the following steps on the hosted identity provider(s), and
+    again on the hosted service provider(s).</p><ol class="procedure"><li class="step"><p>Login to the OpenAM console as administrator.</p></li><li class="step"><p>Browse to Federation &gt; <em class="replaceable"><code>hosted-provider-name</code></em> &gt; Assertion Processing.</p></li><li class="step"><p>If you want to get attributes from the identity provider and the
+     attributes are is not yet in the attribute map, add the attribute mapping,
+     and then Save your work.</p></li><li class="step"><p>On the hosted service provider, under Transient User, set the
+     single account to which to map all users, such as
+     <code class="literal">anonymous</code>, and then Save your work.</p></li><li class="step"><p>After completing configuration on the providers, use transient
+     identifiers to federate as described in <a class="xref" href="ch12s10.html#transient-federation" title="12.10.1. Using Transient Federation Identifiers">Section 12.10.1, “Using Transient Federation Identifiers”</a>.</p></li></ol></div><div class="procedure"><a id="auto-federate-with-dynamic-creation"/><p class="title"><strong>Procedure 12.15. To Auto-Federate With Dynamic Service Provider Account Creation</strong></p><p>The following steps demonstrate how to auto-federate, dynamically
+    creating an account on the service provider if necessary.</p><ol class="procedure"><li class="step"><p>Set up auto-federation as described in <a class="xref" href="ch12s10.html#auto-federate-based-on-attribute" title="Procedure 12.13. To Auto-Federate Accounts Based on an Attribute Value">Procedure 12.13, “To Auto-Federate Accounts Based on an Attribute Value”</a>. The attributes you map
+     from the identity provider are those that the service provider sets on
+     the dynamically created accounts.</p></li><li class="step"><p>On the service provider console, browse to Access Control &gt;
+     <em class="replaceable"><code>realm-name</code></em> &gt; Authentication &gt; All Core
+     Settings..., and Dynamic or Dynamic with User Alias, which are described
+     in <span class="olink"><em class="citetitle">Hints For the
+     Core Authentication Module</em></span>, and then Save your
+     work.</p></li><li class="step"><p>To test your work, create a user on the identity provider, log
+     out of the console, and initiate SSO logging in as the user you
+     created.</p><p>To initiate SSO, browse to one of the OpenAM SAML 2.0 JSPs with the
+     appropriate query parameters. The following is an example URL for service
+     provider initiated SSO.</p><pre class="literallayout">http://www.sp.example:8080/openam/saml2/jsp/spSSOInit.jsp?
+ idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+ &amp;metaAlias=/sp</pre><p>On success, check <code class="literal">http://www.sp.example:8080/openam/idm/EndUser</code> to see the new user
+     account.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="bulk-federation"/>12.10.6. Linking Federated Accounts in Bulk</h2></div></div></div><p>If you manage both the identity provider and service provider, you
+   can link accounts out-of-band, in bulk. You make permanent connections for a
+   list of identity provider and service provider by using the
+   <span class="command"><strong>ssoadm</strong></span> bulk federation commands.</p><p>Before you can run the bulk federation commands, first establish the
+   relationship between accounts, set up the providers as described in
+   <a class="xref" href="ch12s02.html" title="12.2. Setting Up SAML 2.0 SSO">Section 12.2, “Setting Up SAML 2.0 SSO”</a>, and install the
+   <span class="command"><strong>ssoadm</strong></span> command as described in <span class="olink"><em class="citetitle">To Set Up
+   Administration Tools</em></span>.</p><p>To understand the relationships between accounts, consider an example
+   where the identity provider is at <code class="literal">idp.example.org</code> and the
+   service provider is at <code class="literal">sp.example.com</code>. A demo user
+   account has the Universal ID,
+   <code class="literal">id=demo,ou=user,dc=example,dc=org</code>, on the identity
+   provider. That maps to the Universal ID,
+   <code class="literal">id=demo,ou=user,dc=example,dc=com</code>, on the service
+   provider.</p><p>The <span class="command"><strong>ssoadm</strong></span> command then needs a file that maps
+   local user IDs to remote user IDs, one per line, separated by the vertical
+   bar character <code class="literal">|</code>. Each line of the file appears as
+   follows.</p><pre class="literallayout"><em class="replaceable"><code>local-user-ID</code></em>|<em class="replaceable"><code>remote-user-ID</code></em></pre><p>In the example, starting on the service provider side, the line for
+   the demo user reads as follows.</p><pre class="literallayout">id=demo,ou=user,dc=example,dc=com|id=demo,ou=user,dc=example,dc=org</pre><p>All the users’ accounts mapped in your file must exist at the identity
+   provider and the service provider when you run the commands to link
+   them.</p><div class="orderedlist"><p>Link the accounts using the <span class="command"><strong>ssoadm</strong></span> bulk federation
+    commands.</p><ol class="orderedlist"><li class="listitem"><p>Prepare the data with the
+     <span class="command"><strong>ssoadm do-bulk-federation</strong></span> command.</p><p>The following example starts on the service provider side.</p><pre class="screen">$ cat /tmp/user-map.txt
+id=demo,ou=user,dc=example,dc=com|id=demo,ou=user,dc=example,dc=org
+$ ssoadm do-bulk-federation --metaalias /sp
+ --remoteentityid http://idp.example.org:8080/openam
+ --useridmapping /tmp/user-map.txt
+ --nameidmapping /tmp/name-map.txt
+ --adminid amadmin --password-file /tmp/pwd.txt
+ --spec saml2
+
+Bulk Federation for this host was completed. To complete the
+federation, name Id mapping file should be loaded to remote
+provider.</pre></li><li class="listitem"><p>Copy the name ID mapping output file to the other provider.</p><pre class="screen">$ scp /tmp/name-map.txt openam@idp.example.org:/tmp/name-map.txt
+openam@idp.example.org's password:
+name-map.txt                     100%  177     0.2KB/s   00:00</pre></li><li class="listitem"><p>Import the name ID mapping file with the
+     <span class="command"><strong>ssoadm import-bulk-fed-data</strong></span> command.</p><p>The following example is performed on the identity provider
+     side.</p><pre class="screen">$ ssoadm import-bulk-fed-data
+ --adminid amadmin --password-file /tmp/pwd.txt
+ --metaalias /idp --bulk-data-file /tmp/name-map.txt
+
+Bulk Federation for this host was completed.</pre></li></ol></div><p>At this point the accounts are linked.</p></div><div class="footnotes"><br/><hr/><div id="ftn.d0e16722" class="footnote"><p><a href="#d0e16722" class="para"><sup class="para">[7] </sup></a>These attribute types are configurable in the OpenAM
+   console under Configuration &gt; Global &gt; SAMLv2 Service
+   Configuration.</p></div></div></div></body></html>

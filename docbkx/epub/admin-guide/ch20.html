@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 20. Securing OpenAM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-securing"/>Chapter 20. Securing OpenAM</h1></div></div></div><a id="d0e20429" class="indexterm"/><p>This chapter identifies best practices for securing your OpenAM
+ deployment.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="avoid-obvious-defaults"/>20.1. Avoiding Obvious Defaults</h1></div></div></div><div class="itemizedlist"><p>OpenAM includes default settings to make it easier for you to
+   evaluate the software. Avoid these default settings in production
+   deployments.</p><ul class="itemizedlist"><li class="listitem"><p>When connecting to LDAP, bind with a specific administrative account
+    rather than a root DN account if possible.</p></li><li class="listitem"><p>Change the default <code class="literal">iPlanetDirectoryPro</code> cookie name
+    both in OpenAM (<code class="literal">com.iplanet.am.cookie.name</code>) and in your
+    policy agent profiles (<code class="literal">com.sun.identity.agents.config.cookie.name</code>).</p></li><li class="listitem"><p>When installing OpenAM, do not use <code class="literal">/openam</code> or
+    <code class="literal">/opensso</code> as the deployment URI.</p></li><li class="listitem"><p>Set valid goto URL domains for OpenAM in the core authentication
+    module configuration. The parameter is described in the section providing
+    <span class="olink"><em class="citetitle">Hints For the
+    Core Authentication Module</em></span> (<code class="literal">iplanet-am-auth-valid-goto-domains</code>).</p></li><li class="listitem"><p>Create an administrator in the top-level realm with a different ID
+    than the default <code class="literal">amadmin</code>.</p></li><li class="listitem"><p>Create specific administrator users to track better who makes
+    configuration changes.</p></li><li class="listitem"><p>Set the OpenAM advanced property
+    <code class="literal">openam.auth.soap.rest.generic.authentication.exception</code>
+    to <code class="literal">true</code>. This causes OpenAM to return the same exception
+    both when the user does not exist, and also when the password is not
+    valid.</p></li></ul></div></div></div></body></html>

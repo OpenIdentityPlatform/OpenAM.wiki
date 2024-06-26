@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 4. Using the OpenAM Java SDK</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-jdk"/>Chapter 4. Using the OpenAM Java SDK</h1></div></div></div><p>This chapter introduces OpenAM Java SDK. OpenAM Java SDK is delivered
+ with the full version of OpenAM,
+ <code class="filename"/>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="install-jdk-samples"/>4.1. Installing OpenAM Client SDK Samples</h1></div></div></div><a id="d0e2488" class="indexterm"/><p>The full OpenAM download,
+  <code class="filename"/>, contains the Java Client
+  SDK library, <code class="filename"/>, as well as
+  samples for use on the command line in
+  <code class="filename"/>, and samples in a
+  web application, <code class="filename"/>.
+  The <a class="link" href="${javadocBase}" target="_blank"><em class="citetitle">OpenAM Java
+  SDK API Specification</em></a> provides a reference to the public
+  APIs.</p><div class="procedure"><a id="deploy-client-sdk-war"/><p class="title"><strong>Procedure 4.1. To Deploy the Sample Web Application</strong></p><p>The sample web application deploys in your container to show you
+   the client SDK samples in action.</p><ol class="procedure"><li class="step"><p>Deploy the .war in your Java web application container such as
+    Apache Tomcat or JBoss.</p><pre class="screen">$ cp  /path/to/tomcat/webapps/client.war</pre></li><li class="step"><p>Browse to the location where you deployed the client, and configure
+    the application to access OpenAM using the application user name,
+    <code class="literal">UrlAccessAgent</code>, and password configured when you set up
+    OpenAM.</p><div class="mediaobject" style="text-align: center"><a id="figure-config-client-sdk-war"/><img src="images/config-client-sdk-war.png" style="text-align: middle" height="360" alt="Sample web app configuration screen"/></div><div class="variablelist"><p>Use the following hints to complete the configuration.</p><dl class="variablelist"><dt><span class="term">Server Protocol</span></dt><dd><p>Protocol to access OpenAM (<code class="literal">http</code> or
+       <code class="literal">https</code>)</p></dd><dt><span class="term">Server Host</span></dt><dd><p>Fully qualified domain name for OpenAM, such as
+       <code class="literal">openam.example.com</code></p></dd><dt><span class="term">Server Port</span></dt><dd><p>OpenAM port number such as 8080 or 8443</p></dd><dt><span class="term">Server Deployment URI</span></dt><dd><p>URI entry point to OpenAM such as <code class="literal">/openam</code></p></dd><dt><span class="term">Debug directory</span></dt><dd><p>Where to write the debug messages for the client samples</p></dd><dt><span class="term">Application user name</span></dt><dd><p>An user agent configured to access OpenAM, such as
+       <code class="literal">UrlAccessAgent</code> set up when OpenAM was installed</p></dd><dt><span class="term">Application user password</span></dt><dd><p>The user agent password</p></dd></dl></div><p>The sample client writes configuration information under
+    <code class="filename">$HOME/OpenAMClient/</code>, where $HOME is that of the user
+    running the web application container.</p></li><li class="step"><p>Verify that you have properly configured the sample web application.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>In another browser tab page of the same browser instance, login to
+      OpenAM as the OpenAM Administrator, <code class="literal">amadmin</code>.</p><p>This signs you into OpenAM, storing the cookie in your browser.</p></li><li class="step"><p>On the Samples tab page, click the link under Single Sign On Token
+      Verification Servlet.</p><p>If the sample web application is properly configured, you should
+      see something like the following text in your browser.</p><pre class="programlisting">SSOToken host name: 127.0.0.1
+SSOToken Principal name: id=amadmin,ou=user,dc=openam,dc=forgerock,dc=org
+Authentication type used: DataStore
+IPAddress of the host: 127.0.0.1
+SSO Token validation test succeeded
+The token id is AQIC5...CMDEAAlNLABQtODY0Mjc5MDUwNDQzOTA2MzYxNg..*
+...
+User Attributes: {... givenName=[amAdmin], ...roles=[Top-level Admin Role], ...}</pre></li></ol></li></ol></div><div class="procedure"><a id="build-cli-samples"/><p class="title"><strong>Procedure 4.2. To Build the Command-Line Sample Applications</strong></p><p>Follow these steps to set up the command-line examples.</p><ol class="procedure"><li class="step"><p>Unpack the sample applications and related libraries.</p><pre class="screen">$ mkdir sdk &amp;&amp; cd sdk
+$ unzip ~/Downloads/</pre></li><li class="step"><p>Configure the samples to access OpenAM.</p><pre class="screen">$ sh scripts/setup.sh
+Debug directory (make sure this directory exists): /Users/me/openam/openam/debug
+Application user (e.g. URLAccessAgent) password: secret12
+Protocol of the server: http
+Host name of the server: openam.example.com
+Port of the server: 8080
+Server's deployment URI: openam
+Naming URL (hit enter to accept default value,
+ http://openam.example.com:8080/openam/namingservice):
+$</pre></li><li class="step"><p>Verify that you have properly configured the samples.</p><pre class="screen">$ sh scripts/Login.sh
+Realm (e.g. /): /
+Login module name (e.g. DataStore or LDAP): DataStore
+Login locale (e.g. en_US or fr_FR): fr_FR
+DataStore: Obtained login context
+Nom d'utilisateur :demo
+Mot de passe :changeit
+Login succeeded.
+Logged Out!!</pre></li></ol></div></div></div></body></html>

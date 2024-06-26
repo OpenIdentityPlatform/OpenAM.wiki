@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.3. OpenAM ssoadm.jsp</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openam-ssoadm-jsp-overview"/>1.3. OpenAM ssoadm.jsp</h1></div></div></div><p>You can use the <span class="command"><strong>ssoadm.jsp</strong></span> page to access a large
+  subset of the configuration capabilities of the <span class="command"><strong>ssoadm</strong></span>
+  command. Yet, <span class="command"><strong>ssoadm.jsp</strong></span> is disabled by default to prevent
+  potential misuse.</p><div class="procedure"><a id="enable-ssoadm-jsp"/><p class="title"><strong>Procedure 1.1. To Enable ssoadm.jsp</strong></p><a id="d0e449" class="indexterm"/><ol class="procedure"><li class="step"><p>Login as OpenAM administrator, <code class="literal">amadmin</code>.</p></li><li class="step"><p>Click Configuration &gt; Servers and Sites &gt;
+    Servers &gt; <em class="replaceable"><code>URL of your server</code></em>.</p></li><li class="step"><p>Click Advanced to display the Advanced Properties table,
+    and then click Add. In the text boxes that appear, include the following
+    information, and then click Save.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Property Name</span></dt><dd><p>ssoadm.disabled</p></dd><dt><span class="term">Property Value</span></dt><dd><p>false</p></dd></dl></div></li><li class="step"><p>To see if the change worked, navigate to the URL of OpenAM with the
+    <code class="literal">/ssoadm.jsp</code> URI. For the aforementioned URL, you would
+    navigate to <code class="literal">http://openam.example.com:8080/openam/ssoadm.jsp</code>.</p></li></ol></div></div></body></html>

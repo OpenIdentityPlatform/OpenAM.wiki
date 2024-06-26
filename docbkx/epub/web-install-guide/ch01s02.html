@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. How Web Policy Agents are Configured</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="web-agent-configuration"/>1.2. How Web Policy Agents are Configured</h1></div></div></div><p>You install web policy agents in the web servers holding web resources
+  that you want to protect. By default, the web policy agent has only enough
+  configuration at installation time to connect to OpenAM in order to get the
+  rest of its configuration from the OpenAM configuration store. With nearly
+  all configuration stored centrally, you can manage policy agents centrally
+  from the OpenAM console.</p><p>You can opt to store the agent configuration locally if necessary.
+  If you store the configuration locally, then avoid issues with the
+  configuration by making sure you provide valid values for configuration
+  properties ending in the following.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">.cookie.name</code></p></li><li class="listitem"><p><code class="literal">.fqdn.default</code></p></li><li class="listitem"><p><code class="literal">.agenturi.prefix</code></p></li><li class="listitem"><p><code class="literal">.naming.url</code></p></li><li class="listitem"><p><code class="literal">.login.url</code></p></li><li class="listitem"><p><code class="literal">.instance.name</code></p></li><li class="listitem"><p><code class="literal">.username</code></p></li><li class="listitem"><p><code class="literal">.password</code></p></li><li class="listitem"><p><code class="literal">.connection_timeout</code></p></li><li class="listitem"><p><code class="literal">.policy_clock_skew</code></p></li></ul></div><p>You configure web policy agents per realm. Thus to access centralized
+  configuration, you select Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Agents &gt; Web &gt; <em class="replaceable"><code>Agent
+  Name</code></em>. Web policy agent configuration is distinct from
+  policy configuration. The only policy-like configuration that you apply to
+  web policy agents is indicating which URLs in the web server can be
+  ignored (<em class="firstterm">not enforced URLs</em>) and which client IP
+  address are exempt from policy enforcement (<em class="firstterm">not enforced
+  IPs</em>).</p><p>For each aspect of web policy agent configuration, you can configure
+  the policy agent through the OpenAM console during testing, and then
+  export the resulting configuration in order to script configuration in
+  your production environment.</p></div></body></html>

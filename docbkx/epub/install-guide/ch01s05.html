@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.5. Preparing an Identity Repository</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-identity-repository"/>1.5. Preparing an Identity Repository</h1></div></div></div><a id="d0e699" class="indexterm"/><p>OpenAM stores user identity data in one or more identity repositories.
+  In many deployments OpenAM connects to existing LDAP directory services
+  for user identity data. OpenAM is designed therefore to share data in an
+  identity repository with other applications.</p><p>OpenAM ships with an embedded OpenDJ directory server that you can
+  install as part of the OpenAM configuration process. In deployments where you
+  will only ever have a few users to manage and do not need to share identity
+  data with other applications, you can use the embedded store as your identity
+  repository and avoid the additional overhead of maintaining a separate
+  directory service. If OpenAM will share identity data with other applications,
+  or if you expect to have lots of users, then connect OpenAM to an external
+  identity repository. See the <span class="olink"><em class="citetitle">Release
+  Notes</em></span> for a list of supported external identity
+  repositories.</p><p>When OpenAM connects to an external identity repository, the
+  administrator must give OpenAM the following access rights.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>OpenAM requires specific directory schema definitions for the object
+    classes and attribute types that describe its data. The directory
+    administrator can find these definitions in the <code class="filename">ldif</code>
+    directory found inside the full .zip delivery.</p><p>If the directory administrator chooses instead to have OpenAM update
+    the directory schema at configuration time, then the directory administrator
+    must grant OpenAM access.</p><p>To grant this access right with OpenDJ for example, first add a global
+    ACI permitting the OpenAM user to modify schema definitions as in the
+    following example where the OpenAM entry has DN
+    <code class="literal">uid=openam,ou=admins,dc=example,dc=com</code>.</p><pre class="programlisting">global-aci: (target = "ldap:///cn=schema")(targetattr = "attributeTypes ||
+  objectClasses")(version 3.0;acl "Modify schema"; allow (write)(userdn = "
+ ldap:///uid=openam,ou=admins,dc=example,dc=com");)</pre><p>Also give the OpenAM user privileges to modify the schema and write
+    to subentries such as the schema entry. Set the following attributes on
+    the OpenAM user entry.</p><pre class="programlisting">ds-privilege-name: subentry-write
+ds-privilege-name: update-schema</pre></li><li class="listitem"><p>Allow OpenAM to read directory schema.</p><p>With OpenDJ for example, keep the default "User-Visible Schema
+    Operational Attributes" global ACI.</p></li><li class="listitem"><p>When OpenAM connects to an external identity repository, it requires
+    access to read and potentially to update data.</p><p>To grant the access rights with OpenDJ for example, add following ACIs
+    to the configuration base DN entry. Adjust them as necessary if the OpenAM
+    user DN differs from
+    <code class="literal">uid=openam,ou=admins,dc=example,dc=com</code>.</p><pre class="programlisting">aci: (targetattr="* || aci")(version 3.0;acl "Allow identity modification";
+  allow (write)(userdn = "ldap:///uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetattr!="userPassword||authPassword")(version 3.0;
+ acl "Allow identity search"; allow (search, read)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetcontrol="2.16.840.1.113730.3.4.3")(version 3.0;acl "Allow
+  persistent search"; allow (search, read)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (version 3.0;acl "Add identity"; allow (add)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (version 3.0;acl "Delete identity"; allow (delete)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)</pre></li><li class="listitem"><p>Allow the OpenAM user to reset other users' passwords.</p><p>To grant this privilege in OpenDJ for example, set the following
+    attribute on the OpenAM user entry.</p><pre class="programlisting">ds-privilege-name: password-reset</pre></li></ul></div><p>In addition for external directory services, the directory administrator
+  should index the following attributes used by OpenAM.</p><div class="table"><a id="prepare-identity-repository-indexes"/><p class="title"><strong>Table 1.2. Identity Repository Indexes</strong></p><div class="table-contents"><table class="table" summary="Identity Repository Indexes" border="1"><colgroup><col/><col/></colgroup><thead><tr><th>Attribute</th><th>Indexes Required</th></tr></thead><tbody><tr><td><code class="literal">iplanet-am-user-federation-info-key</code></td><td>equality</td></tr><tr><td><code class="literal">sun-fm-saml2-nameid-infokey</code></td><td>equality</td></tr></tbody></table></div></div></div></body></html>

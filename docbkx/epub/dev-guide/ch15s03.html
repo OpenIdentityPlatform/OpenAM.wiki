@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>15.3. Configuring OpenAM to Use the Plugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-oauth2-scopes-plugin"/>15.3. Configuring OpenAM to Use the Plugin</h1></div></div></div><p>After building your plugin jar file, add the file under
+  <code class="filename">WEB-INF/lib/</code> where you deployed OpenAM.</p><p>Restart OpenAM.</p><p>In OpenAM console, you can either configure a specific OAuth 2.0
+  provider to use your plugin, or configure your plugin as the default for new
+  OAuth 2.0 providers. To configure a specific OAuth 2.0 provider to use your
+  plugin, add the class name of your scopes plugin under Access Control &gt;
+  <em class="replaceable"><code>Realm Name</code></em> &gt; Services &gt; <em class="replaceable"><code>OAuth2
+  Provider Name</code></em> &gt; Scope Implementation Class. To configure your
+  plugin as the default for new providers, add the class name of your scopes
+  plugin under Configuration &gt; Global &gt; OAuth2 Provider &gt; Scope
+  Implementation Class.</p></div></body></html>

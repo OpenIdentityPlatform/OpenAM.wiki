@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.6. Authorization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-authz"/>3.6. Authorization</h1></div></div></div><a id="d0e753" class="indexterm"/><p>You can call on OpenAM to decide whether to authorize access to a
+  protected resource based on a valid token. Of course, you must percent
+  encode the resource URI.</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/authorize?
+ uri=http%3A%2F%2Fwww.example.com%3A8080%2Fexamples%2Findex.html
+ &amp;subjectid=AQIC5wM2LY4SfcxuxIP0VnP2lVjs7ypEM6VDx6srk56CN1Q.*AAJTSQACMDE.*"
+boolean=true</pre><p>To indicate access denied, OpenAM returns
+  <code class="literal">boolean=false</code>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-policy-decisions"/>3.6.1. Requesting Policy Decisions</h2></div></div></div><p>OpenAM provides additional REST APIs for requesting policy
+   decisions.</p><div class="itemizedlist"><p>The policy decision interfaces use the following path suffixes and
+    query string parameters.</p><p>Path suffixes for policy decision requests include the following.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">ws/1/entitlement/decision</code>: request a decision
+     pertaining to a single resource</p></li><li class="listitem"><p><code class="literal">ws/1/entitlement/decisions</code>: request decisions
+     pertaining to multiple resources</p></li><li class="listitem"><p><code class="literal">ws/1/entitlement/entitlement</code>: request decisions
+     for a specified resource URL and all resources underneath</p></li></ul></div><div class="itemizedlist"><p>Query string parameters for policy decision requests include the
+    following.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">subject=<em class="replaceable"><code>encoded-token</code></em></code>,
+     where the token is encoded using the method implemented in <a class="link" href="http://sources.forgerock.org/browse/~raw,r=6/openam/trunk/opensso/www/public/use/docs/fampdf/Encoder.java" target="_blank"><code class="filename">Encoder.java</code></a>.</p><p>In the examples for this section, the token ID obtained during
+     authentication for <code class="literal">amadmin</code> is abbreviated as
+     <code class="literal">AQIC5...DU3*</code> and the encoded token ID for the subject
+     is <code class="literal">MJ3QFTr4ZV2QrtlJvXlg0Q2dMRM=</code>.</p></li><li class="listitem"><p><code class="literal">action=get</code>, or <code class="literal">action=post</code>,
+     which identifies the user agent action when requesting a decision.</p></li><li class="listitem"><p><code class="literal">application=iPlanetAMWebAgentService</code></p></li><li class="listitem"><p><code class="literal">resource=<em class="replaceable"><code>resource-url</code></em></code>,
+     or multiple <code class="literal">resources=<em class="replaceable"><code>resource-url</code></em></code>
+     parameters for multiple decisions.</p></li><li class="listitem"><p><code class="literal">env=<em class="replaceable"><code>requestDnsName%3Dfqdn</code></em></code>,
+     <code class="literal">env=<em class="replaceable"><code>requestIP%3Ddotted-quads</code></em></code>,
+     <code class="literal">env=<em class="replaceable"><code>requestTime%3Dseconds-since-epoch</code></em></code>,
+     and <code class="literal">env=<em class="replaceable"><code>requestDnsName%3Dtime-zone</code></em></code>
+     where <em class="replaceable"><code>time-zone</code></em> is from Java
+     <code class="literal">TimeZone.getTimeZone().getID()</code>. The
+     <code class="literal">env</code> parameters thus express conditions.</p></li></ul></div><p>Authentication for these interfaces uses cookies, so if your
+   application is not running in a browser, first authenticate as described in
+   <a class="xref" href="ch03s03.html" title="3.3. Authentication &amp; Logout">Section 3.3, “Authentication &amp; Logout”</a>.</p><p>To request a decision for a single resource, use an HTTP GET on
+   <code class="literal">/ws/1/entitlement/decision</code> as in the following example.</p><pre class="screen">$ curl
+ --request GET
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ "https://openam.example.com:8443/openam/ws/1/entitlement/decision
+ ?subject=MJ3QFTr4ZV2QrtlJvXlg0Q2dMRM=&amp;action=GET
+ &amp;application=iPlanetAMWebAgentService
+ &amp;resource=http%3A%2F%2Fwww.example.com%2Findex.html"
+allow</pre><p>If access is denied, the result is <code class="literal">deny</code>.</p><p>To request decisions for multiple resources, use an HTTP GET on
+   <code class="literal">/ws/1/entitlement/decisions</code> as in the following example.</p><pre class="screen">$ curl
+ --request GET
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ "https://openam.example.com:8443/openam/ws/1/entitlement/decisions
+ ?subject=MJ3QFTr4ZV2QrtlJvXlg0Q2dMRM=&amp;action=GET
+ &amp;application=iPlanetAMWebAgentService
+ &amp;resources=http%3A%2F%2Fwww.example.com%2Findex.html
+ &amp;resources=http%3A%2F%2Fwww.example.com%2Ffavicon.ico"
+{
+    "statusCode": 200,
+    "body": {
+        "results": [
+            {
+                "actionsValues": {
+                    "POST": true,
+                    "GET": true
+                },
+                "attributes": {},
+                "advices": {},
+                "resourceName": "http://www.example.com:80/index.html"
+            },
+            {
+                "actionsValues": {
+                    "POST": true,
+                    "GET": true
+                },
+                "attributes": {},
+                "advices": {},
+                "resourceName": "http://www.example.com:80/favicon.ico"
+            }
+        ]
+    },
+    "statusMessage": "OK"
+}</pre><p>To request decisions for all resource underneath a given resource, use
+   an HTTP GET on <code class="literal">/ws/1/entitlement/entitlement</code> as in the
+   following example.</p><pre class="screen">$ curl
+ --request GET
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ "https://openam.example.com:8443/openam/ws/1/entitlement/entitlement
+ ?subject=MJ3QFTr4ZV2QrtlJvXlg0Q2dMRM=
+ &amp;application=iPlanetAMWebAgentService
+ &amp;resource=http%3A%2F%2Fwww.example.com%2F*"
+{
+    "statusCode": 200,
+    "body": {
+        "actionsValues": {
+            "POST": true,
+            "GET": true
+        },
+        "attributes": {},
+        "advices": {},
+        "resourceName": "http://www.example.com:80/*"
+    },
+    "statusMessage": "OK"
+}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-policy-management"/>3.6.2. Managing Policies</h2></div></div></div><p>OpenAM exposes a REST API through the
+   <code class="literal">/ws/1/entitlement/privilege</code> endpoint under the
+   deployment URI. The API lets you create, read, update, delete, and query
+   policies.</p><p>Authentication for these interfaces uses cookies, so if your
+   application is not running in a browser, first authenticate as described in
+   <a class="xref" href="ch03s03.html" title="3.3. Authentication &amp; Logout">Section 3.3, “Authentication &amp; Logout”</a>.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="rest-api-policy-management-create"/>3.6.2.1. Creating Policies</h3></div></div></div><p>You create a policy by using an HTTP POST of the JSON representation
+    to the endpoint. You must URL encode the JSON before passing it to
+    OpenAM.</p><pre class="screen">$ cat entitlement.json
+{
+    "name": "Example HTTP",
+    "eSubject": {
+        "state": {
+            "className": "com.sun.identity.policy.plugins.AuthenticatedUsers",
+            "exclusive": false,
+            "name": "All Authenticated Users",
+            "values": []
+        },
+        "className": "com.sun.identity.entitlement.opensso.PolicySubject"
+    },
+    "entitlement": {
+        "actionsValues": {
+            "POST": true,
+            "GET": true
+        },
+        "applicationName": "iPlanetAMWebAgentService",
+        "name": "authorize",
+        "resourceNames": [
+            "http://www.example.com:80/*"
+        ]
+    }
+}$ curl
+ --request POST
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ --data-urlencode "privilege.json@entitlement.json"
+ https://openam.example.com:8443/openam/ws/1/entitlement/privilege
+{"statusCode":201,"body":"Created","statusMessage":"Created"}
+
+$ cat entitlement2.json
+{
+    "name": "Example HTTPS",
+    "eSubject": {
+        "state": {
+            "className": "com.sun.identity.policy.plugins.AuthenticatedUsers",
+            "exclusive": false,
+            "name": "All Authenticated Users",
+            "values": []
+        },
+        "className": "com.sun.identity.entitlement.opensso.PolicySubject"
+    },
+    "entitlement": {
+        "actionsValues": {
+            "POST": false,
+            "GET": true
+        },
+        "applicationName": "iPlanetAMWebAgentService",
+        "name": "authorize",
+        "resourceNames": [
+            "https://www.example.com:443/*?*"
+        ]
+    }
+}$ curl
+ --request POST
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ --data-urlencode "privilege.json@entitlement2.json"
+ https://openam.example.com:8443/openam/ws/1/entitlement/privilege
+{"statusCode":201,"body":"Created","statusMessage":"Created"}</pre></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="rest-api-policy-management-read"/>3.6.2.2. Reading Policies</h3></div></div></div><p>To read a policy, use an HTTP GET on the endpoint followed by
+    the URL-encoded name of the policy.</p><p>Notice that the "state" is returned as a long string, and so is not
+    shown here in full.</p><pre class="screen">$ curl
+ --request GET
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ https://openam.example.com:8443/openam/ws/1/entitlement/privilege/Example%20HTTP
+{
+    "statusCode": 200,
+    "body": {
+        "results": {
+            "name": "Example HTTP",
+            "eSubject": {
+                "state": "{\n  \"className\": \"com.sun.identity.policy...}",
+                "className": "com.sun.identity.entitlement.opensso.PolicySubject"
+            },
+            "entitlement": {
+                "actionsValues": {
+                    "POST": true,
+                    "GET": true
+                },
+                "applicationName": "iPlanetAMWebAgentService",
+                "name": "authorize",
+                "resourceNames": [
+                    "http://www.example.com:80/*"
+                ]
+            }
+        }
+    },
+    "statusMessage": "OK"
+}
+
+$ curl
+ --request GET
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ https://openam.example.com:8443/openam/ws/1/entitlement/privilege/Example%20HTTPS
+{
+    "statusCode": 200,
+    "body": {
+        "results": {
+            "name": "Example HTTPS",
+            "eSubject": {
+                "state": "{\n  \"className\": \"com.sun.identity.policy...}",
+                "className": "com.sun.identity.entitlement.opensso.PolicySubject"
+            },
+            "entitlement": {
+                "actionsValues": {
+                    "POST": false,
+                    "GET": true
+                },
+                "applicationName": "iPlanetAMWebAgentService",
+                "name": "authorize",
+                "resourceNames": [
+                    "https://www.example.com:443/*?*"
+                ]
+            }
+        }
+    },
+    "statusMessage": "OK"
+}</pre></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="rest-api-policy-management-update"/>3.6.2.3. Updating Policies</h3></div></div></div><p>To update a policy, use an HTTP PUT on the endpoint followed by the
+    URL-encoded name of the policy.</p><pre class="screen">$ cat update.json {
+    "name": "Example HTTP",
+    "eSubject": {
+        "state": {
+            "className": "com.sun.identity.policy.plugins.AuthenticatedUsers",
+            "exclusive": false,
+            "name": "All Authenticated Users",
+            "values": []
+        },
+        "className": "com.sun.identity.entitlement.opensso.PolicySubject"
+    },
+    "entitlement": {
+        "actionsValues": {
+            "POST": false,
+            "GET": true
+        },
+        "applicationName": "iPlanetAMWebAgentService",
+        "name": "authorize",
+        "resourceNames": [
+            "http://www.example.com:80/*?*"
+        ]
+    }
+}$ curl
+ --request PUT
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ --data-urlencode "privilege.json@update.json"
+ https://openam.example.com:8443/openam/ws/1/entitlement/privilege/Example%20HTTP
+{"statusCode":200,"body":"OK","statusMessage":"OK"}</pre></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="rest-api-policy-management-delete"/>3.6.2.4. Deleting Policies</h3></div></div></div><p>To delete a policy, use an HTTP DELETE on the endpoint followed by
+    the URL-encoded name of the policy.</p><pre class="screen">$ curl
+ --request DELETE
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ https://openam.example.com:8443/openam/ws/1/entitlement/privilege/Example%20HTTPS
+{"statusCode":200,"body":"OK","statusMessage":"OK"}</pre></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="rest-api-policy-management-query"/>3.6.2.5. Querying Policies</h3></div></div></div><p>To get the names of policies, use an HTTP GET on the endpoint.</p><pre class="screen">$ curl
+ --request GET
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ https://openam.example.com:8443/openam/ws/1/entitlement/privilege
+{
+    "statusCode": 200,
+    "body": {
+        "results": [
+            "Example HTTPS",
+            "Example HTTP"
+        ]
+    },
+    "statusMessage": "OK"
+}</pre><p>You can pass a filter query parameter to get only policies
+    that match the filter. Make sure you URL encode the filter value.</p><pre class="screen">$ curl
+ --request GET
+ --cookie "iPlanetDirectoryPro=AQIC5...DU3*"
+ "https://openam.example.com:8443/openam/ws/1/entitlement/privilege
+ ?subject=MJ3QFTr4ZV2QrtlJvXlg0Q2dMRM=&amp;filter=name%3D*HTTP"
+{
+    "statusCode": 200,
+    "body": {
+        "results": [
+            "Example HTTP"
+        ]
+    },
+    "statusMessage": "OK"
+}
+</pre></div></div></div></body></html>

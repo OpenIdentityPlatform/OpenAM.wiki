@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.2. Limitations</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="limitations"/>5.2. Limitations</h1></div></div></div><p>When session failover is configured to use external OpenDJ directory
+  servers, OpenAM must access those directory servers through an LDAP load
+  balancer that can fail over connections from OpenAM whenever a directory
+  server goes offline. Otherwise, sessions could continue to persist after
+  users logout of OpenAM.</p><p>Do not run different versions of OpenAM together in the same OpenAM
+  site.</p><p>
+   OpenAM allows you to delete a referral policy
+   even if policies depending on the referral still exist in the target realm.
+   Deleting a referral policy that other policies depend on
+   can cause problems during policy evaluation.
+   You must therefore make sure that no policies
+   depend on any referrals that you delete.
+  </p><p>When deploying OpenAM components on Microsoft Windows in an IPv6 environment,
+  you must use the Java 7 Development Kit on Windows (due to <a class="link" href="http://bugs.sun.com/view_bug.do?bug_id=6230761" target="_blank">JDK-6230761</a>,
+  which is fixed only in Java 7).</p><p>The Database Repository type of data store is experimental and not
+  supported for production use.</p><p>By default OpenAM does not enforce session quotas when running in Site
+  mode without session failover. To work around this behavior, set the server
+  configuration property
+  <code class="literal">openam.session.useLocalSessionsInMultiServerMode=true</code>.
+  You can set this property in OpenAM console under Configuration &gt; Servers
+  and Sites &gt; Servers &gt; Server Name &gt; Advanced.</p><p>The XUI is experimental and not supported for production use. The only
+  language locale available for the XUI at this time is US English, in the
+  <code class="filename">/path/to/openam/webapps/XUI/locales</code> directory.</p><p>
+   On hosts with pure IPv6 networks, OpenAM configuration has been seen to fail
+   while starting the embedded OpenDJ directory server
+   (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3008" target="_blank">OPENAM-3008</a>).
+  </p></div></body></html>

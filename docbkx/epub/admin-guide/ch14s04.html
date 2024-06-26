@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.4. Registering OpenID Connect Clients</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="register-openid-connect-clients"/>14.4. Registering OpenID Connect Clients</h1></div></div></div><p>OpenID Connect Clients can register with OpenAM both statically through
+  OpenAM console for example, and also dynamically using OpenID Connect 1.0
+  Dynamic Registration.</p><div class="procedure"><a id="register-openid-connect-client-static"/><p class="title"><strong>Procedure 14.1. To Register a Client With OpenAM Console</strong></p><p>Registering a client by using the OpenAM console consists of first
+   creating an OAuth 2.0 Client agent profile, and then editing the profile
+   to indicate the client settings pertinent to OpenID Connect 1.0.</p><ol class="procedure"><li class="step"><p>In the OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm
+    Name</code></em> &gt; Agents &gt; OAuth 2.0 Client &gt; Agent, click
+    New..., then provide the client identifier and client password, and
+    finally click Create to create the profile.</p></li><li class="step"><p>Follow the hints in the section, <span class="olink"><em class="citetitle">Configuring
+    OAuth 2.0 &amp; OpenID Connect 1.0 Clients</em></span> to edit
+    the profile to match the client configuration.</p><p>In order to read and edit the client configuration dynamically later
+    without using OpenAM console, be sure to set an access token in the field
+    titled, "The access token used to update the client."</p></li></ol></div><div class="procedure"><a id="register-openid-connect-client-dynamic"/><p class="title"><strong>Procedure 14.2. To Register a Client Dynamically</strong></p><p>For dynamic registration you need the client configuration metadata,
+   and an access token to write the configuration to OpenAM by HTTP POST. To
+   obtain the access token, register an initial client statically after creating
+   the provider, as described in
+   <a class="xref" href="ch14s04.html#register-openid-connect-client-static" title="Procedure 14.1. To Register a Client With OpenAM Console">Procedure 14.1, “To Register a Client With OpenAM Console”</a>. Other clients can
+   then use that client to obtain the access token needed to perform dynamic
+   registration.</p><p>On successful registration, OpenAM responds with information including
+   an access token to allow the client subsequently to read and edit its
+   profile.</p><ol class="procedure"><li class="step"><p>Register an initial OAuth 2.0 client statically with a client ID
+    such as <code class="literal">masterClient</code> and client secret such as
+    <code class="literal">password</code>.</p></li><li class="step"><p>Obtain an access token using the client you registered.</p><p>For example, if you created the client as described in the previous
+    step, and OpenAM administrator <code class="literal">amadmin</code> has password
+    <code class="literal">password</code>, you can use the OAuth 2.0 resource owner
+    password grant as in the following example.</p><pre class="screen">$ curl
+ --request POST
+ --user "masterClient:password"
+ --data "grant_type=password&amp;username=amadmin&amp;password=password"
+ https://openam.example.com:8443/openam/oauth2/access_token
+{
+    "expires_in": 59,
+    "token_type": "Bearer",
+    "refresh_token": "26938cd0-6870-4e31-ade9-df31afc37ee1",
+    "access_token": "515d6551-4512-4279-98b6-c0ef3f03a722"
+}</pre></li><li class="step"><p>HTTP POST the client registration profile to the
+    <code class="literal">/oauth2/connect/register</code> endpoint, using bearer token
+    authorization with the access token you obtained from OpenAM.</p><p>For an example written in JavaScript, see the registration page in
+    the examples <a class="link" href="https://github.com/markcraig/openid/" target="_blank">available online</a>.
+    Successful registration shows a response that includes the client ID and
+    client secret.</p><pre class="programlisting">{
+  "issued_at": 1376916775,
+  "expires_at": 0,
+  "client_secret": "5a1f50db-ed93-4a9b-bf37-c1cb3c74ca16",
+  "com.forgerock.openam.oauth2provider.redirectionURIs": [
+    "https://openam.example.com:8443/openid/cb-basic.html",
+    "https://openam.example.com:8443/openid/cb-implicit.html"
+  ],
+  "client_id": "c1e5c60a-9fd4-4780-a283-ec89580b6cc1",
+  "registration_client_uri":
+    "https://openam.example.com:8443/openam/oauth2/connect/register
+     ?client_id=c1e5c60a-9fd4-4780-a283-ec89580b6cc1"
+}</pre></li></ol></div></div></body></html>

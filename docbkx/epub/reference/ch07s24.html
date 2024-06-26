@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.24. WEB-INF Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="web-inf-endpoints"/>7.24. WEB-INF Endpoints</h1></div></div></div><a id="d0e45233" class="indexterm"/><p>The OpenAM WAR archive includes pointers to different URL patterns in the web.xml file. The following
+            section includes a description of each of the identified URL patterns.</p><p>Many of the endpoints in this section are based on what you would add to an OpenAM URL. Many of the
+        endpoints described in the web.xml file are not directly related to the .jsp files described in other parts
+        of this chapter.</p><p>The endpoints in this chapter are taken from all items tagged with the <code class="literal">url-pattern</code>
+        label. These endpoints are listed in that they appear in the web.xml file available at the time of this writing;
+        the list is changed frequently. If you want to disable one or more of these endpoints, you may be able to
+            delete them from the web.xml file.</p><p>Each of the <code class="literal">url-pattern</code>s shown in the web.xml file is associated with elements such as
+        a <code class="literal">filter-name</code> or a <code class="literal">servlet-name</code>. The definitions that follow use those
+             elements to help identify the function
+        of each endpoint listed in the web.xml file. Many of these elements can be directly related to a .java file.
+        </p><p>The endpoints in this section are in the order found in the list of <code class="literal">url-pattern</code> entries
+        shown in the web.xml file at the time of this writing.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">/*</code></span></dt><dd><p>This entry is more of a filter for all endpoints. It's associated with the
+                        ResponseValidationFilter, which checks for valid URLs. It's also associated with the
+                    AMSetupFilter.java file; on systems not yet configured, it redirects users to the setup wizard.
+                    </p></dd><dt><span class="term"><code class="literal">ws/*</code></span></dt><dd><p>Specifies a group of URLs related to authentication endpoints, as it is associated with the
+                    AuthNFilter.java and AuthZFilter.java files. However, those files (and the associated
+                        RestServiceManager.java file) are not called by any other files in the trunk.</p></dd><dt><span class="term"><code class="literal">/login</code></span></dt><dd><p>With the help of the LoginLogoutMapping.java file, this would forward to the /UI/Login.jsp
+                        endpoint.</p></dd><dt><span class="term"><code class="literal">/logout</code></span></dt><dd><p>With the help of the LoginLogoutMapping.java file, this would forward to the /UI/Logout.jsp
+                        endpoint.</p></dd><dt><span class="term"><code class="literal">/UI/*</code></span></dt><dd><p>With the help of the LoginServlet.java file, this forwards to the default login page for
+                        an OpenAM system.</p></dd><dt><span class="term"><code class="literal">/config/configurator</code></span></dt><dd><p>Uses the AMSetupServlet, which as noted in the associated .java file, "is the first class
+                        to get loaded by the Servlet * container"</p></dd><dt><span class="term"><code class="literal">/setup/setSetupProgress</code></span></dt><dd><p>Used by the installation wizard to display the progress.</p></dd><dt><span class="term"><code class="literal">/upgrade/setUpgradeProgress</code></span></dt><dd><p>Used by the upgrade wizard to display progress.</p></dd><dt><span class="term"><code class="literal">/ui/*</code></span></dt><dd><p>Associated with the servlet naemd PWResetServlet, associated with password resets.</p></dd><dt><span class="term"><code class="literal">/gateway</code></span></dt><dd><p>Used with the servlet named GatewayServlet. Associated with the Gateway.java file, which takes
+                        an authentication module and forwards it to a login URL.</p></dd><dt><span class="term"><code class="literal">/GetHttpSession</code></span></dt><dd><p>The associated .java file is associated with Session Failover (SFO).</p></dd><dt><span class="term"><code class="literal">/sessionservice, /profileservice, /policyservice, /namingservice, /loggingservice,
+                /authservice, /notificationservice</code></span></dt><dd><p>All of these endpoints are associated with
+                        <a class="link" href="http://www.forgerock.org/security_advisory1.html" target="_blank">
+                            OpenAM Security Advisory #201203</a>. As suggested in the advisory, if you're using
+                    OpenAM version 9.5.4 or 10.0.0, you should be sure to apply the updates required to upgrade your
+                    systems to versions 9.5.5 or 10.0.1 (or higher).</p></dd><dt><span class="term"><code class="literal">/jaxrpc/*, /identityservices/*</code></span></dt><dd><p>These endpoints provide information on configured web services, including the port name,
+                        status, URL, and implementation class. Both endpoints show the same data. The IdentityServices
+                        servlet name points to the following description: "Web Service Endpoint - Identity Services".
+                    </p></dd><dt><span class="term"><code class="literal">/SMSServlet</code></span></dt><dd><p>Includes system configuration information when available, as documented in the comments to
+                    the AMSystemConfig.java file.</p></dd><dt><span class="term"><code class="literal">/notification</code></span></dt><dd><p>The associated servlet named notificationservlet appears to be commonly used. When the URL is
+                    entered, the default output is 200, associated with an URL success message.</p></dd><dt><span class="term"><code class="literal">/entitlementmonitor</code></span></dt><dd><p>Used by the NetworkMonitor.java file, which is essential to the monitoring of OpenAM
+                        services.</p></dd><dt><span class="term"><code class="literal">/identity/*</code></span></dt><dd><p>Possibly a legacy endpoint. While the associated IdentityServicesHandler servlet is identified
+                        as "REST Endpoint - Identity Services", it is only cited in the IdentityServicesHandler.java
+                        file.</p></dd><dt><span class="term"><code class="literal">/resources/*</code></span></dt><dd><p>Linked to an oauth servlet. The associated
+                        com.sun.identity.oauth.service.RestService class is rarely used.</p></dd><dt><span class="term"><code class="literal">/authentication/*</code></span></dt><dd><p>Associated with the servlet named AuthServlet. The associated AuthServer.java file is the
+                    controller servlet for realm authentication pages. When the URL is entered prior to login, it
+                    defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/base/*</code></span></dt><dd><p>Associated with the servlet named AMBaseServlet. While the associated AMBaseServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/service/*</code></span></dt><dd><p>Associated with the servlet named SCServlet. While the associated SCServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/session/*</code></span></dt><dd><p>Associated with the servlet named SMServlet. While the associated SMServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/realm/*</code></span></dt><dd><p>Associated with the servlet named RMServlet. While the associated RMServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/policy/*</code></span></dt><dd><p>Associated with the servlet named PMServlet. While the associated PMServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/idm/*</code></span></dt><dd><p>Associated with the servlet named IDMServlet. While the associated IDMServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/user/*</code></span></dt><dd><p>Associated with the servlet named UMServlet. While the associated UMServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/delegation/*</code></span></dt><dd><p>Associated with the servlet named DelegationServlet. While the associated
+                        DelegationServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/task/*</code></span></dt><dd><p>Associated with the servlet named TaskServlet. While the associated TaskServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/agentconfig/*</code></span></dt><dd><p>Associated with the servlet named AgentConfigurationServlet. The associated
+                        AgentConfigurationServlet class is called by the amAccessControl.xml file, which
+                        suggests that it can be configured from the GUI console, through the Agents section of the
+                        Access Control menu. It is rarely used otherwise. The URL prior to login defaults to the
+                    standard login page.</p></dd><dt><span class="term"><code class="literal">/ccversion/*</code></span></dt><dd><p>Associated with the servlet named click-servlet. There is no associated click-servlet.java
+                        or ClickServlet.java file.</p></dd><dt><span class="term"><code class="literal">/federation/*</code></span></dt><dd><p>Associated with the servlet named FSServlet. While the associated FSServlet.java file
+                        is rarely used, the URL prior to login defaults to the standard login page.</p></dd><dt><span class="term"><code class="literal">/webservices</code></span></dt><dd><p>Used by the WSServlet.java and SecurityTokenService.java files. If you're using web services
+                        and/or the Security Token Service (STS), you may want to keep this in place.</p></dd><dt><span class="term"><code class="literal">/sts</code></span></dt><dd><p>Associated with the STS. Be aware, this endpoint exposes basic service and port information
+                        for STS, Metadata Exchange (MEX), Simple Object Access Protocol 1.1 (SOAP11),
+                        and Web Service Definition Language (WSDL) endpoints
+                        without logons.</p></dd><dt><span class="term"><code class="literal">/sts/mex</code></span></dt><dd><p>Associated with the STS. Be aware, this endpoint exposes basic service and port information
+                        for STS, Metadata Exchange (MEX), Simple Object Access Protocol 1.1 (SOAP11),
+                        and Web Service Definition Language (WSDL) endpoints
+                        without logons.</p></dd><dt><span class="term"><code class="literal">/sts/soap11</code></span></dt><dd><p>Associated with the STS. Be aware, this endpoint exposes basic service and port information
+                        for STS, Metadata Exchange (MEX), Simple Object Access Protocol 1.1 (SOAP11),
+                        and Web Service Definition Language (WSDL) endpoints
+                        without logons.</p></dd><dt><span class="term"><code class="literal">/sts/mexsoap11</code></span></dt><dd><p>Associated with the STS. Unlike related STS endpoints, it returns a 404 message by default.
+                    </p></dd><dt><span class="term"><code class="literal">/SPMniSoap/*</code></span></dt><dd><p>Used by a servlet named SPMniSoap; associated with a
+                        com.sun.identity.saml2.servlet.SPManageNameIDServiceSOAP servlet class. The associated .java
+                        file works with Manage Name ID communications using SOAP binding from the SP. As the former
+                        spMNISOAP.jsp file no longer exists in the trunk, this may be a legacy endpoint.</p></dd><dt><span class="term"><code class="literal">/SPMniPOST/*</code></span></dt><dd><p>Used by a servlet named spMNIPOST.jsp; previously defined in the SAML2 JSP Endpoints section.
+                    </p></dd><dt><span class="term"><code class="literal">/SPMniRedirect/*</code></span></dt><dd><p>Used by a servlet named spMNIRedirect.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/SPMniInit/*</code></span></dt><dd><p>Used by a servlet named spMNIRequestInit.jsp; previously defined in the SAML2 JSP Endpoints section.
+                    </p></dd><dt><span class="term"><code class="literal">/SPECP/*</code></span></dt><dd><p>The associated SPECPService class receives and processes single logout (SLO) requests, using
+                        SOAP bindings on the SP. 
+                    </p></dd><dt><span class="term"><code class="literal">/SPSloSoap/*</code></span></dt><dd><p>The associated SPSingleLogoutServiceSOAP class receives and processes single logout
+                        (SLO) requests, using SOAP bindings on the SP. 
+                    </p></dd><dt><span class="term"><code class="literal">/SPSloPOST/*</code></span></dt><dd><p>Used by a servlet named spSingleLogoutPOST.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/SPSloRedirect/*</code></span></dt><dd><p>Used by a servlet named spSingleLogoutRedirect.jsp; previously defined in the SAML2 JSP
+                        Endpoints section.
+                    </p></dd><dt><span class="term"><code class="literal">/SPSloInit/*</code></span></dt><dd><p>Used by a servlet named spSingleLogoutInit.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/Consumer/*, /SSORedirect/*</code></span></dt><dd><p>Used by a servlet named spAssertionConsumer.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/SSOPOST/*, /SSORedirect/*</code></span></dt><dd><p>Used by a servlet named idpSSOFederate.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/SSORedirect/*</code></span></dt><dd><p>Used by a servlet named idpSSOFederate.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/NIMSoap/*</code></span></dt><dd><p>Used by a servlet named NameIDMappingServiceSOAP. 
+                    </p></dd><dt><span class="term"><code class="literal">/AIDReqUri/*</code></span></dt><dd><p>Used by a servlet named AssertionIDRequestServiceSoap. 
+                    </p></dd><dt><span class="term"><code class="literal">/AIDReqSoap/*</code></span></dt><dd><p>Used by a servlet named AssertionIDRequestServiceSoap. 
+                    </p></dd><dt><span class="term"><code class="literal">/AuthnQuerySerivceSoap/*</code></span></dt><dd><p>Used by a servlet named AuthnQueryServiceSoap. 
+                    </p></dd><dt><span class="term"><code class="literal">/AttributeServiceSoap/*</code></span></dt><dd><p>Used by a servlet named AttributeServiceSoap. 
+                    </p></dd><dt><span class="term"><code class="literal">/SSOSoap/*</code></span></dt><dd><p>Used by a servlet named SSOSoap. 
+                    </p></dd><dt><span class="term"><code class="literal">/IDPMniSoap/*</code></span></dt><dd><p>Used by a servlet named IDPMniSoap. 
+                    </p></dd><dt><span class="term"><code class="literal">/IDPMniPOST/*</code></span></dt><dd><p>Used by a servlet named idpMNIPOST.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/IDPMniRedirect/*</code></span></dt><dd><p>Used by a servlet named idpMNIRedirect.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/IDPMniInit/*</code></span></dt><dd><p>Used by a servlet named idpMNIRequestInit.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/IDPSloSoap/*</code></span></dt><dd><p>Used by a servlet named IDPSloSoap. 
+                    </p></dd><dt><span class="term"><code class="literal">/IDPSloPOST/*</code></span></dt><dd><p>Used by a servlet named idpSingleLogoutPOST.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/IDPSloRedirect/*</code></span></dt><dd><p>Used by a servlet named idpSingleLogoutRedirect.jsp; previously defined in the SAML2 JSP
+                        Endpoints section.
+                    </p></dd><dt><span class="term"><code class="literal">/IDPSloInit/*</code></span></dt><dd><p>Used by a servlet named idpSingleLogoutInit.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/ArtifactResolver/*</code></span></dt><dd><p>Used by a servlet named IDPArtifactResolver. 
+                    </p></dd><dt><span class="term"><code class="literal">/spssoinit</code></span></dt><dd><p>Used by a servlet named spSSOInit.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/idpssoinit</code></span></dt><dd><p>Used by a servlet named idpSSOInit.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/idpSSOFederate</code></span></dt><dd><p>Used by a servlet named idpSSOFederate.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/idpsaehandler/*</code></span></dt><dd><p>Used by a servlet named SA_IDP.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/spsaehandler/*</code></span></dt><dd><p>Used by a servlet named IDP_SP.jsp; previously defined in the SAML2 JSP Endpoints
+                        section.
+                    </p></dd><dt><span class="term"><code class="literal">/idpfinder</code></span></dt><dd><p>Used by a servlet named IDPFinderService; The associated
+                        FSIDPFinderService.java file can be used to find a preferred IDP with a common domain cookie.
+                    </p></dd><dt><span class="term"><code class="literal">/cdcservlet</code></span></dt><dd><p>Used by a servlet named CDCServlet. It is associated with a Cross Domain Controller Servlet,
+                        as described in the
+                        the chapter on <span class="olink">
+                            <em class="citetitle">Configuring Cross-Domain Single Sign On in the Administration Guide
+                            </em></span>.
+                    </p></dd><dt><span class="term"><code class="literal">/SAMLAwareServlet</code></span></dt><dd><p>Used by a servlet named SAMLAwareServlet. It is associated with communications between a
+                        client, an SP, and an IDP. The transfer service on the IDP is the SAML Aware Servlet, and is
+                        part of the client web browser artifact profile. It validates a session token from a request run
+                        through the IDP.
+                        
+                    </p></dd><dt><span class="term"><code class="literal">/SAMLPOSTProfileServlet</code></span></dt><dd><p>Used by a servlet named SAMLPOSTProfileServlet. It is associated with communications between a
+                        client, an SP, and an IDP. The transfer service on the IDP is the SAML Aware Servlet, and is
+                        part of the client web browser POST profile, which supplies assertion IDs, and returns the
+                        response to the client browser.
+                        
+                    </p></dd><dt><span class="term"><code class="literal">/SAMLSOAPReceiver</code></span></dt><dd><p>Used by a servlet named SAMLSOAPReceiver. The servlet extracts a SAML request from a message
+                        sent in SOAP format. That message can be a query for authorization, attributes, or
+                        authentication. It supports POST messages only.
+                        
+                    </p></dd><dt><span class="term"><code class="literal">/AssertionManagerServlet/*</code></span></dt><dd><p>Used by a servlet named AssertionManagerServlet. It supports dynamic substitution, using
+                        the host name, port number, and the deployment location.
+                        
+                    </p></dd><dt><span class="term"><code class="literal">/FSAssertionManagerServlet/*</code></span></dt><dd><p>Used by a servlet named FSAssertionManagerServlet. It provides remote interfaces for the
+                        assertion manager class.
+                    </p></dd><dt><span class="term"><code class="literal">/SecurityTokenManagerServlet/*</code></span></dt><dd><p>Used by a servlet named SecurityTokenManagerServlet. It supports dynamic substitution, using
+                        session parameters.
+                        
+                    </p></dd><dt><span class="term"><code class="literal">/preLogin</code></span></dt><dd><p>Used by a servlet named preLoginHandler. As there is no associated .java or .jsp file, it
+                        may be a legacy endpoint.
+                    </p></dd><dt><span class="term"><code class="literal">/postLogin/*</code></span></dt><dd><p>Used by a servlet named postLoginHandler. As there is no associated .java or .jsp file, it
+                        may be a legacy endpoint.
+                    </p></dd><dt><span class="term"><code class="literal">/federation</code></span></dt><dd><p>Used by a servlet named FederationServlet. Associated with the
+                        com.sun.identity.federation.login.FSFederationHandler class. The matching
+                        FSFederationHandler.java file processes requests to initiate a federation.
+                    </p></dd><dt><span class="term"><code class="literal">/consentHandler</code></span></dt><dd><p>Used by a servlet named consentHandler. Associated with the
+                        com.sun.identity.federation.login.FSConsentHandler class. The matching
+                        FSConsentHandler.java file processes redirect requests
+                        in an existing federation.
+                    </p></dd><dt><span class="term"><code class="literal">/ProcessLogout/*</code></span></dt><dd><p>Used by a servlet named ProcessLogout. Associated with the
+                        FSProcessLogoutServlet class. It is designed to handle single logout requests related to
+                        Kantera / Liberty ID-FF processes.
+                    </p></dd><dt><span class="term"><code class="literal">/ReturnLogout/*</code></span></dt><dd><p>Used by a servlet named ReturnLogout. Associated with the
+                        FSReturnLogoutServlet class. It is designed to handle single logout responses related to
+                        Kantera / Liberty ID-FF processes. (Note the subtle difference with the ProcessLogout endpoint
+                        which handles logout requests.)
+                    </p></dd><dt><span class="term"><code class="literal">/liberty-logout</code></span></dt><dd><p>Used by a servlet named LogoutServlet. Associated with the
+                        FSSingleLogoutServlet class. It is designed to start single logout requests related to
+                        Kantera / Liberty ID-FF processes.
+                    </p></dd><dt><span class="term"><code class="literal">/SingleSignOnService/*</code></span></dt><dd><p>Used by a servlet named SingleSignOnService. Associated with the
+                        FSSSOAndFedService class. Configured for SSO on the IDP.
+ 
+                    </p></dd><dt><span class="term"><code class="literal">/IntersiteTransferService</code></span></dt><dd><p>Used by a servlet named IntersiteTransferService. Associated with the
+                        FSIntersiteTransferService class. It is designed to send a <code class="literal">AuthnRequest</code> to an
+                        IDP.
+                    </p></dd><dt><span class="term"><code class="literal">/AssertionConsumerService/*</code></span></dt><dd><p>Used by a servlet named AssertionConsumerService. Associated with the
+                        FSAssertionConsumerService class. For more information, see the chapter on
+                       <span class="olink">
+                            <em class="citetitle">Managing SAML 2.0 Federation in the Administration Guide</em></span>.
+                    </p></dd><dt><span class="term"><code class="literal">/SOAPReceiver/*</code></span></dt><dd><p>Used by a servlet named SOAPReceiver. Associated with the
+                        FSSOAPReceiver class. SOAP endpoint that handles federation and specifies a URI to the SP.
+                    </p></dd><dt><span class="term"><code class="literal">/federation-terminate</code></span></dt><dd><p>Used by a servlet named FederationTerminationServlet. Associated with the
+                        FSTerminationInitiationServlet.java file, used to initiate termination of a federation
+                        connection. The IDP will send the termination request to the associated URL.
+                    </p></dd><dt><span class="term"><code class="literal">/ProcessTermination/*</code></span></dt><dd><p>Used by a servlet named ProcessTermination. Associated with the
+                        FSTerminationRequestServlet class. The associated .java file is used when a request is
+                        received by a remote SP.
+                    
+                    </p></dd><dt><span class="term"><code class="literal">/ReturnTermination/*</code></span></dt><dd><p>Used by a servlet named ReturnTermination. Associated with the
+                        FSTerminationReturnServlet class. The associated .java file is used to define a URL used by an
+                        IP to send termination responses.
+                    </p></dd><dt><span class="term"><code class="literal">/InitiateRegistration/*</code></span></dt><dd><p>Used by a servlet named InitiateRegistration. Associated with the
+                        FSRegistrationInitiationServlet class. The associated .java file is used to handle the
+                        registration request from a remote IDP.
+                    </p></dd><dt><span class="term"><code class="literal">/ProcessRegistration/*</code></span></dt><dd><p>Used by a servlet named ProcessRegistration. Associated with the
+                        FSRegistrationRequestServlet class. Processes registration requests from remote SPs.
+                    </p></dd><dt><span class="term"><code class="literal">/ReturnRegistration/*</code></span></dt><dd><p>Used by a servlet named ReturnRegistration. Associated with the
+                        FSRegistrationReturnServlet class. Defines a URL for IDPs to send registration responses.
+                    </p></dd><dt><span class="term"><code class="literal">/Liberty/*</code></span></dt><dd><p>Used by a servlet named WSSOAPReceiver. Associated with the
+                        SOAPReceiver class. Defines an endpoint that handles SOAP requests.
+                    </p></dd><dt><span class="term"><code class="literal">/WSPRedirectHandler/*</code></span></dt><dd><p>Used by a servlet named WSPRedirectHandler. Associated with the
+                        WSPRedirectHandlerServlet class. Used by the SP for user redirects.
+                    </p></dd><dt><span class="term"><code class="literal">/idffwriter, /saml2writer</code></span></dt><dd><p>Used by a servlet with a matching name (idffwriter, saml2writer). Associated with the
+                        CookieWriterServlet class. Used by the IDP to help the web container find app-specific info
+                        such as Java classes or Java Archives (JARs).
+                    </p></dd><dt><span class="term"><code class="literal">/idffreader, /saml2reader</code></span></dt><dd><p>Used by a servlet with a matching name (idffreader, saml2reader). Associated with the
+                        CookieReaderServlet class. Used by the SP to help find the preferred IDP.
+                    </p></dd><dt><span class="term"><code class="literal">/multiprotocolrelay</code></span></dt><dd><p>Used by a servlet named MultiProtocolRelayServlet. Associated with the
+                        MultiProtocolRelayServlet class. Used as a RelayState to continue to the next protocol;
+                        associated with a federation.
+                    </p></dd><dt><span class="term"><code class="literal">/WSFederationServlet/*, /FederationMetadata/*</code></span></dt><dd><p>Used by a servlet named WSFederationServlet. Associated with the
+                        WSFederationServlet class. Used as a service endpoint for WS-Federation.
+                    </p></dd><dt><span class="term"><code class="literal">/RealmSelection/*</code></span></dt><dd><p>Used by am endpoint named realmSelection.jsp. Previously defined in the WS-Federation
+                        JSP Endpoints section.
+                    </p></dd><dt><span class="term"><code class="literal">/saml2query/*</code></span></dt><dd><p>Used by a servlet named saml2query. Associated with the QueryHandlerServlet class. The
+                        corresponding .java file receives and processes SAML2 queries.
+                    </p></dd><dt><span class="term"><code class="literal">/federationws/*</code></span></dt><dd><p>Used by a servlet named federationrest. Associated with the ServletContainer class. Does not
+                        appear to be included in any current .java or .jsp file, so it may be a legacy endpoint.
+                    </p></dd><dt><span class="term"><code class="literal">/xacml/*</code></span></dt><dd><p>Used by a servlet named XACMLContentAdapter. Associated with the XacmlContentHandlerService
+                        class. Provides the main endpoint for all XACML requests. 
+                    </p></dd><dt><span class="term"><code class="literal">/frrest/oauth2/*</code></span></dt><dd><p>Used by a servlet named OAuth2Rest. Associated with the RestTokenDispatcher class.
+                        class.  For more information, see the
+                        the chapter on <span class="olink">
+                            <em class="citetitle">Using RESTful Web Services</em></span>.</p></dd><dt><span class="term"><code class="literal">/oauth2/registerClient.jsp</code></span></dt><dd><p>Used by a servlet named OAuth2RegisterClient. For more information, see the
+                        the Administration Guide chapter on <span class="olink">
+                            <em class="citetitle">Managing OAuth 2.0 Authorization</em></span>.</p></dd><dt><span class="term"><code class="literal">/oauth2/*</code></span></dt><dd><p>Used by a servlet named OAuth2RestletAdapter. Associated with the RestTokenDispatcher class.
+                        For more information, see the chapter on
+                        the chapter on <span class="olink">
+                            <em class="citetitle">Using RESTful Web Services</em></span>.</p></dd><dt><span class="term"><code class="literal">/json/*</code></span></dt><dd><p>Used by a servlet named ForgeRockRest. Associated with the HttpServlet class.
+                        For more information, see the chapter on
+                        <span class="olink">
+                            <em class="citetitle">Using RESTful Web Services</em></span>. In addition, you
+                    can read more about associated REST endpoints in <span class="olink">reference#json-rest-endpoints</span>
+                    <em class="citetitle">JSON REST Endpoints</em></p></dd></dl></div></div></body></html>

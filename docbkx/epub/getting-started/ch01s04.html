@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.4. Trying It Out</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="try-it-out"/>1.4. Trying It Out</h1></div></div></div><div class="orderedlist"><p>Now that you have completed <a class="xref" href="ch01s03.html" title="1.3. Setting Up the Software">Section 1.3, “Setting Up the Software”</a>,
+   you can try accessing the protected web page to see OpenAM at work.</p><ol class="orderedlist"><li class="listitem"><p>Log out of OpenAM Console so that you can see the need to login when
+    you try to access the Apache "It works!" page.</p></li><li class="listitem"><p>Browse to <code class="literal">http://www.example.com:8000</code> to attempt
+    to access the Apache "It works!" page.</p><p>At this point, the policy agent intercepts your request for the page.
+    Your browser does not return a cookie indicating an OpenAM session, so the
+    policy agent redirects you to OpenAM to authenticate.</p></li><li class="listitem"><p>Log in as the built-in default OpenAM demonstration user
+    <code class="literal">demo</code> with password <code class="literal">changeit</code>.</p><div class="mediaobject" style="text-align: center"><a id="figure-openam-login"/><img src="images/openam-login.png" style="text-align: middle" height="360" alt="OpenAM Login Page"/></div><p>On successful login, OpenAM sets a session cookie named
+    <code class="literal">iPlanetDirectoryPro</code> in your browser for the domain
+    <code class="literal">.example.com</code>. The cookie is then returned to servers
+    in the <code class="literal">example.com</code> domain such as
+    <code class="literal">openam.example.com</code> and
+    <code class="literal">www.example.com</code>.</p><p>If you examine this cookie in your browser, you notice that it has
+    a value such as
+    <code class="literal">AQIC5wM2LY4SfcwciyfvJcQDUIB7kIWEH187Df_txqLdAVc.*AAJTSQACMDEAAlNLABMxMDYwNzY1MjQ0NTE0ODI2NTkx*</code>.
+    This is the SSO Token value. The value is in fact an encrypted reference to
+    the session that is stored only by OpenAM. So only OpenAM can determine
+    whether you are actually logged in, or instead that the session is no longer
+    valid and you need to authenticate again.</p><p>The OpenAM session is used for single sign on. When the browser
+    presents the cookie to a server in the domain, the agent on the server can
+    check with OpenAM using the SSO Token as a reference to the session. This
+    allows OpenAM to make policy decisions based on who is authenticated, or
+    to prompt for additional authentication as necessary.</p><p>Your single sign on session can end in a few ways.  For example, when
+    examining the cookie in your browser, you should notice that it expires when
+    the browser session ends (when you shut down your browser). Alternatively,
+    you can log out of OpenAM explicitly. Sessions can also expire. OpenAM
+    sets two limits, one that causes your session to expire if it remains
+    inactive for a configurable period of time (default: 30 minutes), and
+    another that caps the session lifetime (default: 2 hours).</p></li><li class="listitem"><p>After successful login, notice that you are redirected to the Apache
+    "It works!" page.</p><div class="mediaobject" style="text-align: center"><a id="figure-web-server-home-page-again"/><img src="images/web-server-home-page.png" style="text-align: middle" height="360" alt="Apache HTTP Server home page stating It works!"/></div><p>In the background, OpenAM redirected your browser again to the page
+    you tried to access originally, <code class="literal">http://www.example.com:8000</code>.
+    This time the web policy agent intercepted the request and found the SSO
+    Token, so it could request a policy decision from OpenAM regarding whether
+    the user with the SSO Token has access to get
+    <code class="literal">http://www.example.com:8000/</code>. OpenAM replied to the policy
+    agent that it could allow access, and the policy agent allowed Apache HTTP
+    Server to send back the web page.</p></li></ol></div><p>Congratulations on protecting your first web site with OpenAM! Notice
+   that you had only to install software and to configure things in OpenAM. You
+   did not have to change your web site at all in order to add single sign on
+   and to set up access policies.</p><p>OpenAM can do much more than protect web pages. Read the next chapter
+   to learn more.</p></div></body></html>

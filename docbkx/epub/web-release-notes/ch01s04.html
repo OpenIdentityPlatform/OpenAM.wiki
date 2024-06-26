@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.4. Upgrading &amp; Installing Web Policy Agents</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="upgrade-install"/>1.4. Upgrading &amp; Installing Web Policy Agents</h1></div></div></div><p>
+   ForgeRock recommends that you update web policy agents to this release.
+   If you are installing OpenAM web policy agents for the first time,
+   you can use the same installation instructions as for 3.3.0.
+  </p><div class="procedure"><a id="upgrade-from-earlier-release"/><p class="title"><strong>Procedure 1.1. To Upgrade From Web Policy Agents 3.3</strong></p><ol class="procedure"><li class="step"><p>
+     Back up the policy agent installation and configuration directories.
+    </p><p>
+     Also back up the configuration if it is stored centrally in OpenAM.
+    </p></li><li class="step"><p>
+     Redirect client traffic away from the protected application.
+    </p></li><li class="step"><p>
+     Stop the web server where the policy agent is installed.
+    </p></li><li class="step"><p>
+     Remove the old policy agent as described in the
+     <a class="link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/web-install-guide/" target="_blank"><em class="citetitle">Web Policy Agent Installation Guide</em></a>.
+    </p><p>
+     If the uninstallation process has changed, refer to the version of the
+     <em class="citetitle">Web Policy Agent Installation Guide</em> that corresponds
+     to your web policy agent.
+    </p></li><li class="step"><p>
+     Install the new policy agent using the existing configuration.
+    </p></li><li class="step"><p>
+     Start the web server where the policy agent is installed.
+    </p><p>
+     For new features, the policy agent uses the default configuration
+     until you make changes.
+    </p></li><li class="step"><p>Validate that the policy agent is performing as expected.</p></li><li class="step"><p>
+     Allow client traffic to flow to the protected application.
+    </p></li></ol></div><div class="procedure"><a id="install-fresh"/><p class="title"><strong>Procedure 1.2. To Install Web Policy Agents</strong></p><p>
+    If you have not yet installed and configured Web Policy Agents,
+    then install this release instead of 3.3.0.
+   </p><ol class="procedure"><li class="step"><p>
+     Download and unzip the policy agents.
+    </p><p>
+     Find a link to the OpenAM download page from
+     <a class="link" href="http://forgerock.com/download-stack/" target="_blank">http://forgerock.com/download-stack/</a>.
+    </p></li><li class="step"><p>
+     Follow the instructions in the
+     <a class="link" href="http://docs.forgerock.org/en/openam-pa/3.3.0/web-install-guide/" target="_blank"><em class="citetitle">OpenAM Web Policy Agent 3.3.0 Installation Guide</em></a>.
+    </p></li></ol></div></div></body></html>

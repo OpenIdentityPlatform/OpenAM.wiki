@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.5. Managing User Sessions</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="manage-sessions-openid-connect"/>14.5. Managing User Sessions</h1></div></div></div><p>OpenID Connect Session Management 1.0 allows the client to manage
+  OpenID Connect sessions, making it possible to know when the end user should
+  be logged out.</p><p>As described in the <a class="link" href="http://openid.net/specs/openid-connect-session-1_0.html" target="_blank">OpenID Connect Session Management 1.0</a> specification,
+  OpenAM's OpenID Connect provider exposes both a "check_session_iframe" URL
+  that allows the client to receive notifications when the end user's session
+  state changes at the provider, and also an "end_session_endpoint" URL to
+  which to redirect an end user for logout.</p><p>When registering your client that uses session management, you set the
+  OAuth 2.0 client agent profile properties Post Logout Redirect URI and
+  Client Session URI, described in <span class="olink"><em class="citetitle">Configuring
+  OAuth 2.0 &amp; OpenID Connect 1.0 Clients</em></span>. The Post
+  Logout Redirect URI is used to redirect the end user user-agent after logout.
+  The Client Session URI is the client URI where OpenAM sends notifications
+  when the end user's session state changes.</p></div></body></html>

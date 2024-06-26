@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 5. Installing the JBoss 7 Application Server Policy Agent</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-jboss-7"/>Chapter 5. Installing the JBoss 7 Application Server Policy Agent</h1></div></div></div><a id="d0e1494" class="indexterm"/><p>This chapter covers installation of the policy agent for JBoss
+ Application Server.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="before-jboss7-agent-install"/>5.1. Before You Install</h1></div></div></div><p>Make sure OpenAM is installed and running, and that you can contact OpenAM
+  from the system running the policy agent. Next, create a profile for your
+  policy agent as described in the <em class="citetitle">Administration Guide</em>
+  section on <span class="olink"><em class="citetitle">Creating Agent
+  Profiles</em></span>. To protect resources with the agent also create
+  at least one policy as described in the section on <span class="olink"><em class="citetitle">Configuring
+  Policies</em></span>. Consider creating a simple policy, such as a
+  policy that allows only authenticated users to access your resources, in order
+  to test your policy agent after installation.</p><p>You must install JBoss before installing the policy agent.</p><p>You must install a supported version of the Java runtime environment.
+  Please review the <span class="olink">
+  <em class="citetitle">OpenAM Release Notes</em></span> for the currently supported version
+  of Java, and set the <code class="literal">JAVA_HOME</code> environment variable accordingly.</p><pre class="screen">$ echo $JAVA_HOME
+/path/to/java
+$ which java
+/usr/bin/java</pre><p>Go to <span class="olink"><em class="citetitle">Obtaining OpenAM Software</em></span>
+  to determine which version of the agent to download and download the agent.
+  Also verify the checksum of the file you download against the checksum
+  posted on the download page.</p><p>Unzip the file in the directory where you plan to install the J2EE
+  policy agent. The agent you install stores its configuration and logs
+  under this directory.</p><div class="variablelist"><p>When you unzip the policy agent, you find the following directories
+   under the <code class="filename">j2ee_agents/jboss_v7_agent</code> directory.</p><dl class="variablelist"><dt><span class="term"><code class="filename">bin</code></span></dt><dd><p>The installation and configuration program,
+     <span class="command"><strong>agentadmin</strong></span>.</p></dd><dt><span class="term"><code class="filename">config</code></span></dt><dd><p>Configuration templates used by the <span class="command"><strong>agentadmin</strong></span>
+     command during installation</p></dd><dt><span class="term"><code class="filename">etc</code></span></dt><dd><p>Agent web application and configuration templates used during
+     installation</p></dd><dt><span class="term"><code class="filename">lib</code></span></dt><dd><p>Shared libraries used by the J2EE policy agent</p></dd><dt><span class="term"><code class="filename">locale</code></span></dt><dd><p>Property files used by the installation program</p></dd><dt><span class="term"><code class="filename">sampleapp</code></span></dt><dd><p>Sample application that demonstrates key features of the policy
+     agent. Wait until you have installed the agent to deploy this.</p></dd></dl></div></div></div></body></html>

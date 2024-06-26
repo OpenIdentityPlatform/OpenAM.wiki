@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;6.&nbsp;Installing the Oracle iPlanet/Sun Web Server Policy Agent</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Web Policy Agent Installation Guide"><link rel="up" href="index.html" title="OpenAM Web Policy Agent Installation Guide"><link rel="prev" href="chap-msiis-7.html" title="Chapter&nbsp;5.&nbsp;Installing the Microsoft IIS 7 Policy Agent"><link rel="next" href="chap-varnish.html" title="Chapter&nbsp;7.&nbsp;Installing the Varnish Policy Agent"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;6.&nbsp;Installing the Oracle iPlanet/Sun Web Server Policy Agent</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-msiis-7.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-varnish.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-sun-websvr"></a>Chapter&nbsp;6.&nbsp;Installing the Oracle iPlanet/Sun Web Server Policy Agent</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-sun-websvr.html#before-sjsws-agent-install">6.1. Before You Install</a></span></dt><dt><span class="section"><a href="chap-sun-websvr.html#install-sjsws-web-agent">6.2. Installing Oracle iPlanet Web Server Web Policy Agent</a></span></dt><dt><span class="section"><a href="chap-sun-websvr.html#custom-sjsws-agent-installation">6.3. Custom Oracle iPlanet Web Policy Agent Installation</a></span></dt><dt><span class="section"><a href="chap-sun-websvr.html#uninstall-sjsws-agent">6.4. Remove Oracle iPlanet Web Policy Agent Software</a></span></dt></dl></div><a class="indexterm" name="d0e1892"></a><a class="indexterm" name="d0e1895"></a><p>This chapter covers installation of the policy agent for Oracle iPlanet
+ Web Server, formerly known as Sun Web Server.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="before-sjsws-agent-install"></a>6.1.&nbsp;Before You Install</h2></div></div></div><p>Make sure OpenAM is installed, running, that you can contact OpenAM
+  from the system running the policy agent. Next, create a profile for your
+  policy agent as described in the <em class="citetitle">Administration Guide</em>
+  section on <a href="../../admin-guide/index/chap-agents.html#create-agent-profiles" class="link"><em class="citetitle">Creating Agent
+  Profiles</em></a>. To protect resources with the agent also create
+  at least one policy as described in the section on <a href="../../admin-guide/index/chap-authz-policy.html#configure-authz-policy" class="link"><em class="citetitle">Configuring
+  Policies</em></a>. Consider creating a simple policy, such as a
+  policy that allows only authenticated users to access your resources, in order
+  to test your policy agent after installation.</p><p>You must install Apache HTTP Server before you install the policy
+  agent, and you must stop the server during installation.</p><p>You must install a supported version of the Java runtime environment.
+         Please review the <a href="../../release-notes/index/chap-before-you-install.html#java-requirements" class="link">
+             <em class="citetitle">OpenAM Release Notes</em></a> for the currently supported version
+         of Java, and set the <code class="literal">JAVA_HOME</code> environment
+         variable accordingly. The policy agent installer requires Java.</p><div class="screen"><pre>$ echo $JAVA_HOME
+/path/to/java
+$ which java
+/usr/bin/java</pre></div><p>Go to <a href="../../install-guide/index/chap-prepare-install.html#download-openam-software" class="link"><em class="citetitle">Obtaining OpenAM Software</em></a>
+  to determine which version of the agent to download and download the agent.
+  Also verify the checksum of the file you download against the checksum
+  posted on the download page.</p><p>Unzip the file in the directory where you plan to install the web
+  policy agent. The agent you install stores its configuration and logs
+  under this directory.</p><div class="variablelist"><p>When you unzip the policy agent .zip download, you find the following
+   directories under the <code class="filename">web_agents/sjsws_agent</code>
+   directory.</p><dl class="variablelist"><dt><span class="term"><code class="filename">bin</code></span></dt><dd><p>Contains the installation and configuration program,
+     <span class="command"><strong>agentadmin</strong></span>; the certificate management tool
+     <span class="command"><strong>certutil</strong></span> and the password hashing tool
+     <span class="command"><strong>crypt_util</strong></span>.</p></dd><dt><span class="term"><code class="filename">config</code></span></dt><dd><p>Configuration templates used by the <span class="command"><strong>agentadmin</strong></span>
+     command during installation</p></dd><dt><span class="term"><code class="filename">data</code></span></dt><dd><p>Not used</p></dd><dt><span class="term"><code class="filename">etc</code></span></dt><dd><p>Not used</p></dd><dt><span class="term"><code class="filename">installer-logs</code></span></dt><dd><p>Location for log files written during installation</p></dd><dt><span class="term"><code class="filename">lib</code></span></dt><dd><p>Shared libraries used by the web policy agent</p></dd><dt><span class="term"><code class="filename">locale</code></span></dt><dd><p>Property files used by the installation program</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="install-sjsws-web-agent"></a>6.2.&nbsp;Installing Oracle iPlanet Web Server Web Policy Agent</h2></div></div></div><p>Complete the following procedures to install the policy agent.</p><div class="procedure"><a name="create-sjsws-agent-profile"></a><div class="procedure-title">Procedure&nbsp;6.1.&nbsp;To Create the Oracle iPlanet Web Server Web Agent Profile</div><p>Regardless of whether you store configurations centrally in OpenAM
+   or locally with your agents, the agent requires a profile so that it can
+   connect to and communicate with OpenAM.</p><ol class="procedure" type="1"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em>&gt; Agents &gt; Web,
+    and then click the New... button in the Agent table.</p></li><li class="step"><p>Complete the web form using the following hints.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Name</span></dt><dd><p>The name for the agent profile used when you install the
+       agent</p></dd><dt><span class="term">Password</span></dt><dd><p>Password the agent uses to authenticate to OpenAM</p></dd><dt><span class="term">Configuration</span></dt><dd><p>Centralized configurations are stored in the OpenAM configuration
+       store. You can manage the centralized configuration through the OpenAM
+       console. Local configurations are stored in a file alongside the
+       agent.</p></dd><dt><span class="term">Server URL</span></dt><dd><p>The full URL to an OpenAM instance, or if OpenAM is deployed in
+       a site configuration (behind a load balancer) then the site URL</p><p>In centralized configuration mode, the Server URL is used to
+       populate the agent profile for services such as Login, Logout, Naming,
+       and Cross Domain SSO.</p></dd><dt><span class="term">Agent URL</span></dt><dd><p>The web server URL that the agent protects</p><p>In centralized configuration mode, the Agent URL is used to
+       populate the Agent Profile for services such as notifications.</p></dd></dl></div></li></ol></div><div class="procedure"><a name="create-sjsws-agent-pwdfile"></a><div class="procedure-title">Procedure&nbsp;6.2.&nbsp;To Create the Password File</div><ol class="procedure" type="1"><li class="step"><p>Create a text file containing only the password.</p><div class="screen"><pre>$ echo password &gt; /tmp/pwd.txt</pre></div></li><li class="step"><p>Protect the password file you create as appropriate for your
+    operating system.</p><div class="screen"><pre>$ chmod 400 /tmp/pwd.txt</pre></div></li></ol></div><div class="procedure"><a name="install-agent-into-sjsws"></a><div class="procedure-title">Procedure&nbsp;6.3.&nbsp;To Install the Policy Agent into Oracle iPlanet Web Server</div><ol class="procedure" type="1"><li class="step"><p>Shut down Oracle iPlanet Web Server instance where you plan to install
+    the agent.</p></li><li class="step"><p>Make sure OpenAM is running.</p></li><li class="step"><p>Run <span class="command"><strong>agentadmin --install</strong></span> to install the
+    agent.</p><div class="screen"><pre>$ /path/to/web_agents/sjsws_agent/bin/agentadmin --install
+...
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Sun Java System Web Server Config Directory :
+/path/to/webserver7/https-www.example.com/config/
+OpenAM server URL : http://openam.example.com:8080/openam
+Agent URL : http://www.example.com:8080
+Agent Profile name : Sun Web Server Agent
+Agent Profile Password file name : /tmp/pwd.txt
+
+...
+SUMMARY OF AGENT INSTALLATION
+-----------------------------
+Agent instance name: Agent_001
+Agent Bootstrap file location:
+/path/to/web_agents/sjsws_agent/Agent_001/config/
+ 
+Agent Configuration Tag file location
+/path/to/web_agents/sjsws_agent/Agent_001/config/
+ 
+Agent Audit directory location:
+/path/to/web_agents/sjsws_agent/Agent_001/logs/audit
+Agent Debug directory location:
+/path/to/web_agents/sjsws_agent/Agent_001/logs/debug
+
+
+Install log file location:
+/path/to/web_agents/sjsws_agent/installer-logs/audit/install.log
+...</pre></div><p>Upon successful completion, the installer has backed up and updated
+    the Oracle iPlanet Web Server instance configuration, and has also set up
+    configuration and log directories for the agent.</p><div class="note"><h3 class="title">Note</h3><p>If the agent is in a different domain than the server, refer to <em class="citetitle">Administration Guide</em> procedure, <a href="../../admin-guide/index/chap-cdsso.html" class="link"><em class="citetitle">Configuring Cross-Domain
+   Single Sign On</em></a>.</p></div></li><li class="step"><p>Take note of the configuration files and log locations.</p><p>Each agent instance that you install on the system has its own
+    numbered configuration and logs directory. The first agent's configuration
+    and logs are thus located under the directory
+    <code class="filename">web_agents/sjsws_agent/Agent_001/</code>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">config/</code></span></dt><dd><p>Used to bootstrap the web policy agent, allowing the agent to
+       connect to OpenAM and download its configuration</p></dd><dt><span class="term"><code class="filename">config/</code></span></dt><dd><p>Only used if you configured the web policy agent to use local
+       configuration</p></dd><dt><span class="term"><code class="filename">logs/audit/</code></span></dt><dd><p>Operational audit log directory, only used if remote logging
+       to OpenAM is disabled</p></dd><dt><span class="term"><code class="filename">logs/debug/</code></span></dt><dd><p>Debug log directory. Useful in troubleshooting policy agent
+       issues.</p></dd></dl></div></li><li class="step"><p>If your policy agent configuration is not in the top-level realm (/),
+       then you must edit config/ to identify
+       the sub-realm that has your policy agent configuration.
+       Find com.sun.identity.agents.config.organization.name and change
+       the / to the path to your policy agent profile. This allows the policy agent
+       to properly identify itself to the OpenAM server. </p></li><li class="step"><p>Set up ownership of the log directory. The default is to run as a 
+    webservd user instead of root. To post its logs, the agent needs permission to 
+    add the files to the directory.</p><div class="screen"><pre>chown -R webservd:webservd /opt/web_agents/sjsws_agent/Agent_<em><strong>number</strong></em>/logs</pre></div></li><li class="step"><p>Restart the Oracle iPlanet Web Server instance where you installed the
+    agent.</p></li><li class="step"><p>Check that the agent protects the web site.</p><p>If you have not yet configured any policies to allow access, then
+    you should receive an HTTP 403 Forbidden error. In the above example, when
+    accessing <code class="literal">http://www.example.com:8080/</code>, the content of
+    the page returned appears in the browser as follows.</p><div class="literallayout"><p><span class="strong"><strong>Forbidden</strong></span><br>
+<br>
+Your&nbsp;client&nbsp;is&nbsp;not&nbsp;allowed&nbsp;to&nbsp;access&nbsp;the&nbsp;requested&nbsp;object.</p></div><p>If it appears the protection is inadequate, complete one of the 
+    following steps.</p><div class="note"><h3 class="title">Note</h3><p>A potential cause for the protection failing is updates to the 
+       <code class="filename">server.xml</code> file for the <code class="literal">object-file</code>
+       property. A <code class="literal">object-file</code> property refers to the 
+       <code class="literal">obj.conf</code> file created during the web server installation.
+       Multiple servers create their own <code class="literal">obj.conf</code> files, which can
+       cause problems with protection. Also, admin changes can update the
+       <code class="literal">obj.conf</code> file. For more information, checkout the <a class="link" href="http://docs.oracle.com/cd/E19146-01/821-1827/abvag/index.html" target="_blank">
+       <em class="citetitle">Syntax and Use of obj.conf</em></a>.</p></div><ul class="stepalternatives">
+     <li class="step"><p>This step removes the <code class="filename">obj.conf</code> file if it is 
+      not needed.</p><p>Open the <code class="filename">server.xml</code> and remove the <code class="literal">object-file</code>
+      property. The web server will use the default <code class="filename">obj.conf</code>
+      configuration.</p><div class="note"><h3 class="title">Note</h3><p>Do not change the original file.</p></div><div class="screen"><pre>$ vi /path/to/webserver7/config/server.xml
+ &lt;virtual-server&gt;
+  &lt;name&gt;virtual.example.com&lt;/name&gt;
+  &lt;http-listener-name&gt;http-listener-1&lt;/http-listenername&gt;
+  &lt;host&gt;virtual.example.com&lt;/host&gt;
+  -  &lt;object-file&gt;virtual.example.com-obj.conf&lt;/object-file&gt;
+  &lt;document-root&gt;/path/to/webserver7/htdocs&lt;/document-root&gt;
+  &lt;name&gt;virtual.example.com&lt;/name&gt;
+ &lt;/virtual-server&gt;</pre></div></li>
+     <li class="step"><p>This step updates the <code class="filename">obj.conf</code> file if it 
+      is needed.</p><p>Open the <code class="filename">server.xml</code> and manually update the 
+      <code class="literal">object-file</code> property to validate the location of
+      the <code class="filename">obj.conf</code> file.</p><div class="note"><h3 class="title">Note</h3><p>Do not change the original file.</p></div><div class="screen"><pre>$ vi /path/to/webserver7/config/server.xml
+ &lt;Object path="*/dummypost/sunpostpreserve*"&gt;
+ Service type=text/* method=(GET) fn=append_post_data
+ &lt;/Object&gt;
+ &lt;Object path="*/UpdateAgentCacheServlet*"&gt;
+ Service type=text/* method=(POST) fn=process_notification
+ &lt;/Object&gt;</pre></div></li>
+    </ul></li><li class="step"><p>Save the file and restart the Oracle iPlanet Web Server.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-sjsws-agent-installation"></a>6.3.&nbsp;Custom Oracle iPlanet Web Policy Agent Installation</h2></div></div></div><p>For alternative installations, use <span class="command"><strong>agentadmin
+  --custom-install</strong></span>.</p><p>When performing a scripted, silent installation, use
+  <span class="command"><strong>agentadmin --install --saveResponse
+  <em class="replaceable"><code>response-file</code></em></strong></span>
+  to create a response file for scripted installation. Then install silently
+  using <span class="command"><strong>agentadmin --install --useResponse
+  <em class="replaceable"><code>response-file</code></em></strong></span>.</p><p>With <span class="command"><strong>./agentadmin --custom-install</strong></span>, you can opt to
+  create the policy agent profile during installation. The OpenAM administrator
+  must first create an agent administrator user, as described in <a href="../../admin-guide/index/chap-agents.html#delegate-agent-profile-creation" class="link"><em class="citetitle">Delegating Agent
+  Profile Creation</em></a>, and provide you with the agent
+  administrator user name and password. Before running the
+  <span class="command"><strong>./agentadmin --custom-install</strong></span> command, put the password
+  alone in a read-only file only the user installing can access, as for the
+  agent password. When the <span class="command"><strong>agentadmin</strong></span> command prompts you to
+  create the profile during installation, enter <code class="literal">true</code>, and
+  then respond to the <span class="command"><strong>agentadmin</strong></span> prompts for the agent
+  administrator user name and password file.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="uninstall-sjsws-agent"></a>6.4.&nbsp;Remove Oracle iPlanet Web Policy Agent Software</h2></div></div></div><p>Shut down the Oracle iPlanet Web Server before you uninstall the
+    policy agent.</p><p>To remove the web policy agent, use <span class="command"><strong>agentadmin
+  --uninstall</strong></span>.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-msiis-7.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-varnish.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;5.&nbsp;Installing the Microsoft IIS 7 Policy Agent&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;7.&nbsp;Installing the Varnish Policy Agent</td></tr></table></div>
+</html>

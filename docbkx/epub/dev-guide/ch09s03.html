@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.3. Customizing a Java Fedlet</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="customize-java-fedlet"/>9.3. Customizing a Java Fedlet</h1></div></div></div><p>You can customize the Java Fedlet to perform many of the SAML 2.0
+  service provider operations. The Java Fedlet has the SAML 2.0 capabilities
+  identified in the table in the <em class="citetitle">Administration Guide</em>,
+  <span class="olink"><em class="citetitle">Fedlet Support for
+  SAML 2.0 Features</em></span>.</p><div class="procedure"><a id="hello-world-with-fedlet"/><p class="title"><strong>Procedure 9.6. To Add Your Application</strong></p><div class="variablelist"><p>The Fedlet includes the following files that you use when building
+    your own service provider application based on the demo web application,
+    including a set of JavaServer Pages (JSP) examples.</p><dl class="variablelist"><dt><span class="term"><code class="filename">conf/</code></span></dt><dd><p>Configuration files copied to <code class="filename">$HOME/fedlet</code> when
+      you first deploy and configure the Fedlet. When deploying your application,
+      you can move these to an alternate location passed to the Java virtual
+      machine for the web application container at startup. For example, if
+      you store the configuration under <code class="filename">/export/fedlet/</code>,
+      then you could pass the following property to the JVM.</p><pre class="literallayout">-Dcom.sun.identity.fedlet.home=/export/fedlet/conf</pre><p>You do not need to include these files in your application.</p></dd><dt><span class="term"><code class="filename">fedletAttrQuery.jsp</code><br/></span><span class="term"><code class="filename">fedletAttrResp.jsp</code></span></dt><dd><p>Sample SAML attribute query and response handlers.</p></dd><dt><span class="term"><code class="filename">fedletEncode.jsp</code></span></dt><dd><p>Utility JSP to encode a password, such as the password used to
+      protect a Java keystore</p></dd><dt><span class="term"><code class="filename">fedletSampleApp.jsp</code><br/></span><span class="term"><code class="filename">index.jsp</code></span></dt><dd><p>Demo application. You can remove these before deployment to replace
+      them with your application.</p></dd><dt><span class="term"><code class="filename">fedletXACMLQuery.jsp</code><br/></span><span class="term"><code class="filename">fedletXACMLResp.jsp</code></span></dt><dd><p>Sample SAML XACML query and response handlers.</p></dd><dt><span class="term"><code class="filename">logout.jsp</code></span></dt><dd><p>Utility page to perform single log out</p></dd><dt><span class="term"><code class="filename">saml2/jsp/</code></span></dt><dd><p>JSPs to initiate single sign on and single logout, and to handle
+      errors, and also a JSP for obtaining Fedlet metadata,
+      <code class="filename">saml2/jsp/exportmetadata.jsp</code></p></dd><dt><span class="term"><code class="filename">WEB-INF/classes/</code></span></dt><dd><p>Localized Java properties files for strings used in the Fedlet user
+      interface</p></dd><dt><span class="term"><code class="filename">WEB-INF/lib/</code></span></dt><dd><p>Fedlet libraries required by your application</p></dd><dt><span class="term"><code class="filename">WEB-INF/web.xml</code></span></dt><dd><p>Fedlet web application configuration, showing how JSPs map to URLs
+      used in the Fedlet. Add mappings for your application before
+      deployment.</p><p>In the <code class="filename">web.xml</code> mappings, your application must
+      be mapped to <code class="literal">/fedletapplication</code>, as this is the
+      assertion consumer URL set in the Fedlet metadata.</p><pre class="programlisting">&lt;servlet&gt;
+    &lt;servlet-name&gt;yourApp&lt;/servlet-name&gt;
+    &lt;jsp-file&gt;/fedletSampleApp.jsp&lt;/jsp-file&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;yourApp&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/fedletapplication&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;</pre></dd></dl></div><p>Follow these steps for a very simple demonstration of how to customize
+   the Fedlet.</p><ol class="procedure"><li class="step"><p>Backup <code class="filename">fedletSampleApp.jsp</code>.</p><pre class="screen">$ cd /path/to/tomcat/webapps/fedlet/
+$ cp fedletSampleApp.jsp fedletSampleApp.jsp.orig</pre></li><li class="step"><p>Edit <code class="filename">fedletSampleApp.jsp</code> to reduce it to a single
+    redirection to <code class="filename">myapp.jsp</code>. An implementation of the
+    &lt;html&gt; element of the file follows below.</p><pre class="programlisting">&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Fedlet Sample Application&lt;/title&gt;
+    &lt;meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" /&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;%
+    // BEGIN : following code is a must for Fedlet (SP) side application
+    Map map;
+    try {
+        // invoke the Fedlet processing logic. this will do all the
+        // necessary processing conforming to SAMLv2 specifications,
+        // such as XML signature validation, Audience and Recipient
+        // validation etc.
+        map = SPACSUtils.processResponseForFedlet(request, response);
+        response.sendRedirect("myapp.jsp");
+    } catch (SAML2Exception sme) {
+        SAMLUtils.sendError(request, response,
+            response.SC_INTERNAL_SERVER_ERROR, "failedToProcessSSOResponse",
+            sme.getMessage());
+        return;
+    } catch (IOException ioe) {
+        SAMLUtils.sendError(request, response,
+            response.SC_INTERNAL_SERVER_ERROR, "failedToProcessSSOResponse",
+            ioe.getMessage());
+        return;
+    } catch (SessionException se) {
+        SAMLUtils.sendError(request, response,
+            response.SC_INTERNAL_SERVER_ERROR, "failedToProcessSSOResponse",
+            se.getMessage());
+        return;
+    } catch (ServletException se) {
+        SAMLUtils.sendError(request, response,
+            response.SC_BAD_REQUEST, "failedToProcessSSOResponse",
+            se.getMessage());
+        return;
+    }
+    // END : code is a must for Fedlet (SP) side application
+%&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></li><li class="step"><p>Add a <code class="filename">myapp.jsp</code> page to the Fedlet, such as the
+    following.</p><pre class="programlisting">&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;My Application&lt;/title&gt;
+&lt;meta http-equiv="Content-Type" content="text/html" /&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;h1&gt;My Application&lt;/h1&gt;
+
+&lt;p&gt;After you change the &lt;code&gt;fedletSampleApp.jsp&lt;/code&gt;,
+   all it does is redirect to this home page after
+   successful login.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></li><li class="step"><p>Browse to the Fedlet URL, such as
+    <code class="literal">http://openam.example.com:8080/fedlet/</code>, and try one
+    of the login methods.</p><p>After login you are redirected to <code class="filename">myapp.jsp</code>.</p></li></ol></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="fedlet-perform-sso"/>9.3.1. Performing Single Sign-On</h2></div></div></div><p>The Java Fedlet includes a JSP file,
+   <code class="filename">saml2/jsp/fedletSSOInit.jsp</code>, that you can call to
+   initiate single sign-on from the Fedlet (SP) side. The Fedlet home page,
+   <code class="filename">index.jsp</code>, calls this page when the user does
+   Fedlet-initiated single sign-on.</p><p>When calling this JSP, the parameters to use are those also used by
+   <code class="filename">saml2/jsp/spSSOInit.jsp</code> in OpenAM. Those parameters are
+   described in the <em class="citetitle">Administration Guide</em> section,
+   <span class="olink"><em class="citetitle"><code class="filename">spSSOInit.jsp</code> Parameters</em></span>.</p><p>For IDP-initiated single sign-on, call the appropriate page on the
+   Identity Provider. OpenAM's page is described in the
+   <em class="citetitle">Administration Guide</em> section,
+   <span class="olink"><em class="citetitle"><code class="filename">idpSSOInit.jsp</code> Parameters</em></span>.</p><p>After single sign-on, the user-agent is directed by default to the
+   assertion consumer URI set in the Fedlet metadata, which by default is
+   <code class="literal">/fedletapplication</code>. Also by default that URI points to
+   the JSP, <code class="filename">fedletSampleApp.jsp</code></p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="fedlet-perform-slo"/>9.3.2. Performing Single Logout</h2></div></div></div><p>The Java Fedlet includes a JSP file,
+   <code class="filename">saml2/jsp/spSingleLogoutInit.jsp</code>, that you can call to
+   initiate single logout from the Fedlet (SP) side. The Fedlet assertion
+   consumer page, <code class="filename">fedletSampleApp.jsp</code>, calls this when
+   the user does Fedlet-initiated single logout.</p><p>When calling this JSP, the parameters to use are those also used by
+   <code class="filename">saml2/jsp/spSingleLogoutInit.jsp</code> in OpenAM. Those
+   parameters are described in the <em class="citetitle">Administration Guide</em>
+   section, <span class="olink"><em class="citetitle"><code class="filename">spSingleLogoutInit.jsp</code> Parameters</em></span>.</p><p>For IDP-initiated single logout, call the appropriate page on the
+   Identity Provider. OpenAM's page is described in the
+   <em class="citetitle">Administration Guide</em> section,
+   <span class="olink"><em class="citetitle"><code class="filename">idpSingleLogoutInit.jsp</code> Parameters</em></span>.</p><p>Set the <code class="literal">RelayState</code> parameter when initiating logout
+   to redirect the user-agent appropriately when the process is complete.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="fedlet-perform-attr-query"/>9.3.3. Performing Attribute Queries</h2></div></div></div><p>As seen in the procedure, <a class="xref" href="ch09.html#try-fedlet-attribute-query" title="Procedure 9.3. To Try the Fedlet Attribute Query">Procedure 9.3, “To Try the Fedlet Attribute Query”</a>,
+   an attribute query allows the Fedlet to get profile information about a
+   subject from the Attribute Authority. The Fedlet must be configured to deal
+   with responses from the Attribute Authority, including configuration for
+   signing and encryption. Also, an Identity Provider and Attribute Authority
+   is likely to share only those attributes that the Fedlet absolutely requires
+   to provide service, such as, for example, a name to customize a page. The
+   attributes must then be mapped in the Attribute Authority and Fedlet
+   metadata.</p><p>The Java Fedlet includes a JSP file,
+   <code class="filename">fedletAttrQuery.jsp</code>, which is used in the procedure
+   described above to prepare an attribute query using the transient subject
+   identifier obtained during single sign-on. The
+   <code class="filename">fedletAttrQuery.jsp</code> also supports using the Subject
+   name from an X.509 identity certificate.</p><p>Another JSP file, <code class="filename">fedletAttrResp.jsp</code>, sends the
+   query to the Attribute Authority using
+   <code class="literal">com.sun.identity.saml2.profile.AttributeQueryUtil.html.getAttributesForFedlet()</code>,
+   and if successful processes the result, which is a
+   <code class="literal">java.util.Map</code> of the attribute types and their
+   values.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="fedlet-perform-xacml-query"/>9.3.4. Performing XACML Queries</h2></div></div></div><p>As seen in the procedure, <a class="xref" href="ch09.html#try-fedlet-xacml-query" title="Procedure 9.4. To Try the Fedlet XACML Query">Procedure 9.4, “To Try the Fedlet XACML Query”</a>,
+   a XACML query allows the Fedlet to request a policy decision from a XACML
+   PDP. You can configure OpenAM to respond to such queries as described in that
+   procedure.</p><p>The Java Fedlet includes a JSP file,
+   <code class="filename">fedletXACMLQuery.jsp</code>, which is used in the procedure
+   described above to prepare a XACML query, identifying a resource URL and a
+   type of HTTP operation to perform, and specifying the subject identifier
+   obtained during single sign-on.</p><p>Another JSP file, <code class="filename">fedletXACMLResp.jsp</code>, sends the
+   query to the XACML PDP using
+   <code class="literal">com.sun.identity.saml2.profile.XACMLQueryUtil.getPolicyDecisionForFedlet()</code>,
+   and if successful processes the result, which is a
+   <code class="literal">java.lang.String</code> representing the decision, such as
+   <code class="literal">Permit</code> if the decision is to allow access, or
+   <code class="literal">Deny</code> if the decision is to deny access.</p></div></div></body></html>

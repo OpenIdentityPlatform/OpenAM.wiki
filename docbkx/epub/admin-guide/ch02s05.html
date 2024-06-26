@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.5. Authenticating To OpenAM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="authn-from-browser"/>2.5. Authenticating To OpenAM</h1></div></div></div><p>This section explains how to connect to OpenAM for user authentication
+  by adding parameters to the login URL when testing your configuration.</p><p>The base URL to authenticate to OpenAM points to
+  <code class="literal">/UI/Login</code> under the deployment URL, such as
+  <code class="literal">http://openam.example.com:8080/openam/UI/Login</code>.
+  <a href="#ftn.d0e5743" class="footnote" id="d0e5743"><sup class="footnote">[4]</sup></a> You can, however, specify parameters in the query string
+  of the URL to request a specific authentication configuration. For example,
+  <code class="literal">http://openam.example.com:8080/openam/UI/Login?module=LDAP</code>
+  requests that OpenAM use the LDAP authentication module.</p><div class="variablelist"><p>OpenAM accepts the following parameters in the query string. With
+   the exception of <code class="literal">IDToken</code> parameters, use no more than
+   one occurrence of each.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>The way you enter parameters depends on whether you are using the
+   classic UI or the XUI. For example, if you want to request that OpenAM end the
+   user's current session and start a new session in the classic UI, you might enter
+   a URL similar to: <code class="literal">http://openam.example.com:8080/openam/UI/Login?locale=fr</code>.
+   Alternatively, for the JavaScript-based XUI, the corresponding URL would be subtly different:
+   <code class="literal">http://openam.example.com:8080/openam/XUI/#login/&amp;arg=newsession</code>.
+   </p></div><dl class="variablelist"><dt><span class="term">arg=newsession</span></dt><dd><p>Request that OpenAM end the user's current session and start a
+     new session.</p></dd><dt><span class="term">authlevel</span></dt><dd><p>Request that OpenAM authenticate the user using a module with at
+     least the specified authentication level that you have configured.</p><p>As this parameter determines authentication module selection, do
+     not use it with <code class="literal">module</code>, <code class="literal">service</code>,
+     or <code class="literal">user</code>.</p></dd><dt><span class="term">ForceAuth</span></dt><dd><p>If <code class="literal">ForceAuth=true</code>, request that OpenAM force the
+     user to authenticate even if she already has a valid session. On
+     successful authentication, OpenAM updates the session token.</p></dd><dt><span class="term">goto</span></dt><dd><p>On successful authentication, or successful logout, request that
+     OpenAM redirect the user to the specified location. Values must be
+     URL encoded.</p></dd><dt><span class="term">gotoOnFail</span></dt><dd><p>On authentication failure, request that OpenAM redirect the user to
+     the specified location. Values must be URL encoded.</p></dd><dt><span class="term">IDToken1, IDToken2, ..., IDTokenN</span></dt><dd><p>Pass the specified credentials as <code class="literal">IDToken</code>
+     parameters in the URL. The <code class="literal">IDToken</code> credentials map
+     to the fields in the login page for the authentication module, such as
+     <code class="literal">IDToken1</code> as user ID and <code class="literal">IDToken2</code>
+     as password for basic user name, password authentication. The order
+     depends on the callbacks in login page for the module;
+     <code class="literal">IDTokenN</code> represents the N<sup>th</sup>
+     callback of the login page.</p></dd><dt><span class="term">iPSPCookie=yes</span></dt><dd><p>Applicable only if you configure persistent cookies based on
+     <a class="xref" href="ch02s02.html#auth-core-persistent-cookie" title="2.2.5.3. Core - Persistent Cookie (Legacy)">Section 2.2.5.3, “Core - Persistent Cookie (Legacy)”</a></p><p>Request that OpenAM return a persistent cookie that remains in the
+     browser after the browser is closed, allowing the user to login again
+     without being prompted for credentials. This only works if you have
+     configured persistent cookie mode for the realm where the user logs
+     in.</p><p>OpenAM sets an <code class="literal">DProPCookie</code> that persists until
+     expiry. The following screen shot shows an example.</p><div class="mediaobject" style="text-align: center"><a id="figure-persistent-dpropcookie"/><img src="images/persistent-dpropcookie.png" style="text-align: middle" height="360" alt="DProPCookie shown in the browser"/></div><p>An alternative persistent cookie mechanism extends the lifetime of
+     the normal <code class="literal">iPlanetDirectoryPro</code> using the advanced
+     server settings, <code class="literal">openam.session.persist_am_cookie</code>
+     or <code class="literal">openam.session.allow_persist_am_cookie</code>, and
+     <code class="literal">com.iplanet.am.cookie.timeToLive</code>.</p><p>To set the mechanism globally for the server, browse in the OpenAM
+     console to Configuration &gt; Servers and Sites &gt; <em class="replaceable"><code>Server
+     Name</code></em> &gt; Advanced, and then set
+     <code class="literal">openam.session.persist_am_cookie</code> to
+     <code class="literal">true</code> and
+     <code class="literal">com.iplanet.am.cookie.timeToLive</code> to the cookie lifetime
+     in seconds.</p><p>To allow users to use this mechanism on a per-session basis,
+     browse in the OpenAM console to Configuration &gt; Servers and
+     Sites &gt; <em class="replaceable"><code>Server Name</code></em> &gt; Advanced, and then
+     set <code class="literal">openam.session.allow_persist_am_cookie</code> to
+     <code class="literal">true</code> and
+     <code class="literal">com.iplanet.am.cookie.timeToLive</code> to the cookie lifetime
+     in seconds. (If the OpenAM .war deployed does not include the console, set
+     these properties in the .properties configuration file.) Also configure
+     the session properties either globally under Configuration &gt; Global
+     &gt; Session &gt; Dynamic Attributes, or per realm under Access Control
+     &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Services &gt; Session.
+     Then, to request the cookie, use
+     <code class="literal">openam.session.persist_am_cookie=Yes</code> as one of the
+     query string parameters in the login URL.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>Neither the XUI nor the Persistent Cookie
+     module supports the deprecated <code class="literal">iPSPCookie</code>.</p></div></dd><dt><span class="term">locale</span></dt><dd><p>Request that OpenAM display the user interface in the specified,
+     supported locale. Locale can also be set in the user's profile, in
+     the HTTP header from her browser, configured in OpenAM, and so on.</p></dd><dt><span class="term">module</span></dt><dd><p>Request that OpenAM use the authentication module instance as
+     configured for the realm where the user is authenticating.</p><p>As this parameter determines authentication module selection, do
+     not use it with <code class="literal">authlevel</code>, <code class="literal">service</code>,
+     or <code class="literal">user</code>.</p></dd><dt><span class="term">realm</span></dt><dd><p>Request that OpenAM authenticate the user to the specified realm.</p></dd><dt><span class="term">service</span></dt><dd><p>Request that OpenAM authenticate the user with the specified
+     authentication chain.</p><p>As this parameter determines authentication module selection, do
+     not use it with <code class="literal">authlevel</code>, <code class="literal">module</code>,
+     or <code class="literal">user</code>.</p></dd><dt><span class="term">user</span></dt><dd><p>Request that the user, specified by her OpenAM universal ID,
+     authenticate according to the chain specified in her profile.</p><p>As this parameter determines authentication module selection, do
+     not use it with <code class="literal">authlevel</code>, <code class="literal">module</code>,
+     or <code class="literal">service</code>.</p></dd></dl></div><div class="footnotes"><br/><hr/><div id="ftn.d0e5743" class="footnote"><p><a href="#d0e5743" class="para"><sup class="para">[4] </sup></a>The base URL to logout is similar, for example
+  <code class="literal">http://openam.example.com:8080/openam/UI/Logout</code>.</p></div></div></div></body></html>

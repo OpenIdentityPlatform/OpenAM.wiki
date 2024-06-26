@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>8.5. Notes About WebSphere Network Deployment</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="websphere-network-deployment"/>8.5. Notes About WebSphere Network Deployment</h1></div></div></div><p>When using WebSphere Application Server Network Deployment, you must
+  install policy agents on the Deployment Manager, on each Node Agent, and
+  on each Application Server. Installation requires that you stop and then
+  restart the Deployment Manager, each Node Agent, and each Application Server
+  in the Network Deployment.</p><p>Before installation, synchronize each server configuration with the
+  profile saved by the Deployment Manager using the <span class="command"><strong>syncNode</strong></span>
+  command. After agent installation, copy the server configuration for each
+  node, stored in <code class="filename">server.xml</code>, to the corresponding
+  Deployment Manager profile. After you have synchronized the configurations,
+  you must restart the Deployment Manager for the Network Deployment.</p></div></body></html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>ampassword</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="ampassword-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>ampassword — change passwords for the OpenAM Administrator</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">ampassword</code>  {options}</p></div></div><div class="refsect1"><a id="d0e624"/><h2>Description</h2><p>This command allows you to change passwords held in the configuration
+  store, and to encrypt passwords.</p></div><div class="refsect1"><a id="d0e629"/><h2>Options</h2><p>The following options are supported.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-a | --admin
+    [ -o | --old <em class="replaceable"><code>old-password-file</code></em>
+    -n | --new <em class="replaceable"><code>new-password-file</code></em> ]</code></span></dt><dd><p>Change the password for <code class="literal">amAdmin</code> from the value
+     stored in <em class="replaceable"><code>old-password-file</code></em> to the value
+     stored in <em class="replaceable"><code>new-password-file</code></em>.</p></dd><dt><span class="term"><code class="option">-p | --proxy
+    [ -o | --old <em class="replaceable"><code>old-password-file</code></em>
+    -n | --new <em class="replaceable"><code>new-password-file</code></em> ]</code></span></dt><dd><p>Change the password for the proxy administrator from the value
+     stored in <em class="replaceable"><code>old-password-file</code></em> to the value
+     stored in <em class="replaceable"><code>new-password-file</code></em>.</p><p>The proxy administrator password is shown encrypted in the output
+     from <span class="command"><strong>ssoadm get-svrcfg-xml</strong></span>.</p></dd><dt><span class="term"><code class="option">-e | --encrypt
+    [ <em class="replaceable"><code>password-file</code></em> ]</code></span></dt><dd><p>Display the password value provided encrypted with the key
+     generated during OpenAM installation.</p></dd><dt><span class="term"><code class="option">-h | --help</code></span></dt><dd><p>Display the usage message.</p></dd></dl></div></div><div class="refsect1"><a id="d0e698"/><h2>Examples</h2><p>The following example encrypts the value
+  <code class="literal">password</code>.</p><pre class="screen">$ echo password &gt; pwd.file
+$ ampassword -e pwd.file
+AQICkZs3qy5QUCXir9tebIEEZYGFXI2lCC4B</pre></div></div></body></html>

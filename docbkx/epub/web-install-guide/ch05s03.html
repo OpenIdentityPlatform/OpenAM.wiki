@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.3. Custom IIS 7 Web Policy Agent Installation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="custom-iis7-agent-installation"/>5.3. Custom IIS 7 Web Policy Agent Installation</h1></div></div></div><p>When protecting multiple IIS 7 websites on the same host, use different
+  configuration files for each site.</p><p>When preparing a scripted, silent installation, notice that the
+  configuration file generated using <span class="command"><strong>IIS7CreateConfig.vbs</strong></span>
+  is a text file containing all of the configuration information in clear text
+  plus the encrypted password retrieved originally from the password
+  file. Encrypt passwords using <span class="command"><strong>cryptit.exe</strong></span>.</p><pre class="screen">C:\web_agents\iis7_agent\bin&gt;cryptit.exe <em class="replaceable"><code>pwd-file</code></em> <em class="replaceable"><code>encryption-key</code></em></pre></div></body></html>

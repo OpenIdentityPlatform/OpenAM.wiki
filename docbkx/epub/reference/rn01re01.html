@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>agentadmin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="agentadmin-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>agentadmin — manage OpenAM policy agent installation</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">agentadmin</code>  {options}</p></div></div><div class="refsect1"><a id="d0e248"/><h2>Description</h2><p>This command manages OpenAM policy agent installations. The
+  <span class="command"><strong>agentadmin</strong></span> command requires a Java runtime
+  environment.</p></div><div class="refsect1"><a id="d0e256"/><h2>Options</h2><p>The following options are supported.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">--install</code></span></dt><dd><p>Installs a new Agent instance.</p><p>Usage: <span class="command"><strong>agentadmin --install [--useResponse | --saveResponse
+     <em class="replaceable"><code>file-name</code></em>]</strong></span></p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">--useResponse</code></span></dt><dd><p>Use this option to install in silent mode by specifying all
+        the responses in a response specified by
+        <em class="replaceable"><code>file-name</code></em>. When this option is used
+        the installer runs in non-interactive mode.</p></dd><dt><span class="term"><code class="option">--saveResponse</code></span></dt><dd><p>Use this option to save all the supplied responses to a response
+        file specified by <em class="replaceable"><code>file-name</code></em>.</p></dd></dl></div></dd><dt><span class="term"><code class="option">--custom-install</code></span></dt><dd><p>Installs a new Agent instance</p><p>Usage: <span class="command"><strong>agentadmin --custom-install [--useResponse |
+     --saveResponse <em class="replaceable"><code>file-name</code></em>]</strong></span></p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">--useResponse</code></span></dt><dd><p>Use this option to install in silent mode by specifying all the
+        responses in a response specified by
+        <em class="replaceable"><code>file-name</code></em>. When this option is used the
+        installer runs in non-interactive mode.</p></dd><dt><span class="term"><code class="option">--saveResponse</code></span></dt><dd><p>Use this option to save all the supplied responses to a response
+        file specified by <em class="replaceable"><code>file-name</code></em>.</p></dd></dl></div></dd><dt><span class="term"><code class="option">--uninstall</code></span></dt><dd><p>Uninstalls an existing Agent instance.</p><p>Usage: <span class="command"><strong>agentadmin --uninstall [--useResponse |
+     --saveResponse <em class="replaceable"><code>file-name</code></em>]</strong></span></p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">--useResponse</code></span></dt><dd><p>Use this option to install in silent mode by specifying all
+        the responses in a response specified by
+        <em class="replaceable"><code>file-name</code></em>. When this option is used the
+        installer runs in non-interactive mode.</p></dd><dt><span class="term"><code class="option">--saveResponse</code></span></dt><dd><p>Use this option to save all the supplied responses to a response
+        file specified by <em class="replaceable"><code>file-name</code></em>.</p></dd></dl></div></dd><dt><span class="term"><code class="option">--version</code></span></dt><dd><p>Displays the version information.</p></dd><dt><span class="term"><code class="option">--uninstallAll</code></span></dt><dd><p>Uninstalls all the agent instances.</p></dd><dt><span class="term"><code class="option">--migrate</code></span></dt><dd><p>Migrate agent to newer version</p></dd><dt><span class="term"><code class="option">--listAgents</code></span></dt><dd><p>Displays details of all the configured agents.</p></dd><dt><span class="term"><code class="option">--agentInfo</code></span></dt><dd><p>Displays details of the agent corresponding to the specified agent
+     ID.</p><p>Usage: <span class="command"><strong>agentadmin --agentInfo
+     <em class="replaceable"><code>agent-id</code></em></strong></span></p></dd><dt><span class="term"><code class="option">--agentInfo</code></span></dt><dd><p>Displays details of the agent corresponding to the specified
+     <em class="replaceable"><code>agent-id</code></em>.</p><p>Example: <span class="command"><strong>agentadmin --agentInfo agent_001</strong></span></p></dd><dt><span class="term"><code class="option">--encrypt</code></span></dt><dd><p>Encrypts a given string.</p><p>Usage: <span class="command"><strong>agentadmin --encrypt
+     <em class="replaceable"><code>agent-instance</code></em>
+     <em class="replaceable"><code>password-file</code></em></strong></span></p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>agent-instance</code></em></span></dt><dd><p>Agent instance identifier. The encryption functionality requires
+        the use of agent instance specific encryption key present in its
+        configuration file.</p></dd><dt><span class="term"><em class="replaceable"><code>password-file</code></em></span></dt><dd><p>File containing the password to encrypt.</p></dd></dl></div></dd><dt><span class="term"><code class="option">--getEncryptKey</code></span></dt><dd><p>Generates an agent encryption key.</p></dd></dl></div></div><div class="refsect1"><a id="d0e460"/><h2>Examples</h2><p>The following example installs an Apache HTTP Server 2.2 interactively,
+  where Apache HTTP Server has been installed under
+  <code class="filename">/path/to/apache22</code>.</p><pre class="screen">$ ./agentadmin --install
+...
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Apache Server Config Directory : /path/to/apache22/conf 
+OpenSSO server URL : http://openam.example.com:8080/openam 
+Agent URL : http://www.example.com:80
+Agent Profile name : Apache Web Agent 
+Agent Profile Password file name : /tmp/pwd.txt 
+
+...
+SUMMARY OF AGENT INSTALLATION
+-----------------------------
+Agent instance name: Agent_001
+Agent Bootstrap file location:
+/path/to/web_agents/apache22_agent/Agent_001/config/
+ OpenSSOAgentBootstrap.properties
+Agent Configuration Tag file location
+/path/to/web_agents/apache22_agent/Agent_001/config/
+ OpenSSOAgentConfiguration.properties
+Agent Audit directory location:
+/path/to/web_agents/apache22_agent/Agent_001/logs/audit
+Agent Debug directory location:
+/path/to/web_agents/apache22_agent/Agent_001/logs/debug
+
+
+Install log file location:
+/path/to/web_agents/apache22_agent/installer-logs/audit/install.log
+...</pre></div></div></body></html>

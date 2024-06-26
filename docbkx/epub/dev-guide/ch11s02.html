@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.2. Preparing to Secure SAE Communications</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sae-security-prerequisites"/>11.2. Preparing to Secure SAE Communications</h1></div></div></div><p>In order for SAE to be secure, you must both set up a trust
+  relationship between the application on the identity provider side and
+  the OpenAM server acting as identity provider, and also set up a trust
+  relationship between the application on the service provider side and
+  the OpenAM server acting as the service provider. These trust
+  relationships can be based on a shared secret and symmetric encryption,
+  or on public and private key pairs and asymmetric encryption. The trust
+  relationships on either side are independent. In other words you can for
+  example use a shared secret on the identity provider side and
+  certificates on the service provider side if you chose.</p><p>When using symmetric encryption, you must define a shared secret
+  string used both for the application and the provider. The sample uses
+  <code class="literal">secret12</code> as the shared secret. To simplify
+  configuration, the sample uses the same shared secret, and thus
+  symmetric encryption, for both trust relationships.</p><p>When using symmetric encryption, you must also use the encoded
+  version of your shared secret. To get the encoded version of a shared
+  secret string, use the <code class="filename">encode.jsp</code> page on the
+  provider, as in
+  <code class="literal">http://idp.example.com:8080/openam/encode.jsp</code> and
+  <code class="literal">http://sp.example.com:8080/openam/encode.jsp</code>. An
+  encoded version of <code class="literal">secret12</code> looks something like
+  <code class="literal">AQICEcFhDWmb6sVmMuCJuVh43306HVacDte9</code>.</p><p>When using asymmetric encryption, you must obtain a public-private
+  key pair for the application, and store the keys in a key store on the
+  application side. Also store the public key from OpenAM which is acting
+  as the provider in the application's key store. Make note of the
+  certificate aliases for your application's private key, and for OpenAM's
+  public key. Also note the path to the key store for your application,
+  the key store password, and the private key password.</p></div></body></html>

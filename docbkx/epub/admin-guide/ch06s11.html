@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.11. Configuring OAuth 2.0 &amp; OpenID Connect 1.0 Clients</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-oauth2-client"/>6.11. Configuring OAuth 2.0 &amp; OpenID Connect 1.0 Clients</h1></div></div></div><a id="d0e12353" class="indexterm"/><a id="d0e12358" class="indexterm"/><a id="d0e12361" class="indexterm"/><p>When you want to register an OAuth 2.0 client with OpenAM as the
+  OAuth 2.0 authorization server, or register an OpenID Connect 1.0 client
+  through OpenAM console, then create an OAuth 2.0 Client agent profile.
+  After creating the agent profile, you can further configure the properties
+  in the OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Agents &gt; OAuth 2.0 Client &gt; <em class="replaceable"><code>Client
+  Name</code></em>.</p><div class="itemizedlist"><p>The topmost configuration fields are for both OAuth 2.0 and OpenID
+   Connect 1.0, whereas others are specifically for OpenID Connect 1.0.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch06s11.html#configure-oauth2-client-common" title="Common Client Configuration">Common Client Configuration</a></p></li><li class="listitem"><p><a class="xref" href="ch06s11.html#configure-oauth2-client-openid-connect" title="OpenID Connect 1.0 Client Configuration">OpenID Connect 1.0 Client Configuration</a></p></li></ul></div><div class="variablelist"><a id="configure-oauth2-client-common"/><p class="title"><strong>Common Client Configuration</strong></p><p>The following configuration fields are common to OAuth 2.0 and OpenID
+   Connect 1.0 clients.</p><dl class="variablelist"><dt><span class="term">Group</span></dt><dd><p>Set this if you have configured an OAuth 2.0 Client agent
+     group.</p></dd><dt><span class="term">Status</span></dt><dd><p>Whether the client profile is active for use.</p></dd><dt><span class="term">Client password</span></dt><dd><p>The client password as described by RFC 6749 in the section,
+     <a class="link" href="http://tools.ietf.org/html/rfc6749#section-2.3.1" target="_blank">Client Password</a>.</p></dd><dt><span class="term">Client type</span></dt><dd><p>Confidential clients can maintain confidentiality of their
+     credentials. Public clients cannot.</p><p>A web application running on a server where its credentials are
+     protected is an example of a confidential client.</p><p>A JavaScript client running in a browser is an example of a public
+     client.</p></dd><dt><span class="term">Redirection URIs</span></dt><dd><p>Specify client redirection endpoint URIs as described by RFC 6749
+     in the section, <a class="link" href="http://tools.ietf.org/html/rfc6749#section-3.1.2" target="_blank">Redirection
+     Endpoint</a>. OpenAM's OAuth 2.0 authorization service redirects the
+     the resource owner's user-agent back to this endpoint during the
+     authorization code grant process. If your client has more than one
+     redirection URI, then it must specify the redirection URI to use in
+     the authorization request.</p><p>Redirection URIs are required for OpenID Connect 1.0 clients.</p></dd><dt><span class="term">Scopes</span></dt><dd><p>Specify scopes in <code class="literal"><em class="replaceable"><code>scope</code></em></code>
+     or <code class="literal"><em class="replaceable"><code>scope</code></em>|<em class="replaceable"><code>locale</code></em>|<em class="replaceable"><code>localized
+     description</code></em></code> format. These scopes are to be
+     presented to the resource owner when the resource owner is asked to
+     authorize client access to protected resources.</p></dd><dt><span class="term">Display name</span></dt><dd><p>Specify a client name to display to the resource owner
+     when the resource owner is asked to authorize client access to protected
+     resources. Valid formats include <code class="literal"><em class="replaceable"><code>name</code></em></code> or <code class="literal"><em class="replaceable"><code>locale</code></em>|<em class="replaceable"><code>localized
+     name</code></em></code>.</p></dd><dt><span class="term">Display description</span></dt><dd><p>Specify a client description to display to the resource owner
+     when the resource owner is asked to authorize client access to protected
+     resources. Valid formats include <code class="literal"><em class="replaceable"><code>description</code></em></code> or <code class="literal"><em class="replaceable"><code>locale</code></em>|<em class="replaceable"><code>localized
+     description</code></em></code>.</p></dd><dt><span class="term">Default Scope(s)</span></dt><dd><p>Specify scopes in <code class="literal"><em class="replaceable"><code>scope</code></em></code>
+     or <code class="literal"><em class="replaceable"><code>scope</code></em>|<em class="replaceable"><code>locale</code></em>|<em class="replaceable"><code>localized
+     description</code></em></code> format. These scopes are set
+     automatically when tokens are issued.</p></dd></dl></div><div class="variablelist"><a id="configure-oauth2-client-openid-connect"/><p class="title"><strong>OpenID Connect 1.0 Client Configuration</strong></p><p>The following optional configuration fields are for OpenID Connect 1.0
+   clients.</p><dl class="variablelist"><dt><span class="term">ID Token Signed Response Algorithm</span></dt><dd><p>Algorithm that the ID Token for this client must be signed with</p><p>Default: <code class="literal">HmacSHA256</code></p><p>Valid values are listed in <em class="citetitle">JSON Web Algorithms
+     (JWA)</em>: <a class="link" href="http://tools.ietf.org/html/draft-ietf-jose-json-web-algorithms#section-3.1" target="_blank"><em class="citetitle">"alg" (Algorithm) Header Parameter Values for JWS</em></a>.
+     OpenAM supports <code class="literal">HmacSHA256</code>,
+     <code class="literal">HmacSHA384</code>, and <code class="literal">HmacSHA512</code>.</p></dd><dt><span class="term">Post Logout Redirect URI</span></dt><dd><p>URI to which to redirect the user-agent after the client logout
+      process</p></dd><dt><span class="term">The access token used to update the client</span></dt><dd><p>The <code class="literal">registration_access_token</code> value that you
+     provide when registering the client, and then subsequently when reading
+     or updating the client profile.</p></dd><dt><span class="term">URI of the Client Application</span></dt><dd><p>The relying party (client) URI to which the OpenID Connect Provider
+     sends session changed notification messages using the HTML 5 postMessage
+     API.</p></dd></dl></div></div></body></html>

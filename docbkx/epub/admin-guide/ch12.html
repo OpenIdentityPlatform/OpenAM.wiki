@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 12. Managing SAML 2.0 Federation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-federation"/>Chapter 12. Managing SAML 2.0 Federation</h1></div></div></div><p>This chapter addresses how to set up and manage SAML 2.0 SSO for
+ single sign on and single log out across resources belonging to
+ organizations participating in a circle of trust.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-federation"/>12.1. About SAML 2.0 SSO &amp; Federation</h1></div></div></div><a id="d0e14125" class="indexterm"/><p>SAML 2.0 SSO is part of federated access management. Federation lets
+  access management cross organizational boundaries. Federation helps
+  organizations share identities and services without giving away their
+  identity information, or the services they provide.</p><p>To bridge heterogeneous systems, federation requires interoperability,
+  and thus depends on standards for orchestrating interaction and exchanging
+  information between providers. OpenAM federation relies on standards such as
+  <a class="link" href="http://saml.xml.org/saml-specifications">Security Assertion
+  Markup Language (SAML) 2.0</a>. SAML 2.0 describes the messages, how they
+  are relayed, how they are exchanged, and common use cases.</p><div class="itemizedlist"><p>To achieve SAML 2.0 SSO, OpenAM separates <em class="firstterm">identity
+   providers</em> from <em class="firstterm">service providers</em>,
+   lets you include them them in a <em class="firstterm">circle of trust</em>, and
+   has you configure how the providers in the circle of trust interact.</p><ul class="itemizedlist"><li class="listitem"><p>An identity provider stores and serves identity profiles, and
+    handles authentication.</p></li><li class="listitem"><p>A service provider offers services that access protected
+    resources, and handles authorization.</p></li><li class="listitem"><p>A circle of trust groups at least one identity provider and at least
+    one service provider who agree to share authentication information, with
+    assertions about authenticated users that let service providers make
+    authorization decisions.</p><p>Providers in a circle of trust share <em class="firstterm">metadata</em>,
+    configuration information that federation partners require to access each
+    others' services.</p></li><li class="listitem"><p>SAML 2.0 SSO maps attributes from accounts at the identity provider to
+    attributes on accounts at the service provider. The identity provider makes
+    assertions to the service provider, for example to attest that a user has
+    authenticated with the identity provider. The service provider then
+    consumes assertions from the identity provider to make authorization
+    decisions, for example to let an authenticated user complete a purchase
+    that gets charged to the user's account at the identity provider.</p></li></ul></div><p>In federation deployments where not all providers support SAML 2.0,
+  OpenAM can act as a multi-protocol hub, translating for providers who rely
+  on other and older standards such as SAML 1.x, Liberty Alliance Project
+  frameworks, and WS-Federation (for integration with Active Directory
+  Federation Services, for example).</p></div></div></body></html>

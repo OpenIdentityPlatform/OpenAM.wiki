@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;17.&nbsp;Customizing Session Quota Exhaustion Actions</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Developer's Guide"><link rel="up" href="index.html" title="OpenAM Developer's Guide"><link rel="prev" href="chap-auth-spi.html" title="Chapter&nbsp;16.&nbsp;Customizing Authentication Modules"><link rel="next" href="chap-post-auth.html" title="Chapter&nbsp;18.&nbsp;Creating a Post Authentication Plugin"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;17.&nbsp;Customizing Session Quota Exhaustion Actions</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-auth-spi.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-post-auth.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-custom-quota-exhaustion-action"></a>Chapter&nbsp;17.&nbsp;Customizing Session Quota Exhaustion Actions</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-custom-quota-exhaustion-action.html#create-custom-quota-exhaustion-action">17.1. Creating &amp; Installing a Custom Session Quota Exhaustion Action</a></span></dt><dt><span class="section"><a href="chap-custom-quota-exhaustion-action.html#list-custom-quota-exhaustion-actions">17.2. Listing Session Quota Exhaustion Actions</a></span></dt><dt><span class="section"><a href="chap-custom-quota-exhaustion-action.html#remove-custom-quota-exhaustion-actions">17.3. Removing a Session Quota Exhaustion Action</a></span></dt></dl></div><p>This chapter demonstrates how to develop a custom session quota
+ exhaustion action. You only need a custom session quota exhaustion action
+ if the built-in actions, described in the <em class="citetitle">Administration
+ Guide</em> procedure <a href="../../admin-guide/index/chap-auth-services.html#session-quotas-and-exhaustion-actions" class="link"><em class="citetitle">To Configure
+ Session Quotas &amp; Exhaustion Actions</em></a>, are not flexible
+ enough for your deployment.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="create-custom-quota-exhaustion-action"></a>17.1.&nbsp;Creating &amp; Installing a Custom Session Quota Exhaustion Action</h2></div></div></div><p>You build custom session quota exhaustion actions into a .jar that
+  you then plug in to OpenAM. You must also add your new action to the Session
+  service configuration, and restart OpenAM in order to be able to configure it
+  for your use.</p><p>Your custom session quota exhaustion action implements the
+  <code class="literal">com.iplanet.dpro.session.service.QuotaExhaustionAction</code>
+  interface, overriding the <code class="literal">action</code> method. The
+  <code class="literal">action</code> method performs the action when the session quota
+  is met, and returns <code class="literal">true</code> only if the request for a new
+  session should <span class="emphasis"><em>not</em></span> be granted.</p><p>The following example simply removes the first session it finds as
+  the session quota exhaustion action.</p><pre class="brush: java;">package org.forgerock.openam.examples.quotaexhaustionaction;
+
+import com.iplanet.dpro.session.Session;
+import com.iplanet.dpro.session.SessionException;
+import com.iplanet.dpro.session.SessionID;
+import com.iplanet.dpro.session.service.InternalSession;
+import com.iplanet.dpro.session.service.QuotaExhaustionAction;
+import com.iplanet.dpro.session.service.SessionService;
+import com.sun.identity.shared.debug.Debug;
+import java.util.Map;
+
+  public class SampleQuotaExhaustionAction implements QuotaExhaustionAction {
+
+    private static Debug debug = SessionService.sessionDebug;
+
+    /**
+     * Check if the session quota for a given user has been exhausted and
+     * if so perform the necessary actions. This implementation randomly
+     * destroys the first session it finds.
+     *
+     * @param is               The InternalSession to be activated.
+     * @param existingSessions All existing sessions that belong to the same
+     *                         uuid (Map:sid-&gt;expiration_time).
+     * @return true If the session activation request should be rejected,
+     *              otherwise false.
+     */
+    @Override
+    public boolean action(InternalSession is, Map&lt;String, Long&gt; existingSessions) {
+        for (Map.Entry&lt;String, Long&gt; entry : existingSessions.entrySet()) {
+            try {
+                // Get an actual Session instance based on the session ID.
+                Session session = Session.getSession(new SessionID(entry.getKey()));
+                //we use the session to destroy itself.
+                session.destroySession(session);
+                // Only destroy the first session.
+                break;
+            } catch (SessionException se) {
+                if (debug.messageEnabled()) {
+                    debug.message("Failed to destroy existing session.", se);
+                }
+                // In this case, deny the session activation request.
+                return true;
+            }
+        }
+        return false;
+    }
+}</pre><p>When you have prepared the class file, compile it into a .jar.
+  The following example shows compilation against the libraries with OpenAM
+  deployed in Apache Tomcat.</p><div class="screen"><pre>$ mkdir classes
+$ javac
+ -d classes
+ -cp /path/to/tomcat/webapps/openam/WEB-INF/lib/openam-core-11.0.0-SNAPSHOT.jar:
+  /path/to/tomcat/webapps/openam/WEB-INF/lib/openam-shared-11.0.0-SNAPSHOT.jar:
+  /path/to/tomcat/lib/servlet-api.jar
+ org/forgerock/openam/examples/quotaexhaustionaction/SampleQuotaExhaustionAction.java
+$ cd classes
+$ jar cvf ../my-quota-exhaustion-action.jar *
+$ cd ..</pre></div><p>Add the .jar into <code class="filename">WEB-INF/lib/</code> where OpenAM is
+  deployed.</p><div class="screen"><pre>$ cp my-quota-exhaustion-action.jar /path/to/tomcat/webapps/openam/WEB-INF/lib/</pre></div><p>Using the <span class="command"><strong>ssoadm</strong></span> command, update the Session service
+  configuration.</p><div class="screen"><pre>$ ssoadm
+ set-attr-choicevals
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMSessionService
+ --schematype Global
+ --attributename iplanet-am-session-constraint-handler
+ --add
+ --choicevalues myKey=
+ org.forgerock.openam.examples.quotaexhaustionaction.SampleQuotaExhaustionAction
+
+Choice Values were set.</pre></div><p>Add the following line to
+  <code class="filename">WEB-INF/classes/amSession.properties</code> where OpenAM
+  is deployed.</p><div class="screen"><pre>myKey=Randomly Destroy Session</pre></div><p>Restart OpenAM or the underlying container.</p><p>You can now use the new session quota exhaustion action in the
+  OpenAM console under Configuration &gt; Global &gt; Session &gt;
+  Resulting behavior if session quota exhausted.</p><p>Before moving to your test and production environments, be sure to
+  add your .jar and updates to <code class="filename">amSession.properties</code> into
+  a custom .war that you can then deploy. You must still update the Session
+  service configuration in order to use your custom session quota exhaustion
+  action.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="list-custom-quota-exhaustion-actions"></a>17.2.&nbsp;Listing Session Quota Exhaustion Actions</h2></div></div></div><p>List session quota exhaustion actions with the <span class="command"><strong>ssoadm</strong></span>
+  command.</p><div class="screen"><pre>$ ssoadm
+ get-attr-choicevals
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMSessionService
+ --schematype Global
+ --attributename iplanet-am-session-constraint-handler
+
+I18n Key                  Choice Value
+------------------------- ---...-----------------------------------------
+choiceDestroyOldSession   org...session.service.DestroyOldestAction
+choiceDenyAccess          org...session.service.DenyAccessAction
+choiceDestroyNextExpiring org...session.service.DestroyNextExpiringAction
+choiceDestroyAll          org...session.service.DestroyAllAction
+myKey                     org...examples...SampleQuotaExhaustionAction</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="remove-custom-quota-exhaustion-actions"></a>17.3.&nbsp;Removing a Session Quota Exhaustion Action</h2></div></div></div><p>Remove a session quota exhaustion action with the
+  <span class="command"><strong>ssoadm</strong></span> command.</p><div class="screen"><pre>$ ssoadm
+ remove-attr-choicevals
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMSessionService
+ --schematype Global
+ --attributename iplanet-am-session-constraint-handler
+ --choicevalues
+ org.forgerock.openam.examples.quotaexhaustionaction.SampleQuotaExhaustionAction
+
+Choice Values were removed.</pre></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-auth-spi.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-post-auth.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;16.&nbsp;Customizing Authentication Modules&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;18.&nbsp;Creating a Post Authentication Plugin</td></tr></table></div>
+</html>

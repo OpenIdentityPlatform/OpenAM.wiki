@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Protecting a Web Site With OpenAM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-first-steps"/>Chapter 1. Protecting a Web Site With OpenAM</h1></div></div></div><p>You can get started with OpenAM using this chapter. Follow the steps in
+ this chapter to learn how to protect a web site with OpenAM.</p><div class="important" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Important</h3><p>You need a Linux, Solaris, or Windows system that can run the web policy
+  agent (see the <span class="olink"><em class="citetitle">Web Agents Platform Requirements</em></span> if your system
+  does not have an x86 or x64 based processor for example) with a minimum of 1
+  GB of free RAM memory, a few hundred MB of free disk space, a web browser and
+  Internet connection to download software.</p><p>If you are running Mac OS X, set up a virtual machine running Linux to
+  try these procedures because the web policy agent is not built for Apache HTTP
+  Server on Mac OS X.</p></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="how-openam-helps-manage-access"/>1.1. How OpenAM Helps Manage Access to Resources</h1></div></div></div><p>OpenAM provides a service called <em class="firstterm">access management</em>,
+  which involves managing access to resources available over the network.
+  Once you set up OpenAM to manage access, you have a centralized service to
+  take control of who can access what resources, when, and under what
+  conditions. In this chapter you manage access to a single web page. Yet, a
+  resource can be just about anything accessible over the network from a
+  web page, to an application, to a web service.</p><p>OpenAM centralizes access control by handling both
+  <em class="firstterm">authentication</em> and also
+  <em class="firstterm">authorization</em>. Authentication is confirming an
+  identity, for example confirming that a user has successfully logged in.
+  Authorization is determining whether to grant access to someone who has
+  authenticated.</p><p>OpenAM centralizes authentication by using a variety of authentication
+  modules. Authentication modules connect to identity repositories that store
+  identities and provide authentication services. The identity repositories can
+  be implemented as LDAP directories, relational databases, RADIUS, Windows
+  authentication, one-time password services, other standards-based access
+  management systems and much more. OpenAM lets you chain together the
+  authentication services used. Authentication chains let you configure
+  stronger authentication for more sensitive resources for example. They also
+  let you set up modules that remember a device when the user logs in
+  successfully. Or that evaluate the risk given the login circumstances and
+  therefore can require more credentials when a user is logging in from an
+  unusual location. This chapter uses OpenAM's built-in identity repository
+  and authentication modules to make it easier to get started.</p><p>OpenAM centralizes authorization by letting you use OpenAM to manage
+  access policies separate from applications and resources. Instead of building
+  access policy into a web application, you install a policy agent with the
+  web application to request policy decisions from OpenAM. This way you can
+  avoid issues that could arise when developers must embed policy decisions
+  into their applications. With OpenAM, if policy changes or an issue is found
+  after the application is deployed, you have only to change the policy
+  definition in OpenAM, not deploy a new version of the application. OpenAM
+  makes the authorization decisions, and policy agents enforce the decisions
+  on OpenAM's behalf.</p><p>The rest of this chapter has you demonstrate OpenAM access management
+  by installing OpenAM, creating a policy, and installing a policy agent on
+  a web server to enforce the policy for a web page.</p></div></div></body></html>

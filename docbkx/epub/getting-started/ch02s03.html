@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.3. Standards-Based Federation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="federation"/>2.3. Standards-Based Federation</h1></div></div></div><p>When you need to federate identities across not just different domains
+  but instead across different organizations with separate access management
+  solutions, then you need interoperable federation technologies. Perhaps your
+  organization acts as an identity provider for other organizations providing
+  services. Perhaps you provide the services and allow users to use their
+  identity from another organization to access your services. Either way OpenAM
+  has the capability to integrate well in federated access management
+  scenarios.</p><div class="itemizedlist"><p>OpenAM supports standards-based federation technologies.</p><ul class="itemizedlist"><li class="listitem"><p>Security Assertion Markup Language (SAML) 2.0 grew out of earlier
+    work on SAML 1.x and in the Liberty Alliance. SAML defines XML-based,
+    standard formats and profiles for federating identities. SAML 2.0 is
+    supported by a wide range of applications including major software as a
+    service (SaaS) offerings. OpenAM supports SAML 2.0 and earlier standards,
+    and can function as a hub in deployments where different standards are
+    used. For details on OpenAM's SAML 2.0 capabilities, see the
+    <em class="citetitle">Administration Guide</em> chapter, <span class="olink"><em class="citetitle">Managing SAML
+    2.0 Federation</em></span>.</p><p>When your deployment serves as an identity provider for a SAML
+    federation, OpenAM makes it easy to develop applications called Fedlets that
+    your service providers can easily deploy to participate in the federation.
+    For details see the <em class="citetitle">Developer's Guide</em> chapters,
+    <span class="olink"><em class="citetitle">Using Fedlets
+    in Java Web Applications</em></span> and <span class="olink"><em class="citetitle">Using Fedlets
+    in .NET Web Applications</em></span>.</p></li><li class="listitem"><p>OAuth 2.0 and OpenID Connect 1.0 are open standards for authorization
+    using REST APIs to allow users to authorize third-party access to their
+    resources. These standards make it easier to federate modern web
+    applications. OAuth for example is widely used in social applications.</p><p>OpenAM offers support both for OAuth 2.0 and also for OpenID Connect
+    1.0. OpenAM can play the roles of authorization server and of client in
+    OAuth 2.0, while managing the profiles of the resource owners. When acting
+    as a client, OpenAM policy agents can be used on resource servers to enforce
+    authorization. For details see the <em class="citetitle">Administration Guide</em>
+    chapter, <span class="olink"><em class="citetitle">Managing OAuth
+    2.0 Authorization</em></span>.</p><p>OpenAM can play the OpenID Connect 1.0 provider role as well, with
+    support for Basic and Implicit client profiles as well as discovery,
+    dynamic registration, and session management. For details see the
+    <em class="citetitle">Administration Guide</em> chapter, <span class="olink"><em class="citetitle">Managing OpenID
+    Connect 1.0 Authorization</em></span>.</p></li></ul></div></div></body></html>

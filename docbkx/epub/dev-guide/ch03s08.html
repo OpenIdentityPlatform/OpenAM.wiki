@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.8. OpenID Connect 1.0</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-openid-connect"/>3.8. OpenID Connect 1.0</h1></div></div></div><a id="d0e1414" class="indexterm"/><p>OpenID Connect 1.0 extends OAuth 2.0 so the client can verify claims
+  about the identity of the end user, get profile information about the end
+  user, and log the user out at the end of the OpenAM session.</p><div class="itemizedlist"><p>OpenAM exposes the following REST endpoints for <a class="link" href="http://openid.net/connect/" target="_blank">OpenID Connect 1.0</a>
+   purposes.</p><ul class="itemizedlist"><li class="listitem"><p>Endpoints for <a class="link" href="ch03s08.html#rest-api-openid-connect-discovery" title="3.8.1. Discovering OpenID Connect 1.0 Configuration">discovering information</a>.</p></li><li class="listitem"><p>An endpoint for <a class="link" href="ch03s08.html#rest-api-openid-connect-dynamic-registration" title="3.8.2. Registering OpenID Connect 1.0 Clients">registering client applications</a>.</p></li><li class="listitem"><p>Endpoints for <a class="link" href="ch03s08.html#rest-api-openid-connect-authorization" title="3.8.3. Performing OpenID Connect 1.0 Client Authorization">client authorization</a>.</p></li><li class="listitem"><p>Endpoints for <a class="link" href="ch03s08.html#rest-api-openid-connect-session" title="3.8.4. Managing OpenID Connect 1.0 Sessions">session management</a>.</p></li></ul></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-openid-connect-discovery"/>3.8.1. Discovering OpenID Connect 1.0 Configuration</h2></div></div></div><p>OpenAM exposes endpoints for discovering information about the provider
+   configuration, and about the provider for a given end user.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">/.well-known/openid-configuration</code> allows clients
+     to retrieve OpenID Provider configuration by HTTP GET as specified by
+     OpenID Connect Discovery 1.0.</p></li><li class="listitem"><p><code class="literal">/.well-known/webfinger</code> allows clients to retrieve
+     the provider URL for an end user by HTTP GET as specified by OpenID Connect
+     Discovery 1.0.</p></li></ul></div><p>For examples, see <span class="olink"><em class="citetitle">Configuring
+   OpenAM For OpenID Connect Discovery</em></span>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-openid-connect-dynamic-registration"/>3.8.2. Registering OpenID Connect 1.0 Clients</h2></div></div></div><p>OpenAM allows both static and dynamic registration of OpenID Connect
+   client applications. For dynamic registration according to the OpenID Connect
+   Dynamic Client Registration 1.0 specification, the endpoint is
+   <code class="literal">/oauth2/connect/register</code>. See <span class="olink"><em class="citetitle">To Register a
+   Client Dynamically</em></span> for details.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-openid-connect-authorization"/>3.8.3. Performing OpenID Connect 1.0 Client Authorization</h2></div></div></div><p>Registered clients can request authorization through OpenAM.</p><p>OpenID Connect 1.0 supports both a Basic Client Profile using the
+   OAuth 2.0 authorization code grant, and an Implicit Client Profile using the
+   OAuth 2.0 implicit grant. These client profiles rely on the OAuth 2.0
+   endpoints for authorization. Those endpoints are described in
+   <a class="xref" href="ch03s07.html#rest-api-oauth2-client-endpoints" title="3.7.1. OAuth 2.0 Client &amp; Resource Server Endpoints">Section 3.7.1, “OAuth 2.0 Client &amp; Resource Server Endpoints”</a>.</p><p>In addition, authorized clients can access end user information through
+   the OpenID Connect 1.0 specific endpoint
+   <code class="literal">/oauth2/userinfo</code>.</p><p>For examples, see <span class="olink"><em class="citetitle">Client
+   Examples</em></span>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-openid-connect-session"/>3.8.4. Managing OpenID Connect 1.0 Sessions</h2></div></div></div><p>Registered clients can use OpenID Connect Session Management 1.0 to
+   handle end user logout actions.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">/oauth2/connect/checkSession</code> allows clients
+     to retrieve session status notifications.</p></li><li class="listitem"><p><code class="literal">/oauth2/connect/endSession</code> allows clients to
+     terminate end user sessions.</p></li></ul></div><p>For an example, see <span class="olink"><em class="citetitle">Managing User
+   Sessions</em></span>.</p></div></div></body></html>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Java EE Agent Configuration Properties</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-jee-config-properties"/>Chapter 1. Java EE Agent Configuration Properties</h1></div></div></div><p>Java EE Agents use the following configuration properties. Bootstrap
+ properties are always configured locally, whereas other agent configuration
+ properties are either configured centrally in OpenAM or locally using the
+ agent properties file.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="jee-bootstrap-configuration-properties"/>1.1. Bootstrap Configuration Properties</h1></div></div></div><p>These properties are set in
+  <code class="filename">config/</code>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">am.encryption.pwd</code></span></dt><dd><p>When using an encrypted password, set this to the encryption key
+     used to encrypt the agent profile password.</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.naming.url</code></span></dt><dd><p>Set this to the naming service URL(s) used for naming lookups in
+     OpenAM. Separate multiple URLs with single space characters.</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.service.secret</code></span></dt><dd><p>When using a plain text password, set this to the password for
+     the agent profile, and leave <code class="literal">am.encryption.pwd</code>
+     blank.</p><p>When using an encrypted password, set this to the encrypted version
+     of the password for the agent profile. Use the command
+     <span class="command"><strong>./agentadmin --encrypt <em class="replaceable"><code>agentInstance</code></em>
+     <em class="replaceable"><code>passwordFile</code></em></strong></span> to get the encrypted
+     version.</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.services.deploymentDescriptor</code></span></dt><dd><p>Set this to the URI under which OpenAM is deployed, such as
+     <code class="literal">/openam</code>.</p></dd><dt><span class="term"><code class="literal">com.iplanet.services.debug.directory</code></span></dt><dd><p>Set this to the full path of the agent's debug log directory
+     where the agent writes debug log files.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.app.username</code></span></dt><dd><p>Set this to the agent profile name.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.local.logfile</code></span></dt><dd><p>Set this to the full path for agent's audit log file.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.lock.enable</code></span></dt><dd><p>Set this to <code class="literal">true</code> to require an agent restart to
+     allow agent configuration changes, even for hot-swappable parameters.
+     Default is <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.organization.name</code></span></dt><dd><p>Set this to the realm name where the agent authenticates to
+     OpenAM.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.profilename</code></span></dt><dd><p>Set this to the profile name used to fetch agent configuration data.
+     Unless multiple agents use the same credentials to authenticate, this is
+     the same as <code class="literal">com.sun.identity.agents.app.username</code>.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.service.resolver</code></span></dt><dd><p>Set this to the class name of the service resolver used by the
+     agent.</p></dd><dt><span class="term"><code class="literal">com.sun.services.debug.mergeall</code></span></dt><dd><p>When set to <code class="literal">on</code>, the default, the agent writes all
+     debug messages to a single file under
+     <code class="literal">com.iplanet.services.debug.directory</code>.</p></dd></dl></div></div></div></body></html>

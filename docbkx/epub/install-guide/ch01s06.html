@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.6. Obtaining OpenAM Software</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="download-openam-software"/>1.6. Obtaining OpenAM Software</h1></div></div></div><a id="d0e789" class="indexterm"/><p>Download OpenAM releases from one of the following locations:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><a class="link" href="http://forgerock.com/download-stack/" target="_blank"><em class="citetitle">Enterprise Downloads</em></a> has the latest stable version of OpenAM, including
+     a <code class="filename">.zip</code> file with all of the OpenAM components, the
+     <code class="filename">.war</code> file, OpenAM tools, the configurator, policy
+     agents, OpenIG, and documentation. Make sure you review the Software License and 
+     Subscription Agreement presented before you download OpenAM files.</p></li><li class="listitem"><p><a class="link" href="http://forgerock.org/openam.html" target="_blank"><em class="citetitle">Builds</em></a> has the nightly build, including a <code class="filename">.zip</code> 
+     file with all of the OpenAM components, the <code class="filename">.war</code> file, 
+     OpenAM tools, the configurator, policy agents, and the .NET Fedlet. Be
+     aware that this is the working version of the trunk and should not be 
+     used in a production environment.</p></li><li class="listitem"><p><a class="link" href="http://forgerock.org/openam-archive.html" target="_blank"><em class="citetitle">Archives</em></a> has old versions of OpenAM and
+     policy agents. It includes the full <code class="filename">.zip</code> file with all
+     of the OpenAM components, the server <code class="filename">.war</code> file,
+     OpenAM tools, the configurator, policy agents,  the WSS policy agents, and
+     the .NET Fedlet for all previous releases.</p></li></ul></div><p>For each release of the OpenAM core services, you can download the
+  entire package as a <code class="filename">.zip</code> file, only the OpenAM 
+  <code class="filename">.war</code> file, or only the administrative tools as a 
+  <code class="filename">.zip</code> archive. The Archives also have only the 
+  OpenAM source code used to build the release.</p><p>After you download the <code class="filename">.zip</code> file, create a new 
+  openam folder, and unzip the <code class="filename">.zip</code> file to access the content:</p><pre class="screen">$ cd ~/Downloads
+$ mkdir openam ; cd openam
+$ unzip ~/Downloads/</pre><div class="variablelist"><p>When you unzip the archive of the entire package, you get ldif, license, and 
+   legal directories in addition to the following files.</p><dl class="variablelist"><dt><span class="term"><code class="filename"/></span></dt><dd><p>The OpenAM Java client SDK library</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The .zip file containing the Java client SDK command-line examples,
+     and .jar files needed to run the examples</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The .war file containing Java client SDK examples in a web
+     application</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The IDP discovery .war file, deployed as a service to service
+     providers that must discover which identity provider corresponds to a
+     SAML 2.0 request</p><p>For details, see <span class="olink"><em class="citetitle">Deploying the Identity Provider Discovery Service</em></span>.</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The .zip that contains the lightweight service provider
+    implementations that you can embed in your Java EE or ASP.NET applications
+    to enable it to use federated access management</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The deployable .war file</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The deployable .war file for distributed authentication</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The deployable .war file when you want to deploy OpenAM
+    server without the OpenAM console</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The .zip file that contains tools to manage OpenAM from 
+    the command line</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>The .zip file that contains tools to configure OpenAM from 
+    the command line</p></dd></dl></div></div></body></html>

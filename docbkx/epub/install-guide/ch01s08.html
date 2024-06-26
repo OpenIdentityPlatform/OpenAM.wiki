@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.8. Preparing GlassFish</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-glassfish"/>1.8. Preparing GlassFish</h1></div></div></div><p>
+   Before you deploy OpenAM, update the JVM options as described in
+   <a class="xref" href="ch01s02.html" title="1.2. Preparing a Java Environment">Section 1.2, “Preparing a Java Environment”</a>.
+
+   The settings are accessible in the administration console
+   under Application Server &gt; JVM Settings &gt; JVM Options for v2, or
+   under Configurations &gt; server-config &gt; JVM Settings &gt; JVM Options for v3.
+  </p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="prepare-glassfish-v2"/>1.8.1. Preparing GlassFish v2</h2></div></div></div><div class="orderedlist"><p>
+     In addition to setting JVM options,
+     after downloading the OpenAM server .war file,
+     edit the application configuration to make sure that
+     classes from OpenAM libraries are loaded before GlassFish bundled libraries.
+    </p><ol class="orderedlist"><li class="listitem"><p>Extract the OpenAM server .war file content to a working
+     directory.</p><pre class="screen">$ mkdir /tmp/openam ; cd /tmp/openam
+$ jar -xf ~/Downloads/openam.war</pre></li><li class="listitem"><p>Add a <code class="filename">WEB-INF/sun-web.xml</code> file to set
+     class-loading delegation to false.</p><pre class="screen">$ vi WEB-INF/sun-web.xml
+$ cat WEB-INF/sun-web.xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE sun-web-app PUBLIC
+ "-//Sun Microsystems, Inc.//DTD Application Server 9.0 Servlet 2.5//EN"
+ "http://www.sun.com/software/appserver/dtds/sun-web-app_2_5-0.dtd"&gt;
+&lt;sun-web-app error-url=""&gt;
+  &lt;class-loader delegate="false"/&gt;
+&lt;/sun-web-app&gt;</pre></li><li class="listitem"><p>Pack the updated .war file to deploy.</p><pre class="screen">$ jar -cf ../openam.war *</pre></li><li class="listitem"><p>Deploy the updated .war file in place of the server .war file
+     delivered with the release.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="prepare-glassfish-v3"/>1.8.2. Preparing GlassFish v3</h2></div></div></div><div class="orderedlist"><p>
+     In addition to setting JVM options,
+     remove the <code class="literal">glassfish-full-profile</code>
+     and <code class="literal">metro</code> packages
+     to resolve library conflicts before you deploy OpenAM.
+    </p><ol class="orderedlist"><li class="listitem"><p>
+      Stop GlassFish if it is running.
+     </p><pre class="screen">$ /path/to/glassfish3/bin/asadmin stop-domain domain1
+Waiting for the domain to stop ....
+Command stop-domain executed successfully.</pre></li><li class="listitem"><p>
+      Remove the packages by using the <span class="command"><strong>pkg</strong></span> command.
+     </p><pre class="screen">$ cd /path/to/glassfish3/bin/
+./pkg uninstall glassfish-full-profile metro
+PHASE                                        ACTIONS
+Removal Phase                                  56/56</pre></li><li class="listitem"><p>
+      Start GlassFish.
+     </p><pre class="screen">$ /path/to/glassfish3/bin/asadmin start-domain domain1
+Waiting for domain1 to start ...
+Successfully started the domain : domain1
+domain  Location: /path/to/glassfish3/glassfish/domains/domain1
+Log File: /path/to/glassfish3/glassfish/domains/domain1/logs/server.log
+Admin Port: 4848
+Command start-domain executed successfully.</pre><p>
+      If the domain fails to start the first time you run the command,
+      then run the <span class="command"><strong>asadmin start-domain</strong></span> command again.
+     </p></li></ol></div></div></div></body></html>

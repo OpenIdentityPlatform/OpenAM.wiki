@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 15. Customizing OAuth 2.0 Scope Handling</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-oauth2-scopes"/>Chapter 15. Customizing OAuth 2.0 Scope Handling</h1></div></div></div><a id="d0e5594" class="indexterm"/><p>RFC 6749, <a class="link" href="http://tools.ietf.org/html/rfc6749" target="_blank"><em class="citetitle">The OAuth 2.0 Authorization Framework</em></a>,
+ describes access token scopes as a set of case-sensitive strings defined by
+ the authorization server. Clients can request scopes, and resource owners can
+ authorize them.</p><p>The default scopes implementation in OpenAM treats scopes as profile
+ attributes for the resource owner. When a resource server or other entity uses
+ the access token to get token information from OpenAM, OpenAM populates the
+ scopes with profile attribute values. For example, if one of the scopes
+ is <code class="literal">mail</code>, OpenAM sets <code class="literal">mail</code> to the
+ resource owner's email address in the token information returned.</p><p>You can change this behavior by writing your own scopes plugin. This
+ chapter shows how to write a custom OAuth 2.0 scopes plugin for use in an
+ OAuth 2.0 provider (authorization server) configuration.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="design-oauth2-scopes-plugin"/>15.1. Designing an OAuth 2.0 Scopes Plugin</h1></div></div></div><p>A scopes plugin implements the
+  <code class="literal">org.forgerock.openam.oauth2.provider.Scope</code> interface. The
+  <code class="literal">Scope</code> interface has four methods that your plugin
+  overrides.</p><pre class="programlisting">public Set&lt;String&gt; scopeToPresentOnAuthorizationPage(
+        Set&lt;String&gt; requestedScope,
+        Set&lt;String&gt; availableScopes,
+        Set&lt;String&gt; defaultScopes);
+
+public Set&lt;String&gt; scopeRequestedForAccessToken(
+        Set&lt;String&gt; requestedScope,
+        Set&lt;String&gt; availableScopes,
+        Set&lt;String&gt; defaultScopes);
+
+public Set&lt;String&gt; scopeRequestedForRefreshToken(
+        Set&lt;String&gt; requestedScope,
+        Set&lt;String&gt; availableScopes,
+        Set&lt;String&gt; allScopes,
+        Set&lt;String&gt; defaultScopes);
+
+public Map&lt;String, Object&gt; evaluateScope(AccessToken token);</pre><p>The first three methods return the scopes to display when the resource
+  owner makes the authorization decision, or when an access token or refresh
+  token is granted, respectively. The fourth method,
+  <code class="literal">evaluateScope</code> can be used to set values for scopes
+  returned when token information is requested.</p><p>The following example plugin sets whether <code class="literal">read</code> and
+  <code class="literal">write</code> permissions were granted.</p><pre class="programlisting">package org.forgerock.openam.examples;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+import org.forgerock.openam.oauth2.model.AccessToken;
+import org.forgerock.openam.oauth2.provider.Scope;
+
+/**
+ * Custom scope providers implement the
+ * {@link org.forgerock.openam.oauth2.provider.Scope} interface.
+ *
+ * This custom scope implementation follows the OpenAM default scope
+ * implementation for all methods except {@link #evaluateScope}.
+ *
+ * The {@code evaluateScope} method is called when a client accesses
+ * the {@code /tokeninfo} endpoint to retrieve token information.
+ *
+ * In this example, the method populates scope values returned in the
+ * JSON with the token information.
+ */
+public class CustomScope implements Scope {
+
+    @Override
+    public Set&lt;String&gt; scopeToPresentOnAuthorizationPage(
+            Set&lt;String&gt; requestedScope,
+            Set&lt;String&gt; availableScopes,
+            Set&lt;String&gt; defaultScopes) {
+
+        if (requestedScope == null) {
+            return defaultScopes;
+        }
+
+        Set&lt;String&gt; scopes = new HashSet&lt;String&gt;(availableScopes);
+        scopes.retainAll(requestedScope);
+        return scopes;
+    }
+
+    @Override
+    public Set&lt;String&gt; scopeRequestedForAccessToken(
+            Set&lt;String&gt; requestedScope,
+            Set&lt;String&gt; availableScopes,
+            Set&lt;String&gt; defaultScopes) {
+
+        if (requestedScope == null){
+            return defaultScopes;
+        }
+
+        Set&lt;String&gt; scopes = new HashSet&lt;String&gt;(availableScopes);
+        scopes.retainAll(requestedScope);
+        return scopes;
+    }
+
+    @Override
+    public Set&lt;String&gt; scopeRequestedForRefreshToken(
+            Set&lt;String&gt; requestedScope,
+            Set&lt;String&gt; availableScopes,
+            Set&lt;String&gt; allScopes,
+            Set&lt;String&gt; defaultScopes) {
+
+        if (requestedScope == null){
+            return defaultScopes;
+        }
+
+        Set&lt;String&gt; scopes = new HashSet&lt;String&gt;(availableScopes);
+        scopes.retainAll(requestedScope);
+        return scopes;
+    }
+
+    @Override
+    public Map&lt;String, Object&gt; evaluateScope(AccessToken token) {
+        Set&lt;String&gt; scopes = token.getScope();
+
+        Map&lt;String, Object&gt; map = new HashMap&lt;String, Object&gt;();
+        String[] permissions = {"read", "write"};
+
+        for (String scope : permissions) {
+            if (scopes.contains(scope)) {
+               map.put(scope, true);
+            } else {
+                map.put(scope, false);
+            }
+        }
+
+        return map;
+    }
+}</pre></div></div></body></html>

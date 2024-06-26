@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;11.&nbsp;Using Secure Attribute Exchange</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Developer's Guide"><link rel="up" href="index.html" title="OpenAM Developer's Guide"><link rel="prev" href="chap-fedlet-dotnet.html" title="Chapter&nbsp;10.&nbsp;Using Fedlets in .NET Applications"><link rel="next" href="chap-csdk.html" title="Chapter&nbsp;12.&nbsp;Using the OpenAM C API"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;11.&nbsp;Using Secure Attribute Exchange</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-fedlet-dotnet.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-csdk.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-sae"></a>Chapter&nbsp;11.&nbsp;Using Secure Attribute Exchange</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-sae.html#sae-install-prerequisites">11.1. Installing the Samples</a></span></dt><dt><span class="section"><a href="chap-sae.html#sae-security-prerequisites">11.2. Preparing to Secure SAE Communications</a></span></dt><dt><span class="section"><a href="chap-sae.html#sae-secure-idp">11.3. Securing the Identity Provider Side</a></span></dt><dt><span class="section"><a href="chap-sae.html#sae-secure-sp">11.4. Securing the Service Provider Side</a></span></dt><dt><span class="section"><a href="chap-sae.html#sae-trying-it-out">11.5. Trying It Out</a></span></dt></dl></div><a class="indexterm" name="d0e4963"></a><p>Most deployments can rely on OpenAM to handle authentication and provide
+ identity assertions. Not only does OpenAM support a wide variety of
+ authentication scenarios out of the box, but OpenAM also makes it possible to
+ add custom authentication modules. Furthermore OpenIG lets you integrate
+ legacy systems into your access management deployment.</p><p>In a deployment where you need OpenAM to act as a SAML 2.0 gateway to a
+ legacy application that serves as an identity provider, you can use OpenAM
+ Secure Attribute Exchange (SAE). On the identity provider side, SAE lets
+ OpenAM retrieve the information needed to create assertions from an external
+ authentication service, bypassing OpenAM authentication and trusting the
+ external service as the authoritative source of authentication. On the service
+ provider side, SAE lets OpenAM securely provide attributes to an application
+ that makes its own policy decision based on the attributes rather than rely on
+ OpenAM for the policy decision.</p><div class="mediaobject" align="center"><a name="figure-sae"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/sae.png" align="middle" height="360" alt="External applications use SAE to participate in federation."></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-sae.html" target="longdesc">D</a>]</span></div></div><p>When you use SAE on the identity provider side, an external application
+ acts as the authoritative source of authentication. After a user authenticates
+ successfully, the application lets OpenAM know to create a session by sending
+ a secure HTTP GET or POST to OpenAM that asserts the identity of the user.
+ OpenAM processes the assertion to create a session for the user. If the user
+ is already authenticated and comes back to access the application, the
+ application sends a secure HTTP POST to OpenAM to assert both the user's
+ identity and also any necessary attributes related to the user. OpenAM
+ processes the assertion to create the session for the user and populate the
+ attributes in the user's session. When the user logs out, the external
+ authentication application can initiate single logout from the identity
+ provider OpenAM server by sending the <code class="literal">sun.cmd=logout</code>
+ attribute to OpenAM using SAE.</p><p>On the service provider side OpenAM communicates using SAML 2.0 with
+ OpenAM on the identity provider side. OpenAM can use SAE to transmit
+ attributes to an application through a secure HTTP POST.</p><p>SAE relies either on shared keys and symmetric encryption, or on public
+ and private keys and asymmetric encryption to protect attributes communicated
+ between OpenAM and external applications.</p><p>OpenAM ships with sample JSPs that demonstrate secure attribute
+ exchange. In order to try the sample, you must set up an OpenAM circle of
+ trust to include an identity provider and a service provider, install the SDK
+ sample web application on each provider and then configure the providers
+ appropriately as described in this chapter to secure communications with the
+ sample SAE applications on both the identity provider and service provider
+ sides.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sae-install-prerequisites"></a>11.1.&nbsp;Installing the Samples</h2></div></div></div><p>Set up an OpenAM server as an identity provider, and another as a
+  service provider, connecting the two in a circle of trust called
+  <code class="literal">samplesaml2cot</code>. Configure both the hosted providers and
+  also the remote providers as described in <a href="../../admin-guide/index/chap-federation.html#set-up-federation" class="link"><em class="citetitle">Setting Up SAML
+  2.0 SSO</em></a>. This chapter assumes you set up the hosted
+  identity provider at <code class="literal">http://idp.example.com:8080/openam</code>
+  and the hosted service provider at
+  <code class="literal">http://sp.example.com:8080/openam</code>. Use Common Tasks &gt;
+  Test Federation Connectivity in OpenAM console to make sure Federation is
+  working before you add secure attribute exchange applications that rely
+  on functioning SAML 2.0 communications between the providers.</p><p>Set up the sample web application as described in <a href="../../dev-guide/index/chap-jdk.html#install-jdk-samples" class="link"><em class="citetitle">Installing OpenAM
+  Client SDK Samples</em></a>, both on the identity provider side
+  and also on the service provider side. The SAE samples are found under
+  <code class="filename">/saml2/sae</code> where you installed the samples.
+  <code class="filename">saeIDPApp.jsp</code> is the identity provider side external
+  application. <code class="filename">saeSPApp.jsp</code> is the service provider side
+  external application.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sae-security-prerequisites"></a>11.2.&nbsp;Preparing to Secure SAE Communications</h2></div></div></div><p>In order for SAE to be secure, you must both set up a trust
+  relationship between the application on the identity provider side and
+  the OpenAM server acting as identity provider, and also set up a trust
+  relationship between the application on the service provider side and
+  the OpenAM server acting as the service provider. These trust
+  relationships can be based on a shared secret and symmetric encryption,
+  or on public and private key pairs and asymmetric encryption. The trust
+  relationships on either side are independent. In other words you can for
+  example use a shared secret on the identity provider side and
+  certificates on the service provider side if you chose.</p><p>When using symmetric encryption, you must define a shared secret
+  string used both for the application and the provider. The sample uses
+  <code class="literal">secret12</code> as the shared secret. To simplify
+  configuration, the sample uses the same shared secret, and thus
+  symmetric encryption, for both trust relationships.</p><p>When using symmetric encryption, you must also use the encoded
+  version of your shared secret. To get the encoded version of a shared
+  secret string, use the <code class="filename">encode.jsp</code> page on the
+  provider, as in
+  <code class="literal">http://idp.example.com:8080/openam/encode.jsp</code> and
+  <code class="literal">http://sp.example.com:8080/openam/encode.jsp</code>. An
+  encoded version of <code class="literal">secret12</code> looks something like
+  <code class="literal">AQICEcFhDWmb6sVmMuCJuVh43306HVacDte9</code>.</p><p>When using asymmetric encryption, you must obtain a public-private
+  key pair for the application, and store the keys in a key store on the
+  application side. Also store the public key from OpenAM which is acting
+  as the provider in the application's key store. Make note of the
+  certificate aliases for your application's private key, and for OpenAM's
+  public key. Also note the path to the key store for your application,
+  the key store password, and the private key password.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sae-secure-idp"></a>11.3.&nbsp;Securing the Identity Provider Side</h2></div></div></div><p>This configuration uses the default sample settings with a shared
+  secret of <code class="literal">secret12</code>, without encryption of the
+  attributes.</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p>Login as <code class="literal">amadmin</code> to the OpenAM server console
+    where you set up the hosted identity provider (IDP).</p></li><li class="listitem"><p>As the sample includes a <code class="literal">branch</code> attribute not
+    found in user profiles by default, under Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em> &gt; Authentication &gt; All Core
+    Settings..., set User Profile to Ignored, and then Save your work.</p></li><li class="listitem"><div class="itemizedlist"><p>Under Federation &gt; Entity Providers, click the name for the
+     Hosted IDP in order to access the IDP configuration.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Under Assertion Processing &gt; Attribute Mapper, add both
+      <code class="literal">mail=mail</code> and <code class="literal">branch=branch</code> to
+      the attribute map, and then Save your work.</p></li><li class="listitem"><p>Under Advanced &gt; SAE Configuration, make sure the IDP URL
+      reflects an endpoint on the IDP such as
+      <code class="literal">http://idp.example.com:8080/openam/idpsaehandler/metaAlias/idp</code>,
+      and then Save your work.</p></li><li class="listitem"><p>Also under Advanced &gt; SAE Configuration &gt; Application
+      Security Configuration, add the URL value for the kind of encryption you
+      are using, and then Save your work.</p><p>When using the defaults, the value is something like
+      <code class="literal">url=http://idp.example.com:8080/samples/saml2/sae/saeIDPApp.jsp|type=symmetric|secret=<em class="replaceable"><code>encoded-secret</code></em></code>, where the OpenAM SDK sample web
+      application is deployed on the IDP side with context root
+      <code class="literal">/samples</code> and the
+      <em class="replaceable"><code>encoded-secret</code></em> is something like
+      <code class="literal">AQICEcFhDWmb6sVmMuCJuVh43306HVacDte9</code>.</p><p>If you use a different mechanism to secure the communications
+      between the SAE application and the provider, read the online help in the
+      console to see how to construct your URL value.</p></li></ul></div></li><li class="listitem"><div class="itemizedlist"><p>Under Federation &gt; Entity Providers, click the name for the
+     Remote SP in order to access the SP configuration on the IDP side.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Under Assertion Processing &gt; Attribute Mapper, add both
+      <code class="literal">mail=mail</code> and <code class="literal">branch=branch</code> to
+      the attribute map, and then Save your work.</p></li><li class="listitem"><p>Under Advanced &gt; SAE Configuration, make sure the SP URL
+      reflects an endpoint on the SP such as
+      <code class="literal">http://sp.example.com:8080/openam/spsaehandler/metaAlias/sp</code>,
+      and then Save your work.</p></li><li class="listitem"><p>Also under Advanced &gt; SAE Configuration, add the URL to the
+      sample SAE application as the SP Logout URL such as
+      <code class="literal">http://sp.example.com:8080/samples/saml2/sae/saeSPApp.jsp</code>,
+      and then Save your work.</p></li></ul></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sae-secure-sp"></a>11.4.&nbsp;Securing the Service Provider Side</h2></div></div></div><p>This configuration uses the default sample setting of symmetric
+  encryption, with a shared secret of <code class="literal">secret12</code>.</p><div class="orderedlist"><p>Login as <code class="literal">amadmin</code> to the OpenAM server console where
+   you set up the hosted service provider (SP).</p><ol class="orderedlist" type="1"><li class="listitem"><p>As the sample includes a <code class="literal">branch</code> attribute not
+    found in user profiles by default, under Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em> &gt; Authentication &gt; All Core
+    Settings..., set User Profile to Ignored, and then Save your work.</p></li><li class="listitem"><div class="itemizedlist"><p>Under Federation &gt; Entity Providers, click the name for the
+     Hosted SP in order to access the SP configuration.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Under Assertion Processing &gt; Attribute Mapper, add both
+      <code class="literal">mail=mail</code> and <code class="literal">branch=branch</code> to
+      the attribute map, and then Save your work.</p></li><li class="listitem"><p>Also under Assertion Processing &gt; Attribute Mapper &gt; Auto
+      Federation, select Enabled, set the Attribute to <code class="literal">mail</code>,
+      and then Save your work.</p></li><li class="listitem"><p>Under Advanced &gt; SAE Configuration, make sure the SP URL
+      reflects an endpoint on the SP such as
+      <code class="literal">http://sp.example.com:8080/openam/spsaehandler/metaAlias/sp</code>,
+      and then Save your work.</p></li><li class="listitem"><p>Furthermore, under Advanced &gt; SAE Configuration, add the URL to
+      the sample SAE application as the SP Logout URL such as
+      <code class="literal">http://sp.example.com:8080/samples/saml2/sae/saeSPApp.jsp</code>,
+      and then Save your work.</p></li><li class="listitem"><p>Also under Advanced &gt; SAE Configuration &gt; Application Security
+      Configuration, add the URL value for the kind of encryption you are using,
+      and then Save your work.</p><p>When using the defaults, the value is something like
+      <code class="literal">url=http://sp.example.com:8080/samples/saml2/sae/saeSPApp.jsp|type=symmetric|secret=<em class="replaceable"><code>encoded-secret</code></em></code>, where the OpenAM SDK sample web
+      application is deployed on the IDP side with context root
+      <code class="literal">/samples</code> and the
+      <em class="replaceable"><code>encoded-secret</code></em> is something like
+      <code class="literal">AQICkX24RbZboAVgr2FG1kWoqRv1zM2a6KEH</code>.</p><p>If you use a different mechanism to secure the communications
+      between the SAE application and the provider, read the online help in the
+      console to see how to construct your URL value.</p></li></ul></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sae-trying-it-out"></a>11.5.&nbsp;Trying It Out</h2></div></div></div><p>After completing the setup described above, navigate to the IDP side
+  SAE application, for example at
+  <code class="literal">http://idp.example.com:8080/samples/saml2/sae/saeIDPApp.jsp</code>.</p><div class="variablelist"><p>Make sure you set at least the "SP App URL" and "SAE URL on IDP end"
+   to fit your configuration. For example if you used the settings above then
+   use the following values.</p><dl class="variablelist"><dt><span class="term">SP App URL</span></dt><dd><p><code class="literal">http://sp.example.com:8080/samples/saml2/sae/saeSPApp.jsp</code></p></dd><dt><span class="term">SAE URL on IDP end</span></dt><dd><p><code class="literal">http://idp.example.com:8080/openam/idpsaehandler/metaAlias/idp</code></p></dd></dl></div><p>Check the settings, and then click Generate URL to open the Secure
+  Attributes Exchange IDP APP SAMPLE page.</p><p>Click the <code class="literal">ssourl</code> link in the page to start the
+  exchange.</p><p>The resulting web page shows the attributes exchanged, including the
+  mail and branch values used. The text of that page is something like the
+  following.</p><pre class="brush: plain;">SAE SP APP SAMPLE
+
+Secure Attrs :
+mail            testuser@foo.com
+sun.idpentityid http://idp.example.com:8080/openam
+sun.spentityid  http://sp.example.com:8080/openam
+branch          mainbranch
+sun.authlevel   0</pre></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-fedlet-dotnet.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-csdk.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;10.&nbsp;Using Fedlets in .NET Applications&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;12.&nbsp;Using the OpenAM C API</td></tr></table></div>
+</html>

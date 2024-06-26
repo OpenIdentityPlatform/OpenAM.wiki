@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>18.3. Caching in OpenAM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="caching"/>18.3. Caching in OpenAM</h1></div></div></div><a id="d0e19859" class="indexterm"/><p>OpenAM caches data to avoid having to query user and configuration
+  data stores each time it needs the information. By default, OpenAM makes use
+  of LDAP persistent search to receive notification of changes to cached data.
+  For this reason, caching works best when data are stored in a directory
+  server that supports LDAP persistent search.</p><p>OpenAM has two kinds of cache on the server side that you can configure,
+  one for configuration data and the other for user data. Generally use the
+  default settings for configuration data cache. This section mainly covers the
+  configuration choices you have for caching user data.</p><p>OpenAM server has two levels of user data caching. The global user data
+  cache is dirtied by LDAP persistent search. When the global user data cache is
+  enabled (as it is by default), the individual data store caches are not useful
+  because all requests for data go through the global cache. The individual data
+  store caches are therefore only useful when the global user data cache is
+  disabled.</p><p>The following diagram depicts the two kinds of cache, and also the
+  two levels of user data caching.</p><div class="mediaobject" style="text-align: center"><a id="figure-openam-caches"/><img src="images/openam-caches.png" style="text-align: middle" height="360" alt="Caches in OpenAM server"/></div><p>The rest of this section concerns mainly settings for global user data
+  cache and for SDK clients. For a look at data store cache settings, see
+  <a class="xref" href="ch18.html#tuning-ldap-data-store-settings" title="Table 18.1. LDAP Data Store Settings">Table 18.1, “LDAP Data Store Settings”</a>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="caching-server-settings"/>18.3.1. Overall Server Cache Settings</h2></div></div></div><p>By default OpenAM has caching enabled both for configuration data and
+   also for user data. This setting is governed by the server property
+   <code class="literal">com.iplanet.am.sdk.caching.enabled</code>, which by default is
+   <code class="literal">true</code>. When you set this advanced property to
+   <code class="literal">false</code>, then you can enable caching independently for
+   configuration data and for user data.</p><div class="procedure"><a id="turn-off-global-user-data-caching"/><p class="title"><strong>Procedure 18.1. To Turn Off Global User Data Caching</strong></p><p><span class="strong"><strong>Disabling caching can have a severe negative
+    impact on performance. This is because, when caching is disabled, OpenAM
+    must query a data store each time it needs data.</strong></span></p><p>If, however, you have at least one user data store that does not
+    support LDAP persistent search, such as a relational database or an LDAP
+    directory server that does not support persistent search, then you must
+    disable the <span class="emphasis"><em>global</em></span> cache for user data. Otherwise user
+    data caches cannot stay in sync with changes to user data entries.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Configuration &gt; Servers and Sites
+     &gt; <em class="replaceable"><code>Server Name</code></em> &gt; Advanced.</p></li><li class="step"><p>Set <code class="literal">com.iplanet.am.sdk.caching.enabled</code> to
+     <code class="literal">false</code> to disable caching overall.</p></li><li class="step"><p>Set <code class="literal">com.sun.identity.sm.cache.enabled</code> to
+     <code class="literal">true</code> to enable configuration data caching.</p><p>All supported configuration data stores support LDAP persistent
+     search, so it is safe to enable configuration data caching.</p><p>You must explicitly set this property to <code class="literal">true</code>,
+     because setting <code class="literal">com.iplanet.am.sdk.caching.enabled</code> to
+     <code class="literal">false</code> in the previous step disables both user and
+     configuration data caching.</p></li><li class="step"><p>Save your work.</p></li></ol></div><div class="procedure"><a id="change-max-cache-size"/><p class="title"><strong>Procedure 18.2. To Change the Maximum Size of Global User Data Cache</strong></p><p>With a large user data store and active user base, the number of user
+    entries in cache can grow large.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Configuration &gt; Servers and Sites
+     &gt; Default Server Settings &gt; SDK.</p></li><li class="step"><p>Change the value of SDK Caching Max. Size, and then Save your
+     work.</p><p>There is no corresponding setting for configuration data, as the
+     number of configuration entries in a large deployment is not likely to
+     grow nearly as large as the number of user entries.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="java-ee-policy-agent-and-sdk-caching"/>18.3.2. Caching Properties For Java EE Policy Agents &amp; SDK Clients</h2></div></div></div><p>Policy agents and other OpenAM SDK clients can also cache user data,
+   using most of the same properties as OpenAM server as described in
+   <a class="xref" href="ch18s03.html#table-cache-properties" title="Table 18.8. OpenAM Cache Properties">Table 18.8, “OpenAM Cache Properties”</a> . Clients however can receive
+   updates by notification from OpenAM or, if notification fails, by
+   polling OpenAM for changes.</p><div class="procedure"><a id="notify-sdk-cache-updates"/><p class="title"><strong>Procedure 18.3. To Enable Notification &amp; Polling For Client Cache Updates</strong></p><p>This procedure describes how to enable change notification and polling
+    for policy agent user data cache updates. When configuring a custom OpenAM
+    SDK client using a .properties file, use the same properties as for the
+    policy agent configuration.</p><ol class="procedure"><li class="step"><p>In OpenAM console, browse to Access Control &gt; <em class="replaceable"><code>Realm
+     Name</code></em> &gt; Agents &gt; <em class="replaceable"><code>Agent Type</code></em>
+     &gt; <em class="replaceable"><code>Agent Name</code></em> to view and edit the policy
+     agent profile.</p></li><li class="step"><p>On the Global tab page, check that the Agent Notification URL is
+     set.</p><p>When notification is enabled, the agent registers a notification
+     listener with OpenAM for this URL.</p><p>The corresponding property is
+     <code class="literal">com.sun.identity.client.notification.url</code>.</p></li><li class="step"><p>For any changes you make, Save your work.</p><p>You must restart the policy agent for the changes to take
+     effect.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="caching-properties"/>18.3.3. Cache Settings</h2></div></div></div><p>The table below provides a quick reference, primarily for user data
+   cache settings.</p><p>Notice that many properties for configuration data cache have
+   <code class="literal">sm</code> (for Service Management) in their names, whereas those
+   for user data have <code class="literal">idm</code> (for Identity Management) in their
+   names.</p><div class="table"><a id="table-cache-properties"/><p class="title"><strong>Table 18.8. OpenAM Cache Properties</strong></p><div class="table-contents"><table class="table" summary="OpenAM Cache Properties" width="100%" border="1"><colgroup><col/><col/><col/><col/></colgroup><thead><tr><th>Property</th><th>Description</th><th>Default</th><th>Applies To</th></tr></thead><tbody><tr><td><p><code class="literal">com.iplanet.am.sdk.cache.maxSize</code></p></td><td><p>Maximum number of user entries cached</p></td><td><p>10000</p></td><td><p>Server &amp; SDK</p></td></tr><tr><td><p><code class="literal">com.iplanet.am.sdk.caching.enabled</code></p></td><td>
+        <p>Whether to enable caching for both configuration data and also
+        for user data.</p>
+
+        <p>If <code class="literal">true</code>, this setting overrides
+        <code class="literal">com.sun.identity.idm.cache.enabled</code> and
+        <code class="literal">com.sun.identity.sm.cache.enabled</code>.</p>
+
+        <p>If <code class="literal">false</code>, you can enable caching independently
+        for configuration data and for user data using the aforementioned
+        properties.</p>
+       </td><td><p><code class="literal">true</code></p></td><td><p>Server &amp; SDK</p></td></tr><tr><td><p><code class="literal">com.iplanet.am.sdk.remote.pollingTime</code></p></td><td>
+        <p>How often in minutes the SDK client such as a policy agent should
+        poll OpenAM for modified user data entries.</p>
+
+        <p>The SDK also uses this value to determine the age of the oldest
+        changes requested. The oldest changes requested are 2 minutes older than
+        this setting. In other words, by default the SDK polls for entries
+        changed in the last 3 minutes.</p>
+
+        <p>Set this to 0 or a negative integer to disable polling.</p>
+       </td><td><p>1 (minute)</p></td><td><p>SDK</p></td></tr><tr><td><p><code class="literal">com.sun.am.event.notification.expire.time</code></p></td><td>
+        <p>How long OpenAM stores a given change to a cached entry, so that
+        clients polling for changes do not miss the change.</p>
+       </td><td><p>30 (minutes)</p></td><td><p>Server only</p></td></tr><tr><td><p><code class="literal">com.sun.identity.idm.cache.enabled</code></p></td><td>
+        <p>If <code class="literal">com.iplanet.am.sdk.caching.enabled</code> is
+        <code class="literal">true</code>, this property is ignored.</p>
+
+        <p>Otherwise, set this to <code class="literal">true</code> to enable caching
+        of user data.</p>
+       </td><td><p><code class="literal">false</code></p></td><td><p>Server &amp; SDK</p></td></tr><tr><td><p><code class="literal">com.sun.identity.idm.cache.entry.default.expire.time</code></p></td><td>
+        <p>How many minutes to store a user data entry in the global user
+        data cache</p>
+       </td><td><p>30 (minutes)</p></td><td><p>Server &amp; SDK</p></td></tr><tr><td><p><code class="literal">com.sun.identity.idm.cache.entry.expire.enabled</code></p></td><td>
+        <p>Whether user data entries in the global user data cache should
+        expire over time</p>
+       </td><td><p><code class="literal">false</code></p></td><td><p>Server &amp; SDK</p></td></tr><tr><td><p><code class="literal">com.sun.identity.idm.remote.notification.enabled</code></p></td><td>
+        <p>Whether the SDK client such as a policy agent should register
+        a notification listener for user data changes with the OpenAM
+        server.</p>
+
+        <p>The SDK client uses the URL specified by
+        <code class="literal">com.sun.identity.client.notification.url</code> to register
+        the listener so that OpenAM knows where to send notifications.</p>
+
+        <p>If notifications cannot be enabled for some reason, then the SDK
+        client falls back to polling for changes.</p>
+       </td><td><p><code class="literal">true</code></p></td><td><p>SDK</p></td></tr><tr><td><p><code class="literal">com.sun.identity.sm.cache.enabled</code></p></td><td>
+        <p>If <code class="literal">com.iplanet.am.sdk.caching.enabled</code> is
+        <code class="literal">true</code>, this property is ignored.</p>
+
+        <p>Otherwise, set this to <code class="literal">true</code> to enable caching
+        of configuration data. It is recommended that you always set this to
+        <code class="literal">true</code>.</p>
+       </td><td><p><code class="literal">false</code></p></td><td><p>Server &amp; SDK</p></td></tr></tbody></table></div></div></div></div></body></html>

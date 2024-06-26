@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.12. Configuring Agent Authenticators</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-agent-auth"/>6.12. Configuring Agent Authenticators</h1></div></div></div><a id="d0e12563" class="indexterm"/><p>An <em class="firstterm">agent authenticator</em> has read-only access to
+  multiple agent profiles defined in the same realm, typically allowing an
+  agent to read web service agent profiles.</p><p>After creating the agent profile, you access agent properties in the
+  OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm Name</code></em>
+  &gt; Agents &gt; Agent Authenticator &gt; <em class="replaceable"><code>Agent
+  Name</code></em>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Password</span></dt><dd><p>Specifies the password the agent uses to connect to OpenAM.</p></dd><dt><span class="term">Status</span></dt><dd><p>Specifies whether the agent profile is active, and so can be
+     used.</p></dd><dt><span class="term">Agent Profiles allow to Read</span></dt><dd><p>Specifies which agent profiles in the realm the agent authenticator
+     can read.</p></dd><dt><span class="term">Agent Root URL for CDSSO</span></dt><dd><p>Specifies the list of agent root URLs for CDSSO. The valid value is
+     in the format
+     <code class="literal"><em class="replaceable"><code>protocol</code></em>://<em class="replaceable"><code>hostname</code></em>:<em class="replaceable"><code>port</code></em>/</code>
+     where <em class="replaceable"><code>protocol</code></em> represents the protocol used,
+     such as <code class="literal">http</code> or <code class="literal">https</code>,
+     <em class="replaceable"><code>hostname</code></em> represents the host name of the
+     system where the agent resides, and <em class="replaceable"><code>port</code></em>
+     represents the port number on which the agent is installed.
+     The slash following the port number is required.</p><p>If your agent system also has virtual host names, add URLs with
+     the virtual host names to this list as well. OpenAM checks that
+     <code class="literal">goto</code> URLs match one of the agent root URLs for
+     CDSSO.</p></dd></dl></div></div></body></html>

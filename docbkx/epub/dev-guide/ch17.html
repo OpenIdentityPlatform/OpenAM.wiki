@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 17. Customizing Session Quota Exhaustion Actions</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-custom-quota-exhaustion-action"/>Chapter 17. Customizing Session Quota Exhaustion Actions</h1></div></div></div><p>This chapter demonstrates how to develop a custom session quota
+ exhaustion action. You only need a custom session quota exhaustion action
+ if the built-in actions, described in the <em class="citetitle">Administration
+ Guide</em> procedure <span class="olink"><em class="citetitle">To Configure
+ Session Quotas &amp; Exhaustion Actions</em></span>, are not flexible
+ enough for your deployment.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="create-custom-quota-exhaustion-action"/>17.1. Creating &amp; Installing a Custom Session Quota Exhaustion Action</h1></div></div></div><p>You build custom session quota exhaustion actions into a .jar that
+  you then plug in to OpenAM. You must also add your new action to the Session
+  service configuration, and restart OpenAM in order to be able to configure it
+  for your use.</p><p>Your custom session quota exhaustion action implements the
+  <code class="literal">com.iplanet.dpro.session.service.QuotaExhaustionAction</code>
+  interface, overriding the <code class="literal">action</code> method. The
+  <code class="literal">action</code> method performs the action when the session quota
+  is met, and returns <code class="literal">true</code> only if the request for a new
+  session should <span class="emphasis"><em>not</em></span> be granted.</p><p>The following example simply removes the first session it finds as
+  the session quota exhaustion action.</p><pre class="programlisting" width="85">package org.forgerock.openam.examples.quotaexhaustionaction;
+
+import com.iplanet.dpro.session.Session;
+import com.iplanet.dpro.session.SessionException;
+import com.iplanet.dpro.session.SessionID;
+import com.iplanet.dpro.session.service.InternalSession;
+import com.iplanet.dpro.session.service.QuotaExhaustionAction;
+import com.iplanet.dpro.session.service.SessionService;
+import com.sun.identity.shared.debug.Debug;
+import java.util.Map;
+
+  public class SampleQuotaExhaustionAction implements QuotaExhaustionAction {
+
+    private static Debug debug = SessionService.sessionDebug;
+
+    /**
+     * Check if the session quota for a given user has been exhausted and
+     * if so perform the necessary actions. This implementation randomly
+     * destroys the first session it finds.
+     *
+     * @param is               The InternalSession to be activated.
+     * @param existingSessions All existing sessions that belong to the same
+     *                         uuid (Map:sid-&gt;expiration_time).
+     * @return true If the session activation request should be rejected,
+     *              otherwise false.
+     */
+    @Override
+    public boolean action(InternalSession is, Map&lt;String, Long&gt; existingSessions) {
+        for (Map.Entry&lt;String, Long&gt; entry : existingSessions.entrySet()) {
+            try {
+                // Get an actual Session instance based on the session ID.
+                Session session = Session.getSession(new SessionID(entry.getKey()));
+                //we use the session to destroy itself.
+                session.destroySession(session);
+                // Only destroy the first session.
+                break;
+            } catch (SessionException se) {
+                if (debug.messageEnabled()) {
+                    debug.message("Failed to destroy existing session.", se);
+                }
+                // In this case, deny the session activation request.
+                return true;
+            }
+        }
+        return false;
+    }
+}</pre><p>When you have prepared the class file, compile it into a .jar.
+  The following example shows compilation against the libraries with OpenAM
+  deployed in Apache Tomcat.</p><pre class="screen">$ mkdir classes
+$ javac
+ -d classes
+ -cp /path/to/tomcat/webapps/openam/WEB-INF/lib/openam-core-11.0.0-SNAPSHOT.jar:
+  /path/to/tomcat/webapps/openam/WEB-INF/lib/openam-shared-11.0.0-SNAPSHOT.jar:
+  /path/to/tomcat/lib/servlet-api.jar
+ org/forgerock/openam/examples/quotaexhaustionaction/SampleQuotaExhaustionAction.java
+$ cd classes
+$ jar cvf ../my-quota-exhaustion-action.jar *
+$ cd ..</pre><p>Add the .jar into <code class="filename">WEB-INF/lib/</code> where OpenAM is
+  deployed.</p><pre class="screen">$ cp my-quota-exhaustion-action.jar /path/to/tomcat/webapps/openam/WEB-INF/lib/</pre><p>Using the <span class="command"><strong>ssoadm</strong></span> command, update the Session service
+  configuration.</p><pre class="screen">$ ssoadm
+ set-attr-choicevals
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMSessionService
+ --schematype Global
+ --attributename iplanet-am-session-constraint-handler
+ --add
+ --choicevalues myKey=
+ org.forgerock.openam.examples.quotaexhaustionaction.SampleQuotaExhaustionAction
+
+Choice Values were set.</pre><p>Add the following line to
+  <code class="filename">WEB-INF/classes/amSession.properties</code> where OpenAM
+  is deployed.</p><pre class="screen">myKey=Randomly Destroy Session</pre><p>Restart OpenAM or the underlying container.</p><p>You can now use the new session quota exhaustion action in the
+  OpenAM console under Configuration &gt; Global &gt; Session &gt;
+  Resulting behavior if session quota exhausted.</p><p>Before moving to your test and production environments, be sure to
+  add your .jar and updates to <code class="filename">amSession.properties</code> into
+  a custom .war that you can then deploy. You must still update the Session
+  service configuration in order to use your custom session quota exhaustion
+  action.</p></div></div></body></html>

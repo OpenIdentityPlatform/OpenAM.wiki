@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.5. Web Policy Agent Compatibility</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="web-agent-compatibility"/>1.5. Web Policy Agent Compatibility</h1></div></div></div><p>
+    This section concerns OpenAM Web Policy Agents ${agentsDocTargetVersion}.
+   </p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="web-agent-major-changes"/>1.5.1. Important Changes to Web Policy Agent Functionality</h2></div></div></div><div class="itemizedlist"><p>
+      The following changes are new in OpenAM Web Policy Agents ${agentsDocTargetVersion}.
+     </p><ul class="itemizedlist"><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4265" target="_blank">OPENAM-4265</a>
+       introduces improved IIS site support.
+       If the agent module is enabled for a site that does not have a corresponding
+       <code class="literal">Instance_{siteid}</code> directory, the request will not be interrupted
+       by the agent and will continue to other IIS modules, including <code class="literal">.net</code>.
+      </p><p>
+       This change however does not add support for multiple sites and/or multiple
+       processes in IIS. We only support one configuration/site per agent dll (instance).
+       Also, directories should be removed from the <code class="literal">web_agents</code>
+       directory.
+      </p></li><li class="listitem"><p>
+       <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4629" target="_blank">OPENAM-4629</a>
+       introduces two net settings. The first is
+       <code class="literal">com.forgerock.agents.init.retry.wait</code>, which
+       sets the wait time (in seconds) between retries.
+       Default (not set) value is 0.
+      </p><p>
+       The second setting is
+       <code class="literal">com.forgerock.agents.init.retry.wait</code>, which
+       sets the wait time (in seconds) between retries.
+       Default (not set) value is 0.
+      </p><p>
+       If <code class="literal">Hot-Swap Enabled = no</code>, then
+       both properties have no value.
+      </p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4888" target="_blank">OPENAM-4888</a>
+        introduces one new setting in
+        the bootstrap file: <code class="literal">com.forgerock.agents.nss.shutdown = on | off</code>.
+        Default is <code class="literal">on</code> (not set) and indicates that the agent tries
+        to close NSS connections.
+       </p></li></ul></div><div class="itemizedlist"><p>
+      The following change was listed in OpenAM Web Policy Agents 3.3.3.
+     </p><ul class="itemizedlist"><li class="listitem"><p>
+       On Linux, library requirements have changed.
+       Make sure the system can run <span class="command"><strong>gcc</strong></span> 4.4.7.
+       <code class="literal">libc.so.6</code> must be available
+       and it must support the GLIBC_2.3 ABI.
+       You can check this by running the following command:
+       <span class="command"><strong>strings libc.so.6 | grep GLIBC_2</strong></span>.
+       Also, <code class="literal">libstdc++.so.6</code> must be available
+       and it must support GLIBCXX_3.4 and CXXABI_1.3.
+       You can check this by running the following commands:
+       <span class="command"><strong>strings libstdc++.so.6 | grep GLIBCXX_3</strong></span>
+       and <span class="command"><strong>strings libstdc++.so.6 | grep CXXABI_1</strong></span>.
+      </p></li></ul></div><div class="itemizedlist"><p>
+      The following changes were listed in OpenAM web policy agents 3.3.1 and later.
+     </p><ul class="itemizedlist"><li class="listitem"><p>
+       Consistency has been improved in how OpenAM policy rules match resources.
+       Policy rules are now interpreted more consistently
+       in line with the documentation,
+       and more consistently across platforms and across self and subtree modes.
+       Before you upgrade, consider how these changes affect policy rules.
+      </p><div class="itemizedlist"><p>
+        Although the changes introduced by the improvements affect mainly edge cases,
+        they do impact deployments relying on previous, inconsistent behaviors.
+        The following points describe how OpenAM and policy agents behave
+        following upgrade from OpenAM 11.0.0 and web policy agents 3.3.0
+        to OpenAM 11.0.1 and web policy agents 3.3.1 or later.
+       </p><ul class="itemizedlist"><li class="listitem"><p>
+         Policy agents configured to use subtree mode behave
+         as they did prior to 3.3.0.
+        </p></li><li class="listitem"><p>
+         If you created your policies with OpenAM 11.0.0 and web policy agents 3.3.0,
+         then note that trailing slashes are no longer stripped from resource names
+         (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3509" target="_blank">OPENAM-3509</a>,
+         <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3667" target="_blank">OPENAM-3667</a>).
+        </p><p>
+         In order to match a trailing slash, your rule must end in a slash,
+         or a slash followed by a wildcard.
+        </p></li><li class="listitem"><p>
+         When policy agents are configured to use self mode,
+         trailing wildcards, except after <code class="literal">?</code>,
+         match zero or more characters.
+        </p></li><li class="listitem"><p>
+         When policy agents are configured to use self mode,
+         previously a trailing wildcard after a slash, <code class="literal">/*</code>,
+         matched one or more characters, whereas it now matches zero or more.
+         This means that a resource ending in <code class="literal">/</code>
+         previously would not match a rule ending in <code class="literal">/*</code>,
+         whereas it now does.
+        </p><p>
+         If you already have two rules to allow access,
+         one ending in <code class="literal">/</code> and the other in <code class="literal">/*</code>,
+         then you have nothing to do.
+         Only the latter rule is now required.
+        </p><p>
+         If however you have only rules ending in <code class="literal">/*</code>
+         and intend these to deny access to resources ending in <code class="literal">/</code>,
+         then add rules ending in <code class="literal">/</code>
+         specifically to deny access to resources ending in <code class="literal">/</code>.
+        </p></li><li class="listitem"><p>
+         When web policy agents are configured to use self mode,
+         trailing wildcards after <code class="literal">?</code>
+         match <span class="emphasis"><em>one</em></span> or more characters.
+         This means that a resource with a trailing <code class="literal">?</code>
+         no longer matches a rule of the form <code class="literal">/*?*</code>,
+         whereas it would have matched with earlier versions.
+        </p><p>
+         To match the behavior of previous releases,
+         when using self mode with resources having empty query strings,
+         add additional rules without trailing wildcards as in <code class="literal">/*?</code>
+         before you upgrade OpenAM.
+        </p></li></ul></div><p>
+       This is the only compatibility change since release 3.3.0.
+      </p></li></ul></div><div class="itemizedlist"><p>
+      The following changes were listed for OpenAM Web Policy Agents 3.3.0.
+     </p><ul class="itemizedlist"><li class="listitem"><p>IIS web policy agents no longer rely on the Windows registry to
+      determine where to find configuration settings. Instead, IIS agents
+      determine the relative location of their configuration properties files
+      based on the location of the web policy agent DLL, and on the Site ID set
+      by IIS at runtime.</p><p>The cleanest upgrade path is to uninstall the previous version of
+      the IIS agent, and then install the new version of the IIS agent.</p></li><li class="listitem"><p>Naming URL validation was introduced after release 3.0.4. The initial
+      implementation of naming URL validation for web policy agents enabled
+      validation by default. Naming URL validation is now fully disabled by
+      default. You can adjust this setting by using the bootstrap configuration
+      property,
+      <code class="literal">com.forgerock.agents.ext.url.validation.level</code>.</p></li><li class="listitem"><p>The default policy evaluation mode for new policy agent profiles is
+      now self rather than subtree, in order to better scale for large numbers of
+      policy rules.</p><p>Upgrade does not change existing policy agent profile configurations,
+      however. If you want to adopt the new default setting for existing policy
+      agents, you must change the setting manually.</p><p>For web policy agents, set
+      <code class="literal">com.sun.identity.agents.config.fetch.from.root.resource=false</code>.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="web-agent-deprecated"/>1.5.2. Deprecated Functionality</h2></div></div></div><p>
+     Support for Microsoft IIS 6 is deprecated,
+     and likely to be removed in a future release.
+    </p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="web-agent-removed"/>1.5.3. Removed Functionality</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>The web policy agent bootstrap property
+      <code class="literal">com.forgerock.agents.ext.url.validation.disable</code>
+      introduced in release 3.1.0 has been superseded by the bootstrap property
+      <code class="literal">com.forgerock.agents.ext.url.validation.level</code>.</p></li><li class="listitem"><p>Web policy agent support for Apache HTTP Server 2.0 is no longer
+      provided in this release.</p></li><li class="listitem"><p>Web policy agent support for Oracle iPlanet Web Proxy Server
+      (formerly Sun Java System Web Proxy Server) is no longer provided
+      in this release.</p></li></ul></div></div></div></body></html>

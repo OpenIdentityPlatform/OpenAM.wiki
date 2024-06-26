@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.7. General Recommendations for CTS Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cts-general-recommend"/>6.7. General Recommendations for CTS Configuration</h1></div></div></div><p>When configuring CTS, start with the OpenDJ server embedded with an installation of OpenAM. As
+        it already has required CTS indexes included, that simplifies your tasks.</p><p>If you are deploying on a single site, and want CTS replication limited to that site, the
+        default configuration store may be sufficient for your particular needs. If your needs go beyond a
+        higher-level performance threshold, you may want to move the CTS token storage to one or more dedicated
+        systems. Alternatively, if you need global replication of session, SAML 2.0, and OAuth 2.0 tokens,
+        that would also justify a move to dedicated systems as it can help to have
+        that extra level of control over how much replication is taking place.</p><p>CTS generally cause much more replication traffic than less volatile configuration data.
+        Therefore, in high volume deployments you can move CTS data to dedicated, properly sized
+        directory servers to improve performance. In addition, token compression as discussed in
+        <a class="xref" href="ch06s06.html" title="6.6. Managing CTS Tokens">Section 6.6, “Managing CTS Tokens”</a>, is disabled by default. When enabled, token compression can reduce
+        load requirements on the network connection between data stores.</p><p>While not recommended for high volume deployments, it is possible to use CTS in production within
+        the default internal OpenDJ configuration store. That assumes a small scale deployment with a relatively
+        simple topology.</p><p>The CTS is configured to work with a single OpenDJ directory server. That is a potential SPOF.
+        To address that issue, set up a load balancer between OpenAM and the OpenDJ directory service used for
+        the CTS. Redundant load balancers are preferred. If one instance of OpenDJ fails, the load balancer would
+        redirect CTS requests to another instance of OpenDJ with a copy of the CTS tokens.</p><p>Once configured, the OpenDJ directory service replicates CTS data transmitted from OpenAM servers
+        to connected OpenDJ servers. The amount of replication traffic can be significant, especially if
+        replication proceeds over a WAN. You can limit this replication traffic by separating OpenDJ instances
+        into directory and replication servers.</p></div></body></html>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 7. Working with Mobile Devices &amp; Applications</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-mobile"/>Chapter 7. Working with Mobile Devices &amp; Applications</h1></div></div></div><p>When building applications that run on mobile devices, you can use
+ the same OpenAM service that you also use for access management in your
+ web, cloud, and other applications. OpenAM has features that make it
+ particularly well suited for the mobile world, too.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="mobile-oauth"/>7.1. Simplifying Access on Mobile Devices</h1></div></div></div><p>On many mobile devices, users want to avoid repeatedly entering
+  credentials such as an email address or user name and a password. They
+  do not want new credentials to manage for every application they try.
+  They do not want to share their credentials across applications. Instead
+  users want single sign-on with few identity providers. They want to
+  authorize access for applications rather than share their
+  credentials.</p><p>OpenAM supports emerging standards including <span class="olink">OAuth 2.0</span> and <span class="olink">OpenID Connect 1.0</span>.
+  After you register your application as an OAuth or OpenID Connect client
+  with OpenAM, your application can then redirect a user to OpenAM to
+  authenticate and to authorize access to resources that the user owns,
+  such as profile data. Your application gets an access token that can be
+  used later to gain authorized access without requiring the user to
+  authenticate again. OpenID Connect extends OAuth, standardizing how client
+  applications discover and register with identity providers, and also
+  defining how applications can manage user sessions and handle logout when
+  they no longer want to authorize access.</p><div class="mediaobject" style="text-align: center"><a id="figure-mobile-oauth"/><img src="images/mobile-oauth.png" style="text-align: middle" height="360" alt="OAuth 2.0 with a mobile application"/></div><p>An OAuth 2.0 client application can thus make simplify the user
+  experience on the phone to authorizing access.</p><div class="mediaobject" style="text-align: center"><a id="figure-oauth2-phone"/><img src="images/oauth2-phone.png" style="text-align: middle" height="360" alt="OAuth 2.0 mobile application demonstration"/></div><p>In addition to serving as an identity provider, OpenAM can also
+  function as an OAuth 2.0 client, protecting access to resources within
+  your control based on authorization granted by an identity provider who
+  users already know and use, such as Facebook, Google, MSN and others.
+  OpenAM's built in authorization policy management makes it
+  straightforward to integrate this capability into your
+  applications.</p><p>The OAuth and OpenID Connect standards specify REST interfaces,
+  making them essentially programming language-independent and accessible
+  for web applications and mobile applications alike.</p><p>OpenAM also supports <a class="link" href="http://www.openauthentication.org/" target="_blank">Open Authentication</a> architecture with the OATH module
+  mentioned in the next section.</p></div></div></body></html>

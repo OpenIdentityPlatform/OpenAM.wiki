@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.2. Protecting Access for Mobile Users</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="mobile-oath"/>7.2. Protecting Access for Mobile Users</h1></div></div></div><p>You must give users access to your organization's resources while
+  they are on the go. At the same time you must manage risk. OpenAM
+  supports risk-based adaptive authentication, device fingerprints,
+  one-time passwords and other multi-factor authentication capabilities
+  that help you do both. As OpenAM handles authentication through
+  plugin modules that you can chain, your OpenAM service can meet a
+  variety of requirements.</p><p>OpenAM's <span class="olink">Adaptive Risk authentication
+  module</span> lets you add risk assessment to any authentication module
+  chain, dynamically requiring stronger authentication when circumstances
+  require it (new location, ancient last login time, new device, new IP address,
+  specific application, and so forth). You can add the <span class="olink">Device Print module</span>
+  to an authentication chain to fingerprint users' devices for additional risk
+  assessment, making it easier to handle sign-on when users bring their
+  own devices.</p><div class="mediaobject" style="text-align: center"><a id="figure-adaptive-auth-module-again"/><img src="images/adaptive-auth-module.png" style="text-align: middle" height="360" alt="Including the Adaptive Risk module in an authentication chain"/></div><p>OpenAM also lets you decide exactly what stronger authentication
+  means in your situation. You can for example add multi-factor
+  authentication involving mobile devices using OpenAM's <span class="olink">OATH</span> and <span class="olink">HOTP</span>
+  modules either to use a one-time password soft token generated on a
+  device, or to send a one-time password in a text message to a mobile
+  phone.</p><p>In addition to capabilities supporting new applications, OpenAM
+  integrates well with existing systems needed by users on the move.
+  Whether users are authenticating from a mobile device through a gateway
+  using an MSISDN, starting single sign-on by logging on to a laptop, or
+  connecting to a VPN with certificate based authentication, OpenAM has an
+  authentication module for that.</p><div class="mediaobject" style="text-align: center"><a id="figure-openam-modules"/><img src="images/openam-modules.png" style="text-align: middle" height="360" alt="OpenAM authentication modules"/></div><p>All of these capabilities are available with OpenAM out of the
+  box.</p></div></body></html>

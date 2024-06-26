@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.22. SAML2 JSP Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="saml2-jsp-endpoints"/>7.22. SAML2 JSP Endpoints</h1></div></div></div><a id="d0e44894" class="indexterm"/><p>You can find the endpoints described in this section in the saml2/jsp subdirectory. As of this writing,
+        some of these endpoints are not used in the current implementation of OpenAM. Active endpoints in this category
+            are discussed in the chapter on <span class="olink">
+                <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">default.jsp</code></span></dt><dd><p>May be used by other files to return a success or failure message. While the default.jsp name
+                        is common in the trunk, the jsp/default.jsp filename is used only by SPSingleLogout.java, which
+                        is not commonly used.</p></dd><dt><span class="term"><code class="literal">exportmetadata.jsp</code></span></dt><dd><p>Supports the export of XML-based metadata with other providers within a circle of trust (CoT).
+                        Currently used. For more information, see
+                        the chapter on <span class="olink">
+                            <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span>.</p></dd><dt><span class="term"><code class="literal">fedletAttrQuery.jsp</code></span></dt><dd><p>Supports the configuration of SAML attribute query headers.</p></dd><dt><span class="term"><code class="literal">fedletAttrResp.jsp</code></span></dt><dd><p>Supports the configuration of SAML attribute response headers.</p></dd><dt><span class="term"><code class="literal">fedletSSOInit.jsp</code></span></dt><dd><p>Previously used to start single sign-on at the Fedlet.</p></dd><dt><span class="term"><code class="literal">fedletSampleApp.jsp</code></span></dt><dd><p>Specifies a sample fedlet application that can be removed in production.</p></dd><dt><span class="term"><code class="literal">fedletXACMLQuery.jsp</code></span></dt><dd><p>Enables a sample SAML XACML query handler; used for testing, to prompt users to specify a
+                        resource URL along with an action (GET, POST).</p></dd><dt><span class="term"><code class="literal">fedletXACMLResp.jsp</code></span></dt><dd><p>Retrieves a sample SAML XACML resource URL for a yes, no, or maybe decision
+                        (PERMIT, DENY, or INDETERMINATE).</p></dd><dt><span class="term"><code class="literal">idpMNIPOST.jsp</code></span></dt><dd><p>The MNI in several JSP files relate to ManageNameID, which sets up corresponding accounts
+                        on IDPs and SPs. This particular JSP file processes a request from an IDP through an HTTP
+                        redirect.</p></dd><dt><span class="term"><code class="literal">idpMNIRedirect.jsp</code></span></dt><dd><p>The MNI in several JSP files relate to ManageNameID, which sets up corresponding accounts
+                        on IDPs and SPs. This particular JSP file processes a request from an IDP through an HTTP
+                        redirect. It uses a metadata-based alias, an entity ID for the service provider, and the type
+                    of MNI request; examples include <code class="literal">NewID</code> and <code class="literal">terminate</code>.</p></dd><dt><span class="term"><code class="literal">idpMNIRequestInit.jsp</code></span></dt><dd><p>The MNI in several JSP files relate to ManageNameID, which sets up corresponding accounts
+                        on IDPs and SPs. As described in the
+                        <span class="olink">
+                        <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span> chapter of
+                        the Administration Guide, it allows you to change federation of persistently linked accounts.
+                    The chapter also includes an example of this endpoint at work.</p></dd><dt><span class="term"><code class="literal">idpSSOFederate.jsp</code></span></dt><dd><p>Specifies an endpoint that takes authentication requests from an SP, with a <code class="literal">
+                        SAMLRequest</code> data, a <code class="literal">metaAlias</code> and a <code class="literal">RelayState</code>
+                        with information from the target URL.</p></dd><dt><span class="term"><code class="literal">idpSSOInit.jsp</code></span></dt><dd><p>Specifies an endpoint that starts SSO, either from cache, or by verifying <code class="literal">metaAlias
+                        </code> and SP identifier data.For more information, see
+                        the chapter on <span class="olink">
+                            <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span>.</p></dd><dt><span class="term"><code class="literal">idpSingleLogoutInit.jsp</code></span></dt><dd><p>Starts a <code class="literal">LogoutRequest</code> from the identity provider.For more information, see
+                        the chapter on <span class="olink">
+                            <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span>.</p></dd><dt><span class="term"><code class="literal">idpSingleLogoutPOST.jsp</code></span></dt><dd><p>Specifies an endpoint that receives logout requests from IDPs and receives logout responses
+                        from SPs. Also sends logout responses to SPs.</p></dd><dt><span class="term"><code class="literal">idpSingleLogoutRedirect.jsp</code></span></dt><dd><p>Takes the <code class="literal">SAMLRequest</code> and <code class="literal">SAMLResponse</code> messages for
+                        logouts from the SP. May also handle the <code class="literal">RelayState</code> directive.</p></dd><dt><span class="term"><code class="literal">SA_IDP.jsp</code></span></dt><dd><p>Used for SAML authentication for communication with identity providers (IDPs).</p></dd><dt><span class="term"><code class="literal">SA_SP.jsp</code></span></dt><dd><p>Used for SAML authentication for communication with service providers (SPs).</p></dd><dt><span class="term"><code class="literal">saeerror.jsp</code></span></dt><dd><p>Returns an error message related to Secure Attribute Exchange (SAE). Currently used only by
+                    the SA_IDP.jsp and SA_SP.jsp endpoints.</p></dd><dt><span class="term"><code class="literal">saml2error.jsp</code></span></dt><dd><p>Endpoint that may return one of many error codes, specified in the comments of the file.</p></dd><dt><span class="term"><code class="literal">spAssertionConsumer.jsp</code></span></dt><dd><p>Used on a SP, to interpret information from an IDP. The request to the IDP is an <code class="literal">
+                        AuthnRequest</code>; the response from the IDP is read by this endpoint.</p></dd><dt><span class="term"><code class="literal">spMNIPOST.jsp</code></span></dt><dd><p>The MNI in several JSP files relate to ManageNameID, which sets up corresponding accounts
+                        on IDPs and SPs. This particular endpoint takes the associated request, using an HTTP Redirect,
+                        from a SP. Less commonly used.</p></dd><dt><span class="term"><code class="literal">spMNIRedirect.jsp</code></span></dt><dd><p>This particular endpoint handles the <code class="literal">ManageNameIDRequest</code>
+                        and <code class="literal">ManageNameIDRespnose</code> messages with the help of HTTP Redirect. Less
+                        commonly used. </p></dd><dt><span class="term"><code class="literal">spMNIRequestInit.jsp</code></span></dt><dd><p>This particular endpoint supports changes to federation of persistently linked
+                        accounts, in a fashion similar to idpMNIRequestInit.jsp. For an example of this endpoint in
+                        work, see the chapter on <span class="olink">
+                            <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span>.</p></dd><dt><span class="term"><code class="literal">spSSOInit.jsp</code></span></dt><dd><p>Supports SSO messages from the SP. For more information and an example of how this endpoint is
+                        used, see the chapter on <span class="olink">
+                            <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span>.</p></dd><dt><span class="term"><code class="literal">spSingleLogoutInit.jsp</code></span></dt><dd><p>Supports SSO messages from the SP. For more information, see
+                        the chapter on <span class="olink">
+                            <em class="citetitle">Managing SAML2 Federation in the Administration Guide</em></span>.</p></dd><dt><span class="term"><code class="literal">spSingleLogoutPOST.jsp</code></span></dt><dd><p>Specifies an endpoint that receives logout requests from SPs and receives logout responses
+                        from IDPs. Also sends logout responses to IDPs. Converse endpoint to idpSingleLogoutPOST.jsp.</p></dd><dt><span class="term"><code class="literal">spSingleLogoutRedirect.jsp</code></span></dt><dd><p>Takes the <code class="literal">SAMLRequest</code> and <code class="literal">SAMLResponse</code> messages for
+                        logouts from the IDP. May also handle the <code class="literal">RelayState</code> directive. Converse
+                        endpoint to idpSingleLogoutRedirect.jsp.</p></dd></dl></div></div></body></html>

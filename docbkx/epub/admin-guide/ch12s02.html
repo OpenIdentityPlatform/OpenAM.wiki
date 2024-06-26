@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.2. Setting Up SAML 2.0 SSO</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="set-up-federation"/>12.2. Setting Up SAML 2.0 SSO</h1></div></div></div><div class="itemizedlist"><p>Before you set up SAML 2.0 SSO in OpenAM, you must:</p><ul class="itemizedlist"><li class="listitem"><p>Know which providers participate in the circle of trust.</p></li><li class="listitem"><p>Know how OpenAM installations act as identity providers, or
+    service providers.</p></li><li class="listitem"><p>Agree with other providers on a synchronized time service.</p></li><li class="listitem"><p>For identity information exchanged with other participants in a
+    circle of trust, define how to map shared user attributes. Local user
+    profile attribute names should map to user profile attribute names at other
+    providers.</p><p>For example, if you exchange user identifiers with your partners, and
+    you call it <code class="literal">uid</code> whereas another partner calls it
+    <code class="literal">userid</code>, then you map your <code class="literal">uid</code> to
+    your partner's <code class="literal">userid</code>.</p></li><li class="listitem"><p>Import the keys used to sign assertions into the JKS key store in
+    your OpenAM configuration directory. You can use the Java
+    <span class="command"><strong>keytool</strong></span> command.</p><p>The OpenAM configuration key store is located at the top level of
+    the configuration directory, such as
+    <code class="filename">$HOME/openam/keystore.jks</code>. The password,
+    stored in <code class="filename">$HOME/openam/.keypass</code>, is
+    <code class="literal">changeit</code> by default. Also by default the only key
+    available is for a self-signed certificate (alias: test) installed with
+    OpenAM.</p></li></ul></div><p>During set up, you must share metadata for providers that you host
+  with other providers in the circle of trust. You must also configure
+  remote providers, connecting to other providers by importing their
+  metadata.</p><p>In OpenAM terms, a hosted provider is one served by the current
+  OpenAM server, whereas a remote provider is one hosted elsewhere.</p><div class="itemizedlist"><p>This section covers the following topics.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch12s02.html#create-hosted-idp" title="Procedure 12.1. To Create a Hosted Identity Provider">Procedure 12.1, “To Create a Hosted Identity Provider”</a></p></li><li class="listitem"><p><a class="xref" href="ch12s02.html#create-hosted-sp" title="Procedure 12.2. To Create a Hosted Service Provider">Procedure 12.2, “To Create a Hosted Service Provider”</a></p></li><li class="listitem"><p><a class="xref" href="ch12s02.html#create-remote-idp" title="Procedure 12.3. To Create a Remote Identity Provider">Procedure 12.3, “To Create a Remote Identity Provider”</a></p></li><li class="listitem"><p><a class="xref" href="ch12s02.html#create-remote-sp" title="Procedure 12.4. To Create a Remote Service Provider">Procedure 12.4, “To Create a Remote Service Provider”</a></p></li><li class="listitem"><p><a class="xref" href="ch12s02.html#create-fedlet" title="Procedure 12.5. To Create a Fedlet for Service Providers">Procedure 12.5, “To Create a Fedlet for Service Providers”</a></p></li><li class="listitem"><p><a class="xref" href="ch12s02.html#deploy-idp-discovery" title="12.2.1. Deploying the Identity Provider Discovery Service">Section 12.2.1, “Deploying the Identity Provider Discovery Service”</a></p></li></ul></div><div class="procedure"><a id="create-hosted-idp"/><p class="title"><strong>Procedure 12.1. To Create a Hosted Identity Provider</strong></p><a id="d0e14243" class="indexterm"/><ol class="procedure"><li class="step"><p>On the OpenAM console Common Tasks page, click Create Hosted Identity
+    Provider.</p></li><li class="step"><p>Unless you already have metadata for the provider, accept the
+    Name for this identity provider in the field provided, or provide your
+    own unique identifier.</p><p>The default name is the URL to the current server which hosts the
+    identity provider.</p></li><li class="step"><p>Select the Signing Key you imported into the OpenAM key store.</p></li><li class="step"><p>Either add the provider to the circle of trust you already created,
+    or select Add to new and provide a New Circle of Trust name.</p></li><li class="step"><p>For the attributes you share, map service provider attribute names
+    (Name in Assertion), to user profile names from your identity repository
+    (Local Attribute Name).</p><p>The default IDP mapping implementation allows you to add static values
+    in addition to values taken from the user profile. You add a static value
+    by enclosing the profile attribute name in double quotes
+    (<code class="literal">"</code>), as in the following examples.</p><p>To add a static SAML attribute called <code class="literal">partnerID</code>
+    with a value of <code class="literal">staticPartnerIDValue</code>, add
+    <code class="literal">partnerID</code> as the Name in Assertion with
+    <code class="literal">"staticPartnerIDValue"</code> as the Local Attribute
+    Name.</p></li><li class="step"><p>Click Configure to save your configuration.</p></li><li class="step"><p>Export the XML-based metadata from your provider to share
+    with other providers in your circle of trust.</p><pre class="screen">$ curl -o metadata.xml
+ http://www.idp.example:8080/openam/saml2/jsp/exportmetadata.jsp?entityid=
+ http://www.idp.example:8080/openam&amp;realm=/<em class="replaceable"><code>realm-name</code></em></pre><p>When you have configured only the top-level realm,
+    <code class="literal">/</code>, you can omit the query string.</p><p>Alternatively, provide the URL, to other providers so they can load
+    the metadata.</p></li></ol></div><div class="procedure"><a id="create-hosted-sp"/><p class="title"><strong>Procedure 12.2. To Create a Hosted Service Provider</strong></p><a id="d0e14305" class="indexterm"/><ol class="procedure"><li class="step"><p>On the OpenAM console Common Tasks page, click Create Hosted Service
+    Provider.</p></li><li class="step"><p>Unless you already have metadata for the provider, accept the
+    Name for this service provider in the field provided, or provide your
+    own unique identifier.</p><p>The default name is the URL to the current server which hosts the
+    service provider.</p></li><li class="step"><p>Either add the provider to the circle of trust you already created,
+    or select Add to new and provide a New Circle of Trust name.</p></li><li class="step"><p>If the identity provider has not already mapped the attributes you
+    share, map identity provider attribute names (Name in Assertion), to user
+    profile names from your identity repository (Local Attribute Name).</p></li><li class="step"><p>Click Configure to save your configuration.</p></li><li class="step"><p>Export the XML-based metadata from your provider to share
+    with other providers in your circle of trust.</p><pre class="screen">$ curl -o metadata.xml
+ http://www.sp.example:8080/openam/saml2/jsp/exportmetadata.jsp?entityid=
+ http://www.sp.example:8080/openam&amp;realm=/<em class="replaceable"><code>realm-name</code></em></pre><p>When you have configured only the top-level realm,
+    <code class="literal">/</code>, you can omit the query string.</p><p>Alternatively, provide the URL, to other providers so they can load
+    the metadata.</p></li></ol></div><div class="procedure"><a id="create-remote-idp"/><p class="title"><strong>Procedure 12.3. To Create a Remote Identity Provider</strong></p><a id="d0e14345" class="indexterm"/><ol class="procedure"><li class="step"><p>Obtain the identity provider metadata, or the URL where you can
+    obtain it.</p></li><li class="step"><p>On the OpenAM console Common Tasks page, click Register Remote
+    Identity Provider.</p></li><li class="step"><p>Provide the identity provider metadata or link to obtain
+    metadata.</p></li><li class="step"><p>Either add the provider to the circle of trust you already created,
+    or select Add to new and provide a New Circle of Trust name.</p></li><li class="step"><p>Click Configure to save your configuration.</p></li></ol></div><div class="procedure"><a id="create-remote-sp"/><p class="title"><strong>Procedure 12.4. To Create a Remote Service Provider</strong></p><a id="d0e14368" class="indexterm"/><ol class="procedure"><li class="step"><p>Obtain the service provider metadata, or the URL where you can
+    obtain it.</p></li><li class="step"><p>On the OpenAM console Common Tasks page, click Register Remote Service
+    Provider.</p></li><li class="step"><p>Provide the identity provider metadata or link to obtain
+    metadata.</p></li><li class="step"><p>If the identity provider has not already mapped the attributes you
+    share, map identity provider attribute names (Name in Assertion), to user
+    profile names from your identity repository (Local Attribute Name).</p></li><li class="step"><p>Either add the provider to the circle of trust you already created,
+    or select Add to new and provide a New Circle of Trust name.</p></li><li class="step"><p>Click Configure to save your configuration.</p></li></ol></div><div class="procedure"><a id="create-fedlet"/><p class="title"><strong>Procedure 12.5. To Create a Fedlet for Service Providers</strong></p><a id="d0e14394" class="indexterm"/><p>When your organization acts as the identity provider, and you want
+   quickly to enable service providers to federate their services with yours,
+   you can provide them with a <em class="firstterm">fedlet</em>. A fedlet is
+   a small Java or .NET web application that can act as a service provider for
+   a specific identity provider without requiring that you install all of
+   OpenAM.</p><p>Fedlets support the following SAML 2.0 features.</p><div class="table"><a id="fedlet-saml2-features"/><p class="title"><strong>Table 12.1. Fedlet Support for SAML 2.0 Features</strong></p><div class="table-contents"><table class="table" summary="Fedlet Support for SAML 2.0 Features" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>SAML 2.0 Feature</th><th>Java Fedlet</th><th>.NET Fedlet</th></tr></thead><tbody><tr><td>IDP &amp; SP-initiated Single Sign-On (HTTP Artifact)</td><td>Supported</td><td>Supported</td></tr><tr><td>IDP &amp; SP-initiated Single Sign-On (HTTP POST)</td><td>Supported</td><td>Supported</td></tr><tr><td>IDP &amp; SP-initiated Single Logout (HTTP POST)</td><td>Supported</td><td>Supported</td></tr><tr><td>IDP &amp; SP-initiated Single Logout (HTTP Redirect)</td><td>Supported</td><td>Supported</td></tr><tr><td>Sign Requests &amp; Responses</td><td>Supported</td><td>Supported</td></tr><tr><td>Encrypt Assertion, Attribute, &amp; NameID Elements</td><td>Supported</td><td>Supported</td></tr><tr><td>Export SP Metadata</td><td>Supported</td><td>Supported</td></tr><tr><td>Attribute Queries</td><td>Supported</td><td>Supported</td></tr><tr><td>XACML Requests</td><td>Supported</td><td>Not supported</td></tr><tr><td>Multiple IDPs</td><td>Supported</td><td>Supported</td></tr><tr><td>External IDP Discovery Service</td><td>Supported</td><td>Supported</td></tr><tr><td>Bundled IDP Reader Service for Discovery</td><td>Supported</td><td>Not supported</td></tr></tbody></table></div></div><p>For more information on using fedlets, see <span class="olink"><em class="citetitle">Using Fedlets in
+   Java Web Applications</em></span> and <span class="olink"><em class="citetitle">Using Fedlets in
+   .NET Applications</em></span> in the <em class="citetitle">Developer's
+   Guide</em>.</p><p>The following procedure describes how to create a Java Fedlet.</p><ol class="procedure"><li class="step"><p>If you have not done so already, set up your identity provider.</p></li><li class="step"><p>Enter the URL where the service provider will deploy the fedlet you
+    create, and name the fedlet. If you create multiple fedlets, use the URL
+    as a unique name that shows who has deployed the fedlet.</p></li><li class="step"><p>For the attributes you share, map service provider attribute names
+    (Name in Assertion), to user profile names from your identity repository
+    (Local Attribute Name).</p></li><li class="step"><p>Click Create to generate the <code class="filename">Fedlet.zip</code>
+    file under the OpenAM configuration directory, such as
+    <code class="filename">$HOME/openam/myfedlets/httpwwwexamplecom80myapp/Fedlet.zip</code>.</p></li><li class="step"><p>Give the <code class="filename">Fedlet.zip</code> file to the service
+    provider for deployment.</p></li></ol></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="deploy-idp-discovery"/>12.2.1. Deploying the Identity Provider Discovery Service</h2></div></div></div><p>When your circle of trust includes multiple identity providers, then
+   service providers must discover which identity provider corresponds to a
+   request. You can deploy the identity provider discovery service for this
+   purpose as a separate web application.</p><p>Browsers only send cookies for the originating domain. Therefore
+   when a browser accesses the service provider in the <code class="literal">www.sp.example</code>
+   domain, the service provider has no way of knowing whether the user has
+   perhaps already authenticated at <code class="literal">www.this-idp.example</code> or at
+   <code class="literal">www.that-idp.example</code>. The providers therefore host an identity
+   provider discovery service in a common domain, such as
+   <code class="literal">www.disco.example</code>, and use that service to discover where
+   the user logged in. The identity provider discover service essentially
+   writes and reads cookies from the common domain. The providers configure
+   their circle of trust to use the identity provider discovery service
+   as part of SAML 2.0 federation.</p><p>Deploying the identity provider discovery service involves the
+   following stages.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Deploy the .war file into your web application container.</p></li><li class="listitem"><p>Configure the discovery service.</p></li><li class="listitem"><p>Add the identity provider discovery service endpoints for writing
+     cookies to and reading cookies from the common domain to the circle of
+     trust configurations for the providers.</p></li><li class="listitem"><p>Share metadata between identity providers and the service
+     provider.</p></li></ol></div><div class="procedure"><a id="deploy-idpdisco-on-tomcat"/><p class="title"><strong>Procedure 12.6. To Deploy the Discovery Service on Tomcat</strong></p><p>How you deploy the discovery service .war file depends on your web
+    application container. The procedure in this section shows how to deploy
+    on Apache Tomcat.</p><ol class="procedure"><li class="step"><p>Copy the <code class="filename"/> file to
+     the <code class="filename">webapps/</code> directory.</p><pre class="screen">$ cp ~/Downloads/openam/ /path/to/tomcat/webapps/disco.war</pre></li><li class="step"><p>Access the configuration screen through your browser.</p><p>In this example, Apache Tomcat listens for HTTP requests on
+     <code class="literal">www.disco.example:8080</code>, and Tomcat has unpacked the
+     application under <code class="literal">/disco</code>, so the URL is
+     <code class="literal">http://www.disco.example:8080/disco</code>, which redirects to
+     <code class="filename">Configurator.jsp</code>.</p></li></ol></div><div class="procedure"><a id="configure-idpdisco-deployed"/><p class="title"><strong>Procedure 12.7. To Configure the Discovery Service</strong></p><ol class="procedure"><li class="step"><p>Configure the identity provider discovery service.</p><div class="mediaobject" style="text-align: center"><a id="figure-idp-disco-config"/><img src="images/idp-disco-config.png" style="text-align: middle" height="360" alt="Completed discovery service configuration screen"/></div><p>Hints for discovery service configuration parameters follow.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Debug Directory</span></dt><dd><p>The discovery service logs to flat files in this directory.</p></dd><dt><span class="term">Debug Level</span></dt><dd><p>Default is <code class="literal">error</code>. Other options include
+        <code class="literal">error</code>, <code class="literal">warning</code>,
+        <code class="literal">message</code>, and <code class="literal">off</code>.</p><p>Set this to <code class="literal">message</code> in order to see the
+        service working when you run your initial tests.</p></dd><dt><span class="term">Cookie Type</span></dt><dd><p>Set to PERSISTENT if you have configured OpenAM to use persistent
+        cookies, meaning single sign on cookies that can continue to be valid
+        after the browser is closed.</p></dd><dt><span class="term">Cookie Domain</span></dt><dd><p>The cookie domain is the common cookie domain used in your circle
+        of trust for identity provider discovery, in this case
+        <code class="literal">.disco.example</code>.</p></dd><dt><span class="term">Secure Cookie</span></dt><dd><p>Set this to true if clients should only return cookies when
+        a secure connection is used.</p></dd><dt><span class="term">Encode Cookie</span></dt><dd><p>Leave this true unless your OpenAM installation requires that you
+        do not encode cookies. Normally cookies are encoded such that cookies
+        remain valid in HTTP.</p></dd><dt><span class="term">HTTP-Only Cookie</span></dt><dd><p>Set to true to use HTTPOnly cookies if needed to help prevent
+        third-party programs and scripts from accessing the cookies.</p></dd></dl></div></li><li class="step"><p>Restrict permissions to the discovery service configuration file in
+     <code class="filename">$HOME/libIDPDiscoveryConfig.properties</code>, where $HOME
+     corresponds to the user who runs the web container where you deployed the
+     service.</p></li></ol></div><div class="procedure"><a id="add-idpdisco-to-circle-of-trust"/><p class="title"><strong>Procedure 12.8. To Add the Discovery Service to Your Circles of Trust</strong></p><p>Each provider has a circle of trust including itself. You configure
+    each of these circles of trust to use the identity provider discovery
+    service as described in the following steps.</p><ol class="procedure"><li class="step"><p>On the service provider console, login as OpenAM
+     Administrator.</p></li><li class="step"><p>On the service provider console, under Federation &gt; Circle of
+     Trust &gt; <em class="replaceable"><code>Circle of Trust Name</code></em>
+     add SAML2 Writer and Reader Service URLs for the identity provider
+     discovery service endpoints, and Save your work.</p><p>In this example, the writer URL is
+     <code class="literal">http://www.disco.example:8080/disco/saml2writer</code>, and the
+     reader URL is
+     <code class="literal">http://www.disco.example:8080/disco/saml2reader</code>.</p></li><li class="step"><p>On each identity provider console, login as OpenAM
+     Administrator.</p></li><li class="step"><p>On the identity provider console, under Federation &gt; Circle of
+     Trust Configuration &gt; <em class="replaceable"><code>Circle of Trust Name</code></em>
+     also add SAML2 Writer and Reader Service URLs for the identity provider
+     discovery service endpoints, and Save your work.</p></li></ol></div><div class="procedure"><a id="share-idpdisco-sp-metadata"/><p class="title"><strong>Procedure 12.9. To Share Identity &amp; Service Provider Metadata</strong></p><p>Before performing these steps, install the administration tools
+    for each provider as described in <span class="olink"><em class="citetitle">To Set Up
+    Administration Tools</em></span>. The administration tools include
+    the <span class="command"><strong>ssoadm</strong></span> tool that you need to export metadata.</p><ol class="procedure"><li class="step"><p>On each identity provider console, register the service provider as
+     a remote service provider adding to the circle of trust you configured
+     to use the identity provider discovery service.</p><p>The URL to the service provider metadata is something like
+     <code class="literal">http://www.sp.example:8080/openam/saml2/jsp/exportmetadata.jsp</code>.</p></li><li class="step"><p>Obtain metadata for each identity provider.</p><pre class="screen">$ ssh www.this-idp.example
+$ cd /path/to/openam-tools/admin/openam/bin
+$ ./ssoadm create-metadata-templ -y "http://www.this-idp.example:8080/openam"
+ -u amadmin -f /tmp/pwd.txt -i /idp -m this-standard.xml -x this-extended.xml
+Hosted entity configuration was written to this-extended.xml.
+Hosted entity descriptor was written to this-standard.xml.
+
+$ ssh www.that-idp.example
+$ cd /path/to/openam-tools/admin/openam/bin
+$ ./ssoadm create-metadata-templ -y "http://www.that-idp.example:8080/openam"
+ -u amadmin -f /tmp/pwd.txt -i /idp -m that-standard.xml -x that-extended.xml
+
+Hosted entity configuration was written to that-extended.xml.
+Hosted entity descriptor was written to that-standard.xml.</pre></li><li class="step"><p>For each identity provider extended metadata file, change the value
+     of the <code class="literal">hosted</code> attribute to <code class="literal">0</code>,
+     meaning the identity provider is remote.</p></li><li class="step"><p>On the service provider, add the identity providers to the circle of
+     trust using the identity provider metadata.</p><pre class="screen">$ ssh www.sp.example
+$ cd /path/to/openam-tools/admin/openam/bin
+$ ./ssoadm import-entity -t discocot -m ~/Downloads/this-standard.xml
+ -x ~/Downloads/this-extended.xml -u amadmin -f /tmp/pwd.txt
+
+Import file, /Users/mark/Downloads/this-standard.xml.
+Import file, /Users/mark/Downloads/this-extended.xml.
+$ ./ssoadm import-entity -t discocot -m ~/Downloads/that-standard.xml
+ -x ~/Downloads/that-extended.xml -u amadmin -f /tmp/pwd.txt
+
+Import file, /Users/mark/Downloads/that-standard.xml.
+Import file, /Users/mark/Downloads/that-extended.xml.</pre></li><li class="step"><p>Test your work by using the Federation Connectivity Test that
+     you start from the service provider console under Common Tasks &gt;
+     Test Federation Connectivity.</p><p>When the test is done, you can see messages from the
+     <code class="literal">CookieWriterServlet</code> in the
+     <code class="filename">libIDPDiscovery</code> log file where you set up
+     logging when you configured the identity provider discovery
+     service, such as <code class="filename">/tmp/debug/libIDPDiscovery</code>.
+     Output generated during a test follows, with some lines folded to fit
+     on the printed page.</p><pre class="screen">08/08/2012 11:43:38:341 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieUtils.init : idpDiscoveryOnlyWar=true
+08/08/2012 11:43:38:341 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet Initializing...
+08/08/2012 11:43:38:341 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Preferred Cookie Name is _saml_idp
+08/08/2012 11:43:38:341 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: URL Scheme is null, set to https.
+08/08/2012 11:43:38:341 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Preferred IDP Cookie Not found
+08/08/2012 11:43:38:342 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Cookie Type is PERSISTENT
+08/08/2012 11:43:38:342 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Cookie value is
+ aHR0cDovL3d3dy50aGF0LWlkcC5jb206ODA4MC9vcGVuYW0=
+08/08/2012 11:43:38:342 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Preferred Cookie Name _saml_idp
+08/08/2012 11:43:38:343 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Redirect to
+ http://www.that-idp.example:8080/openam/SSORedirect/metaAlias/idp?resInfoID=
+ s28bc4db004f1365d78d07d69846c54a3c850fe801
+08/08/2012 11:43:46:957 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Preferred Cookie Name is _saml_idp
+08/08/2012 11:43:46:957 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieUtils:cookieValue=aHR0cDovL3d3dy50aGF0LWlkcC5jb206ODA4MC9vcGVuYW0=,
+ result=aHR0cDovL3d3dy50aGF0LWlkcC5jb206ODA4MC9vcGVuYW0=
+08/08/2012 11:43:46:957 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Cookie Type is PERSISTENT
+08/08/2012 11:43:46:957 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Cookie value is
+ aHR0cDovL3d3dy50aGF0LWlkcC5jb206ODA4MC9vcGVuYW0=
+08/08/2012 11:43:46:957 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Preferred Cookie Name _saml_idp
+08/08/2012 11:43:46:957 AM CEST: Thread[http-bio-8080-exec-4,5,main]
+CookieWriterServlet.doGetPost: Redirect to
+ http://www.that-idp.example:8080/openam/SSORedirect/metaAlias/idp?resInfoID=
+ s2ce9c465cf39c96f31e1dcf009cf9943695d82901</pre></li></ol></div></div></div></body></html>

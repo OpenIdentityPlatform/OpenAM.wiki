@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>Chapter 4. Installing OpenAM Distributed Authentication -  - OpenAM Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Installation Guide" />
+      <link rel="up" href="index.html" title="OpenAM Installation Guide" />
+      <link rel="prev" href="chap-install-tools.html" title="Chapter 3. Installing OpenAM Tools" />
+      <link rel="next" href="chap-custom-ui.html" title="Chapter 5. Customizing the OpenAM End User Pages" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="Chapter 4. Installing OpenAM Distributed Authentication" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-3990";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Installation Guide<br />Chapter 4. Installing OpenAM Distributed Authentication
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="chap-install-tools.html">Prev</a> 
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-custom-ui.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div xml:lang="en" class="chapter">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a id="chap-install-das"></a>Chapter 4. Installing OpenAM Distributed Authentication
+                     </h1>
+                  </div>
+               </div>
+            </div><a id="d0e2475" class="indexterm"></a><p>You can minimize the exposure of OpenAM to the Internet. It is a relatively standard
+                practice to protect an enterprise network with a pair of firewalls. Systems that require
+                external access are placed between the firewalls in a semi-secure area known as a demilitarized
+                zone (DMZ). You can deploy a small subset of OpenAM as the login interface in a DMZ. That
+                subset is known as the distributed authentication service (DAS). Logins through the DAS are
+                forwarded through the internal firewall to the OpenAM core server. For more information see
+                the OpenAM Administration Guide section on <a href="../admin-guide/protect-network-access.html" class="link"><em class="citetitle">Protecting Network
+                      Access</em></a>.
+            </p>
+            <p>To deploy the DAS securely, select a system in your DMZ. Then take the following
+                general steps:
+            </p>
+            <div class="orderedlist">
+               <ol class="orderedlist" type="1">
+                  <li class="listitem">
+                     <p>Make sure the cookie domain for the DAS is configured in OpenAM under
+                           Configuration &gt; System &gt; Platform.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>Make sure the realms used have a Realm/DNS alias for the DAS
+                           configured in OpenAM under Access Control &gt; <em class="replaceable"><code>Realm
+                                 Name</code></em> &gt; General.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>Deploy the  file into your web application container.</p>
+                     <p>How you deploy the DAS .war file depends on your web application
+                           container. The procedure in this section shows how to deploy on
+                           Apache Tomcat.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>Configure the DAS UI to access OpenAM core services.</p>
+                  </li>
+                  <li class="listitem">
+                     <p>Configure your firewall to allow end user access to the DAS.</p>
+                     <p>Firewall configuration is not described here.</p>
+                  </li>
+               </ol>
+            </div>
+            <div class="important" style="font-style: italic;">
+               <table border="0" summary="Important">
+                  <tr>
+                     <td rowspan="2" align="center" valign="top" width="25"><img alt="[Important]" src="common/images/admon/important.png" /></td>
+                     <th align="left">Important</th>
+                  </tr>
+                  <tr>
+                     <td align="left" valign="top">
+                        <p>The DAS relies on the classic OpenAM UI. If you customize the end
+                             user pages, follow the procedures for the classic UI described in
+                             <a href="../install-guide/chap-custom-ui.html" class="link"><em class="citetitle">Customizing the
+                                   OpenAM End User Pages</em></a>.
+                        </p>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="procedure"><a id="deploy-distributed-auth-on-tomcat"></a><p class="title"><strong>Procedure 4.1. To Deploy the DAS on Tomcat</strong></p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Copy the <code class="filename"></code> file into the 
+                           <code class="filename">webapps/</code> directory.
+                     </p><pre class="screen">cp ~/Downloads/openam/
+ /path/to/tomcat/webapps</pre></li>
+                  <li class="step">
+                     <p>Check that you see the initial DAS configuration screen
+                           in your browser.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="configure-distributed-auth"></a><p class="title"><strong>Procedure 4.2. To Configure the DAS</strong></p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Configure the DAS using the agent profile to connect to OpenAM.</p>
+                     <div class="mediaobject" align="center"><a id="figure-das-complete-config"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/das-complete-config.png" align="middle" height="360" alt="Completed DAS configuration screen" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-das-complete-config.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>Most DAS configuration choices require no clarification. Hints for
+                           equivocal parameters follow.
+                     </p>
+                     <div class="variablelist">
+                        <dl class="variablelist">
+                           <dt><span class="term">Debug Level</span></dt>
+                           <dd>
+                              <p>Default is <code class="literal">error</code>. Other options include
+                                       <code class="literal">error</code>, <code class="literal">warning</code>,
+                                       <code class="literal">message</code>, and <code class="literal">off</code>.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Encryption Key</span></dt>
+                           <dd>
+                              <p>Do not change the password encryption key.</p>
+                           </dd>
+                           <dt><span class="term">Application User Name</span></dt>
+                           <dd>
+                              <p>The DAS uses this identity, such as
+                                       <code class="literal">UrlAccessAgent</code>, to authenticate to OpenAM.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Application User Password</span></dt>
+                           <dd>
+                              <p>The DAS uses this password to authenticate to OpenAM.</p>
+                           </dd>
+                        </dl>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>Login through the DAS to access OpenAM services.</p>
+                     <p>For testing, you can login as user <code class="literal">demo</code>,
+                           password <code class="literal">changeit</code>.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-das-login-success"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/das-login-success.png" align="middle" height="360" alt="Successfully logged in through the DAS" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-das-login-success.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>When the <code class="literal">/openam/idm/EndUser</code> page is inside the
+                           firewall, and therefore not visible to users outside, redirect the
+                           browser after successful login to a page that exists. One way to do this
+                           is to use the <code class="literal">goto</code> parameter in the URL.
+                     </p><pre class="literallayout">https://das.example.com/das/UI/Login?goto=<em class="replaceable"><code>absolute-successful-redirect-URL</code></em></pre><p>On successful login, your browser stores an
+                           <code class="literal">AMDistAuthConfig</code> cookie that identifies the DAS.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Restrict permissions to the configuration for the DAS under the
+                           <code class="filename">$HOME/FAMDistAuth</code> directory of the user who runs the
+                           web container where you deployed the service.
+                     </p>
+                     <p>The configuration file name ends in
+                           <code class="filename">AMDistAuthConfig.properties</code>.
+                     </p>
+                     <p>If you deploy multiple DAS servers, you can configure them to forward
+                           requests to each other based on the <code class="literal">AMDistAuthConfig</code>
+                           cookie by setting the <code class="literal">com.sun.identity.distauth.cluster</code>
+                           property in this file. The following example lines are wrapped to fit on the
+                           page, but you put the entire property on a single line in the configuration
+                           file.
+                     </p><pre class="programlisting">com.sun.identity.distauth.cluster=
+ http://das.example.com:8080/das/UI/Login,
+ http://das2.example.com:8080/das/UI/Login</pre></li>
+                  <li class="step">
+                     <p>If your deployment includes multiple OpenAM servers, then edit the
+                           DAS configuration file, <code class="filename">$HOME/FAMDistAuth/*AmDistAuthConfig.properties</code>,
+                           to include <code class="literal">X-Forwarded-For</code> in the list of
+                           <a href="../reference/servers-and-sites-configuration.html#openam-retained-http-request-headers" class="link"><code class="literal">openam.retained.http.request.headers</code></a>.
+                     </p>
+                     <p>Example: <code class="literal">openam.retained.http.request.headers=X-DSAMEVersion,X-Forwarded-For</code></p>
+                     <p>This ensures the authoritative OpenAM authentication server gets
+                           the client IP address in this header of the forwarded HTTP request. You can
+                           also add the header to the list for the
+                           <code class="literal">openam.retained.http.headers</code> property to have OpenAM copy
+                           the header to the response.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Some application servers such as JBoss 7 mount the content of the
+                           deployed .war file in a temporary location that can change on restart. To
+                           make sure that the DAS can find its bootstrap configuration in this case,
+                           specify the path to the bootstrap configuration file as a Java runtime option
+                           for the DAS, as in the following example. The property to set is
+                           <code class="literal">openam.das.bootstrap.file</code>.
+                     </p><pre class="programlisting">-Dopenam.das.bootstrap.file=/home/openam/FAMDistAuth/AMDistAuthConfig.properties</pre><p>You must make sure that the value of the option corresponds to the path
+                           to the correct <code class="filename">AMDistAuthConfig.properties</code> file.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-prepare-install.html" tabindex="1">1. Preparing For Installation</a></span><ul>
+                              <li><span class="file"><a href="prepare-networking.html" tabindex="1">1.1. Preparing a Fully-Qualified Domain Name</a></span></li>
+                              <li><span class="file"><a href="prepare-java.html" tabindex="1">1.2. Preparing a Java Environment</a></span><ul>
+                                    <li><span class="file"><a href="prepare-java-sun.html" tabindex="1">1.2.1. Settings For Sun/Oracle Java Environments</a></span></li>
+                                    <li><span class="file"><a href="prepare-java-ibm.html" tabindex="1">1.2.2. Settings For IBM Java Environments</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="prerequisites-file-descriptors.html" tabindex="1">1.3. Setting Maximum File Descriptors</a></span></li>
+                              <li><span class="file"><a href="prepare-configuration-store.html" tabindex="1">1.4. Preparing a Configuration Data Store</a></span></li>
+                              <li><span class="file"><a href="prepare-identity-repository.html" tabindex="1">1.5. Preparing an Identity Repository</a></span></li>
+                              <li><span class="file"><a href="download-openam-software.html" tabindex="1">1.6. Obtaining OpenAM Software</a></span></li>
+                              <li><span class="file"><a href="prepare-apache-tomcat.html" tabindex="1">1.7. Preparing Apache Tomcat</a></span></li>
+                              <li><span class="file"><a href="prepare-glassfish.html" tabindex="1">1.8. Preparing GlassFish</a></span><ul>
+                                    <li><span class="file"><a href="prepare-glassfish-v2.html" tabindex="1">1.8.1. Preparing GlassFish v2</a></span></li>
+                                    <li><span class="file"><a href="prepare-glassfish-v3.html" tabindex="1">1.8.2. Preparing GlassFish v3</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="prepare-jboss-5.html" tabindex="1">1.9. Preparing OpenAM &amp; JBoss 4 or 5</a></span></li>
+                              <li><span class="file"><a href="prepare-jboss-7.html" tabindex="1">1.10. Preparing OpenAM &amp; JBoss AS 7 / EAP 6</a></span></li>
+                              <li><span class="file"><a href="prepare-jetty.html" tabindex="1">1.11. Preparing Jetty</a></span></li>
+                              <li><span class="file"><a href="prepare-oracle-weblogic.html" tabindex="1">1.12. Preparing Oracle WebLogic</a></span></li>
+                              <li><span class="file"><a href="prepare-ibm-websphere.html" tabindex="1">1.13. Preparing IBM WebSphere</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-install-core.html" tabindex="1">2. Installing OpenAM Core Services</a></span></li>
+                        <li><span class="file"><a href="chap-install-tools.html" tabindex="1">3. Installing OpenAM Tools</a></span></li>
+                        <li id="webhelp-currentid"><span class="file"><a href="chap-install-das.html" tabindex="1">4. Installing OpenAM Distributed Authentication</a></span></li>
+                        <li><span class="file"><a href="chap-custom-ui.html" tabindex="1">5. Customizing the OpenAM End User Pages</a></span><ul>
+                              <li><span class="file"><a href="update-classic-ui.html" tabindex="1">5.1. Updating the Classic UI</a></span></li>
+                              <li><span class="file"><a href="lookup-for-ui-files.html" tabindex="1">5.2. How OpenAM Looks Up UI Files</a></span></li>
+                              <li><span class="file"><a href="basic-xui-configuration.html" tabindex="1">5.3. Configuring the XUI</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-cts.html" tabindex="1">6. Configuring the Core Token Service (CTS)</a></span><ul>
+                              <li><span class="file"><a href="cts-config.html" tabindex="1">6.1. CTS Configuration Parameters</a></span></li>
+                              <li><span class="file"><a href="cts-schema.html" tabindex="1">6.2. Preparing an OpenDJ Directory Service for CTS</a></span></li>
+                              <li><span class="file"><a href="cts-acis.html" tabindex="1">6.3. CTS Access Control Instructions</a></span></li>
+                              <li><span class="file"><a href="cts-replication.html" tabindex="1">6.4. CTS and OpenDJ Replication</a></span></li>
+                              <li><span class="file"><a href="cts-deployment.html" tabindex="1">6.5. CTS Deployment Scenario</a></span></li>
+                              <li><span class="file"><a href="cts-token-size.html" tabindex="1">6.6. Managing CTS Tokens</a></span></li>
+                              <li><span class="file"><a href="cts-general-recommend.html" tabindex="1">6.7. General Recommendations for CTS Configuration</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-session-failover.html" tabindex="1">7. Setting Up OpenAM Session Failover</a></span></li>
+                        <li><span class="file"><a href="chap-uninstall.html" tabindex="1">8. Removing OpenAM Software</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

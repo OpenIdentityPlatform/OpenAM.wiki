@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.4. Removing GlassFish Policy Agent Software</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="uninstall-glassfish-agent"/>3.4. Removing GlassFish Policy Agent Software</h1></div></div></div><p>Shut down the GlassFish domain before you uninstall the
+    policy agent.</p><pre class="screen">$ /path/to/glassfish/bin/asadmin stop-domain domain1
+    Waiting for the domain to stop ....
+    Command stop-domain executed successfully.</pre><p>To remove the J2EE policy agent, use <span class="command"><strong>agentadmin
+  --uninstall</strong></span>. You must provide the GlassFish configuration directory
+  location, and the instance name.</p><p>Uninstall does not remove the agent instance directory, but you can
+  do so manually after removing the agent configuration from GlassFish.</p></div></body></html>

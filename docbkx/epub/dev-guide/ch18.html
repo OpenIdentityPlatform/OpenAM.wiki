@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 18. Creating a Post Authentication Plugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-post-auth"/>Chapter 18. Creating a Post Authentication Plugin</h1></div></div></div><a id="d0e6187" class="indexterm"/><p>Post authentication plugins (PAP) let you include custom processing at
+ the end of the authentication process, immediately before the subject is
+ authenticated. Common uses of post authentication plugins include setting
+ cookies and session variables. Post authentication plugins are often used in
+ conjunction with policy agents. The post authentication plugin sets custom
+ session properties, and then the policy agent injects the custom properties
+ into the request header to the protected application.</p><p>This chapter explains how to create a post authentication plugin.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="design-post-authentication-plugin"/>18.1. Designing Your Post Authentication Plugin</h1></div></div></div><p>Your post authentication plugin class implements the
+  <code class="literal">AMPostAuthProcessInterface</code> interface, and in particular
+  the following three methods.</p><pre class="programlisting">public void onLoginSuccess(
+  Map requestParamsMap, 
+  HttpServletRequest request,
+  HttpServletResponse response,
+  SSOToken token
+) throws AuthenticationException
+
+public void onLoginFailure(
+  Map requestParamsMap, 
+  HttpServletRequest request,
+  HttpServletResponse response
+) throws AuthenticationException
+
+public void onLogout(
+  HttpServletRequest request, 
+  HttpServletResponse response,
+  SSOToken token
+) throws AuthenticationException</pre><p>OpenAM calls the <code class="literal">onLoginSuccess()</code> and
+  <code class="literal">onLoginFailure()</code> methods immediately before informing the
+  user of login success or failure, respectively. OpenAM calls the
+  <code class="literal">onLogout()</code> method only when the user actively logs out,
+  not when a user's session times out.</p><p>See the <a class="link" href="${javadocBase}" target="_blank"><em class="citetitle">OpenAM Java SDK API Specification</em></a> for
+  reference.</p><p>These methods can perform whatever processing you require. Yet, know
+  that OpenAM calls your methods synchronously as part of the authentication
+  process. Therefore, if your methods take a long time to complete, you will
+  keep users waiting. Minimize the processing done in your post authentication
+  methods.</p></div></div></body></html>

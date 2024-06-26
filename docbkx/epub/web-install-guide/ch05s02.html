@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.2. Installing IIS 7 Web Policy Agent</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="install-iis7-web-agent"/>5.2. Installing IIS 7 Web Policy Agent</h1></div></div></div><p>Complete the following procedures to install the policy agent.</p><div class="procedure"><a id="create-iis7-agent-profile"/><p class="title"><strong>Procedure 5.1. To Create the IIS 7 Web Agent Profile</strong></p><p>Regardless of whether you store configurations centrally in OpenAM
+   or locally with your agents, the agent requires a profile so that it can
+   connect to and communicate with OpenAM.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em>&gt; Agents &gt; Web,
+    and then click the New... button in the Agent table.</p></li><li class="step"><p>Complete the web form using the following hints.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Name</span></dt><dd><p>The name for the agent profile used when you install the
+       agent</p></dd><dt><span class="term">Password</span></dt><dd><p>Password the agent uses to authenticate to OpenAM</p></dd><dt><span class="term">Configuration</span></dt><dd><p>Centralized configurations are stored in the OpenAM configuration
+       store. You can manage the centralized configuration through the OpenAM
+       console. Local configurations are stored in a file alongside the
+       agent.</p></dd><dt><span class="term">Server URL</span></dt><dd><p>The full URL to an OpenAM instance, or if OpenAM is deployed in
+       a site configuration (behind a load balancer) then the site URL</p><p>In centralized configuration mode, the Server URL is used to
+       populate the agent profile for services such as Login, Logout, Naming,
+       and Cross Domain SSO.</p></dd><dt><span class="term">Agent URL</span></dt><dd><p>The web server URL that the agent protects</p><p>In centralized configuration mode, the Agent URL is used to
+       populate the Agent Profile for services such as notifications.</p></dd></dl></div></li></ol></div><div class="procedure"><a id="create-iis7-agent-pwdfile"/><p class="title"><strong>Procedure 5.2. To Create the Password File</strong></p><ol class="procedure"><li class="step"><p>Protect the password file you will create as appropriate.</p></li><li class="step"><p>Create a text file containing only the password.</p><pre class="screen">C:\&gt;notepad C:\Windows\Temp\pwd.txt</pre></li></ol></div><div class="procedure"><a id="configure-iis7-agent-install"/><p class="title"><strong>Procedure 5.3. To Configure Policy Agent Installation</strong></p><ol class="procedure"><li class="step"><p>Log on as a user with Administrator privileges.</p></li><li class="step"><p>Change to the directory where you unpacked the agent download.</p><pre class="screen">C:\&gt;cd web_agents\iis7_agent\bin</pre></li><li class="step"><p>Create a configuration file using the
+    <span class="command"><strong>IIS7CreateConfig.vbs</strong></span> script.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>The Web Site Identifier is the value of <code class="literal">id</code>,
+     not the site name.</p></div><pre class="screen">C:\web_agents\iis7_agent\bin&gt;cscript IIS7CreateConfig.vbs config.txt
+...
+Enter the Agent Resource File Name [IIS7Resource.en] :
+
+Enter the Agent URL (Example: http://agent.example.com:80) :
+<strong class="userinput"><code>http://windows7.example.com:80</code></strong>
+
+Displaying the list of Web Sites and its corresponding Identifiers (id)
+
+SITE "Default Web Site" (<span class="strong"><strong>id:1</strong></span>,bindings:http/*:80:,state:Started)
+
+Web Site Identifier :
+<strong class="userinput"><code>1</code></strong>
+...
+Enter the URL where the OpenAM server is running...:
+<strong class="userinput"><code>http://openam.example.com:8080/openam</code></strong>
+
+Please enter the Agent Profile name :
+<strong class="userinput"><code>IIS 7 Web Agent</code></strong>
+
+Enter the Agent profile password file :
+<strong class="userinput"><code>C:\Windows\Temp\pwd.txt</code></strong>
+
+-----------------------------------------------------
+Agent Configuration file created : config.txt
+-----------------------------------------------------</pre></li></ol></div><div class="procedure"><a id="install-agent-into-iis7"/><p class="title"><strong>Procedure 5.4. To Install the Policy Agent into IIS 7</strong></p><ol class="procedure"><li class="step"><p>Log on as a user with Administrator privileges.</p></li><li class="step"><p>Make sure OpenAM is running.</p></li><li class="step"><p>Run <span class="command"><strong>IIS7Admin.vbs</strong></span> to install the agent.</p><pre class="screen">C:\web_agents\iis7_agent\bin&gt;cscript IIS7Admin.vbs -config config.txt
+...
+Enter the Agent Resource File Name [IIS7Resource.en] :
+
+Creating the Agent Config Directory
+Creating the  and
+  File
+Updating the Windows Product Registry
+Installing policy web agent module in IIS (status: 0)
+Adding policy web agent module to "Default Web Site" (status: 0)
+Completed Configuring the IIS 7.0 Agent</pre></li><li class="step"><p>Make sure the authentication method for IIS 7 is set to
+    anonymous.</p></li><li class="step"><p>Restart IIS 7.</p><pre class="screen">C:\web_agents\iis7_agent\bin&gt;iisreset
+
+Attempting stop...
+Internet services successfully stopped
+Attempting start...
+Internet services successfully restarted</pre><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>If the agent is in a different domain than the server, refer to <em class="citetitle">Administration Guide</em> procedure, <span class="olink"><em class="citetitle">Configuring Cross-Domain
+   Single Sign On</em></span>.</p></div></li><li class="step"><p>Take note of the configuration files and log locations.</p><p>Each agent instance that you install on the system has its own
+    configuration and logs directory. The agent protecting the Default Web
+    Site (id: 1) shown in the examples above has configuration and logs located
+    under the directory
+    <code class="filename">web_agents\iis7_agent\Identifier_1</code>.
+    The number in the path to the agent configuration reflects the IIS site ID,
+    unlike the other agents for which the number in the path is a counter.
+    The number in the path therefore remains the same when you uninstall and
+    then reinstall an agent to protect the same site.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">config\</code></span></dt><dd><p>Used to bootstrap the web policy agent, allowing the agent to
+       connect to OpenAM and download its configuration</p></dd><dt><span class="term"><code class="filename">config\</code></span></dt><dd><p>Only used if you configured the web policy agent to use local
+       configuration</p></dd><dt><span class="term"><code class="filename">audit\</code></span></dt><dd><p>Operational audit log directory, only used if remote logging
+       to OpenAM is disabled</p></dd><dt><span class="term"><code class="filename">debug\</code></span></dt><dd><p>Debug directory where the <code class="filename">amAgent</code> debug file
+       resides. Useful in troubleshooting policy agent issues.</p></dd></dl></div></li><li class="step"><p>If your policy agent configuration is not in the top-level realm (/),
+       then you must edit config\ to identify
+       the sub-realm that has your policy agent configuration.
+       Find com.sun.identity.agents.config.organization.name and change
+       the / to the path to your policy agent profile. This allows the policy agent
+       to properly identify itself to the OpenAM server. </p></li><li class="step"><p>If you have a policy configured, you can test your policy agent.
+     For example, try to browse to a resource that your policy agent protects.
+     You should be redirected to OpenAM to authenticate, for example as user
+     <code class="literal">demo</code>, password <code class="literal">changeit</code>. After
+     you authenticate, OpenAM then redirects you back to the resource you tried
+     to access.</p></li></ol></div></div></body></html>

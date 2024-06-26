@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Configuration Reference</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-config-ref"/>Chapter 1. Configuration Reference</h1></div></div></div><a id="d0e11592" class="indexterm"/><p>This chapter covers OpenAM configuration properties accessible through
+ the Configuration tab of the console, most of which can be set by using the
+ <span class="command"><strong>ssoadm</strong></span> command. The chapter is organized to follow the
+ OpenAM console layout.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="authentication-configuration"/>1.1. Authentication Configuration</h1></div></div></div><a id="d0e11603" class="indexterm"/><p>Under Configuration &gt; Authentication you can configure
+  authentication services globally using the same attributes you use to
+  configure authentication modules per realm under Access Control &gt;
+  <em class="replaceable"><code>Realm Name</code></em> &gt; Authentication &gt; Module
+  Instances, and described in the <em class="citetitle">Administration Guide</em>
+  chapter on <span class="olink"><em class="citetitle">Defining
+  Authentication Services</em></span>.</p><p>The primary difference is that when configuring services globally,
+  you set the default values to be used when a module is configured further
+  for a specific realm.</p><p>The Core Authentication module includes some fields under this tab that are not 
+  available through the realm changes under the <code class="literal">Access Control</code> tab. 
+  Because attributes set under the <code class="literal">Configuration</code> tab apply on a 
+  server level, the changes you make here will apply to all realms. Attributes
+  set under the <code class="literal">Access Control</code> tab only apply to the realms that
+  you specify. The Authentication table under the <code class="literal">Configuration</code> tab
+  lists all existing types of modules available for configuration, including any
+  customized modules you have added.</p><p>The following are the global fields you can configure for the Core Authentication 
+  module under the <code class="literal">Configuration</code> tab.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Pluggable Authentication Module Classes</span></dt><dd><p>Add class names for custom authentication modules to this list.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+      <code class="literal">iplanet-am-auth-authenticators</code></p></dd><dt><span class="term">LDAP Connection Pool Size, Default LDAP Connection Pool Size</span></dt><dd><p>Sets a minimum and maximum number of LDAP connections in the pool
+      for connecting to a directory server. When tuning for production, start
+      with <code class="literal">10:65</code> (10 minimum, 65 maximum). Explicit settings
+      for specific servers override the default.</p><p>This attribute is for LDAP and Membership authentication services
+      only.</p><p>This connection pool is different than the SDK connection pool
+      configured in <code class="filename">serverconfig.xml</code>.</p><p><span class="command"><strong>ssoadm</strong></span> attributes:
+      <code class="literal">iplanet-am-auth-ldap-connection-pool-size</code>, and
+      <code class="literal">iplanet-am-auth-ldap-connection-pool-default-size</code></p></dd><dt><span class="term">LDAP Connection Pool Size, Default LDAP Connection Pool Size</span></dt><dd><p>Sets a minimum and maximum number of LDAP connections in the pool
+      for connecting to a directory server. When tuning for production, start
+      with <code class="literal">10:65</code> (10 minimum, 65 maximum). Explicit settings
+      for specific servers override the default.</p><p>This attribute is for LDAP and Membership authentication services
+      only.</p><p>This connection pool is different than the SDK connection pool
+      configured in <code class="filename">serverconfig.xml</code>.</p><p><span class="command"><strong>ssoadm</strong></span> attributes:
+      <code class="literal">iplanet-am-auth-ldap-connection-pool-size</code>, and
+      <code class="literal">iplanet-am-auth-ldap-connection-pool-default-size</code></p></dd><dt><span class="term">Remote Auth Security</span></dt><dd><p>Require the authenticating application to send its SSOToken. This
+      allows the Authentication Service to obtain the username and password
+      associated with the application.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+      <code class="literal">sunRemoteAuthSecurityEnabled</code></p></dd><dt><span class="term">Keep Post Process Objects for Logout Processing, Keep Authentication
+     Module Objects for Logout Processing</span></dt><dd><p>When enabled, retain objects used to process authentication or
+      post authentication operations in the user session until the user
+      logs out.</p><p><span class="command"><strong>ssoadm</strong></span> attributes:
+      <code class="literal">sunAMAuthKeepPostProcessInstances</code>, and
+      <code class="literal">sunAMAuthKeepAuthModuleIntances</code></p></dd><dt><span class="term">XUI Interface</span></dt><dd><p>When enabled, the initial login screen uses the XUI.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+            <code class="literal">openam-xui-interface-enabled</code></p></dd></dl></div></div></div></body></html>

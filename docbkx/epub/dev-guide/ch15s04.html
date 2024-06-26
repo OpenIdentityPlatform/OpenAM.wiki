@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>15.4. Trying the Example Plugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="try-oauth2-scopes-plugin"/>15.4. Trying the Example Plugin</h1></div></div></div><p>If you build the example plugin shown above in
+  <a class="xref" href="ch15.html#design-oauth2-scopes-plugin" title="15.1. Designing an OAuth 2.0 Scopes Plugin">Section 15.1, “Designing an OAuth 2.0 Scopes Plugin”</a>, and then create an OAuth 2.0
+  client that takes scopes <code class="literal">read</code> and <code class="literal">write</code>,
+  you can configure OpenAM to use the plugin, and then try it as shown in the
+  following example.</p><pre class="screen">$ curl
+ -d "grant_type=client_credentials&amp;username=demo&amp;password=changeit
+ &amp;client_id=myClientID&amp;client_secret=password&amp;scope=read"
+ http://oauth2.example.com:8080/openam/oauth2/access_token
+{
+  "expires_in": 599,
+  "token_type": "Bearer",
+  "access_token": "84122d5e-0462-4d81-93c3-7bc58bd416b3"
+}
+$ curl http://oauth2.example.com:8080/openam/oauth2/tokeninfo
+ ?access_token=84122d5e-0462-4d81-93c3-7bc58bd416b3
+{
+  "write": false,
+  "read": true,
+  "token_type": "Bearer",
+  "expires_in": 539,
+  "access_token": "84122d5e-0462-4d81-93c3-7bc58bd416b3"
+}</pre></div></body></html>

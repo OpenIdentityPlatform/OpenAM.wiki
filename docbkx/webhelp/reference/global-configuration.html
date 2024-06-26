@@ -1,0 +1,1622 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>1.4. Global Configuration -  - OpenAM Reference</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Reference" />
+      <link rel="up" href="chap-config-ref.html" title="Chapter 1. Configuration Reference" />
+      <link rel="prev" href="system-configuration.html" title="1.3. System Configuration" />
+      <link rel="next" href="servers-and-sites-configuration.html" title="1.5. Servers and Sites Configuration" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="1.4. Global Configuration" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-46509";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Reference<br />Chapter 1. Configuration Reference
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="system-configuration.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-config-ref.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="servers-and-sites-configuration.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="global-configuration"></a>1.4. Global Configuration
+                     </h2>
+                  </div>
+               </div>
+            </div><a id="d0e12652" class="indexterm"></a><p>Under Configuration &gt; Global you can set defaults for a range of
+                 federation services, for password reset, for policy configuration, for
+                 session management, and for dynamic user attributes.
+            </p>
+            <div class="variablelist"><a id="common-federation-configuration"></a><p class="title"><strong>Common Federation Configuration</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">sunFAMFederationCommon</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Datastore SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system to access user profile
+                             attributes
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">DatastoreClass</code></p>
+                  </dd>
+                  <dt><span class="term">ConfigurationInstance SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system to access service configuration</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">ConfigurationClass</code></p>
+                  </dd>
+                  <dt><span class="term">Logger SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system to record log messages</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">LoggerClass</code></p>
+                  </dd>
+                  <dt><span class="term">SessionProvider SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system to access the session service</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SessionProviderClass</code></p>
+                  </dd>
+                  <dt><span class="term">Maximum allowed content length</span></dt>
+                  <dd>
+                     <p>Maximum number of bytes for Federation communications</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">MaxContentLength</code></p>
+                  </dd>
+                  <dt><span class="term">PasswordDecoder SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system to decode passwords encoded by
+                             OpenAM
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">PasswordDecoderClass</code></p>
+                  </dd>
+                  <dt><span class="term">SignatureProvider SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system digitally to sign SAML documents</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SignatureProviderClass</code></p>
+                  </dd>
+                  <dt><span class="term">KeyProvider SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system to access the Java key store</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">KeyProviderClass</code></p>
+                  </dd>
+                  <dt><span class="term">Check presence of certificates</span></dt>
+                  <dd>
+                     <p>If enabled, OpenAM checks that the partner's signing certificate
+                             presented in the XML matches the certificate from the partner's
+                             metadata
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">CheckCert</code></p>
+                  </dd>
+                  <dt><span class="term">XML canonicalization algorithm</span></dt>
+                  <dd>
+                     <p>Algorithm used to render the canonical versions of XML
+                             documents
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">CannonicalizationAlgorithm</code></p>
+                  </dd>
+                  <dt><span class="term">XML signature algorithm</span></dt>
+                  <dd>
+                     <p>Algorithm used to sign XML documents</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SignatureAlgorithm</code></p>
+                  </dd>
+                  <dt><span class="term">XML transformation algorithm</span></dt>
+                  <dd>
+                     <p>Algorithm used for XML transformations</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">TransformationAlgorithm</code></p>
+                  </dd>
+                  <dt><span class="term">SAML Error Page URL</span></dt>
+                  <dd>
+                     <p>OpenAM redirects users here when an error occurs in the SAML2
+                             engine. Users are redirected to absolute URLs, whereas releative URLs
+                             are displayed within the request.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SAMLErrorPageURL</code></p>
+                  </dd>
+                  <dt><span class="term">SAML Error Page HTTP Binding</span></dt>
+                  <dd>
+                     <p>Set this either to <code class="literal">HTTP-Redirect</code> or to
+                             <code class="literal">HTTP-POST</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SAMLErrorPageHTTPBinding</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring Agent Provider Class</span></dt>
+                  <dd>
+                     <p>Used by the Federation system to access the monitoring system</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">MonAgentClass</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring Provider Class for SAML1</span></dt>
+                  <dd>
+                     <p>Used by the SAMLv1 engine to access the monitoring system</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">MonSAML1Class</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring Provider Class for SAML2</span></dt>
+                  <dd>
+                     <p>Used by the SAML2 engine to access the monitoring system</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">MonSAML2Class</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring Provider Class for ID-FF</span></dt>
+                  <dd>
+                     <p>Used by the ID-FF engine to access the monitoring system</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">MonIDFFClass</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="dashboard-configuration"></a><p class="title"><strong>Dashboard Configuration</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">dashboardService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Dashboard Class Name</span></dt>
+                  <dd>
+                     <p>Identifies how to access the application, for example 
+                             <code class="literal">SAML2ApplicationClass</code> for a SAML 2.0 application
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">dashboardClassName</code></p>
+                  </dd>
+                  <dt><span class="term">Dashboard Name</span></dt>
+                  <dd>
+                     <p>The application name as it will appear to the administrator for 
+                             configuring the dashboard
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">dashboardName</code></p>
+                  </dd>
+                  <dt><span class="term">Dashboard Display Name</span></dt>
+                  <dd>
+                     <p>The application name that displays on the dashboard client</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">dashboardDisplayName</code></p>
+                  </dd>
+                  <dt><span class="term">Dashboard Icon</span></dt>
+                  <dd>
+                     <p>The icon name that will be displayed on the dashboard client
+                             identifying the application
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">dashboardIcon</code></p>
+                  </dd>
+                  <dt><span class="term">Dashboard Login</span></dt>
+                  <dd>
+                     <p>The URL that takes the user to the application</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">dashboardLogin</code></p>
+                  </dd>
+                  <dt><span class="term">Available Dashboard Apps</span></dt>
+                  <dd>
+                     <p>List of application dashboard names available by default for
+                             realms with the Dashboard configured
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">assignedDashboard</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="email-service-configuration"></a><p class="title"><strong>Email Service</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">ForgeRockSendEmailService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Email Message Implementation Class</span></dt>
+                  <dd>
+                     <p>Specifies the class that sends email notifications, such as those
+                             sent for user registration and forgotten passwords.
+                     </p>
+                     <p>Default: <code class="literal">org.forgerock.openam.services.email.MailServerImpl</code></p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockMailServerImplClassName</code></p>
+                  </dd>
+                  <dt><span class="term">Mail Server Host Name</span></dt>
+                  <dd>
+                     <p>Specifies the fully qualified domain name of the SMTP mail server
+                             through which to send email notifications.
+                     </p>
+                     <p>Default: <code class="literal">smtp.gmail.com</code></p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPHostName</code></p>
+                  </dd>
+                  <dt><span class="term">Mail Server Host Port</span></dt>
+                  <dd>
+                     <p>Specifies the port number for the SMTP mail server.</p>
+                     <p>Default: 465</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPHostPort</code></p>
+                  </dd>
+                  <dt><span class="term">Mail Server Authentication Username</span></dt>
+                  <dd>
+                     <p>Specifies the user name for the SMTP mail server.</p>
+                     <p>Default: <code class="literal">forgerocksmtp</code></p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPUserName</code></p>
+                  </dd>
+                  <dt><span class="term">Mail Server Authentication Password</span></dt>
+                  <dd>
+                     <p>Specifies the password for the SMTP user name.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPUserPassword</code></p>
+                  </dd>
+                  <dt><span class="term">Mail Server Secure Connection</span></dt>
+                  <dd>
+                     <p>Specifies whether to connect to the SMTP mail server using SSL.</p>
+                     <p>Default: use SSL (<code class="literal">true</code>)
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPSSLEnabled</code></p>
+                  </dd>
+                  <dt><span class="term">Email From Address</span></dt>
+                  <dd>
+                     <p>Specifies the address from which to send email notifications.</p>
+                     <p>Default: <code class="literal">no-reply@openam.org</code></p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPFromAddress</code></p>
+                  </dd>
+                  <dt><span class="term">Email Attribute Name</span></dt>
+                  <dd>
+                     <p>Specifies the profile attribute from which to retrieve the end user's
+                             email address.
+                     </p>
+                     <p>Default: <code class="literal">mail</code></p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">openamEmailAttribute</code></p>
+                  </dd>
+                  <dt><span class="term">Email Subject</span></dt>
+                  <dd>
+                     <p>Specifies a subject for notification messages. If you do not set this
+                             OpenAM does not set the subject for notification messages.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPSubject</code></p>
+                  </dd>
+                  <dt><span class="term">Email Content</span></dt>
+                  <dd>
+                     <p>Specifies content for notification messages. If you do not set this
+                             OpenAM includes only the confirmation URL in the mail body.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockEmailServiceSMTPMessage</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="liberty-id-ff-service-configuration"></a><p class="title"><strong>Liberty ID-FF Service Configuration</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">sunFAMIDFFConfiguration</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Federation Cookie Name</span></dt>
+                  <dd>
+                     <p>Cookie name for Liberty ID-FF</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">FedCookieName</code></p>
+                  </dd>
+                  <dt><span class="term">IDP Proxy Finder SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the ID-FF engine to find the IDP proxy</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">IDPProxyFinderClass</code></p>
+                  </dd>
+                  <dt><span class="term">Request cache cleanup interval</span></dt>
+                  <dd>
+                     <p>Seconds between times OpenAM cleans up the request cache</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">RequestCacheCleanupInterval</code></p>
+                  </dd>
+                  <dt><span class="term">Request cache timeout</span></dt>
+                  <dd>
+                     <p>Seconds cached requests remain valid</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">RequestCacheTimeout</code></p>
+                  </dd>
+                  <dt><span class="term">IDP Login URL</span></dt>
+                  <dd>
+                     <p>Login URL for the ID-FF IDP</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">IDPLoginURL</code></p>
+                  </dd>
+                  <dt><span class="term">XML signing on</span></dt>
+                  <dd>
+                     <p>If yes, require XML signing.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">XMLSigningOn</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="liberty-interaction-service-configuration"></a><p class="title"><strong>Liberty Interaction Service</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">sunFAMLibertyInteractionService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">WSP to redirect user for interaction</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSPWillRedirect</code></p>
+                  </dd>
+                  <dt><span class="term">WSP to redirect user for interaction for data</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSPWillRedirectForData</code></p>
+                  </dd>
+                  <dt><span class="term">WSP's expected duration for interaction</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSPRedirectTime</code></p>
+                  </dd>
+                  <dt><span class="term">WSP to enforce that returnToURL must be SSL</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSPWillEnforceHttpsCheck</code></p>
+                  </dd>
+                  <dt><span class="term">WSP to enforce return to host be the same as request host</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSPWillEnforceReturnToHostEqualsRequestHost</code></p>
+                  </dd>
+                  <dt><span class="term">HTML style sheet location</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">HTMLStyleSheetLocation</code></p>
+                  </dd>
+                  <dt><span class="term">WML style sheet location</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WMLStyleSheetLocation</code></p>
+                  </dd>
+                  <dt><span class="term">WSP interaction URL</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSPRedirectHandlerURL</code></p>
+                  </dd>
+                  <dt><span class="term">WSP interaction URL if behind load balancer</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">LBWSPRedirectHandler</code></p>
+                  </dd>
+                  <dt><span class="term">List of interaction URLs of WSP cluster (site) behind the load
+                            balancer</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">TrustedWspRedirectHandlers</code></p>
+                  </dd>
+                  <dt><span class="term">Interaction Configuration Class</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">InteractionConfigClass</code></p>
+                  </dd>
+                  <dt><span class="term">Options for WSC to participate in interaction</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSCSpecifiedInteractionChoice</code></p>
+                  </dd>
+                  <dt><span class="term">WSC to include userInteractionHeader</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSCWillIncludeUserInteractionHeader</code></p>
+                  </dd>
+                  <dt><span class="term">WSC to redirect user for interaction</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSCWillRedirect</code></p>
+                  </dd>
+                  <dt><span class="term">WSC's expected duration for interaction</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSCSpecifiedMaxInteractionTime</code></p>
+                  </dd>
+                  <dt><span class="term">WSC to enforce that redirection URL must be SSL</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">WSCWillEnforceHttpsCheck</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="multi-federation-protocol-configuration"></a><p class="title"><strong>Multi-Federation Protocol</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">sunMultiFederationProtocol</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Single Logout Handler List</span></dt>
+                  <dd>
+                     <p>List of logout handlers used for each different federation
+                             protocol
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SingleLogoutHandlerList</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="oauth2-provider-configuration"></a><p class="title"><strong>OAuth2 Provider Configuration</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">OAuth2Provider</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Authorization Code Lifetime</span></dt>
+                  <dd>
+                     <p>Lifetime of OAuth 2.0 authorization code in seconds.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-authorization-code-lifetime</code></p>
+                  </dd>
+                  <dt><span class="term">Refresh Token Lifetime</span></dt>
+                  <dd>
+                     <p>Lifetime of OAuth 2.0 refresh token in seconds.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-refresh-token-lifetime</code></p>
+                  </dd>
+                  <dt><span class="term">Access Token Lifetime</span></dt>
+                  <dd>
+                     <p>Lifetime of OAuth 2.0 access token in seconds.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-access-token-lifetime</code></p>
+                  </dd>
+                  <dt><span class="term">Issue Refresh Tokens</span></dt>
+                  <dd>
+                     <p>Whether to issue a refresh token when returning an access
+                             token.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-issue-refresh-token</code></p>
+                  </dd>
+                  <dt><span class="term">Issue Refresh Tokens on Refreshing Access Tokens</span></dt>
+                  <dd>
+                     <p>Whether to issue a refresh token when refreshing an access
+                             token.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-issue-refresh-token-on-refreshing-token</code></p>
+                  </dd>
+                  <dt><span class="term">Scope Implementation Class</span></dt>
+                  <dd>
+                     <p>Name of class on OpenAM classpath implementing scopes.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-scope-implementation-class</code></p>
+                  </dd>
+                  <dt><span class="term">Response Type Plugins</span></dt>
+                  <dd>
+                     <p>List of plugins that handle the valid
+                             <code class="literal">response_type</code> values. OAuth 2.0 clients pass response
+                             types as parameters to the OAuth 2.0 Authorization end point
+                             (<code class="literal">/oauth2/authorize</code>) to indicate which grant type is
+                             requested from the provider. For example, the client passes
+                             <code class="literal">code</code> when requesting an authorization code, and
+                             <code class="literal">token</code> when requesting an access token.
+                     </p>
+                     <p>Values in this list take the form <code class="literal"><em class="replaceable"><code>response-type</code></em>|<em class="replaceable"><code>plugin-class-name</code></em></code>.
+                     </p>
+                     <p>Defaults:
+                             <code class="literal">code|org.forgerock.restlet.ext.oauth2.flow.responseTypes.CodeResponseType</code>,
+                             <code class="literal">id_token|org.forgerock.restlet.ext.oauth2.flow.responseTypes</code>,
+                             <code class="literal">token|org.forgerock.restlet.ext.oauth2.flow.responseTypes.TokenResponseType</code></p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-response-type-map-class</code></p>
+                  </dd>
+                  <dt><span class="term">User Profile Attribute(s) the Resource Owner is Authenticated On</span></dt>
+                  <dd>
+                     <p>Names of profile attributes that resource owners use to log in.
+                             The default is <code class="literal">uid</code>, and you can add others such as
+                             <code class="literal">mail</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-authentication-attributes</code></p>
+                  </dd>
+                  <dt><span class="term">Shared Consent Attribute Name</span></dt>
+                  <dd>
+                     <p>Name of a multi-valued attribute on resource owner profiles where
+                             OpenAM can save authorization consent decisions. When the resource owner
+                             chooses to save the decision to authorize access for a client application,
+                             then OpenAM updates the resource owner's profile to avoid having to
+                             prompt the resource owner to grant authorization when the client issues
+                             subsequent authorization requests.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-saved-consent-attribute</code></p>
+                  </dd>
+                  <dt><span class="term">JSON Web Key URL</span></dt>
+                  <dd>
+                     <p>The URL where the OpenID Connect provider's JSON Web Key can be
+                             retrieved.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-jkws-uri</code></p>
+                  </dd>
+                  <dt><span class="term">ID Token Signing Algorithms supported</span></dt>
+                  <dd>
+                     <p>Algorithms supported to sign OpenID Connect
+                             <code class="literal">id_tokens</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-id-token-signing-algorithms-supported</code></p>
+                  </dd>
+                  <dt><span class="term">Supported Claims</span></dt>
+                  <dd>
+                     <p>List of claims supported by the OpenID Connect
+                             <code class="literal">/oauth2/userinfo</code> endpoint.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerock-oauth2-provider-supported-claims</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="password-reset-configuration"></a><p class="title"><strong>Password Reset</strong></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Realm Attributes</span></dt>
+                  <dd>
+                     <p>See the <em class="citetitle">Administration Guide</em> chapter on
+                             <a href="../admin-guide/chap-pwd-reset.html" class="link"><em class="citetitle">Configuring
+                                   Password Reset</em></a> for details.
+                     </p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="policy-configuration"></a><p class="title"><strong>Policy Configuration</strong></p>
+               <p>You can change global policy configuration, and the defaults per
+                     realm.
+               </p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMPolicyConfigService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Resource Comparator</span></dt>
+                  <dd>
+                     <p>OpenAM uses resource comparators to match resources specified in
+                             policy rules. When setting comparators on the command line, separate
+                             fields with <code class="literal">|</code> characters.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-resource-comparator</code></p>
+                  </dd>
+                  <dt><span class="term">Continue Evaluation on Deny Decision</span></dt>
+                  <dd>
+                     <p>If no, then OpenAM stops evaluating policy as soon as it reaches a
+                             deny decision.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-continue-evaluation-on-deny-decision</code></p>
+                  </dd>
+                  <dt><span class="term">Advices Handleable by OpenAM</span></dt>
+                  <dd>
+                     <p>Lists advice names for which policy agents redirect users to
+                             OpenAM for further authentication and authorization
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-am-policy-config-advices-handleable-by-am</code></p>
+                  </dd>
+                  <dt><span class="term">Realm Alias Referrals</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM allows creation of policies for HTTP and HTTPS
+                             resources whose FQDN matches the DNS alias for the realm even when no
+                             referral policy exists.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-am-policy-config-org-alias-mapped-resources-enabled</code></p>
+                  </dd>
+                  <dt><span class="term">Primary LDAP Server</span></dt>
+                  <dd>
+                     <p>Configuration directory server host:port that OpenAM searches for
+                             policy information
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-server</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Base DN</span></dt>
+                  <dd>
+                     <p>Base DN for policy searches</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-base-dn</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Users Base DN</span></dt>
+                  <dd>
+                     <p>Base DN for LDAP Users subject searches</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-users-base-dn</code></p>
+                  </dd>
+                  <dt><span class="term">OpenAM Roles Base DN</span></dt>
+                  <dd>
+                     <p>Base DN for OpenAM Roles searches</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-is-roles-base-dn</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Bind DN</span></dt>
+                  <dd>
+                     <p>Bind DN to connect to the directory server for policy
+                             information
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-bind-dn</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Bind Password</span></dt>
+                  <dd>
+                     <p>Bind password to connect to the directory server for policy
+                             information
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-bind-password</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Organization Search Filter</span></dt>
+                  <dd>
+                     <p>Search filter to match organization entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-organizations-search-filter</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Organization Search Scope</span></dt>
+                  <dd>
+                     <p>Search scope to find organization entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-organizations-search-scope</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Groups Search Filter</span></dt>
+                  <dd>
+                     <p>Search filter to match group entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-groups-search-filter</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Groups Search Scope</span></dt>
+                  <dd>
+                     <p>Search scope to find group entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-groups-search-scope</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Users Search Filter</span></dt>
+                  <dd>
+                     <p>Search filter to match user entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-users-search-filter</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Users Search Scope</span></dt>
+                  <dd>
+                     <p>Search scope to find user entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-users-search-scope</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Roles Search Filter</span></dt>
+                  <dd>
+                     <p>Search filter to match nsRole definition entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-roles-search-filter</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Roles Search Scope</span></dt>
+                  <dd>
+                     <p>Search scope to find nsRole definition entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-roles-search-scope</code></p>
+                  </dd>
+                  <dt><span class="term">OpenAM Roles Search Scope</span></dt>
+                  <dd>
+                     <p>Search scope to find OpenAM roles entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-is-roles-search-scope</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Organization Search Attribute</span></dt>
+                  <dd>
+                     <p>Naming attribute for organization entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-organizations-search-attribute</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Groups Search Attribute</span></dt>
+                  <dd>
+                     <p>Naming attribute for group entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-groups-search-attribute</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Users Search Attribute</span></dt>
+                  <dd>
+                     <p>Naming attribute for user entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-users-search-attribute</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Roles Search Attribute</span></dt>
+                  <dd>
+                     <p>Naming attribute for nsRole definition entries</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-roles-search-attribute</code></p>
+                  </dd>
+                  <dt><span class="term">Maximum Results Returned from Search</span></dt>
+                  <dd>
+                     <p>Search limit for LDAP searches</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-search-limit</code></p>
+                  </dd>
+                  <dt><span class="term">Search Timeout</span></dt>
+                  <dd>
+                     <p>Seconds after which OpenAM returns an error for an incomplete
+                             search
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-search-timeout</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP SSL/TLS</span></dt>
+                  <dd>
+                     <p>If enabled, OpenAM connects securely to the directory server. This
+                             requires that you install the directory server certificate.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-ldap-ssl-enabled</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Connection Pool Minimum Size</span></dt>
+                  <dd>
+                     <p>Minimum number of connections in the pool</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-connection_pool_min_size</code></p>
+                  </dd>
+                  <dt><span class="term">LDAP Connection Pool Maximum Size</span></dt>
+                  <dd>
+                     <p>Maximum number of connections in the pool</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-connection_pool_max_size</code></p>
+                  </dd>
+                  <dt><span class="term">Selected Policy Subjects</span></dt>
+                  <dd>
+                     <p>Lists subjects available for policy definition in realms</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-selected-subjects</code></p>
+                  </dd>
+                  <dt><span class="term">Selected Policy Conditions</span></dt>
+                  <dd>
+                     <p>Lists conditions available for policy definition in realms</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-selected-conditions</code></p>
+                  </dd>
+                  <dt><span class="term">Selected Policy Referrals</span></dt>
+                  <dd>
+                     <p>Lists referral types available for policy definition in realms</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-selected-referrals</code></p>
+                  </dd>
+                  <dt><span class="term">Subjects Result Time to Live</span></dt>
+                  <dd>
+                     <p>Maximum minutes OpenAM caches a subject result for evaluating
+                             policy requests. A value of 0 prevents OpenAM from caching subject
+                             evaluations for policy decisions.
+                     </p>
+                     <p>Default: 10</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-subjects-result-ttl</code></p>
+                  </dd>
+                  <dt><span class="term">User Alias</span></dt>
+                  <dd>
+                     <p>If enabled, OpenAM can evaluate policy for remote users aliased
+                             to local users.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-policy-config-user-alias-enabled</code></p>
+                  </dd>
+                  <dt><span class="term">Selected Response Providers</span></dt>
+                  <dd>
+                     <p>Lists available response providers available for policy
+                             definition
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-am-policy-selected-responseproviders</code></p>
+                  </dd>
+                  <dt><span class="term">Selected Dynamic Response Attributes</span></dt>
+                  <dd>
+                     <p>Lists dynamic response attributes available for policy
+                             definition
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-am-policy-dynamic-response-attributes</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="rest-security-configuration"></a><p class="title"><strong>REST Security</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">RestSecurity</code></p>
+               <p>The order of options that appear in the console may vary depending on whether you are running from
+                     a new installation or an upgrade of OpenAM.
+               </p>
+               <dl class="variablelist">
+                  <dt><span class="term">Self-Registration for Users</span></dt>
+                  <dd>
+                     <p>If enabled, new users can sign up using a REST API client.</p>
+                     <p>Default: not enabled</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockRESTSecuritySelfRegistrationEnabled</code></p>
+                  </dd>
+                  <dt><span class="term">Self-Registration Token LifeTime (seconds)</span></dt>
+                  <dd>
+                     <p>Maximum life time for the token allowing user self-registration using
+                             the REST API.
+                     </p>
+                     <p>Default: 900 (seconds)</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockRESTSecuritySelfRegTokenTTL</code></p>
+                  </dd>
+                  <dt><span class="term">Self-Registration Confirmation Email URL</span></dt>
+                  <dd>
+                     <p>
+                              This page handles the HTTP GET request
+                              when the user clicks the link sent by email in the confirmation request.
+                             
+                     </p>
+                     <p>
+                              Default:
+                              <code class="literal"><em class="replaceable"><code>deployment-base-url</code></em>/XUI/confirm.html</code>
+                              where <em class="replaceable"><code>deployment-base-url</code></em> is something like
+                              <code class="literal">https://openam.example.com:8443/openam</code>
+                             
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockRESTSecuritySelfRegConfirmationUrl</code></p>
+                  </dd>
+                  <dt><span class="term">Forgot Password for Users</span></dt>
+                  <dd>
+                     <p>If enabled, users can assign themselves a new password using a REST API client.</p>
+                     <p>Default: not enabled</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                              <code class="literal">forgerockRESTSecurityForgotPasswordEnabled</code></p>
+                  </dd>
+                  <dt><span class="term">Forgot Password Token LifeTime (seconds)</span></dt>
+                  <dd>
+                     <p>Maximum life time for the token allowing user to process a forgotten
+                             password using the REST API.
+                     </p>
+                     <p>Default: 900 (seconds)</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockRestSecurityForgotPassTokenTTL</code></p>
+                  </dd>
+                  <dt><span class="term">Forgot Password Confirmation Email URL</span></dt>
+                  <dd>
+                     <p>
+                              This page handles the HTTP GET request
+                              when the user clicks the link sent by email in the confirmation request.
+                             
+                     </p>
+                     <p>
+                              Default:
+                              <code class="literal"><em class="replaceable"><code>deployment-base-url</code></em>/XUI/confirm.html</code>
+                              where <em class="replaceable"><code>deployment-base-url</code></em> is something like
+                              <code class="literal">https://openam.example.com:8443/openam</code>
+                             
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">forgerockRESTSecurityForgotPassConfirmationUrl</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="saml2-service-configuration"></a><p class="title"><strong>SAMLv2 Service Configuration</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">sunFAMSAML2Configuration</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Cache cleanup interval</span></dt>
+                  <dd>
+                     <p>Seconds between cache cleanup operations</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">CacheCleanupInterval</code></p>
+                  </dd>
+                  <dt><span class="term">Attribute name for Name ID information</span></dt>
+                  <dd>
+                     <p>User entry attribute to store name identifier information</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">NameIDInfoAttribute</code></p>
+                  </dd>
+                  <dt><span class="term">Attribute name for NAME ID information key</span></dt>
+                  <dd>
+                     <p>User entry attribute to store the name identifier key</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">NameIDInfoKeyAttribute</code></p>
+                  </dd>
+                  <dt><span class="term">Cookie domain for IDP Discovery Service</span></dt>
+                  <dd>
+                     <p>Specifies the cookie domain for the IDP discovery service</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">IDPDiscoveryCookieDomain</code></p>
+                  </dd>
+                  <dt><span class="term">Cookie type for IDP Discovery Service</span></dt>
+                  <dd>
+                     <p>Indicates whether to use PERSISTENT or SESSION cookies</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">IDPDiscoveryCookieType</code></p>
+                  </dd>
+                  <dt><span class="term">URL scheme for IDP Discovery Service</span></dt>
+                  <dd>
+                     <p>Indicates whether to use HTTP or HTTPS</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">IDPDiscoveryURLScheme</code></p>
+                  </dd>
+                  <dt><span class="term">XML Encryption SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the SAML2 engine to encrypt and decrypt documents</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">XMLEncryptionClass</code></p>
+                  </dd>
+                  <dt><span class="term">Include xenc:EncryptedKey Inside ds:KeyInfo Element</span></dt>
+                  <dd>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">EncryptedKeyInKeyInfo</code></p>
+                  </dd>
+                  <dt><span class="term">XML Signing SPI implementation class</span></dt>
+                  <dd>
+                     <p>Used by the SAML2 engine to sign documents</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">XMLSigningClass</code></p>
+                  </dd>
+                  <dt><span class="term">XML Signing Certificate Validation</span></dt>
+                  <dd>
+                     <p>If enabled, then validate certificates used to sign documents.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SigningCertValidation</code></p>
+                  </dd>
+                  <dt><span class="term">CA Certificate Validation</span></dt>
+                  <dd>
+                     <p>If enabled, then validate CA certificates.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">CACertValidation</code></p>
+                  </dd>
+                  <dt><span class="term">Enable SAMLv2 failover</span></dt>
+                  <dd>
+                     <p>If enabled, the OpenAM can failover requests to another
+                             instance.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">failOverEnabled</code></p>
+                  </dd>
+                  <dt><span class="term">Buffer length to decompress request</span></dt>
+                  <dd>
+                     <p>The size is specified in bytes.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">bufferLength</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="saml2-soap-configuration"></a><p class="title"><strong>SAMLv2 SOAP Binding</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">sunfmSAML2SOAPBindingService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Request Handler List</span></dt>
+                  <dd>
+                     <p>List of handlers to deal with SAML2 requests bound to SOAP. The
+                             key for a request handler is the meta alias, whereas the class indicates
+                             the name of the class that implements the handler.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sunSAML2RequestHandlerList</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="sts-configuration"></a><p class="title"><strong>Security Token Service</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">sunFAMSTSService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Issuer</span></dt>
+                  <dd>
+                     <p>Specifies the name of the security token service</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">stsIssuer</code></p>
+                  </dd>
+                  <dt><span class="term">End Point</span></dt>
+                  <dd>
+                     <p>Specifies the STS service endpoint</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">stsEndPoint</code></p>
+                  </dd>
+                  <dt><span class="term">Lifetime for Security Token</span></dt>
+                  <dd>
+                     <p>Milliseconds the security token remains valid</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">stsLifetime</code></p>
+                  </dd>
+                  <dt><span class="term">Certificate Alias Name</span></dt>
+                  <dd>
+                     <p>Specifies the alias for the signing certificate</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">stsCertAlias</code></p>
+                  </dd>
+                  <dt><span class="term">STS End User Token Plugin class</span></dt>
+                  <dd>
+                     <p>Specifies the class that converts end user tokens</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">com.sun.identity.wss.sts.clientusertoken</code></p>
+                  </dd>
+                  <dt><span class="term">Security Mechanism</span></dt>
+                  <dd>
+                     <p>Lists credentials used to secure the token, and credentials OpenAM
+                             accepts in the incoming request
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SecurityMech</code></p>
+                  </dd>
+                  <dt><span class="term">Authentication Chain</span></dt>
+                  <dd>
+                     <p>Specifies the authentication chain OpenAM applies for incoming
+                             requests for authenticated security tokens
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">AuthenticationChain</code></p>
+                  </dd>
+                  <dt><span class="term">User Credential</span></dt>
+                  <dd>
+                     <p>User name and password shared secrets to validate UserName tokens
+                             in incoming requests
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">UserCredential</code></p>
+                  </dd>
+                  <dt><span class="term">Detect Message Replay</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM checks for and rejects replayed messages.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">DetectMessageReplay</code></p>
+                  </dd>
+                  <dt><span class="term">Detect User Token Replay</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM checks for and rejects replayed user
+                             tokens.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">DetectUserTokenReplay</code></p>
+                  </dd>
+                  <dt><span class="term">Is Request Signature Verified</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM verifies signatures on incoming requests.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">isRequestSign</code></p>
+                  </dd>
+                  <dt><span class="term">Is Response Signed Enabled</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM signs the selected parts of the response.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">isResponseSign</code></p>
+                  </dd>
+                  <dt><span class="term">Signing Reference Type</span></dt>
+                  <dd>
+                     <p>Specifies the reference type used to sign the response. One of
+                             <code class="literal">DirectReference</code>, <code class="literal">KeyIdentifierRef</code>,
+                             or <code class="literal">X509IssuerSerialRef</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SigningRefType</code></p>
+                  </dd>
+                  <dt><span class="term">Is Request Decrypted</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM decrypts the selected parts of the
+                             request.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">isRequestEncrypt</code></p>
+                  </dd>
+                  <dt><span class="term">Is Response Encrypted</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM encrypts responses.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">isResponseEncrypt</code></p>
+                  </dd>
+                  <dt><span class="term">Encryption Algorithm</span></dt>
+                  <dd>
+                     <p>Specifies the algorithm used to encrypt responses</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">EncryptionAlgorithm</code></p>
+                  </dd>
+                  <dt><span class="term">Private Key Alias</span></dt>
+                  <dd>
+                     <p>Alias for the private key used to sign responses and decrypt
+                             requests
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">privateKeyAlias</code></p>
+                  </dd>
+                  <dt><span class="term">Private Key Type</span></dt>
+                  <dd>
+                     <p>Type of private key. One of <code class="literal">publicKey</code>,
+                             <code class="literal">symmetricKey</code>, or <code class="literal">noProofKey</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">privateKeyType</code></p>
+                  </dd>
+                  <dt><span class="term">Public Key Alias of Web Service Client</span></dt>
+                  <dd>
+                     <p>Alias for the certificate used to verify request signatures and
+                             encrypt responses
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">publicKeyAlias</code></p>
+                  </dd>
+                  <dt><span class="term">Kerberos Domain Server</span></dt>
+                  <dd>
+                     <p>Specifies the FQDN of the KDC</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">KerberosDomainServer</code></p>
+                  </dd>
+                  <dt><span class="term">Kerberos Domain</span></dt>
+                  <dd>
+                     <p>Specifies the domain name of the KDC</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">KerberosDomain</code></p>
+                  </dd>
+                  <dt><span class="term">Kerberos Service Principal</span></dt>
+                  <dd>
+                     <p>Specifies the Kerberos principal who owns the generated token.
+                             Use the format <code class="literal">HTTP/<em class="replaceable"><code>host</code></em>.<em class="replaceable"><code>domain</code></em>@<em class="replaceable"><code>kdc-domain</code></em></code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">KerberosServicePrincipal</code></p>
+                  </dd>
+                  <dt><span class="term">Kerberos Key Tab File</span></dt>
+                  <dd>
+                     <p>Specifies the key tab file used to issue the token</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">KerberosKeyTabFile</code></p>
+                  </dd>
+                  <dt><span class="term">Is Verify Kerberos Signature</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM requires signed Kerberos tokens.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">isVerifyKrbSignature</code></p>
+                  </dd>
+                  <dt><span class="term">SAML Attribute Mapping</span></dt>
+                  <dd>
+                     <p>Lists attribute mappings for generated assertions</p>
+                     <p>This attribute applies when OpenAM acts as a WSP, receiving a
+                             SAML token or assertion generated by another STS.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">SAMLAttributeMapping</code></p>
+                  </dd>
+                  <dt><span class="term">NameID Mapper</span></dt>
+                  <dd>
+                     <p>Specifies the NameID mapper for generated assertions</p>
+                     <p>This attribute applies when OpenAM acts as a WSP, receiving a
+                             SAML token or assertion generated by another STS.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">NameIDMapper</code></p>
+                  </dd>
+                  <dt><span class="term">Should Include Memberships</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM requires generated assertions include user
+                             memberships.
+                     </p>
+                     <p>This attribute applies when OpenAM acts as a WSP, receiving a
+                             SAML token or assertion generated by another STS.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">includeMemberships</code></p>
+                  </dd>
+                  <dt><span class="term">Attribute Namespace</span></dt>
+                  <dd>
+                     <p>Specifies the namespace for generated assertions</p>
+                     <p>This attribute applies when OpenAM acts as a WSP, receiving a
+                             SAML token or assertion generated by another STS.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">AttributeNamespace</code></p>
+                  </dd>
+                  <dt><span class="term">Trusted Issuers</span></dt>
+                  <dd>
+                     <p>Lists issuers OpenAM can trust to send security tokens</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">trustedIssuers</code></p>
+                  </dd>
+                  <dt><span class="term">Trusted IP Addresses</span></dt>
+                  <dd>
+                     <p>Lists issuer IP address that OpenAM can trust to send security
+                             tokens
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">trustedIPAddresses</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="session-configuration-attributes"></a><p class="title"><strong>Session</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMSessionService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Secondary Configuration Instance</span></dt>
+                  <dd>
+                     <p>When session failover is configured, you can set up additional
+                             configurations for connecting to the session repository here.
+                     </p>
+                  </dd>
+                  <dt><span class="term">Maximum Number of Search Results</span></dt>
+                  <dd>
+                     <p>Maximum number of results from a session search</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-max-session-list-size</code></p>
+                  </dd>
+                  <dt><span class="term">Timeout for Search</span></dt>
+                  <dd>
+                     <p>Seconds after which OpenAM sees an incomplete search as having
+                             failed
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-session-list-retrieval-timeout</code></p>
+                  </dd>
+                  <dt><span class="term">Enable Property Change Notifications</span></dt>
+                  <dd>
+                     <p>If on, then OpenAM notifies other applications participating in
+                             SSO when a session property in the Notification Properties list
+                             changes.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-property-change-notification</code></p>
+                  </dd>
+                  <dt><span class="term">Enable Quota Constraints</span></dt>
+                  <dd>
+                     <p>If on, then OpenAM allows you to set constraints on user
+                             sessions.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-enable-session-constraint</code></p>
+                  </dd>
+                  <dt><span class="term">Read Timeout for Quota Constraint</span></dt>
+                  <dd>
+                     <p>Milliseconds after which OpenAM considers a search for live session
+                             count as having failed if quota constraints are enabled
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-constraint-max-wait-time</code></p>
+                  </dd>
+                  <dt><span class="term">Resulting behavior if session quota exhausted</span></dt>
+                  <dd>
+                     <p>You can either set the next expiring session to be destroyed,
+                             <code class="literal">DESTROY_NEXT_EXPIRING</code>, the oldest session to
+                             be destroyed, <code class="literal">DESTROY_OLDEST_SESSION</code>, all previous
+                             sessions to be destroyed, <code class="literal">DESTROY_OLD_SESSIONS</code>, or deny
+                             the new session creation request, <code class="literal">DENY_ACCESS</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-constraint-resulting-behavior</code></p>
+                  </dd>
+                  <dt><span class="term">Deny user login when session repository is down</span></dt>
+                  <dd>
+                     <p>This attribute takes effect when quota constraints are
+                             enabled.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-deny-login-if-db-is-down</code></p>
+                  </dd>
+                  <dt><span class="term">Notification Properties</span></dt>
+                  <dd>
+                     <p>Lists session properties for which OpenAM can send notifications
+                             upon modification
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-notification-property-list</code></p>
+                  </dd>
+                  <dt><span class="term">DN Restriction Only Enabled</span></dt>
+                  <dd>
+                     <p>If enabled, OpenAM does not perform DNS lookups when checking
+                             restrictions in cookie hijacking mode.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-dnrestrictiononly</code></p>
+                  </dd>
+                  <dt><span class="term">Enable Session Trimming</span></dt>
+                  <dd>
+                     <p>If yes, then OpenAM stores only a limited set of session properties
+                             after session timeout and before session purging.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-enable-session-trimming</code></p>
+                  </dd>
+                  <dt><span class="term">Session Timeout Handler implementations</span></dt>
+                  <dd>
+                     <p>Lists plugin classes implementing session timeout handlers</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">openam-session-timeout-handler-list</code></p>
+                  </dd>
+                  <dt><span class="term">Maximum Session Time</span></dt>
+                  <dd>
+                     <p>Maximum minutes a session can remain valid before OpenAM requires
+                             the user to authenticate again
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-max-session-time</code></p>
+                  </dd>
+                  <dt><span class="term">Maximum Idle Time</span></dt>
+                  <dd>
+                     <p>Maximum minutes a session can remain idle before OpenAM requires
+                             the user to authenticate again
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-max-idle-time</code></p>
+                  </dd>
+                  <dt><span class="term">Maximum Caching Time</span></dt>
+                  <dd>
+                     <p>Maximum minutes before OpenAM refreshes a session that has been
+                             cached
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-max-caching-time</code></p>
+                  </dd>
+                  <dt><span class="term">Active User Sessions</span></dt>
+                  <dd>
+                     <p>Maximum number of concurrent sessions OpenAM allows a user to
+                             have
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-session-quota-limit</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="user-configuration-attributes"></a><p class="title"><strong>User</strong></p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMUserService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">User Preferred Timezone</span></dt>
+                  <dd>
+                     <p>Time zone for accessing OpenAM console</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">preferredtimezone</code></p>
+                  </dd>
+                  <dt><span class="term">Administrator DN Starting View</span></dt>
+                  <dd>
+                     <p>Specifies the DN for the initial screen when the OpenAM
+                             administrator successfully logs in to the OpenAM console
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-user-admin-start-dn</code></p>
+                  </dd>
+                  <dt><span class="term">Default User Status</span></dt>
+                  <dd>
+                     <p>Inactive users cannot authenticate, though OpenAM stores their
+                             profiles. Default: <code class="literal">Active</code></p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-user-login-status</code></p>
+                  </dd>
+               </dl>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Reference</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="rn01.html" tabindex="1">OpenAM Command Line Tools</a></span><ul>
+                              <li><span class="file"><a href="agentadmin-1.html" tabindex="1">agentadmin</a></span></li>
+                              <li><span class="file"><a href="agentadmin-varnish.html" tabindex="1">agentadmin</a></span></li>
+                              <li><span class="file"><a href="ampassword-1.html" tabindex="1">ampassword</a></span></li>
+                              <li><span class="file"><a href="amverifyarchive-1.html" tabindex="1">amverifyarchive</a></span></li>
+                              <li><span class="file"><a href="man-configurator-jar-1.html" tabindex="1">configurator.jar</a></span></li>
+                              <li><span class="file"><a href="ssoadm-1.html" tabindex="1">ssoadm</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-config-ref.html" tabindex="1">1. Configuration Reference</a></span><ul>
+                              <li><span class="file"><a href="authentication-configuration.html" tabindex="1">1.1. Authentication Configuration</a></span></li>
+                              <li><span class="file"><a href="console-configuration.html" tabindex="1">1.2. Console Configuration</a></span></li>
+                              <li><span class="file"><a href="system-configuration.html" tabindex="1">1.3. System Configuration</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="global-configuration.html" tabindex="1">1.4. Global Configuration</a></span></li>
+                              <li><span class="file"><a href="servers-and-sites-configuration.html" tabindex="1">1.5. Servers and Sites Configuration</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-log-messages.html" tabindex="1">2. Log Files and Messages</a></span><ul>
+                              <li><span class="file"><a href="log-files.html" tabindex="1">2.1. Log Files</a></span><ul>
+                                    <li><span class="file"><a href="log-audit-files.html" tabindex="1">2.1.1. Audit Log Files</a></span></li>
+                                    <li><span class="file"><a href="log-debug-files.html" tabindex="1">2.1.2. Debug Log Files</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="log-messages.html" tabindex="1">2.2. Log Messages</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-error-messages.html" tabindex="1">3. Error Messages</a></span></li>
+                        <li><span class="file"><a href="chap-ports-used.html" tabindex="1">4. Ports Used</a></span></li>
+                        <li><span class="file"><a href="chap-l10n.html" tabindex="1">5. Localization</a></span></li>
+                        <li><span class="file"><a href="chap-standards.html" tabindex="1">6. Supported Standards</a></span></li>
+                        <li><span class="file"><a href="chap-endpoints.html" tabindex="1">7. Service Endpoints</a></span><ul>
+                              <li><span class="file"><a href="jsp-endpoints.html" tabindex="1">7.1. JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="maindirectory-jsp-endpoints.html" tabindex="1">7.2. Main Directory JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="ui-jsp-endpoints.html" tabindex="1">7.3. User Interface JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="default-authentication-configuration-jsp-endpoints.html" tabindex="1">7.4. Default Authentication JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="default-federation-jsp-endpoints.html" tabindex="1">7.5. Default Federation JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-agent-configuration-jsp-endpoints.html" tabindex="1">7.6. Console Agent Configuration JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-ajax-jsp-endpoints.html" tabindex="1">7.7. Console Ajax JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-authentication-jsp-endpoints.html" tabindex="1">7.8. Console Authentication JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-base-jsp-endpoints.html" tabindex="1">7.9. Base Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-delegation-jsp-endpoints.html" tabindex="1">7.10. Delegation Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-federation-jsp-endpoints.html" tabindex="1">7.11. Federation Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-policy-jsp-endpoints.html" tabindex="1">7.12. Policy Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-idm-jsp-endpoints.html" tabindex="1">7.13. IDM Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-realm-jsp-endpoints.html" tabindex="1">7.14. Console Realm JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-service-jsp-endpoints.html" tabindex="1">7.15. Service Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-session-jsp-endpoints.html" tabindex="1">7.16. Session Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-task-jsp-endpoints.html" tabindex="1">7.17. Task Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-user-jsp-endpoints.html" tabindex="1">7.18. User Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-web-services-jsp-endpoints.html" tabindex="1">7.19. Web Services Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="oauth-jsp-endpoints.html" tabindex="1">7.20. OAuth JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="password-jsp-endpoints.html" tabindex="1">7.21. Password JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="saml2-jsp-endpoints.html" tabindex="1">7.22. SAML2 JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="wsfederation-jsp-endpoints.html" tabindex="1">7.23. WS Federation JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="web-inf-endpoints.html" tabindex="1">7.24. WEB-INF Endpoints</a></span></li>
+                              <li><span class="file"><a href="json-rest-endponts.html" tabindex="1">7.25. JSON REST Endpoints</a></span></li>
+                              <li><span class="file"><a href="well-known-endpoints.html" tabindex="1">7.26. Well-Known Endpoints</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-xui-parameters.html" tabindex="1">8. XUI Configuration Parameters</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

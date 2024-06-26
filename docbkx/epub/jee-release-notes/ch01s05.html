@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.5. Java EE Policy Agent Compatibility</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="javaee-agent-compatibility"/>1.5. Java EE Policy Agent Compatibility</h1></div></div></div><p>
+   This section concerns OpenAM Java EE Policy Agents 3.3.0.
+   It has not changed since that release.
+  </p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="javaee-agent-major-changes"/>1.5.1. Important Changes to Java EE Policy Agent Functionality</h2></div></div></div><p>The default policy evaluation mode for new policy agent profiles is
+   now self rather than subtree, in order to better scale for large numbers of
+   policy rules.</p><p>Upgrade does not change existing policy agent profile configurations,
+   however. If you want to adopt the new default setting for existing policy
+   agents, you must change the setting manually.</p><p>To do so for Java EE policy agents, set
+   <code class="literal">com.sun.identity.policy.client.cacheMode=self</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="javaee-agent-deprecated"/>1.5.2. Deprecated Functionality</h2></div></div></div><p>Support for Oracle WebLogic 10g is deprecated and is likely to be
+   removed in a future release.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="javaee-agent-removed"/>1.5.3. Removed Functionality</h2></div></div></div><p>No functionality has been removed in this release.</p></div></div></body></html>

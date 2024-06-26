@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.2. Signing &amp; Encryption For a Fedlet</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="fedlet-signing-encryption"/>9.2. Signing &amp; Encryption For a Fedlet</h1></div></div></div><p>By default when you create the Java Fedlet, signing and encryption are
+  not configured. You can however set up OpenAM and the fedlet to sign and
+  to verify XML signatures and to encrypt and to decrypt data such as SAML
+  assertions. If you have tried the Attribute Query demonstration, then you
+  have already configured the Fedlet to request signing and encryption using
+  the test keys from the identity provider.</p><div class="itemizedlist"><p>Enable signing and encryption for the Java Fedlet involves the
+   following high level stages.</p><ul class="itemizedlist"><li class="listitem"><p>Before you create the Fedlet, configure the IDP to sign and encrypt
+    data. See Federation &gt; Entity Providers &gt; <em class="replaceable"><code>IDP
+    Name</code></em> &gt; Signing and Encryption in the OpenAM console.</p><p>For evaluation, you can use the <code class="literal">test</code> certificate
+    delivered with OpenAM.</p></li><li class="listitem"><p>Initially deploy and configure the Fedlet, but do not use the Fedlet
+    until you finish.</p></li><li class="listitem"><p>On the Fedlet side set up a JKS keystore used for signing and
+    encryption. For evaluation, you can use copy the
+    <code class="filename">keystore.jks</code> file delivered with OpenAM. You can find
+    the file under the configuration directory for OpenAM, such as
+    <code class="filename">$HOME/openam/openam/</code> for a server instance with
+    base URI <code class="literal">openam</code>. The built-in keystore includes the
+    <code class="literal">test</code> certificate.</p><p>You must also set up <code class="filename">.storepass</code> and
+    <code class="filename">.keypass</code> files using the
+    <code class="filename">fedletEncode.jsp</code> page, such as
+    <code class="literal">http://openam.example.com:8080/fedlet/fedletEncode.jsp</code>, to
+    encode passwords on the Fedlet side. The passwords for the test key store
+    and private key are both <code class="literal">changeit</code>.</p></li><li class="listitem"><p>Configure the Fedlet to perform signing and encryption by ensuring
+    the Fedlet has access to the key store, and by updating the SP metadata
+    for the Fedlet.</p></li><li class="listitem"><p>Import the updated SP metadata into the IDP to replace the default
+    Fedlet configuration.</p></li><li class="listitem"><p>Restart the Fedlet or container in which the Fedlet runs for the
+    changes you made on the Fedlet side to take effect.</p></li></ul></div><div class="procedure"><a id="fedlet-conf-signing-encryption"/><p class="title"><strong>Procedure 9.5. To Configure the Fedlet For Signing &amp; Encryption</strong></p><p>The <code class="filename">FederationConfig.properties</code> file specifies
+   the paths to the JKS keystore holding the signing or encryption keys for
+   the Fedlet, the keystore password file, and the private key password
+   file.</p><ol class="procedure"><li class="step"><p>After setting up your keystore and password files as described above,
+    edit the properties file in the configuration directory, such as
+    <code class="filename">$HOME/fedlet/FederationConfig.properties</code>, to point
+    to the keystore and password files.</p></li><li class="step"><p>Export the certificate to use for signing and encryption
+    purposes.</p><pre class="screen">$ keytool -export -rfc -keystore keystore.jks -alias test
+Enter keystore password:
+-----BEGIN CERTIFICATE-----
+MIICQDCCAakCBEeNB0swDQYJKoZIhvcNAQEEBQAwZzELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNh
+bGlmb3JuaWExFDASBgNVBAcTC1NhbnRhIENsYXJhMQwwCgYDVQQKEwNTdW4xEDAOBgNVBAsTB09w
+ZW5TU08xDTALBgNVBAMTBHRlc3QwHhcNMDgwMTE1MTkxOTM5WhcNMTgwMTEyMTkxOTM5WjBnMQsw
+CQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEUMBIGA1UEBxMLU2FudGEgQ2xhcmExDDAK
+BgNVBAoTA1N1bjEQMA4GA1UECxMHT3BlblNTTzENMAsGA1UEAxMEdGVzdDCBnzANBgkqhkiG9w0B
+AQEFAAOBjQAwgYkCgYEArSQc/U75GB2AtKhbGS5piiLkmJzqEsp64rDxbMJ+xDrye0EN/q1U5Of+
+RkDsaN/igkAvV1cuXEgTL6RlafFPcUX7QxDhZBhsYF9pbwtMzi4A4su9hnxIhURebGEmxKW9qJNY
+Js0Vo5+IgjxuEWnjnnVgHTs1+mq5QYTA7E6ZyL8CAwEAATANBgkqhkiG9w0BAQQFAAOBgQB3Pw/U
+QzPKTPTYi9upbFXlrAKMwtFf2OW4yvGWWvlcwcNSZJmTJ8ARvVYOMEVNbsT4OFcfu2/PeYoAdiDA
+cGy/F2Zuj8XJJpuQRSE6PtQqBuDEHjjmOQJ0rV/r8mO1ZCtHRhpZ5zYRjhRC9eCbjx9VrFax0JDC
+/FfwWigmrW0Y0Q==</pre></li><li class="step"><p>Edit the standard metadata file for the Fedlet, such as
+    <code class="filename">$HOME/fedlet/sp.xml</code>, to include the certificate
+    in KeyDescriptor elements, that are children of the SPSSODescriptor
+    element.</p><pre class="programlisting">&lt;EntityDescriptor
+ xmlns="urn:oasis:names:tc:SAML:2.0:metadata"
+ entityID="http://www.example.com:8080/fedlet"&gt;
+ &lt;SPSSODescriptor
+  AuthnRequestsSigned="true"
+  WantAssertionsSigned="true"
+  protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"&gt;
+  &lt;KeyDescriptor use="signing"&gt;
+   &lt;ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"&gt;
+    &lt;ds:X509Data&gt;
+     &lt;ds:X509Certificate&gt;
+MIICQDCCAakCBEeNB0swDQYJKoZIhvcNAQEEBQAwZzELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNh
+bGlmb3JuaWExFDASBgNVBAcTC1NhbnRhIENsYXJhMQwwCgYDVQQKEwNTdW4xEDAOBgNVBAsTB09w
+ZW5TU08xDTALBgNVBAMTBHRlc3QwHhcNMDgwMTE1MTkxOTM5WhcNMTgwMTEyMTkxOTM5WjBnMQsw
+CQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEUMBIGA1UEBxMLU2FudGEgQ2xhcmExDDAK
+BgNVBAoTA1N1bjEQMA4GA1UECxMHT3BlblNTTzENMAsGA1UEAxMEdGVzdDCBnzANBgkqhkiG9w0B
+AQEFAAOBjQAwgYkCgYEArSQc/U75GB2AtKhbGS5piiLkmJzqEsp64rDxbMJ+xDrye0EN/q1U5Of+
+RkDsaN/igkAvV1cuXEgTL6RlafFPcUX7QxDhZBhsYF9pbwtMzi4A4su9hnxIhURebGEmxKW9qJNY
+Js0Vo5+IgjxuEWnjnnVgHTs1+mq5QYTA7E6ZyL8CAwEAATANBgkqhkiG9w0BAQQFAAOBgQB3Pw/U
+QzPKTPTYi9upbFXlrAKMwtFf2OW4yvGWWvlcwcNSZJmTJ8ARvVYOMEVNbsT4OFcfu2/PeYoAdiDA
+cGy/F2Zuj8XJJpuQRSE6PtQqBuDEHjjmOQJ0rV/r8mO1ZCtHRhpZ5zYRjhRC9eCbjx9VrFax0JDC
+/FfwWigmrW0Y0Q==
+     &lt;/ds:X509Certificate&gt;
+    &lt;/ds:X509Data&gt;
+   &lt;/ds:KeyInfo&gt;
+  &lt;/KeyDescriptor&gt;
+  &lt;KeyDescriptor use="encryption"&gt;
+   &lt;ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"&gt;
+    &lt;ds:X509Data&gt;
+     &lt;ds:X509Certificate&gt;
+MIICQDCCAakCBEeNB0swDQYJKoZIhvcNAQEEBQAwZzELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNh
+bGlmb3JuaWExFDASBgNVBAcTC1NhbnRhIENsYXJhMQwwCgYDVQQKEwNTdW4xEDAOBgNVBAsTB09w
+ZW5TU08xDTALBgNVBAMTBHRlc3QwHhcNMDgwMTE1MTkxOTM5WhcNMTgwMTEyMTkxOTM5WjBnMQsw
+CQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEUMBIGA1UEBxMLU2FudGEgQ2xhcmExDDAK
+BgNVBAoTA1N1bjEQMA4GA1UECxMHT3BlblNTTzENMAsGA1UEAxMEdGVzdDCBnzANBgkqhkiG9w0B
+AQEFAAOBjQAwgYkCgYEArSQc/U75GB2AtKhbGS5piiLkmJzqEsp64rDxbMJ+xDrye0EN/q1U5Of+
+RkDsaN/igkAvV1cuXEgTL6RlafFPcUX7QxDhZBhsYF9pbwtMzi4A4su9hnxIhURebGEmxKW9qJNY
+Js0Vo5+IgjxuEWnjnnVgHTs1+mq5QYTA7E6ZyL8CAwEAATANBgkqhkiG9w0BAQQFAAOBgQB3Pw/U
+QzPKTPTYi9upbFXlrAKMwtFf2OW4yvGWWvlcwcNSZJmTJ8ARvVYOMEVNbsT4OFcfu2/PeYoAdiDA
+cGy/F2Zuj8XJJpuQRSE6PtQqBuDEHjjmOQJ0rV/r8mO1ZCtHRhpZ5zYRjhRC9eCbjx9VrFax0JDC
+/FfwWigmrW0Y0Q==
+     &lt;/ds:X509Certificate&gt;
+    &lt;/ds:X509Data&gt;
+   &lt;/ds:KeyInfo&gt;
+   &lt;EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#aes128-cbc"&gt;
+    &lt;xenc:KeySize xmlns:xenc="http://www.w3.org/2001/04/xmlenc#"&gt;
+     128
+    &lt;/xenc:KeySize&gt;
+   &lt;/EncryptionMethod&gt;
+  &lt;/KeyDescriptor&gt;
+  &lt;SingleLogoutService
+   Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+   Location="http://www.example.com:8080/fedlet/fedletSloRedirect"
+   ResponseLocation="http://www.example.com:8080/fedlet/fedletSloRedirect" /&gt;
+  &lt;SingleLogoutService
+   Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+   Location="http://www.example.com:8080/fedlet/fedletSloPOST"
+   ResponseLocation="http://www.example.com:8080/fedlet/fedletSloPOST" /&gt;
+  &lt;SingleLogoutService
+   Binding="urn:oasis:names:tc:SAML:2.0:bindings:SOAP"
+   Location="http://www.example.com:8080/fedlet/fedletSloSoap" /&gt;
+  &lt;NameIDFormat&gt;
+   urn:oasis:names:tc:SAML:2.0:nameid-format:transient
+  &lt;/NameIDFormat&gt;
+  &lt;AssertionConsumerService
+   index="0"
+   isDefault="true"
+   Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+   Location="http://www.example.com:8080/fedlet/fedletapplication" /&gt;
+  &lt;AssertionConsumerService
+   index="1"
+   Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Artifact"
+   Location="http://www.example.com:8080/fedlet/fedletapplication" /&gt;
+ &lt;/SPSSODescriptor&gt;
+ &lt;RoleDescriptor
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:query="urn:oasis:names:tc:SAML:metadata:ext:query"
+  xsi:type="query:AttributeQueryDescriptorType"
+  protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"&gt;
+ &lt;/RoleDescriptor&gt;
+ &lt;XACMLAuthzDecisionQueryDescriptor
+  WantAssertionsSigned="false"
+  protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol" /&gt;
+&lt;/EntityDescriptor&gt;</pre></li><li class="step"><p>Edit the extended metadata file for the Fedlet, such as
+    <code class="filename">$HOME/fedlet/sp-extended.xml</code>, to set the certificate
+    alias names to the alias for the Fedlet certificate, and the
+    <code class="literal">want*Signed</code> and <code class="literal">want*Encrypted</code> values
+    to <code class="literal">true</code>.</p><p>If you reformat the file, take care not to add white space around
+    string values in elements.</p><pre class="programlisting">
+&lt;EntityConfig xmlns="urn:sun:fm:SAML:2.0:entityconfig"
+ xmlns:fm="urn:sun:fm:SAML:2.0:entityconfig" hosted="1"
+ entityID="http://www.example.com:8080/fedlet"&gt;
+ &lt;SPSSOConfig metaAlias="/sp"&gt;
+  &lt;Attribute name="description"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="signingCertAlias"&gt;
+   &lt;Value&gt;test&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="encryptionCertAlias"&gt;
+   &lt;Value&gt;test&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="basicAuthOn"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="basicAuthUser"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="basicAuthPassword"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="autofedEnabled"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="autofedAttribute"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="transientUser"&gt;
+   &lt;Value&gt;anonymous&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spAdapter"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spAdapterEnv"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="fedletAdapter"&gt;
+   &lt;Value&gt;com.sun.identity.saml2.plugins.DefaultFedletAdapter&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="fedletAdapterEnv"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spAccountMapper"&gt;
+   &lt;Value&gt;com.sun.identity.saml2.plugins.DefaultLibrarySPAccountMapper&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="useNameIDAsSPUserID"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spAttributeMapper"&gt;
+   &lt;Value&gt;com.sun.identity.saml2.plugins.DefaultSPAttributeMapper&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spAuthncontextMapper"&gt;
+   &lt;Value&gt;com.sun.identity.saml2.plugins.DefaultSPAuthnContextMapper&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spAuthncontextClassrefMapping"&gt;
+   &lt;Value
+   &gt;urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport|0|default&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spAuthncontextComparisonType"&gt;
+   &lt;Value&gt;exact&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="attributeMap"&gt;
+   &lt;Value&gt;*=*&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="saml2AuthModuleName"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="localAuthURL"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="intermediateUrl"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="defaultRelayState"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="appLogoutUrl"&gt;
+   &lt;Value&gt;http://www.example.com:8080/fedlet/logout&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="assertionTimeSkew"&gt;
+   &lt;Value&gt;300&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantAttributeEncrypted"&gt;
+   &lt;Value&gt;true&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantAssertionEncrypted"&gt;
+   &lt;Value&gt;true&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantNameIDEncrypted"&gt;
+   &lt;Value&gt;true&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantPOSTResponseSigned"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantArtifactResponseSigned"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantLogoutRequestSigned"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantLogoutResponseSigned"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantMNIRequestSigned"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantMNIResponseSigned"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="responseArtifactMessageEncoding"&gt;
+   &lt;Value&gt;URI&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="cotlist"&gt;
+   &lt;Value&gt;fedlet-cot&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="saeAppSecretList"&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="saeSPUrl"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="saeSPLogoutUrl"&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="ECPRequestIDPListFinderImpl"&gt;
+   &lt;Value&gt;com.sun.identity.saml2.plugins.ECPIDPFinder&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="ECPRequestIDPList"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="ECPRequestIDPListGetComplete"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="enableIDPProxy"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="idpProxyList"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="idpProxyCount"&gt;
+   &lt;Value&gt;0&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="useIntroductionForIDPProxy"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="spSessionSyncEnabled"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="relayStateUrlList"&gt;
+  &lt;/Attribute&gt;
+ &lt;/SPSSOConfig&gt;
+ &lt;AttributeQueryConfig metaAlias="/attrQuery"&gt;
+  &lt;Attribute name="signingCertAlias"&gt;
+   &lt;Value&gt;test&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="encryptionCertAlias"&gt;
+   &lt;Value&gt;test&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantNameIDEncrypted"&gt;
+   &lt;Value&gt;true&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="cotlist"&gt;
+   &lt;Value&gt;fedlet-cot&lt;/Value&gt;
+  &lt;/Attribute&gt;
+ &lt;/AttributeQueryConfig&gt;
+ &lt;XACMLAuthzDecisionQueryConfig metaAlias="/pep"&gt;
+  &lt;Attribute name="signingCertAlias"&gt;
+   &lt;Value&gt;test&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="encryptionCertAlias"&gt;
+   &lt;Value&gt;test&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="basicAuthOn"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="basicAuthUser"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="basicAuthPassword"&gt;
+   &lt;Value&gt;&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantXACMLAuthzDecisionResponseSigned"&gt;
+   &lt;Value&gt;false&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="wantAssertionEncrypted"&gt;
+   &lt;Value&gt;true&lt;/Value&gt;
+  &lt;/Attribute&gt;
+  &lt;Attribute name="cotlist"&gt;
+   &lt;Value&gt;fedlet-cot&lt;/Value&gt;
+  &lt;/Attribute&gt;
+ &lt;/XACMLAuthzDecisionQueryConfig&gt;
+&lt;/EntityConfig&gt;</pre></li><li class="step"><p>In OpenAM console delete the original SP entity configuration for the
+    Fedlet, and then import the updated metadata for the new configuration into
+    OpenAM on the IDP side.</p></li><li class="step"><p>Restart the Fedlet or the container in which it runs in order for
+    the Fedlet to pick up the changes to the configuration properties and the
+    metadata.</p></li></ol></div></div></body></html>

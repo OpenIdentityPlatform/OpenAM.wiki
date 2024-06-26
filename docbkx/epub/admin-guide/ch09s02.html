@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.2. Cookies and the SSO Session Process</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sso-process"/>9.2. Cookies and the SSO Session Process</h1></div></div></div><p>OpenAM uses cookies to track user sessions. The diagram shown next illustrates how OpenAM assigns and tracks
+    cookies.</p><div class="itemizedlist"><p>In the diagram:</p><ul class="itemizedlist"><li class="listitem"><p>The domain shown in the description is <code class="literal">example.net</code></p></li><li class="listitem"><p>The protected resource application can be found on <code class="literal">app.example.net</code></p></li><li class="listitem"><p>The OpenAM server is located on <code class="literal">sso.example.net</code>.</p></li></ul></div><div class="mediaobject" style="text-align: center"><a id="figure-sso-web-sequence"/><img src="images/ssov3.png" style="text-align: middle" height="360" alt="SSO with Policy Agent"/></div><p>A client points his browser to a protected resource application. An agent on the
+    application checks the client browser cookies for the presence of a session ID, a component of
+    an SSO Token. If such a Session ID exists and is valid, the agent requests validation  (see arrow 8).</p><p>If no valid session ID currently exists, the agent redirects the client to OpenAM for authentication (AuthN).
+    The client is then sent to OpenAM for AuthN. If the client submits valid credentials, the AuthN service
+    creates a session cookie. The SSO Token and configured domain name is embedded in that cookie. OpenAM issues an HTTP
+    redirect to send the client browser back to the protected resource. The SSO Token is actually a Java Object.</p><p>The agent then verifies the validity of the session with the OpenAM session service, before granting access.
+    </p></div></body></html>

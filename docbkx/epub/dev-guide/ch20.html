@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 20. Customizing Identity Data Storage</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-identity-repo-spi"/>Chapter 20. Customizing Identity Data Storage</h1></div></div></div><a id="d0e6506" class="indexterm"/><p>OpenAM maps user and group identities into a realm using data stores.
+ An OpenAM data store relies on a Java identity repository (IdRepo) plugin to
+ implement interaction with the identity repository where the users and groups
+ are stored.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-idrepo-plugin"/>20.1. About the Identity Repository Plugin</h1></div></div></div><p>This chapter describes how to create a custom identity repository plugin.
+  OpenAM includes built-in support for LDAP and JDBC identity repositories. For
+  most deployments, you therefore do not need to create your own custom identity
+  repository plugin. Only create custom identity repository plugins for
+  deployments with particular requirements not met by built-in OpenAM
+  functionality.</p><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Tip</h3><p>Before creating your own identity repository plugin, start by reading
+   the OpenAM source code for the <code class="literal">FilesRepo</code> or
+   <code class="literal">DatabaseRepo</code> plugins under
+   <code class="literal">com.sun.identity.idm.plugins</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="idrepo-plugin-inheritance"/>20.1.1. IdRepo Inheritance</h2></div></div></div><p>Your identity repository plugin class must extend the
+   <code class="literal">com.sun.identity.idm.IdRepo</code> abstract class, and must
+   include a constructor method that takes no arguments.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="idrepo-plugin-lifecycle"/>20.1.2. IdRepo Lifecycle</h2></div></div></div><p>When OpenAM instantiates your IdRepo plugin, it calls the
+   <code class="literal">initialize()</code> method.</p><pre class="programlisting">public void initialize(Map configParams)</pre><p>The <code class="literal">configParams</code> are service configuration
+   parameters for the realm where the IdRepo plugin is configured. The
+   <code class="literal">configParams</code> normally serve to set up communication with
+   the underlying identity data store. OpenAM calls the
+   <code class="literal">initialize()</code> method once, and considers the identity
+   repository ready for use.</p><p>If you encounter errors or exceptions during initialization, catch
+   and store them in your plugin for use later when OpenAM calls other plugin
+   methods.</p><p>After initialization, OpenAM calls the <code class="literal">addListener()</code>
+   and <code class="literal">removeListener()</code> methods to register listeners that
+   inform OpenAM client code of changes to identities managed by your
+   IdRepo.</p><pre class="programlisting">public int addListener(SSOToken token, IdRepoListener listener)
+public void removeListener()</pre><p>You must handle listener registration in your IdRepo plugin, and also
+   return events to OpenAM through the <code class="literal">IdRepoListener</code>.</p><p>When stopping, OpenAM calls your IdRepo plugin
+   <code class="literal">shutdown()</code> method.</p><pre class="programlisting">public void shutdown()</pre><p>You are not required to implement <code class="literal">shutdown()</code> unless
+   your IdRepo plugin has shut down work of its own to do, such as close
+   connections to the underlying identity data store.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="idrepo-plugin-capabilties"/>20.1.3. IdRepo Plugin Capabilities</h2></div></div></div><p>Your IdRepo plugin provides OpenAM with a generic means to manage
+   subjects—including users and groups but also special types such as
+   roles, realms, and agents— and to create, read, update, delete, and
+   search subjects. In order for OpenAM to determine your plugin's capabilities,
+   it calls the methods described in this section.</p><pre class="programlisting">public Set getSupportedTypes()</pre><p>The <code class="literal">getSupportedTypes()</code> method returns a set of
+   <code class="literal">IdType</code> objects, such as <code class="literal">IdType.USER</code>
+   and <code class="literal">IdType.GROUP</code>. You can either hard-code the supported
+   types into your plugin, or make them configurable through the IdRepo
+   service.</p><pre class="programlisting">public Set getSupportedOperations(IdType type)</pre><p>The <code class="literal">getSupportedOperations()</code> method returns a set
+   of <code class="literal">IdOperation</code> objects, such as
+   <code class="literal">IdOperation.CREATE</code> and
+   <code class="literal">IdOperation.EDIT</code>. You can also either hard-code these, or
+   make them configurable.</p><pre class="programlisting">public boolean supportsAuthentication()</pre><p>The <code class="literal">supportsAuthentication()</code> method returns true if
+   your plugin supports the <code class="literal">authenticate()</code> method.</p></div></div></div></body></html>

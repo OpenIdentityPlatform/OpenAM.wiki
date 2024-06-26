@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.2. Configuring Policies</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-authz-policy"/>3.2. Configuring Policies</h1></div></div></div><p>An OpenAM authorization policy defines who can access what, under what
+  conditions. The OpenAM agents enforcing policy call upon OpenAM to make
+  policy decisions. Decisions from OpenAM can be as simple as "allow" or
+  "deny." Decisions from OpenAM can alternatively provide additional
+  information required for policy enforcement. OpenAM policies use response
+  providers to return such additional information.</p><div class="procedure"><a id="create-policy"/><p class="title"><strong>Procedure 3.1. To Create a Policy</strong></p><ol class="procedure"><li class="step"><p>In the OpenAM console, select Access Control &gt; <em class="replaceable"><code>Realm
+    Name</code></em> &gt; Policies, then click New Policy.</p></li><li class="step"><p>Provide at minimum a name for the policy.</p></li></ol></div><div class="procedure"><a id="configure-url-policy"/><p class="title"><strong>Procedure 3.2. To Configure a Policy For a Web Site</strong></p><a id="d0e6204" class="indexterm"/><a id="d0e6209" class="indexterm"/><p>Once a policy is created, you can further specify rules, subjects,
+   conditions, and response providers.</p><div class="itemizedlist"><p>OpenAM has, by default, three kinds of resources that you can protect
+    with a policy.</p><ul class="itemizedlist"><li class="listitem"><p>A <em class="firstterm">Discovery Service</em>, used in federated access
+     management, locates the web service providing the data needed to complete
+     an operation. Your policy protects what clients can look up and what they
+     can update.</p></li><li class="listitem"><p>A <em class="firstterm">Liberty Personal Profile Service</em>, used in
+     federated access management, provides an identity's basic profile
+     information. Your policy protects what clients can query and what they
+     can modify.</p></li><li class="listitem"><p>A <em class="firstterm">URL Policy Agent</em> protects resources on a
+     specific web site or web application. Your policy protects what URLs
+     client applications can access with HTTP GET and POST operations.</p></li></ul></div><p>Follow these steps to configure a policy to protect a web site or web
+   application.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, select Access Control &gt; <em class="replaceable"><code>Realm
+    Name</code></em> &gt; Policies &gt; <em class="replaceable"><code>Policy
+    Name</code></em> to display the policy to edit.</p></li><li class="step"><a id="define-rules"/><p>
+     In the Rules table, click New, and then create at least one Rule,
+     identifying a resource name to protect.
+    </p><div class="itemizedlist"><p>
+      A Rule can specify an individual URL or resource name to protect.
+      Alternatively, a Rule can match URLs or resource names by using wildcards.
+     </p><ul class="itemizedlist"><li class="listitem"><p>
+       The wildcard <code class="literal">*</code> matches multiple levels in a path.
+
+       When used at the end of a rule
+       <code class="literal">*</code> matches one or more characters,
+       not zero or more characters.
+      </p><p>
+       For example, <code class="literal">http://www.example.com/*</code> matches
+       <code class="literal">http://www.example.com/index.html</code> and also
+       <code class="literal">http://www.example.com/company/images/logo.png</code>,
+       but not <code class="literal">http://www.example.com/</code>.
+      </p></li><li class="listitem"><p>
+       The wildcard <code class="literal">-*-</code> matches a single level in a path.
+      </p><p>
+       For example, <code class="literal">http://www.example.com/-*-</code> matches
+       <code class="literal">http://www.example.com/index.html</code> but does not match
+       <code class="literal">http://www.example.com/company/images/logo.png</code>.
+      </p></li><li class="listitem"><p>
+       Wildcards do not match <code class="literal">?</code>.
+       You must explicitly add Rules to match URLs with query strings.
+      </p><p>
+       For example, to match everything under
+       <code class="literal">http://www.example.com/</code> specify three Rules,
+       one for <code class="literal">http://www.example.com/</code>,
+       one for <code class="literal">http://www.example.com/*</code>, and
+       one for <code class="literal">http://www.example.com/*?*</code>.
+      </p><p>
+       When defining Rules to match URLs with query strings, know that
+       OpenAM sorts the query string field-value pairs by field name
+       when normalizing URLs, before checking whether a policy matches.
+       Therefore the query string
+       <code class="literal">?subject=SPBnfm+t5PlP+ISyQhVlplE22A8=&amp;action=get</code>
+       is equivalent to the query string
+       <code class="literal">?action=get&amp;subject=SPBnfm+t5PlP+ISyQhVlplE22A8=</code>.
+      </p></li><li class="listitem"><p>
+       Duplicate and trailing slashes (<code class="literal">/</code>)
+       are not considered part of the resource name to match.
+      </p><p>
+       For example, <code class="literal">http://www.example.com/path</code>,
+       <code class="literal">http://www.example.com/path/</code>,
+       <code class="literal">http://www.example.com//path/</code>, and
+       <code class="literal">http://www.example.com/path//</code>
+       are all treated in the same way.
+      </p></li><li class="listitem"><p>
+       Wildcards can be used in protocols, host names, and port numbers.
+      </p><p>
+       For example, <code class="literal">http*://*:*/*</code> matches
+       <code class="literal">http://www.example.com/index.html</code>,
+       <code class="literal">https://www.example.com/index.html</code>, and
+       <code class="literal">http://www.example.net:8080/index.html</code>.
+      </p><p>
+       When a port number is not explicitly specified,
+       then the default port number is implied.
+       Therefore <code class="literal">http://www.example.com/*</code>
+       is the same as <code class="literal">http://www.example.com:80/*</code>,
+       and <code class="literal">https://www.example.com/*</code>
+       is the same as <code class="literal">https://www.example.com:443/*</code>.
+      </p></li><li class="listitem"><p>
+       Wildcards cannot be escaped.
+      </p></li><li class="listitem"><p>
+       Do not mix <code class="literal">*</code> and <code class="literal">-*-</code> in the same Rule.
+      </p></li><li class="listitem"><p>
+       By default, comparisons are not case sensitive.
+       The delimiter, wildcards and case sensitivity are configurable.
+       To see examples of other configurations, browse in the OpenAM Console to
+       Configuration &gt; Global &gt; Policy Configuration &gt; Resource Comparator.
+      </p></li></ul></div><p>
+     Follow these steps for each new Rule you create.
+    </p><ol style="list-style-type: lower-alpha"><li class="step"><p>Select URL Policy Agent (with resource name), and click Next.</p></li><li class="step"><p>Name the new rule, add the URL to protect in the Resource Name
+      field, and set whether to allow or deny HTTP GET and POST requests
+      to the URL.</p></li><li class="step"><p>Click Finish.</p><p>The new rule is not yet saved until you click the Save button
+      in the Edit Policy screen.</p></li></ol></li><li class="step"><p>In the Subjects table, click New... to define a subject, identifying
+    the users to whom the policy applies.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>In the Select Subject Type screen, make your selection,
+      and then click next.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Authenticated Users refers to users who have authenticated
+        with OpenAM, even if they do not have profiles in the realm where
+        you define the policy.</p></li><li class="listitem"><p>OpenAM Identity Subject refers to users or groups you can find
+        under Access Control &gt; Realm Name &gt; Subjects.</p></li><li class="listitem"><p>Web Services Clients are for federated access management.</p></li></ul></div></li><li class="step"><p>Name the subject.</p></li><li class="step"><p>If you want to apply the policy to everyone but the subjects
+      you identified, then select Exclusive.</p><p>For example</p></li><li class="step"><p>If you selected OpenAM Identity Subject, use the Filter section
+      to find and add to your list the subjects to whom to apply the
+      policy.</p></li><li class="step"><p>Click Finish.</p></li></ol></li><li class="step"><p>In the Conditions table, click New... to create a condition,
+    constraining the circumstances under which the policy applies.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>Select the Condition Type from the list.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Active Session Time lets you make the policy depend on how
+        long the user's session has been active, and even to terminate the
+        session if deemed too old, such that the user must authenticate
+        again.</p></li><li class="listitem"><p>Authentication by Module Chain lets you make the policy depend
+        on the realm where the user authenticated, and on the authentication
+        chain used to authenticate.</p></li><li class="listitem"><p>Authentication by Module Instance lets you make the policy depend
+        on the realm where the user authenticated, and on the authentication
+        module used to authenticate, as well as setting timeouts for
+        application authentication.</p></li><li class="listitem"><p>Authentication Level (greater than or equal to) lets you
+        make the policy depend on the realm where the user authenticated,
+        and on a minimum acceptable authentication level.</p></li><li class="listitem"><p>Authentication Level (less than or equal to) lets you
+        make the policy depend on the realm where the user authenticated,
+        and on a maximum acceptable authentication level.</p></li><li class="listitem"><p>Authentication to a Realm lets you make the policy depend on
+        the realm where the user authenticated.</p></li><li class="listitem"><p>Current Session Properties lets you make the policy depend on
+        attributes set in the user's session.</p></li><li class="listitem"><p>Identity Membership lets you make the policy depend on a list
+        of OpenAM subjects that you select, and whether the user belongs to
+        the list of users or is a member of a group you selected.</p></li><li class="listitem"><p>IP Address/DNS Name lets you apply the policy to clients in
+        specific IP address ranges or coming from a particular DNS
+        domain. It also lets you choose between IPv4 and IPv6 address versions.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>For IPv4, fill in the fields for the From and To with four sets of
+          four characters.</p></li><li class="listitem"><p>For IPv6, fill in the fields for the From and To with eight sets of
+          four hexadecimal characters. The default separator between each set of
+          IPv6 hexadecimal characters is a colon.</p></li><li class="listitem"><p>For a hybrid address, select IPv6. Fill in the first four fields for the 
+          From and To with four characters of the IPv6 address, then change
+          the punctuation to a . and add the four IPv4 characters in the remaining three 
+          fields.</p></li></ul></div></li><li class="listitem"><p>LDAP Filter Condition lets you make the policy depend on whether
+        the user's entry can be found using the LDAP search filter you specify
+        in the directory configured for the policy service, which by default
+        is the identity repository. See Configuration &gt; Global &gt; Policy
+        Configuration &gt; Realm Attributes &gt; Primary LDAP Server.</p><p>Alternatively you can set this for the realm under Access Control
+        &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Services &gt; Policy
+        Configuration.</p></li><li class="listitem"><p>Resource/Environment/IP Address lets you make the policy apply
+        using a complex condition such as whether the user is making a request
+        from the localhost and has authenticated with the LDAP authentication
+        module. This address also works with IPv4, IPv6, or a hybrid of the two.</p></li><li class="listitem"><p>Time (day, date, time, and timezone) lets you make the policy
+        depend on when the policy is evaluated.</p></li></ul></div></li><li class="step"><p>Based on the Condition Type you choose, configure the condition,
+      and then click Finish.</p></li></ol></li><li class="step"><p>In the Response Providers table, click New to set up a response
+    provider that adds attributes retrieved from the user entry in the identity
+    repository into the headers of the request at policy decision time.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>Name the provider.</p></li><li class="step"><p>Add static attributes having the form
+      <code class="literal"><em class="replaceable"><code>attribute</code></em>=<em class="replaceable"><code>value</code></em></code>.</p></li><li class="step"><p>Add dynamic attributes having the form
+      <code class="literal"><em class="replaceable"><code>responseAttr</code></em>=<em class="replaceable"><code>repoAttr</code></em></code>,
+      where <em class="replaceable"><code>responseAttr</code></em> is the attribute name
+      to be put into the header of the request, and
+      <em class="replaceable"><code>repoAttr</code></em> is the attribute name used in the
+      identity repository.</p></li><li class="step"><p>Click Finish.</p></li></ol></li><li class="step"><p>Save your work.</p></li></ol></div></div></body></html>

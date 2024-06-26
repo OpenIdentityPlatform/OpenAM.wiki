@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>17.3. Log Management</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="log-mgmt"/>17.3. Log Management</h1></div></div></div><a id="d0e19157" class="indexterm"/><p>OpenAM implements logging as a service. This means remote clients
+  such as your OpenAM policy agents can log messages to the central logging
+  service.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-mgmt-core"/>17.3.1. Logging in OpenAM Core Services</h2></div></div></div><p>By default OpenAM logs to files in the configuration directory for
+   the instance, such as <code class="filename">$HOME/openam/log/</code> for log files,
+   and <code class="filename">$HOME/openam/debug/</code> for debug files. You can also
+   configure OpenAM to log through JDBC to a database such as MySQL or Oracle
+   DB.</p><p>OpenAM sends messages to different log files, each named after the
+   service logging the message, with two different types log files per service:
+   <code class="filename">.access</code> and <code class="filename">.error</code>. Thus the
+   current log files for the authentication service are named
+   <code class="filename">amAuthentication.access</code> and
+   <code class="filename">amAuthentication.error</code>.</p><p>See the <span class="olink">Log Messages</span>
+   reference for details.</p><p>OpenAM lets you change the log level on the fly. OpenAM also supports
+   log rotation, secure logging, and log message buffering.</p><p>To configure OpenAM logging properties overall, login to the OpenAM
+   console as OpenAM administrator, and browse to Configuration &gt; System &gt;
+   Logging.</p><a id="d0e19196" class="indexterm"/><p>To adjust the debug level while OpenAM is running, login to the OpenAM
+   console as OpenAM administrator, and browse to Configuration &gt; Servers
+   and Sites &gt; <em class="replaceable"><code>Server Name</code></em> &gt; General, and then
+   scroll down to Debugging. The default level for debug logging is Error.
+   This level is appropriate for normal production operations, in which case
+   no debug log messages are expected.</p><p>Setting debug log level to Warning increases the volume of messages.
+   Setting debug log level to Message dumps detailed trace messages. Unless
+   told to do so by qualified support personnel, do not use Warning and Message
+   levels in production.</p><a id="d0e19208" class="indexterm"/><p>During development, you might find it useful to log all debug messages
+   to a single file. In order to do so, set Merge Debug Files to
+   <code class="literal">on</code>.</p><p>After changing this setting, restart OpenAM or the container in which
+   it runs for the change to take effect.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-mgmt-agents"/>17.3.2. Logging in OpenAM Policy Agents</h2></div></div></div><p>By default, OpenAM Policy Agents log to local files in their
+   configuration directories for debugging. The exact location depends on
+   where you installed the agent.</p><p>By default OpenAM policy agents send log messages remotely to OpenAM
+   when you log auditing information about URL access attempts. To configure
+   audit logging for a centrally managed policy agent, login to the OpenAM
+   console as administrator, and browse to Access Control &gt;
+   <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt;
+   <em class="replaceable"><code>Agent Type</code></em> &gt; <em class="replaceable"><code>Agent
+   Name</code></em> &gt; Global, and then scroll down to the Audit
+   section.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-debug-selective-capture"/>17.3.3. Debug Logging by Service</h2></div></div></div><a id="d0e19239" class="indexterm"/><p>OpenAM lets you capture debug log messages selectively for a specific
+   service. This can be useful when you must turn on debugging in a production
+   system where you want to avoid excessive logging, but must gather messages
+   when you reproduce a problem.</p><div class="orderedlist"><p>Perform these steps to capture debug messages for a specific
+    service.</p><ol class="orderedlist"><li class="listitem"><p>Login to OpenAM console as administrator,
+     <code class="literal">amadmin</code>.</p></li><li class="listitem"><p>Browse to <code class="filename">Debug.jsp</code>, for example
+     <code class="literal">http://openam.example.com:8080/openam/Debug.jsp</code>.</p><p>No links to this page are provided in the console.</p></li><li class="listitem"><p>Select the service to debug and also the level required given the
+     hints provided in the <code class="filename">Debug.jsp</code> page.</p><p>The change takes effect immediately.</p></li><li class="listitem"><p>Promptly reproduce the problem you are investigating.</p></li><li class="listitem"><p>After reproducing the problem, immediately return to the
+     <code class="filename">Debug.jsp</code> page, and revert to normal log levels
+     to avoid filling up the disk where debug logs are stored.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-rotate-debug"/>17.3.4. Rotating Debug Logs</h2></div></div></div><a id="d0e19286" class="indexterm"/><p>By default OpenAM does not rotate debug logs. To rotate debug logs,
+   edit <code class="filename">WEB-INF/classes/debugconfig.properties</code> where
+   OpenAM is deployed.</p><div class="variablelist"><p>The <code class="filename">debugconfig.properties</code> file includes
+    the following properties.</p><dl class="variablelist"><dt><span class="term"><code class="literal">org.forgerock.openam.debug.prefix</code></span></dt><dd><p>This property specifies the debug log file prefix applied when
+      OpenAM rotates a debug log file. The property has no default. It takes
+      a string as the property value.</p></dd><dt><span class="term"><code class="literal">org.forgerock.openam.debug.suffix</code></span></dt><dd><p>This property specifies the debug log file suffix applied when
+      OpenAM rotates a debug log file. The property takes a
+      <code class="literal">SimpleDateFormat</code> string. The default is
+      <code class="literal">-MM.dd.yyyy-kk.mm</code>.</p></dd><dt><span class="term"><code class="literal">org.forgerock.openam.debug.rotation</code></span></dt><dd><p>This property specifies an interval in minutes between debug
+      log rotations. Set this to a value greater than zero to enable debug
+      log rotation.</p></dd></dl></div><p>After you edit the <code class="filename">debugconfig.properties</code> file,
+   you must restart OpenAM or the web container where it runs for the changes
+   to take effect.</p></div></div></body></html>

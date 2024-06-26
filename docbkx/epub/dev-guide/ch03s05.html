@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.5. Token Validation, Attribute Retrieval</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-tokens"/>3.5. Token Validation, Attribute Retrieval</h1></div></div></div><p>You check whether a token is valid as follows.</p><pre class="screen">$ curl --request POST --data "tokenid=AQIC5w...*AAJTSQACMDE.*" 
+  https://openam.example.com:8443/openam/identity/isTokenValid
+boolean=true</pre><p>An invalid token returns <code class="literal">boolean=false</code>.</p><pre class="screen">$ curl --request POST --data "tokenid=INVALID" 
+  https://openam.example.com:8443/openam/identity/isTokenValid
+boolean=false</pre><p>With a valid token, you can retrieve attributes about the subject.
+  OpenAM returns a series of <em class="replaceable"><code>name</code></em>,
+  <em class="replaceable"><code>value</code></em> pairs.</p><p>The newer API for retrieving user information is demonstrated in
+  <a class="xref" href="ch03s12.html#rest-api-read-identity" title="3.12.2. Reading Identities">Section 3.12.2, “Reading Identities”</a>. What follows describes the
+  legacy API.</p><a id="d0e729" class="indexterm"/><pre class="screen">$ curl --request POST --data "subjectid=AQIC5w...*AAJTSQACMDE.*" 
+  https://openam.example.com:8443/openam/identity/attributes
+userdetails.token.id=
+ AQIC5wM2LY4SfcxuxIP0VnP2lVjs7ypEM6VDx6srk56CN1Q.*AAJTSQACMDE.*
+userdetails.attribute.name=uid
+userdetails.attribute.value=bjensen
+userdetails.attribute.name=mail
+userdetails.attribute.value=bjensen@example.com
+userdetails.attribute.name=sn
+userdetails.attribute.value=Jensen
+userdetails.attribute.name=userpassword
+userdetails.attribute.value={SSHA}rhusOfYpkapDWEHcfT2Y7y83LMuC++F4Abqvig==
+userdetails.attribute.name=cn
+userdetails.attribute.value=Babs Jensen
+userdetails.attribute.value=Barbara Jensen
+userdetails.attribute.name=givenname
+userdetails.attribute.value=Barbara
+userdetails.attribute.name=dn
+userdetails.attribute.value=uid=bjensen,ou=people,dc=example,dc=com
+userdetails.attribute.name=telephonenumber
+userdetails.attribute.value=+1 408 555 1862
+userdetails.attribute.name=objectclass
+userdetails.attribute.value=organizationalPerson
+userdetails.attribute.value=person
+userdetails.attribute.value=posixAccount
+userdetails.attribute.value=inetOrgPerson
+userdetails.attribute.value=krbprincipalaux
+userdetails.attribute.value=krbTicketPolicyAux
+userdetails.attribute.value=top</pre><p>You can specify attributes to limit what you retrieve.</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/attributes?
+ subjectid=AQIC5wM2LY4SfcxuxIP0VnP2lVjs7ypEM6VDx6srk56CN1Q.*AAJTSQACMDE.*
+ &amp;attributenames=mail
+ &amp;attributenames=uid"
+userdetails.token.id=
+ AQIC5wM2LY4SfcxuxIP0VnP2lVjs7ypEM6VDx6srk56CN1Q.*AAJTSQACMDE.*
+userdetails.attribute.name=uid
+userdetails.attribute.value=bjensen
+userdetails.attribute.name=mail
+userdetails.attribute.value=bjensen@example.com</pre><p>When retrieving attributes, you can refresh the session thus setting
+  the idle time to 0, by adding the boolean parameter
+  <code class="literal">refresh=true</code> to the query string.</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/attributes?
+ subjectid=AQIC5wM2LY4SfcxuxIP0VnP2lVjs7ypEM6VDx6srk56CN1Q.*AAJTSQACMDE.*
+ &amp;attributenames=cn
+ &amp;refresh=true"
+userdetails.token.id=
+ AQIC5wM2LY4SfcxuxIP0VnP2lVjs7ypEM6VDx6srk56CN1Q.*AAJTSQACMDE.*
+userdetails.attribute.name=cn
+userdetails.attribute.value=Babs Jensen
+userdetails.attribute.value=Barbara Jensen</pre></div></body></html>

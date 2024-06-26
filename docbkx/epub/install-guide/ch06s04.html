@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.4. CTS and OpenDJ Replication</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cts-replication"/>6.4. CTS and OpenDJ Replication</h1></div></div></div><p>Replication in this context is the process of copying updates between directory servers to help all servers
+    converge to identical copies of directory, token, and session / SAML 2.0 / OAuth 2.0 data. OpenDJ uses advanced
+    data replication methods to ensure that directory services remain available in the event of a server crash or
+    network interruption.</p><p>The historical information needed to resolve the latest changes is periodically purged to avoid
+    growing to unmanageable sizes. The age at which the information is purged is known as the
+    <code class="literal">replication-purge-delay</code>.</p><p>With CTS, the default <code class="literal">replication-purge-delay</code> for OpenDJ is 3 days. Unless you have
+    configured a separate OpenDJ server for CTS data, you may have to balance the needs for backups, the requirements
+    for replication, disk space, and different useful lifetimes for CTS tokens and other OpenDJ data. So adjustments
+    may be required. One way to set a new period for <code class="literal">replication-purge-delay</code> of
+    <em class="replaceable"><code>n</code></em> hours is with the following command:</p><pre class="screen">$ dsconfig
+set-replication-server-prop
+--port 4444
+--hostname opendj-cts.example.org
+--bindDN "cn=Directory Manager"
+--bindPassword password
+--provider-name "Multimaster Synchronization"
+--set replication-purge-delay:<em class="replaceable"><code>n</code></em>h
+--no-prompt
+--trustStorePath /path/to/truststore</pre><p>At this point, you need to understand whether CTS data backups are important in your deployment.
+     Session, SAML 2.0, and OAuth 2.0 token data is often short-lived. In some deployments, the "worst-case"
+     scenario is that users have to log in again.</p><p>If CTS data backups are important in your deployment, be warned. OpenDJ backups that are older
+     than the <code class="literal">replication-purge-delay</code> are useless and must be discarded. You can use the
+     OpenDJ <span class="command"><strong>backup</strong></span> to schedule backups. For example, the following command uses
+     <code class="literal">crontab</code> format to configure daily backups
+     for a hypothetical Base DN of <code class="literal">ctsData</code> at x minutes after every hour:</p><pre class="screen"> $ backup
+--port 4444
+--bindDN "cn="Directory Manager"
+--bindPassword password
+--backendID ctsData
+--backupDirectory /path/to/opendj/backup
+--recurringTask "x * * * *"
+--completionNotify backupadmin@example.com
+--errorNotify backupadmin@example.com</pre><p>While you may choose to adjust the time periods associated with
+    <code class="literal">replication-purge-delay</code> and backups, be sure that backups are performed more frequently.
+    Otherwise, change log records that are required to restore data may be lost.</p></div></body></html>

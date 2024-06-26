@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.11. Using SAML 2.0 Artifacts</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="using-saml2-artifacts"/>12.11. Using SAML 2.0 Artifacts</h1></div></div></div><p>By default OpenAM transmits SAML messages by value. This makes it
+  possible to access the SAML messages in the user agent. You can instead
+  request that OpenAM transmit SAML messages by reference using SAML artifacts,
+  which are small values that reference a SAML message. Providers then
+  communicate directly to resolve artifacts, rather than sending the messages
+  through the user agent.</p><p>When initiating single sign-on using <code class="filename">idpSSOInit.jsp</code>
+  or <code class="filename">spSSOInit.jsp</code> for example, add
+  <code class="literal">binding=HTTP-Artifact</code> to the list of query parameters.
+  The following example works in an environment where the identity provider is
+  <code class="literal">www.idp.example</code> and the service provider is
+  <code class="literal">www.sp.example</code>. Both providers have deployed OpenAM on port
+  8080 under deployment URI <code class="literal">/openam</code>.</p><pre class="literallayout">http://www.sp.example:8080/openam/saml2/jsp/spSSOInit.jsp?
+   idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+   &amp;metaAlias=/sp
+   &amp;binding=HTTP-Artifact</pre></div></body></html>

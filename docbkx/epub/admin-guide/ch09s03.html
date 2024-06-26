@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.3. Potential Problems</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sso-problems"/>9.3. Potential Problems</h1></div></div></div><p>In general, problems with SSO relate to some sort of mismatch of domain names. For example, a cookie that is
+    configured on a third-level domain such as <code class="literal">sso.example.net</code> will not work with an application on a
+    similar domain such as <code class="literal">app.example.net</code>. Even if the Session ID is valid, the application will not
+    receive the SSO Token. The request is then redirected to OpenAM. The client gets what appears as a SSO Token in the
+    diagram, which is actually a valid SSO tracking cookie that redirects immediated, and the cycle continues.
+    Other issues that may lead to similar problems are shown here.
+</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>When a cookie domain does not match a domain for the protected application</p><p>Assume the application is configured on a domain named <code class="literal">example.org</code>. That application
+        will not receive an SSO Token configured on the <code class="literal">example.net</code> domain.</p></li><li class="listitem"><p>When a third-level domain is used for the SSO Token</p><p>If an SSO Token is configured on <code class="literal">sso.example.net</code>, an application on
+        <code class="literal">app.example.net</code> does not receive the corresponding cookie. In this case, the solution is to
+        configure the SSO Token on <code class="literal">example.net</code>.</p></li><li class="listitem"><p>When the <code class="varname">Secure</code> flag is used with a regular HTTP application</p><p>If you need encrypted communications for an application protected by OpenAM, use the
+        <code class="varname">Secure</code> flag and make sure the application is accessible over HTTPS.</p></li><li class="listitem"><p>When the path listed in the cookie does not match the path for the application</p><p>Perhaps the cookie is configured with an <code class="filename">/helloworld</code> path; that won't match an
+        application that might be configured with an <code class="filename">/hellomars</code> path. In that case, the application
+        will not receive the cookie.</p></li><li class="listitem"><p>When an inappropriate name is used for the cookie domain</p><p>As noted earlier, client browsers are configured to ignore first-level domains such as
+        <code class="literal">com</code> and <code class="literal">net</code> as well as functional equivalents such as
+        <code class="literal">co.uk</code> and <code class="literal">co.jp</code>.</p></li><li class="listitem"><p>When working with different browsers</p><p>The <code class="literal"><em class="replaceable"><code>name</code></em></code>=<code class="literal"><em class="replaceable"><code>value</code></em></code>
+        pairs described earlier may not apply to all browsers. The requirements for an HTTP cookie sent to an IE
+        browser may differ from the requirements for other standard browsers such as Firefox and Chrome. Based on
+        anecdotal reports, IE does not recognize domain names that start with a number. In addition, IE reportedly
+        refuses cookies that include the underscore (_) character in the FQDN.</p></li></ul></div></div></body></html>

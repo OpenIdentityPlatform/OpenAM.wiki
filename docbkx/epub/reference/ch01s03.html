@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.3. System Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="system-configuration"/>1.3. System Configuration</h1></div></div></div><a id="d0e11890" class="indexterm"/><p>Under Configuration &gt; System, you can change OpenAM settings for
+  server logging, monitoring, service URL naming, locale, cookie domain, and
+  how OpenAM detects specific clients.</p><div class="variablelist"><a id="system-client-detection"/><p class="title"><strong>Client Detection</strong></p><p>OpenAM can detect client user agents by their HTTP requests.</p><p><span class="command"><strong>ssoadm</strong></span> service name:
+   <code class="literal">iPlanetAMClientDetection</code></p><dl class="variablelist"><dt><span class="term">Default Client Type</span></dt><dd><p>If no specific match is found for the client type, then this
+     type is used. The default is <code class="literal">genericHTML</code>, suitable
+     for supported browsers.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-client-detection-default-client-type</code></p></dd><dt><span class="term">Client Detection Class</span></dt><dd><p>The client detection plugin must implement the
+     <code class="literal">com.iplanet.services.cdm.ClientDetectionInterface</code>.
+     Client type is a name that uniquely identifies the client to OpenAM.
+     The plugin scans HTTP requests to determine the client type.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-client-detection-class</code></p></dd><dt><span class="term">Enable Client Detection</span></dt><dd><p>If this is enabled, then OpenAM needs an appropriate client
+     detection class implementation, and the authentication user interface
+     must be appropriate for the clients detected.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-client-detection-enabled</code></p></dd></dl></div><div class="variablelist"><a id="system-logging"/><p class="title"><strong>Logging</strong></p><p>You configure global OpenAM logging settings on this page.</p><p><span class="command"><strong>ssoadm</strong></span> service name:
+   <code class="literal">iPlanetAMLoggingService</code></p><dl class="variablelist"><dt><span class="term">Maximum Log Size</span></dt><dd><p>Sets the maximum log file size in bytes.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-max-file-size</code></p></dd><dt><span class="term">Number of History Files</span></dt><dd><p>Sets the number of history files for each log that OpenAM keeps, 
+     including time-based histories. The previously live file is moved to
+     be included in the history count, and a new log is created to serve as
+     the live log file. Any log file in the history count that goes over 
+     the number specified here will be deleted. For time-based logs, a new
+     set of logs will be created when OpenAM is started because of the time-based
+     file names that are used.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-num-hist-file</code></p></dd><dt><span class="term">Logfile Rotation Prefix</span></dt><dd><p>Set this if you want to add a prefix to log files governed by
+     time-based log rotation.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">openam-logging-file-prefix</code></p></dd><dt><span class="term">Logfile Rotation Suffix</span></dt><dd><p>Changing this if you want to change the suffix for log files
+     governed by time-based log rotation. You can use
+     <code class="literal">SimpleDateFormat</code> patterns. The default is
+     <code class="literal">-MM.dd.yy-kk.mm</code>.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">openam-logging-file-suffix</code></p></dd><dt><span class="term">Log File Location</span></dt><dd><p>This property is interpreted to determine the location of log
+     files, taking either a file system location or a JDBC URL. The default is
+     <code class="literal">%BASE_DIR%/%SERVER_URI%/log/</code>.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-location</code></p></dd><dt><span class="term">Log Status</span></dt><dd><p>Set this to <code class="literal">INACTIVE</code> to disable the logging
+     system.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">logstatus</code></p></dd><dt><span class="term">Log Record Resolve Host Name</span></dt><dd><p>Enable this to have OpenAM perform a DNS host lookup to populate the
+     host name field for log records. OpenAM requires DNS on the host where it
+     runs. Enabling this feature increases the load on the logging
+     system.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">resolveHostName</code></p></dd><dt><span class="term">Logging Type</span></dt><dd><p>Set this to <code class="literal">DB</code> to log to a database. Default:
+     <code class="literal">File</code>. If you choose <code class="literal">DB</code> then be
+     sure to set the connection attributes correctly, including the JDBC
+     driver to use.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-type</code></p></dd><dt><span class="term">Database User Name</span></dt><dd><p>When logging to a database, set this to the user name used to
+     connect to the database. If this attribute is incorrectly set, OpenAM
+     performance suffers.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-db-user</code></p></dd><dt><span class="term">Database User Password</span></dt><dd><p>When logging to a database, set this to the password used to connect
+     to the database. If this attribute is incorrectly set, OpenAM performance
+     suffers.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-db-password</code></p></dd><dt><span class="term">Database Driver Name</span></dt><dd><p>When logging to a database, set this to the class name of the JDBC
+     driver used to connect to the database. The default is for Oracle. OpenAM
+     also works with the MySQL database driver.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-db-driver</code></p></dd><dt><span class="term">Configurable Log Fields</span></dt><dd><p>Select the fields OpenAM includes in log messages using this
+     attribute. By default all fields are included in log messages.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-logfields</code></p></dd><dt><span class="term">Log Verification Frequency</span></dt><dd><p>When secure logging is enabled, set this to how often OpenAM
+     verifies log file content (in seconds).</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-verify-period-in-seconds</code></p></dd><dt><span class="term">Log Signature Time</span></dt><dd><p>When secure logging is enabled, set this to how often OpenAM signs
+     log file content (in seconds).</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-signature-period-in-seconds</code></p></dd><dt><span class="term">Secure Logging</span></dt><dd><p>Set this to <code class="literal">ON</code> to enable the secure logging
+     system whereby OpenAM digitally signs and verifies log files. You must
+     also set up the Logging Certificate Store for this feature to
+     function.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-security-status</code></p></dd><dt><span class="term">Secure Logging Signing Algorithm</span></dt><dd><p>Set this to the algorithm used for digitally signing log
+     records.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-secure-signing-algorithm</code></p></dd><dt><span class="term">Logging Certificate Store Location</span></dt><dd><p>The secure logging system uses the certificate with alias
+     <code class="literal">Logger</code> that it finds in the key store specified by
+     this path. The default is
+     <code class="literal">%BASE_DIR%/%SERVER_URI%/Logger.jks</code>.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-secure-certificate-store</code></p></dd><dt><span class="term">Maximum Number of Records</span></dt><dd><p>Set this to the maximum number of records read from the logs
+     through the Logging API.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-max-records</code></p></dd><dt><span class="term">Number of Files per Archive</span></dt><dd><p>Set this to the number of files to be archived by the secure logging
+     system.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-files-per-keystore</code></p></dd><dt><span class="term">Buffer Size</span></dt><dd><p>The number of log messages buffered in memory before OpenAM flushes
+     them to the log file or the database.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-buffer-size</code></p></dd><dt><span class="term">DB Failure Memory Buffer Size</span></dt><dd><p>Set this to the maximum number of log records to hold in memory
+     if the database to which records are logged is unavailable. If the value
+     is less than Buffer Size, that value takes precedence.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-am-logging-db-max-in-mem</code></p></dd><dt><span class="term">Buffer Time</span></dt><dd><p>Set the time in seconds that OpenAM buffers log messages in memory
+     before flushing the buffer when Time Buffering is ON. The default is 60
+     seconds.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-buffer-time-in-seconds</code></p></dd><dt><span class="term">Time Buffering</span></dt><dd><p>Set this to OFF to cause OpenAM to write each log message separately
+     rather than the default of holding messages in a memory buffer that OpenAM
+     flushes periodically, as specified using the Buffer Time attribute.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-logging-time-buffering-status</code></p></dd><dt><span class="term">Logging Level</span></dt><dd><p>Set the log level for OpenAM. <code class="literal">OFF</code> is equivalent
+     to setting the status to <code class="literal">INACTIVE</code>.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-am-log-level</code></p></dd></dl></div><div class="variablelist"><a id="system-monitoring"/><p class="title"><strong>Monitoring</strong></p><p>You enable OpenAM monitoring by using these attributes.</p><p><span class="command"><strong>ssoadm</strong></span> service name:
+   <code class="literal">iPlanetAMMonitoringService</code></p><dl class="variablelist"><dt><span class="term">Monitoring Status</span></dt><dd><p>Enable monitoring using this attribute.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-enabled</code></p></dd><dt><span class="term">Monitoring HTTP Port</span></dt><dd><p>Set the port number for the HTML monitoring interface.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-http-port</code></p></dd><dt><span class="term">Monitoring HTTP interface status</span></dt><dd><p>Enable the HTML monitoring interface using this attribute.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-http-enabled</code></p></dd><dt><span class="term">Monitoring HTTP interface authentication file path</span></dt><dd><p>Set this to path to indicate the file indicating the user name
+     and password used to protect access to monitoring information. The
+     default user name password combination is <code class="literal">demo</code> and
+     <code class="literal">changeit</code>. You can encode a new password using the
+     <span class="olink"><span class="command"><strong>ampassword</strong></span></span>command.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-authfile-path</code></p></dd><dt><span class="term">Monitoring RMI Port</span></dt><dd><p>Set the port number for the JMX monitoring interface.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-rmi-port</code></p></dd><dt><span class="term">Monitoring RMI interface status</span></dt><dd><p>Enable the JMX monitoring interface using this attribute.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-rmi-enabled</code></p></dd><dt><span class="term">Monitoring SNMP Port</span></dt><dd><p>Set the port number for the SNMP monitoring interface.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-snmp-port</code></p></dd><dt><span class="term">Monitoring SNMP interface status</span></dt><dd><p>Enable the SNMP monitoring interface using this attribute.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-monitoring-snmp-enabled</code></p></dd></dl></div><div class="variablelist"><a id="system-platform"/><p class="title"><strong>Naming</strong></p><p>You can configure URLs for service endpoints.</p><p><span class="command"><strong>ssoadm</strong></span> service name:
+   <code class="literal">iPlanetAMNamingService</code></p><dl class="variablelist"><dt><span class="term">Profile Service URL</span></dt><dd><p>Set the endpoint used by the profile service.</p><p>This attribute is deprecated.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-profile-url</code></p></dd><dt><span class="term">Session Service URL</span></dt><dd><p>Set the endpoint used by the session service.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-session-url</code></p></dd><dt><span class="term">Logging Service URL</span></dt><dd><p>Set the endpoint used by the logging service.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-logging-url</code></p></dd><dt><span class="term">Policy Service URL</span></dt><dd><p>Set the endpoint used by the policy service.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-policy-url</code></p></dd><dt><span class="term">Authentication Service URL</span></dt><dd><p>Set the endpoint used by the authentication service.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-auth-url</code></p></dd><dt><span class="term">SAML Web Profile/Artifact Service URL</span></dt><dd><p>Set the SAML v1 endpoint.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-samlawareservlet-url</code></p></dd><dt><span class="term">SAML SOAP Service URL</span></dt><dd><p>Set the endpoint used by the SAML v1 SOAP service.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-samlsoapreceiver-url</code></p></dd><dt><span class="term">SAML Web Profile/POST Service URL</span></dt><dd><p>Set the SAML v1 Web Profile endpoint.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-samlpostservlet-url</code></p></dd><dt><span class="term">SAML Assertion Manager Service URL</span></dt><dd><p>Set the endpoint used by the SAML v1 assertion service.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-samlassertionmanager-url</code></p></dd><dt><span class="term">Federation Assertion Manager Service URL</span></dt><dd><p>Set the endpoint used by the ID-FF assertion manager service.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-fsassertionmanager-url</code></p></dd><dt><span class="term">Security Token Manager URL</span></dt><dd><p>Set the STS endpoint.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-securitytokenmanager-url</code></p></dd><dt><span class="term">JAXRPC Endpoint URL</span></dt><dd><p>Set the JAXRPC endpoint used by remote IDM/SMS APIs.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-naming-jaxrpc-url</code></p></dd><dt><span class="term">Identity Web Services Endpoint URL</span></dt><dd><p>Set the endpoint for Identity WSDL services.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-naming-idsvcs-jaxws-url</code></p></dd><dt><span class="term">Identity REST Services Endpoint URL</span></dt><dd><p>Set the endpoint used for Identity REST services.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-naming-idsvcs-rest-url</code></p></dd><dt><span class="term">Security Token Service Endpoint URL</span></dt><dd><p>Set the STS endpoint.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-naming-sts-url</code></p></dd><dt><span class="term">Security Token Service MEX Endpoint URL</span></dt><dd><p>Set the STS MEX endpoint.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-naming-sts-mex-url</code></p></dd></dl></div><div class="variablelist"><a id="system-platform-attrs"/><p class="title"><strong>Platform</strong></p><p>You can configure the default locale and list of cookie domains.</p><p><span class="command"><strong>ssoadm</strong></span> service name:
+   <code class="literal">iPlanetAMPlatformService</code></p><dl class="variablelist"><dt><span class="term">Platform Locale</span></dt><dd><p>Set the fallback locale used when the user locale cannot be
+     determined.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-platform-locale</code></p></dd><dt><span class="term">Cookie Domains</span></dt><dd><p>Set the list of domains into which OpenAM writes cookies. If you
+     set multiple cookie domains, OpenAM still only sets the cookie in the
+     domain the client uses to access OpenAM. You can also configure cross
+     domain single sign on (CDSSO) to allow single sign on across multiple
+     domains managed by your organization. See the <em class="citetitle">Administration
+     Guide</em> chapter on <span class="olink"><em class="citetitle">Configuring
+     Cross-Domain Single Sign On</em></span> for details.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-platform-cookie-domains</code></p></dd></dl></div></div></body></html>

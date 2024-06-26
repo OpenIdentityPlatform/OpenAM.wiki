@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. Software Required To Try Out OpenAM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="software-you-need"/>1.2. Software Required To Try Out OpenAM</h1></div></div></div><p>In order to set up OpenAM to protect a web page, you install the
+  following software, all of which is freely available. This chapter covers
+  how to install the software, with the exception of the Java Development
+  Kit.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Java Development Kit</p><p>OpenAM is a Java web application, and requires a Java Development Kit
+    installed on the system where it runs.</p><p>The web policy agent installer is also a Java program.</p></li><li class="listitem"><p>Apache HTTP Server</p><p>Apache HTTP Server serves the web page to protect with OpenAM.</p></li><li class="listitem"><p>Apache Tomcat</p><p>As a Java web web application OpenAM runs inside a web container,
+    in this case Apache Tomcat.</p></li><li class="listitem"><p>OpenAM core server with OpenAM Console</p><p>This is the main web application for OpenAM. OpenAM sets up an OpenDJ
+    directory server at configuration time to use in this case both to hold
+    OpenAM's configuration and also to serve as an identity store and
+    authentication service.</p></li><li class="listitem"><p>OpenAM Apache Policy Agent</p><p>You install a policy agent in Apache HTTP Server. The policy agent
+    intercepts requests from users, and enforces access policy decisions made
+    by OpenAM. The policy agent enforces policy both by redirecting users to
+    OpenAM for authentication and by contacting OpenAM to get authorization
+    decisions for resources such as the web page to protect.</p></li></ul></div><p>Follow the steps in the next sections of this chapter to see how
+  OpenAM can protect a web site without changing the web site itself.</p></div></body></html>

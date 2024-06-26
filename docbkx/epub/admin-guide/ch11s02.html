@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.2. Setting Up the Dashboard Service</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="dashboard-setup"/>11.2. Setting Up the Dashboard Service</h1></div></div></div><p>Making some applications universally available ensures that all users have the same
+   basic applications. However, some of your applications should be protected from the
+   majority of your users. You will need to single out which users will include the 
+   application on their Dashboard.</p><p>There are three default applications in the Dashboard service: Google, SalesForce,
+   and ZenDesk.</p><div class="procedure"><a id="dashboard-add"/><p class="title"><strong>Procedure 11.1. To Add Applications from the Dashboard</strong></p><p>You can add applications to the Dashboard service with the following steps.
+    All fields except the Dashboard Class name and ICF Identifier are required for 
+    the application to work properly from the Dashboard.</p><ol class="procedure"><li class="step"><p>Login to the OpenAM console as OpenAM Administrator,
+     <code class="literal">amadmin</code>.</p></li><li class="step"><p>On the Configuration tab &gt; Global &gt; Dashboard click New
+     to add a new application to the Dashboard service and to provide the information
+     needed to connect to the app. </p></li><li class="step"><p>Provide a unique name for the application.</p></li><li class="step"><p>Add a Dashboard Class Name that identifies how the end user
+     will access the app, such as <code class="literal">SAML2ApplicationClass</code>
+     for a SAML 2.0 application.</p></li><li class="step"><p>Add a Dashboard Name for the application.</p></li><li class="step"><p>Add a Dashboard Display Name. This name is what the end user
+     will see, such as Google.</p></li><li class="step"><p>Add the Dashboard Icon you would like the end user to see for the application. 
+     Either use a fully-qualified URL or an appropriate relative URL so that the
+     icon is rendered properly on the user Dashboard.</p></li><li class="step"><p>Add the Dashboard Login URL to point to the location the end user
+     will go to once they click on the icon.</p></li><li class="step"><p>Leave the ICF Identifier blank.</p></li><li class="step"><p>Click Add when you are done.</p></li></ol></div></div></body></html>

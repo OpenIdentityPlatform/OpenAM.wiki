@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. Preparing a Java Environment</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-java"/>1.2. Preparing a Java Environment</h1></div></div></div><a id="d0e265" class="indexterm"/><p>OpenAM software depends on a Java runtime environment. Check the output
+  of <span class="command"><strong>java -version</strong></span> to make sure your the version is supported
+  according to the <em class="citetitle">Release Notes</em> section on <span class="olink"><em class="citetitle">Java
+  Requirements</em></span>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="prepare-java-sun"/>1.2.1. Settings For Sun/Oracle Java Environments</h2></div></div></div><div class="variablelist"><p>When using a Sun or Oracle Java environment set at least the
+    following options.</p><dl class="variablelist"><dt><span class="term"><code class="literal">-server</code></span></dt><dd><p>Use <code class="literal">-server</code> rather than
+      <code class="literal">-client</code>.</p></dd><dt><span class="term"><code class="literal">-XX:MaxPermSize=256m</code></span></dt><dd><p>Set the permanent generation size to 256 MB.</p></dd><dt><span class="term"><code class="literal">-Xmx1024m</code> (minimum)</span></dt><dd><p>OpenAM requires at least a 1 GB heap. If you are including the embedded
+      OpenDJ directory, OpenAM requires at least a 2 GB heap, as 50% of that space
+      is allocated to OpenDJ. Higher volume and higher performance
+      deployments require additional heap space.</p></dd></dl></div><p>For additional JVM tuning recommendations, see <span class="olink"><em class="citetitle">Java Virtual
+   Machine Settings</em></span>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="prepare-java-ibm"/>1.2.2. Settings For IBM Java Environments</h2></div></div></div><div class="variablelist"><p>When using an IBM Java environment set at least the following
+    options.</p><dl class="variablelist"><dt><span class="term"><code class="literal">-DamCryptoDescriptor.provider=IBMJCE</code><br/></span><span class="term"><code class="literal">-DamKeyGenDescriptor.provider=IBMJCE</code></span></dt><dd><p>Use the IBM Java Cryptography Extensions.</p></dd><dt><span class="term"><code class="literal">-Xmx1024m</code> (minimum)</span></dt><dd><p>OpenAM requires at least a 1 GB heap. If you are including the embedded
+      OpenDJ directory, OpenAM requires at least a 2 GB heap, as 50% of that space
+      is allocated to OpenDJ. Higher volume and higher
+      performance deployments require additional heap space.</p></dd></dl></div></div></div></body></html>

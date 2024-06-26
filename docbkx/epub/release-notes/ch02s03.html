@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.3. Data Store Requirements</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="data-store-requirements"/>2.3. Data Store Requirements</h1></div></div></div><div class="itemizedlist"><p>This release of OpenAM works with the following CTS data stores.</p><ul class="itemizedlist"><li class="listitem"><p>Embedded (using ForgeRock OpenDJ for the data store)</p></li><li class="listitem"><p>External ForgeRock OpenDJ data store</p><p>The CTS is supported on OpenDJ versions 2.6.0 and later.</p></li></ul></div><div class="itemizedlist"><p>This release of OpenAM works with the following configuration data
+   stores.</p><ul class="itemizedlist"><li class="listitem"><p>Embedded (using ForgeRock OpenDJ for the data store)</p><p>When using the embedded configuration store for CTS or configuration,
+    you must deploy OpenAM on a local file system and not on an NFS-mounted file
+    system.</p></li><li class="listitem"><p>External ForgeRock OpenDJ data store</p><p>ForgeRock recommends updating to the latest stable release.</p></li><li class="listitem"><p>External Oracle Unified Directory 11g or later</p></li><li class="listitem"><p>External Oracle Directory Server Enterprise Edition data store,
+    version 6.3 or later</p></li></ul></div><div class="itemizedlist"><p>This release of OpenAM works with the following user profile data
+   stores.</p><ul class="itemizedlist"><li class="listitem"><p>ForgeRock OpenDJ</p></li><li class="listitem"><p>Microsoft Active Directory (tested by ForgeRock on Windows Server
+    2008 R2 and 2012)</p></li><li class="listitem"><p>IBM Tivoli Directory Server 6.3</p></li><li class="listitem"><p>OpenDS, version 2 or later</p></li><li class="listitem"><p>Oracle Directory Server Enterprise Edition, version 6.3 or later</p></li></ul></div><p>OpenAM also works with other LDAPv3 compliant directory servers. Some
+  features of OpenAM depend on features supported by your directory service,
+  such as the following:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Extensible LDAP schema, required to extend the schema for OpenAM.
+    First, install OpenAM to use a fresh instance of OpenDJ, such as the
+    embedded OpenDJ server. After installation, study the custom schema
+    definitions from the OpenDJ file,
+    <code class="filename">config/schema/99-user.ldif</code>, to see what schema
+    definitions you must add to your directory. You might need to adapt the
+    schema definition format before adding the definitions to your
+    directory.</p></li><li class="listitem"><p>The persistent search request control
+    (OID: <code class="literal">2.16.840.1.113730.3.4.3</code>).</p></li><li class="listitem"><p>The Behera Internet-Draft <a class="link" href="http://tools.ietf.org/html/draft-behera-ldap-password-policy-09" target="_blank">Password Policy for LDAP Directories</a> (in the context of the LDAP
+    authentication module only)</p></li></ul></div><p>If you plan to deploy with OpenLDAP or other LDAPv3 directory for user
+  data, make sure you test your solution before you deploy to ensure all OpenAM
+  features that you use work as expected.</p></div></body></html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. OpenAM Command-Line Tools</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openam-cli-overview"/>1.2. OpenAM Command-Line Tools</h1></div></div></div><p>The script tools in the following list have <code class="literal">.bat</code>
+  versions for use on Microsoft Windows.</p><a id="d0e294" class="indexterm"/><a id="d0e297" class="indexterm"/><div class="variablelist"><p>You can install the following OpenAM command-line tools.</p><dl class="variablelist"><dt><span class="term"><span class="command"><strong>agentadmin</strong></span></span></dt><dd><p>This tool lets you manage OpenAM policy agent installations.</p><p>Unpack this tool as part of policy agent installation.</p></dd><dt><span class="term"><span class="command"><strong>ampassword</strong></span></span></dt><dd><p>This tool lets you change OpenAM Administrator passwords, and
+     display encrypted password values.</p><p>Install this from the <code class="filename"/>.</p></dd><dt><span class="term"><span class="command"><strong>amverifyarchive</strong></span></span></dt><dd><p>This tool checks log archives for tampering.</p><p>Install this from <code class="filename"/>.</p></dd><dt><span class="term"><span class="command"><strong/></span></span></dt><dd><p>This executable .jar file lets you perform a silent installation of an OpenAM
+     server with a configuration file. For example, the <span class="command"><strong>java -jar configurator.jar -f
+     config.file</strong></span> command couples the <code class="filename">configurator.jar</code> archive
+     with the <em class="replaceable"><code>config.file</code></em>. The <code class="filename">sampleconfiguration</code>
+     file provided with the tool is set up with the format for the <code class="filename">config.file</code>,
+     and it must be adapted for your environment.</p><p>Install this from <code class="filename"/>.</p></dd><dt><span class="term"><span class="command"><strong>ssoadm</strong></span></span></dt><dd><p>This tool provides a rich command-line interface for the configuration
+     of OpenAM core services.</p><p>In a test environment you can activate
+     <code class="filename">ssoadm.jsp</code> to access the same functionality in your
+     browser. Once active, you can use many features of the <span class="command"><strong>ssoadm</strong></span>
+     command, by navigating to the <code class="filename">ssoadm.jsp</code> URI, in a URL such as
+     <code class="literal">http://openam.example.com:8080/openam/ssoadm.jsp</code>.</p><p>Install this from <code class="filename"/>.</p><p>To translate settings applied in OpenAM console to service attributes
+     for use with <span class="command"><strong>ssoadm</strong></span>, login to the OpenAM console
+     as <code class="literal">amadmin</code> and access the services page, in a URL such as
+     <code class="literal">http://openam.example.com:8080/openam/services.jsp</code>.</p></dd></dl></div><p>The commands access the OpenAM configuration over HTTP (or HTTPS).
+  When using the administration commands in a site configuration, the
+  commands access the configuration through the front end load balancer.</p><div class="itemizedlist"><p>Sometimes a command cannot access the load balancer, because:</p><ul class="itemizedlist"><li class="listitem"><p>Network routing restrictions prevent the tool from accessing
+    the load balancer.</p></li><li class="listitem"><p>For testing purposes, the load balancer uses a self-signed
+    certificate for HTTPS, and the tool does not have a way of trusting the
+    self-signed certificate.</p></li><li class="listitem"><p>The load balancer is temporarily unavailable.</p></li></ul></div><p>In such cases you can work around the problem by adding an option
+  such as the following to the <span class="command"><strong>java</strong></span> command in the
+  tool's script. The option sets a comma-separated list of key-value pairs,
+  where the key is the load balancer URL and the value is the server URL.
+  (This all belongs on one line with no spaces in the script.)</p><pre class="programlisting">
+-D"com.iplanet.am.naming.map.site.to.server=https://lb.example.com:443/openam=
+http://server1.example.com:8080/openam,https://lb.example.com:443/openam=
+http://server2.example.com:8080/openam"</pre><p>In the above example the load balancer is on the <code class="literal">lb</code>
+  host, <code class="literal">https://lb.example.com:443/openam</code> is the site name,
+  and the OpenAM servers in the site are on <code class="literal">server1</code> and
+  <code class="literal">server2</code>.</p></div></body></html>

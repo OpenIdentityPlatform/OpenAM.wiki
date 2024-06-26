@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Preparing For Installation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-prepare-install"/>Chapter 1. Preparing For Installation</h1></div></div></div><a id="d0e228" class="indexterm"/><p>This chapter covers prerequisites for installing OpenAM software,
+ including how to prepare your application server to run OpenAM, how to prepare
+ directory services to store configuration data, and how to prepare an identity
+ repository to handle OpenAM identities.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>If a Java Security Manager is enabled for your application server,
+  add permissions before installing OpenAM.</p></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-networking"/>1.1. Preparing a Fully-Qualified Domain Name</h1></div></div></div><p>OpenAM requires that you provide the fully-qualified domain name (FQDN)
+  when you configure it. Before you set up OpenAM, be sure that your system
+  has an FQDN such as <code class="literal">openam.example.com</code>. For evaluation
+  purposes, you can give your system an alias using the
+  <code class="filename">/etc/hosts</code> file on UNIX systems or
+  <code class="filename">%SystemRoot%\system32\drivers\etc\hosts</code> on Windows. For
+  deployment, make sure the FQDN is properly assigned for example using
+  DNS.</p><p>Do not use the <code class="literal">localhost</code> domain for OpenAM, not even
+  for testing purposes. OpenAM relies on browser cookies, which are returned
+  based on domain name. Furthermore, use a domain name that contains at least 2
+  <code class="literal">.</code> (dot) characters, such
+  <code class="literal">openam.example.com</code>.</p></div></div></body></html>

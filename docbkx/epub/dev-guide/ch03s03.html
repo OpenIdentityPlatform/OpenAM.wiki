@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.3. Authentication &amp; Logout</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-auth"/>3.3. Authentication &amp; Logout</h1></div></div></div><a id="d0e425" class="indexterm"/><a id="d0e430" class="indexterm"/><p>OpenAM provides REST APIs for authentication and for logout.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Under <code class="literal">/json/authenticate</code> and
+    <code class="literal">/json/sessions</code>, you find the newer JSON-based APIs.</p><p>See <a class="xref" href="ch03s03.html#rest-api-auth-json" title="3.3.1. Authentication &amp; Logout">Section 3.3.1, “Authentication &amp; Logout”</a> below.</p></li><li class="listitem"><p>Under <code class="literal">/identity/authenticate</code> and
+    <code class="literal">/identity/logout</code>, you find the backwards-compatible,
+    legacy API.</p><p>See <a class="xref" href="ch03s03.html#rest-api-auth-legacy" title="3.3.2. Authentication &amp; Logout (Legacy API)">Section 3.3.2, “Authentication &amp; Logout (Legacy API)”</a> below.</p></li></ul></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-auth-json"/>3.3.1. Authentication &amp; Logout</h2></div></div></div><p>The simplest user name/password authentication returns a
+   <code class="literal">tokenId</code> that applications can present as a cookie
+   value for other operations that require authentication. In this case use
+   HTTP POST to prevent the web container from logging the credentials.
+   Pass the user name in an <code class="literal">X-OpenAM-Username</code> header, and
+   the password in an <code class="literal">X-OpenAM-Password</code> header.</p><pre class="screen">$ curl --request POST
+ --header "X-OpenAM-Username: demo" --header "X-OpenAM-Password: changeit"
+ --header "Content-Type: application/json" --data "{}"
+ https://openam.example.com:8443/openam/json/authenticate
+
+{ "tokenId": "AQIC5w...NTcy*", "successUrl": "/openam/console" }</pre><p>This "zero page login" mechanism works only for name/password
+   authentication. If you include a POST body with the request, it must
+   be an empty JSON string as shown in the example. Alternatively, you can
+   leave the POST body empty. Otherwise, OpenAM interprets the body as a
+   continuation of an existing authentication attempt, one that uses a
+   supported callback mechanism.</p><p>The authentication service at <code class="literal">/json/authenticate</code>
+   supports callback mechanisms that make it possible to perform other types of
+   authentication in addition to simple user name/password login.</p><p>Callbacks that are not completed based on the content of the client
+   HTTP request are returned in JSON as a response to the request. Each
+   callback has an array of output suitable for displaying to the end user,
+   and input which is what the client must complete and send back to
+   OpenAM. The default is still user name/password authentication.</p><pre class="screen">$ curl --request POST --header "Content-Type: application/json"
+ https://openam.example.com:8443/openam/json/authenticate
+
+{
+    "authId": "...jwt-value...",
+    "template": "",
+    "stage": "DataStore1",
+    "callbacks": [
+        {
+            "type": "NameCallback",
+            "output": [
+                {
+                    "name": "prompt",
+                    "value": " User Name: "
+                }
+            ],
+            "input": [
+                {
+                    "name": "IDToken1",
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "type": "PasswordCallback",
+            "output": [
+                {
+                    "name": "prompt",
+                    "value": " Password: "
+                }
+            ],
+            "input": [
+                {
+                    "name": "IDToken2",
+                    "value": ""
+                }
+            ]
+        }
+    ]
+}</pre><p>The "authId" value is a JSON Web Token (JWT) that uniquely identifies
+   the authentication context to OpenAM, and so must also be sent back with the
+   requests.</p><p>To respond to the callback, send back the JSON object with the missing
+   values filled, as in this case where the user name is <code class="literal">demo</code>
+   and the password is <code class="literal">changeit</code>.</p><div class="informalexample"><pre class="screen">$ curl --request POST --header "Content-Type: application/json"
+ --data '{ "authId": "...jwt-value...", "template": "", "stage": "DataStore1",
+   "callbacks": [ { "type": "NameCallback", "output": [ { "name": "prompt",
+   "value": " User Name: " } ], "input": [ { "name": "IDToken1", "value": "demo" } ] },
+   { "type": "PasswordCallback", "output": [ { "name": "prompt", "value": " Password: " } ],
+   "input": [ { "name": "IDToken2", "value": "changeit" } ] } ] }'
+ https://openam.example.com:8443/openam/json/authenticate
+
+{ "tokenId": "AQIC5wM2...U3MTE4NA..*", "successUrl": "/openam/console" }</pre></div><p>The response is a token ID holding the SSO Token value.</p><p>Alternatively, you can authenticate without requesting a session
+   using the <code class="literal">noSession</code> query string parameter.</p><div class="informalexample"><pre class="screen">$ curl --request POST --header "Content-Type: application/json"
+ --data '{ "authId": "...jwt-value...", "template": "", "stage": "DataStore1",
+   "callbacks": [ { "type": "NameCallback", "output": [ { "name": "prompt",
+   "value": " User Name: " } ], "input": [ { "name": "IDToken1", "value": "demo" } ] },
+   { "type": "PasswordCallback", "output": [ { "name": "prompt", "value": " Password: " } ],
+   "input": [ { "name": "IDToken2", "value": "changeit" } ] } ] }'
+ https://openam.example.com:8443/openam/json/authenticate?noSession=true
+
+{ "message": "Authentication Successful", "successUrl": "/openam/console" }</pre></div><p>OpenAM can be configured to return a failure URL value when
+   authentication fails. No failure URL is configured by default. The Default
+   Failure Login URL can be configured for the <span class="olink">Core</span> authentication
+   module. Alternatively, failure URLs can be configured per authentication
+   chain, which your client can specify using the <code class="literal">service</code>
+   parameter described below. On failure OpenAM then returns HTTP status
+   code 401 Unauthorized, and the JSON in the reply indicates the failure
+   URL.</p><pre class="screen">$ curl --request POST --header "Content-Type: application/json"
+ --header "X-OpenAM-Username: demo" --header "X-OpenAM-Password: badpassword"
+ https://openam.example.com:8443/openam/json/authenticate
+
+{ "errorMessage": "Invalid Password!!",
+  "failureUrl": "http://www.example.com/401.html" }</pre><p>You can set the realm by using the realm query string parameter as
+   in <code class="literal">?realm=myRealm</code>.</p><div class="variablelist"><p>You can use the <code class="literal">authIndexType</code> and
+    <code class="literal">authIndexValue</code> query string parameters as a pair
+    to provide additional information about how you are authenticating.
+    The <code class="literal">authIndexType</code> can be one of the following
+    types.</p><dl class="variablelist"><dt><span class="term">composite</span></dt><dd><p>Set the value to a composite advice string.</p></dd><dt><span class="term">level</span></dt><dd><p>Set the value to the authentication level.</p></dd><dt><span class="term">module</span></dt><dd><p>Set the value to the name of an authentication module.</p></dd><dt><span class="term">resource</span></dt><dd><p>Set the value to a URL protected by an OpenAM policy.</p></dd><dt><span class="term">role</span></dt><dd><p>Set the value to an OpenAM role.</p></dd><dt><span class="term">service</span></dt><dd><p>Set the value to the name of an authentication chain.</p></dd><dt><span class="term">user</span></dt><dd><p>Set the value to an OpenAM user ID.</p></dd></dl></div><div class="itemizedlist"><p>OpenAM uses the following callback types depending on the
+    authentication module in use.</p><ul class="itemizedlist"><li class="listitem"><p>ChoiceCallback</p></li><li class="listitem"><p>ConfirmationCallback</p></li><li class="listitem"><p>HttpCallback</p></li><li class="listitem"><p>LanguageCallback</p></li><li class="listitem"><p>NameCallback</p></li><li class="listitem"><p>PasswordCallback</p></li><li class="listitem"><p>RedirectCallback</p></li><li class="listitem"><p>TextInputCallback</p></li><li class="listitem"><p>TextOutputCallback</p></li><li class="listitem"><p>X509CertificateCallback</p></li></ul></div><p>Authenticated users can log out with the token cookie value and an HTTP
+   POST to <code class="literal">/json/sessions/?_action=logout</code>.</p><pre class="screen">$ curl
+ --request POST
+ --header "iplanetDirectoryPro: AQIC5wM2...U3MTE4NA..*"
+ "https://openam.example.com:8443/openam/json/sessions/?_action=logout"
+
+{"result":"Successfully logged out"}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-auth-legacy"/>3.3.2. Authentication &amp; Logout (Legacy API)</h2></div></div></div><p>Interface Stability: <span class="olink">Deprecated</span></p><p>Simple authentication with a user name and password returns a
+    token.</p><pre class="screen">$ curl --request POST --data "username=bjensen&amp;password=hifalutin"
+ https://openam.example.com:8443/openam/identity/authenticate
+
+token.id=AQIC5wM2LY4SfcxvdvHOXjtC_eWSs2RB54tgvgK8SuYi7aQ.*AAJTSQACMDE.*</pre><p>If you must specify parameters as when authenticating to
+    <code class="literal">/UI/Login</code>, you provide a percent encoded string of the
+    parameters as the value of the <code class="literal">uri</code> parameter. The
+    <code class="literal">/UI/Login</code> parameter deals with the <code class="literal">realm</code>,
+    <code class="literal">module</code>, and <code class="literal">service</code> parameters. Setting the
+    <code class="literal">client</code> parameter sets the user's IP address as part of the
+    token following successful authentication. The default for the <code class="literal">client</code>
+    parameter is the IP of the machine making the REST request.</p><pre class="screen">$ curl --request POST --data "username=bjensen
+ &amp;password=hifalutin
+ &amp;uri=realm%3D%2F%26module%3DDataStore
+ &amp;client=192.168.1.1"
+ https://openam.example.com:8443/openam/identity/authenticate
+
+token.id=AQIC5wM2LY4SfcxvdvHOXjtC_eWSs2RB54tgvgK8SuYi7aQ.*AAJTSQACMDE.*</pre><p>You log out using the token to end the user session.</p><pre class="screen">$ curl --request POST --data "subjectid=AQIC5w...*AAJTSQACMDE.*"
+https://openam.example.com:8443/openam/identity/logout</pre></div></div></body></html>

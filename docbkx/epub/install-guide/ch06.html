@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 6. Configuring the Core Token Service (CTS)</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-cts"/>Chapter 6. Configuring the Core Token Service (CTS)</h1></div></div></div><a id="d0e3189" class="indexterm"/><p>The Core Token Service (CTS) provides persistent and highly available token storage for a several
+  components within OpenAM, including sessions, as well as OAuth 2.0 and SAML 2.0 tokens. The CTS is set up in
+  a generalized token storage format. That format is always used for OAuth 2.0 tokens. If so configured,
+  it is also used to ensure persistence of session and SAML 2.0 tokens.</p><p>The CTS relies on OpenDJ to store and replicate tokens. No other directory service
+  is supported for CTS. By default, the CTS uses the same embedded or external directory service as is
+  configured for OpenAM's configuration data store.</p><p>CTS tokens may change frequently. Other data stored in an OpenDJ server is considerably more static.
+  The relative performance tuning requirements are quite different. If your deployment is large, that may justify
+  going beyond the default configuration. Nevertheless, it is easier to configure CTS if you can stick with
+  the OpenDJ server embedded in an OpenAM installation.</p><p>
+   If you use the OpenDJ service embedded within OpenAM, CTS schema is automatically included.
+   You can choose, however, to manage CTS data in an external instance of OpenDJ.
+  </p><p>If you choose to set up CTS in an external instance of OpenDJ, you will have to install OpenDJ
+  separately. For more information, see the <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/install-guide/" target="_blank"><em class="citetitle">OpenDJ Installation Guide</em></a>.</p><p>Once you have installed OpenDJ on an external server, you can set up schema definitions,
+  specify tokens in a valid LDAP format, configure indexes to allow OpenAM to retrieve tokens,
+  and quite possibly Access Control Instructions (ACIs) to give an appropriate user Create, Read,
+  Update, and Delete (CRUD) privileges. But first, you should configure basic parameters for the CTS token
+  data store in the OpenAM console.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cts-config"/>6.1. CTS Configuration Parameters</h1></div></div></div><p>If you want to reconfigure an existing implementation of CTS, be prepared. Any reconfiguration
+    will orphan any tokens that are currently stored. To keep this from happening, disable client access
+    to OpenAM before making any changes. Any changes require a server restart to put them into
+    effect.</p><p>To access the main CTS configuration page from the console, select Configuration &gt; Servers and Sites &gt;
+    Default Server Settings &gt; CTS. The options that appear in the screenshot that follows are detailed in the
+    <span class="olink">
+    <em class="citetitle">Reference</em></span> document. You can set a root suffix for CTS tokens in either the
+    configuration store or an external token store.</p><p>If you select <code class="literal">Default Token Store</code>, OpenAM will use the embedded configuration
+    store for CTS tokens.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>If desired, you could make these changes from the command line with variations on the
+    <span class="olink"><span class="command"><strong>ssoadm update-server-cfg</strong></span></span>
+    command, as described in the OpenAM Reference document.</p></div><div class="mediaobject" style="text-align: center"><a id="cts-default-store"/><img src="images/cts-default-store.png" style="text-align: middle" height="360" alt="Configuring Default Server CTS Options"/></div><p>Possible options have been entered in the figure. If the <code class="literal">External Token Store</code>
+    is selected, entries are required in all text boxes. The options shown in the figure are:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">Root Suffix</code></p><p><code class="literal">ou=ctsData,dc=openam,dc=example,dc=com</code></p><p>
+         When you configure a new OpenDJ suffix for the CTS,
+         also consider creating a dedicated OpenDJ backend for the suffix.
+
+         This allows you to manage CTS data separately from less volatile data.
+        </p></li><li class="listitem"><p><code class="literal">SSL/TLS Enabled</code></p><p>disabled</p></li><li class="listitem"><p><code class="literal">Directory Name</code></p><p><code class="literal">opendj-cts.example.org</code></p></li><li class="listitem"><p><code class="literal">Port</code></p><p><code class="literal">389</code></p></li><li class="listitem"><p><code class="literal">Login Id</code></p><p><code class="literal">uid=openam,ou=admins,dc=example,dc=com</code></p><p>
+         This is the DN of a user with administrative access to CTS data.
+
+         The value here corresponds to the DN used in the examples in
+         <a class="xref" href="ch06s03.html" title="6.3. CTS Access Control Instructions">Section 6.3, “CTS Access Control Instructions”</a>.
+
+         You can bypass access control by binding with a root DN such as
+         <code class="literal">cn=Directory Manager</code>.
+        </p></li><li class="listitem"><p><code class="literal">Password</code></p></li><li class="listitem"><p><code class="literal">Max Connections</code></p><p><code class="literal">20</code> (arbitrary number)</p></li><li class="listitem"><p><code class="literal">Heartbeat</code></p><p><code class="literal">10</code> (default, in seconds)</p></li></ul></div><p>Navigate to Configuration &gt; Servers and Sites &gt; Default Server Settings &gt; CTS. Any options that
+    you change under this tab are inherited as defaults by individual servers. To confirm, make a change, and then
+    navigate to Configuration &gt; Servers and Sites &gt; [Server Name] &gt; CTS.</p></div></div></body></html>

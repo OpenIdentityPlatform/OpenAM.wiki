@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 17. Monitoring OpenAM Services</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-monitoring"/>Chapter 17. Monitoring OpenAM Services</h1></div></div></div><p>This chapter covers how to monitor OpenAM services to ensure
+ appropriate performance and service availability.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="monitoring-interfaces"/>17.1. Monitoring Interfaces</h1></div></div></div><a id="d0e19011" class="indexterm"/><p>OpenAM lets you monitor OpenAM over protocol through web pages,
+  Java Management Extensions (JMX), or Simple Network Management Protocol
+  (SNMP). The services are based on JMX.</p><p>To configure monitoring services, login to OpenAM console as OpenAM
+  administrator, and browse to Configuration &gt; System &gt; Monitoring.
+  Alternatively you can use the <span class="command"><strong>ssoadm set-attr-defs</strong></span>
+  command.</p><pre class="screen">$ ssoadm
+ set-attr-defs
+ --servicename iPlanetAMMonitoringService
+ --schematype Global
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --attributevalues iplanet-am-monitoring-enabled=true</pre><p>Restart OpenAM for the changes to take effect. You must also restart
+  OpenAM if you disable monitoring.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="monitoring-web-pages"/>17.1.1. Web Based Monitoring</h2></div></div></div><p>You can configure OpenAM to allow you to access a web based view of
+   OpenAM MBeans on port 8082 where the core server runs, such as
+   <code class="literal">http://openam-ter.example.com:8082/</code>. Either use the
+   console, or use the <span class="command"><strong>ssoadm</strong></span> command.</p><pre class="screen">$ ssoadm
+ set-attr-defs
+ --servicename iPlanetAMMonitoringService
+ --schematype Global
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --attributevalues iplanet-am-monitoring-http-enabled=true</pre><p>The default authentication file allows you to authenticate over HTTP
+   as user <code class="literal">demo</code>, password <code class="literal">changeit</code>. The
+   user name and password are kept in the file specified, with the password
+   encrypted.</p><pre class="screen">$ cat openam/openam/openam_mon_auth
+demo AQICMBCKlwx6G3vzK3TYYRbtTpNYAagVIPNP</pre><p>Or </p><pre class="screen">$ cat openam/openam/opensso_mon_auth
+demo AQICvSe+tXEg8TUUT8ekzHb8IRzVSvm1Lc2u</pre><p>You can encrypt a new password using the <span class="command"><strong>ampassword</strong></span>
+   command. After changing the authentication file, you must restart OpenAM
+   for the changes to take effect.</p><div class="mediaobject" style="text-align: center"><a id="figure-web-based-monitoring"/><img src="images/web-based-monitoring.png" style="text-align: middle" height="360" alt="OpenAM MBeans in a browser"/></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="monitoring-jmx"/>17.1.2. JMX Monitoring</h2></div></div></div><a id="d0e19072" class="indexterm"/><p>You can configure OpenAM to allow you to listen for Java Management
+   eXtension (JMX) clients, by default on port 9999. Either use the OpenAM
+   console page under Configuration &gt; System &gt; Monitoring and make sure
+   both Monitoring Status and Monitoring RMI interface status are both set to
+   Enabled, or use the <span class="command"><strong>ssoadm</strong></span> command.</p><pre class="screen">$ ssoadm
+ set-attr-defs
+ --servicename iPlanetAMMonitoringService
+ --schematype Global
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --attributevalues iplanet-am-monitoring-enabled=true
+ iplanet-am-monitoring-rmi-enabled=true</pre><p>A number of tools support JMX, including <span class="command"><strong>jvisualvm</strong></span>
+   and <span class="command"><strong>jconsole</strong></span>. When you use <span class="command"><strong>jconsole</strong></span>
+   to browse OpenAM MBeans for example, the default URL for the OpenAM running
+   on the local system is
+   <code class="literal">service:jmx:rmi:///jndi/rmi://localhost:9999/server</code>.</p><pre class="screen">$ jconsole service:jmx:rmi:///jndi/rmi://localhost:9999/server &amp;</pre><p>You can also browse the MBeans by connecting to your web application
+   container, and browsing to the OpenAM MBeans. By default, JMX monitoring for
+   your container is likely to be accessible only locally, using the process
+   ID.</p><div class="mediaobject" style="text-align: center"><a id="figure-jconsole-to-openam"/><img src="images/jconsole-to-openam.png" style="text-align: middle" height="360" alt="Jconsole browsing OpenAM MBeans"/></div><p>Also see <a class="link" href="http://docs.oracle.com/javase/1.5.0/docs/guide/management/agent.html" target="_blank">Monitoring and Management Using JMX</a> for instructions on how to
+   connect remotely, how to use SSL, and so forth.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="monitoring-snmp"/>17.1.3. SNMP Monitoring</h2></div></div></div><a id="d0e19120" class="indexterm"/><p>You can configure OpenAM to allow you to listen on port 8085 for SNMP
+   monitoring. Either use the console, or use the <span class="command"><strong>ssoadm</strong></span>
+   command.</p><pre class="screen">$ ssoadm
+ set-attr-defs
+ --servicename iPlanetAMMonitoringService
+ --schematype Global
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --attributevalues iplanet-am-monitoring-snmp-enabled=true</pre></div></div></div></body></html>

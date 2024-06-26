@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.7. Configuring Web Service Provider Policy Agents</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-wsp-policy-agent"/>6.7. Configuring Web Service Provider Policy Agents</h1></div></div></div><a id="d0e11517" class="indexterm"/><p>This section covers Web Service Provider (WSP) properties. WSPs
+  both validate incoming web service requests from Web Service Clients (WSC),
+  and also secure outgoing responses sent back to WSCs.</p><p>After creating a WSP profile, you access WSP properties in the
+  OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm Name</code></em>
+  &gt; Agents &gt; Web Service Provider &gt; <em class="replaceable"><code>Agent
+  Name</code></em>.</p><div class="variablelist"><a id="wsp-general-properties"/><p class="title"><strong>General properties</strong></p><dl class="variablelist"><dt><span class="term">Group</span></dt><dd><p>For assigning the agent to a previously configured agent group in
+     order to inherit selected properties from the group.</p></dd><dt><span class="term">Password</span></dt><dd><p>Agent password used when creating the password file and when
+     installing the agent.</p></dd><dt><span class="term">Status</span></dt><dd><p>Status of the agent configuration.</p></dd><dt><span class="term">Universal Identifier</span></dt><dd><p>OpenAM identifier for the agent configuration.</p></dd></dl></div><div class="variablelist"><a id="wsp-security-properties"/><p class="title"><strong>Security properties</strong></p><dl class="variablelist"><dt><span class="term">Security Mechanism</span></dt><dd><p>Specifies the mechanisms allowed to validate the web service
+     request.</p></dd><dt><span class="term">Authentication Chain</span></dt><dd><p>Specifies which OpenAM authentication chain consumes the credentials
+     from the web service request to authenticate the WSC.</p></dd><dt><span class="term">Token Conversion Type</span></dt><dd><p>Specifies how to covert the incoming token before issuing requests
+     to other WSPs.</p></dd><dt><span class="term">Preserve Security Headers in Message</span></dt><dd><p>Yes means the agent preserves SOAP security headers from the request
+     for subsequent processing.</p></dd><dt><span class="term">Detect Message Replay</span></dt><dd><p>Yes means the agent checks whether the request is a replay of
+     an earlier request, and if so, rejects the request.</p></dd><dt><span class="term">Detect User Token Replay</span></dt><dd><p>Yes means the agent checks whether the user token is a replay
+     from an earlier requests, and if so, rejects the request.</p></dd><dt><span class="term">Private Key Type</span></dt><dd><p>Specifies the type of key, such as <code class="literal">PublicKey</code>,
+     used to verify the request signature.</p></dd><dt><span class="term">Liberty Service Type URN</span></dt><dd><p>Specifies the Universal Resource Name for the Liberty service type
+     used for lookups.</p></dd><dt><span class="term">DNS Claim</span></dt><dd><p>Specifies a Uniform Resource Identitier shared by the WSP and
+     WSC.</p></dd><dt><span class="term">Credential for User Token</span></dt><dd><p>Specifies the user name and password credentials compared with
+     the user name security token in a request.</p></dd></dl></div><div class="variablelist"><a id="wsp-saml-conf-properties"/><p class="title"><strong>SAML Configuration properties</strong></p><dl class="variablelist"><dt><span class="term">SAML Attribute Mapping</span></dt><dd><p>Maps SAML attribute names from the incoming request to attribute
+     names as retrieved from the SSOToken or the identity repository, used to
+     have the Security Token Service generate an appropriate SAML
+     assertion.</p></dd><dt><span class="term">SAML NameID Mapper Plugin</span></dt><dd><p>Specifies the class name of a plugin used to perform SAML account
+     mapping.</p></dd><dt><span class="term">SAML Attributes Namespace</span></dt><dd><p>Identifies the attribute name space used when generating SAML
+     assertions.</p></dd><dt><span class="term">Include Memberships</span></dt><dd><p>Yes means the agent includes the principal's membership as a
+     SAML attribute.</p></dd></dl></div><div class="variablelist"><a id="wsp-signing-and-encryption-properties"/><p class="title"><strong>Signing and Encryption properties</strong></p><dl class="variablelist"><dt><span class="term">Is Request Signature Verified</span></dt><dd><p>Yes means verify signatures in requests.</p></dd><dt><span class="term">Is Response Signed Enabled</span></dt><dd><p>Yes means the agent signs the specified parts of the response with
+     its x509 certificate.</p></dd><dt><span class="term">Signing Reference Type</span></dt><dd><p>Specifies how the x509 certificate used to sign responses is
+     referenced in the response.</p></dd><dt><span class="term">Is Request Decrypted</span></dt><dd><p>Yes means do decrypt the specified parts of incoming requests.</p></dd><dt><span class="term">Is Response Encrypted</span></dt><dd><p>Yes means do encrypt the outgoing response.</p></dd><dt><span class="term">Encryption Algorithm</span></dt><dd><p>Specifies whether to use Advanced Encryption Standard, corresponding
+     to an Encryption Strength of 128, 192, or 256, or to use Triple DES with
+     a key length of 0, 112, or 168.</p></dd><dt><span class="term">Encryption Strength</span></dt><dd><p>Specifies the key length used for encryption.</p></dd></dl></div><div class="variablelist"><a id="wsp-keystore-properties"/><p class="title"><strong>Key Store properties</strong></p><dl class="variablelist"><dt><span class="term">Public Key Alias of Web Service Client</span></dt><dd><p>Specifies the alias of the certificate in the key store used to
+     verify request signatures and encrypt responses.</p></dd><dt><span class="term">Private Key Alias</span></dt><dd><p>Specifies the alias of the certificate in the key store used to
+     sign responses and decrypt requests.</p></dd><dt><span class="term">Key Store Usage</span></dt><dd><p>If you use your own, custom key store, specify how to access it
+     here.</p></dd></dl></div><div class="variablelist"><a id="wsp-end-points-properties"/><p class="title"><strong>End Points properties</strong></p><dl class="variablelist"><dt><span class="term">Web Service Security Proxy End Point</span></dt><dd><p>If the WSC sends requests through a web service proxy, specify that
+     as the end point here.</p></dd><dt><span class="term">Web Service End Point</span></dt><dd><p>Specifies the end point to which the WSC sends requests.</p></dd></dl></div><div class="variablelist"><a id="wsp-kerberos-properties"/><p class="title"><strong>Kerberos Configuration properties</strong></p><dl class="variablelist"><dt><span class="term">Kerberos Domain Server</span></dt><dd><p>Specifies the fully qualified domain name of the Kerberos
+     Distribution Center service.</p></dd><dt><span class="term">Kerberos Domain</span></dt><dd><p>Specifies the Kerberos Distribution Center domain name. For
+     Windows environments this is the domain controller domain name.</p></dd><dt><span class="term">Kerberos Service Principal</span></dt><dd><p>Specifies the Kerberos principal used by OpenAM, using the form
+     <code class="literal">HTTP/<em class="replaceable"><code>openam-fqdn</code></em>@<em class="replaceable"><code>krb-domain</code></em></code>,
+     where <em class="replaceable"><code>openam-fqdn</code></em> is the fully qualified domain
+     name for OpenAM, and <em class="replaceable"><code>krb-domain</code></em> is the
+     Kerberos Domain.</p></dd><dt><span class="term">Kerberos Key Tab File</span></dt><dd><p>Specifies the Kerberos keytab file using the form
+     <code class="literal"><em class="replaceable"><code>openam-host</code></em>.HTTP.keytab</code>,
+     where <em class="replaceable"><code>openam-host</code></em> is the host name for
+     OpenAM.</p></dd><dt><span class="term">Verify Kerberos Signature</span></dt><dd><p>Yes means the agent signs the Kerberos token.</p></dd></dl></div></div></body></html>

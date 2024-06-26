@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.10. Configuring Version 2.2 Policy Agents</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-22-policy-agent"/>6.10. Configuring Version 2.2 Policy Agents</h1></div></div></div><a id="d0e12296" class="indexterm"/><p>This section covers version 2.2 agent properties. Version 2.2 agents
+  store their configurations locally, with a user name, password combination
+  used to connect to OpenAM.</p><p>After creating the agent profile, you access agent properties in the
+  OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm Name</code></em>
+  &gt; Agents &gt; 2.2 Agents &gt; <em class="replaceable"><code>Agent Name</code></em>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Password</span></dt><dd><p>Specifies the password the agent uses to connect to OpenAM.</p></dd><dt><span class="term">Status</span></dt><dd><p>Specifies whether the agent profile is active, and so can be
+     used.</p></dd><dt><span class="term">Description</span></dt><dd><p>Specifies a short description for the agent.</p></dd><dt><span class="term">Agent Key Value(s)</span></dt><dd><p>Additional key-value pairs that OpenAM uses to receive agent
+      requests concerning credential assertions.</p><p>OpenAM currently supports one property,
+      <code class="literal">agentRootURL=<em class="replaceable"><code>protocol</code></em>://<em class="replaceable"><code>host</code></em>:<em class="replaceable"><code>port</code></em>/</code>
+      where the key is case-sensitive.</p></dd></dl></div></div></body></html>

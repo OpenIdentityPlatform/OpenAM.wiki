@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.21. Password JSP Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="password-jsp-endpoints"/>7.21. Password JSP Endpoints</h1></div></div></div><a id="d0e44825" class="indexterm"/><p>The endpoints in this section can be found in the password/ui subdirectory. Each of these endpoints use
+        the PWResetViewBeanBase.java file, as a class to set up messages. You can view some of these endpoints by
+        omitting the <code class="literal">password</code>. For example, to view the effect of the PWResetUserValidation.jsp
+        endpoint on an OpenAM system using an URL of openam.example.org in a standard Tomcat container, navigate to
+        http://openam.exmaple.org/openam/ui/PWResetUserValidation.jsp. You can set associated options from
+        the main console by selecting Configuration &gt; Global &gt; Password Reset. For more information on the
+            process, see the chapter on <span class="olink">
+                <em class="citetitle">Configuring Password Reset in the Administration Guide</em></span>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">PWResetBase.jsp</code></span></dt><dd><p>This simple endpoint includes a redirection of the ServiceURI, and specifies OpenAM as the
+                    ProductName. It's cited by the other endpoints in the password/ui subdirectory.</p></dd><dt><span class="term"><code class="literal">PWResetInvalidURL.jsp</code></span></dt><dd><p>This endpoint is called with the PWResetInvalidURLViewBean class, when a module servlet gets
+                        an invalid URL.</p></dd><dt><span class="term"><code class="literal">PWResetQuestion.jsp</code></span></dt><dd><p>Starts the password reset process by propmting for the User ID. For more information on the
+                    process, see the method for the associated <code class="literal">PWResetQuestionModel</code>, available from
+                        the <a class="link" href="http://download.forgerock.org/downloads/openam/javadocs/internal/com/sun/identity/password/ui/model/PWResetQuestionModel.html                         " target="_blank">Interface PWResetQuestionModel specification page</a>.</p></dd><dt><span class="term"><code class="literal">PWResetSuccess.jsp</code></span></dt><dd><p>Specifies the endpoint that is called when an account password is successfully reset.</p></dd><dt><span class="term"><code class="literal">PWResetUncaughtException.jsp</code></span></dt><dd><p>Specifies a "Contact your administrator" message when there is an error in a related endpoint.
+                    </p></dd><dt><span class="term"><code class="literal">PWResetUserValidation.jsp</code></span></dt><dd><p>Opens a screen that prompts for a user ID (UID). If that UID is found in the database,
+                    configured with an accessible email address, on a system connected to a mail server,
+                        a reset link is sent to that address.</p></dd></dl></div></div></body></html>

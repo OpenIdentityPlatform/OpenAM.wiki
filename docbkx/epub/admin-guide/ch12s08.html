@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.8. Using SAML 2.0 Single Sign-On &amp; Single Logout</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="using-saml2-sso-slo"/>12.8. Using SAML 2.0 Single Sign-On &amp; Single Logout</h1></div></div></div><a id="d0e15893" class="indexterm"/><a id="d0e15898" class="indexterm"/><p>OpenAM SAML 2.0 Federation provides JSPs where you can direct
+  users to do single sign-on (SSO) and single logout (SLO) across providers
+  in a circle of trust. OpenAM has two JSPs for SSO and two JSPs for
+  SLO, allowing you to initiate both processes either from the identity
+  provider side, or from the service provider side.</p><p>SSO lets users sign in once and remain authenticated as they access
+  services in the circle of trust.</p><p>SLO attempts to log a user out of all providers in the circle of
+  trust.</p><div class="variablelist"><p>The JSP pages are found under the context root where you deployed
+   OpenAM, in <code class="filename">saml2/jsp/</code>.</p><dl class="variablelist"><dt><span class="term"><code class="filename">spSSOInit.jsp</code></span></dt><dd><p>Used to initiate SSO from the service provider side, so call this
+     on the service provider not the identity provider. This is also mapped
+     to the endpoint <code class="literal">spssoinit</code> under the
+     context root.</p><p>Examples:
+     <code class="literal">http://www.sp.example:8080/openam/saml2/jsp/spSSOInit.jsp</code>,
+     <code class="literal">http://www.sp.example:8080/openam/spssoinit</code></p></dd><dt><span class="term"><code class="filename">idpSSOInit.jsp</code></span></dt><dd><p>Used to initiate SSO from the identity provider side, so call this
+     on the identity provider not the service provider. This is also mapped to
+     the endpoint <code class="literal">idpssoinit</code> under the
+     context root.</p><p>Examples:
+     <code class="literal">http://www.idp.example:8080/openam/saml2/jsp/idpSSOInit.jsp</code>,
+     <code class="literal">http://www.idp.example:8080/openam/idpssoinit</code></p></dd><dt><span class="term"><code class="filename">spSingleLogoutInit.jsp</code></span></dt><dd><p>Used to initiate SLO from the service provider side, so call this
+     on the service provider not the identity provider.</p><p>Example:
+     <code class="literal">http://www.sp.example:8080/openam/saml2/jsp/spSingleLogoutInit.jsp</code>,
+     <code class="literal">http://www.sp.example:8080/openam/SPSloInit</code></p></dd><dt><span class="term"><code class="filename">idpSingleLogoutInit.jsp</code></span></dt><dd><p>Used to initiate SLO from the identity provider side, so call this
+     on the identity provider not the service provider.</p><p>Example:
+     <code class="literal">http://www.idp.example:8080/openam/saml2/jsp/idpSingleLogoutInit.jsp</code>,
+     <code class="literal">http://www.idp.example:8080/openam/IDPSloInit</code></p></dd></dl></div><p>When you invoke these JSPs, there are several parameters to
+   specify. Which parameters you can use depends on the JSP.</p><div class="variablelist"><a id="idpssoinit-parameters"/><p class="title"><strong><code class="filename">idpSSOInit.jsp</code> Parameters</strong></p><dl class="variablelist"><dt><span class="term"><code class="literal">metaAlias</code></span></dt><dd><p>(Required) Use this parameter to specify the local alias for the
+     provider, such as <code class="literal">metaAlias=/myRealm/idp</code>. This
+     parameter takes the format
+     <code class="literal">/<em class="replaceable"><code>realm-name</code></em>/<em class="replaceable"><code>provider-name</code></em></code> as described in <a class="xref" href="ch12s03.html#idp-meta-alias" title="MetaAlias">MetaAlias</a>. You do not repeat the slash for
+     the top level realm, for example <code class="literal">metaAlias=/idp</code>.</p></dd><dt><span class="term"><code class="literal">spEntityID</code></span></dt><dd><p>(Required) Use this parameter to indicate the remote service
+     provider. Make sure you URL encode the value. For example, specify
+     <code class="literal">spEntityID=http://www.sp.example:8080/openam</code> as
+     <code class="literal">spEntityID=http%3A%2F%2Fwww.sp.example%3A8080%2Fopenam</code>.</p></dd><dt><span class="term"><code class="literal">affiliationID</code></span></dt><dd><p>(Optional) Use this parameter to specify a SAML affiliation
+     identifier.</p></dd><dt><span class="term"><code class="literal">binding</code></span></dt><dd><p>(Optional) Use this parameter to indicate what binding to use for the
+     operation. For example, specify <code class="literal">binding=HTTP-POST</code> to
+     use HTTP POST binding with a self-submitting form. In addition to
+     <code class="literal">binding=HTTP-POST</code>, you can also use
+     <code class="literal">binding=HTTP-Artifact</code>.</p></dd><dt><span class="term"><code class="literal">NameIDFormat</code></span></dt><dd><p>(Optional) Use this parameter to specify a SAML Name Identifier
+     format identifier such as
+     <code class="literal">urn:oasis:names:tc:SAML:2.0:nameid-format:persistent</code>, or
+     <code class="literal">urn:oasis:names:tc:SAML:2.0:nameid-format:transient</code>.</p></dd><dt><span class="term"><code class="literal">RelayState</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+     when the process is complete. Make sure you URL encode the value. For
+     example, <code class="literal">RelayState=http%3A%2F%2Fforgerock.com</code>
+     takes the user to <code class="literal">http://forgerock.com</code>.</p></dd><dt><span class="term"><code class="literal">RelayStateAlias</code></span></dt><dd><p>(Optional) Use this parameter to specify the parameter to use as the
+     <code class="literal">RelayState</code>. For example, if your query string has
+     <code class="literal">target=http%3A%2F%2Fforgerock.com&amp;RelayStateAlias=target</code>,
+     this is like setting
+     <code class="literal">RelayState=http%3A%2F%2Fforgerock.com</code>.</p></dd></dl></div><div class="variablelist"><a id="spssoinit-parameters"/><p class="title"><strong><code class="filename">spSSOInit.jsp</code> Parameters</strong></p><dl class="variablelist"><dt><span class="term"><code class="literal">idpEntityID</code></span></dt><dd><p>(Required) Use this parameter to indicate the remote identity
+     provider. Make sure you URL encode the value. For example, specify
+     <code class="literal">idpEntityID=http://www.idp.example:8080/openam</code> as
+     <code class="literal">idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam</code>.</p></dd><dt><span class="term"><code class="literal">metaAlias</code></span></dt><dd><p>(Required) Use this parameter to specify the local alias for the
+     provider, such as <code class="literal">metaAlias=/myRealm/sp</code>. This parameter
+     takes the format <code class="literal">/<em class="replaceable"><code>realm-name</code></em>/<em class="replaceable"><code>provider-name</code></em></code> as described in <a class="xref" href="ch12s04.html#sp-meta-alias" title="MetaAlias">MetaAlias</a>. You do not repeat the slash for the
+     top level realm, <code class="literal">metaAlias=/sp</code>.</p></dd><dt><span class="term"><code class="literal">affiliationID</code></span></dt><dd><p>(Optional) Use this parameter to specify a SAML affiliation
+     identifier.</p></dd><dt><span class="term"><code class="literal">AllowCreate</code></span></dt><dd><p>(Optional) Use this parameter to indicate whether the identity
+     provider can create a new identifier for the principal if none exists
+     (<code class="literal">true</code>) or not (<code class="literal">false</code>).</p></dd><dt><span class="term"><code class="literal">AssertionConsumerServiceIndex</code></span></dt><dd><p>(Optional) Use this parameter to specify an integer that indicates
+     the location to which the Response message should be returned to the
+     requester.</p></dd><dt><span class="term"><code class="literal">AuthComparison</code></span></dt><dd><p>(Optional) Use this parameter to specify a comparison method to
+     evaluate the requested context classes or statements. OpenAM accepts the
+     following values: <code class="literal">better</code>, <code class="literal">exact</code>,
+     <code class="literal">maximum</code>, and <code class="literal">minimum</code>.</p></dd><dt><span class="term"><code class="literal">AuthnContextClassRef</code></span></dt><dd><p>(Optional) Use this parameter to specify authentication context
+     class references. Separate multiple values with pipe characters
+     (<code class="literal">|</code>).</p></dd><dt><span class="term"><code class="literal">AuthnContextDeclRef</code></span></dt><dd><p>(Optional) Use this parameter to specify authentication context
+     declaration references. Separate multiple values with pipe characters
+     (<code class="literal">|</code>).</p></dd><dt><span class="term"><code class="literal">AuthLevel</code></span></dt><dd><p>(Optional) Use this parameter to specify the authentication level
+     of the authentication context that OpenAM should use to authenticate the
+     user.</p></dd><dt><span class="term"><code class="literal">binding</code></span></dt><dd><p>(Optional) Use this parameter to indicate what binding to use for the
+     operation. For example, specify <code class="literal">binding=HTTP-POST</code> to
+     use HTTP POST binding with a self-submitting form. In addition to
+     <code class="literal">binding=HTTP-POST</code>, you can also use
+     <code class="literal">binding=HTTP-Artifact</code>.</p></dd><dt><span class="term"><code class="literal">Destination</code></span></dt><dd><p>(Optional) Use this parameter to specify a URI Reference indicating
+     the address to which the request is sent.</p></dd><dt><span class="term"><code class="literal">ForceAuthn</code></span></dt><dd><p>(Optional) Use this parameter to indicate whether the identity
+     provider should force authentication (<code class="literal">true</code>) or can
+     reuse existing security contexts (<code class="literal">false</code>).</p></dd><dt><span class="term"><code class="literal">isPassive</code></span></dt><dd><p>(Optional) Use this parameter to indicate whether the identity
+     provider should authenticate passively (<code class="literal">true</code>) or not
+     (<code class="literal">false</code>).</p></dd><dt><span class="term"><code class="literal">NameIDFormat</code></span></dt><dd><p>(Optional) Use this parameter to specify a SAML Name Identifier
+     format identifier such as
+     <code class="literal">urn:oasis:names:tc:SAML:2.0:nameid-format:persistent</code>,
+     or <code class="literal">urn:oasis:names:tc:SAML:2.0:nameid-format:transient</code>.</p></dd><dt><span class="term"><code class="literal">RelayState</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+     when the process is complete. Make sure you URL encode the value. For
+     example, <code class="literal">RelayState=http%3A%2F%2Fforgerock.com</code>
+     takes the user to <code class="literal">http://forgerock.com</code>.</p></dd><dt><span class="term"><code class="literal">RelayStateAlias</code></span></dt><dd><p>(Optional) Use this parameter to specify the parameter to use as the
+     <code class="literal">RelayState</code>. For example, if your query string has
+     <code class="literal">target=http%3A%2F%2Fforgerock.com&amp;RelayStateAlias=target</code>,
+     this is like setting
+     <code class="literal">RelayState=http%3A%2F%2Fforgerock.com</code>.</p></dd><dt><span class="term"><code class="literal">reqBinding</code></span></dt><dd><p>(Optional) Use this parameter to indicate what binding to use for the
+     authentication request. Valid values in include
+     <code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect</code>
+     (default) and
+     <code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST</code>.</p></dd><dt><span class="term"><code class="literal">sunamcompositeadvice</code></span></dt><dd><p>(Optional) Use this parameter to specify a URL encoded XML blob that
+     specifies the authentication level advice. For example, the following XML
+     indicates a requested authentication level of 1. Notice the required
+     <code class="literal">:</code> before the 1.</p><pre class="programlisting">&lt;Advice&gt;
+ &lt;AttributeValuePair&gt;
+  &lt;Attribute name="AuthLevelConditionAdvice"/&gt;
+  &lt;Value&gt;/:1&lt;/Value&gt;
+ &lt;/AttributeValuePair&gt;
+&lt;/Advice&gt;</pre></dd></dl></div><div class="variablelist"><a id="idpsloinit-parameters"/><p class="title"><strong><code class="filename">idpSingleLogoutInit.jsp</code> Parameters</strong></p><dl class="variablelist"><dt><span class="term"><code class="literal">binding</code></span></dt><dd><p>(Required) Use this parameter to indicate what binding to use for the
+     operation. The full, long name format is required for this parameter to work.</p><div class="itemizedlist"><p>The value must be one of the following.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect</code> (default)</p></li><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST</code></p></li><li class="listitem"><p><code class="literal">urn:oasis:names:tc:SAML:2.0:bindings:SOAP</code></p></li></ul></div></dd><dt><span class="term"><code class="literal">Consent</code></span></dt><dd><p>(Optional) Use this parameter to specify a URI that is a SAML Consent
+     Identifier.</p></dd><dt><span class="term"><code class="literal">Destination</code></span></dt><dd><p>(Optional) Use this parameter to specify a URI Reference indicating
+     the address to which the request is sent.</p></dd><dt><span class="term"><code class="literal">Extension</code></span></dt><dd><p>(Optional) Use this parameter to specify a list of Extensions as
+     string objects.</p></dd><dt><span class="term"><code class="literal">goto</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+     when the process is complete. <code class="literal">RelayState</code> takes
+     precedence over this parameter.</p></dd><dt><span class="term"><code class="literal">logoutAll</code></span></dt><dd><p>(Optional) Use this parameter to specify that the identity provider
+     should send single logout requests to service providers without indicating
+     a session index.</p></dd><dt><span class="term"><code class="literal">RelayState</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+     when the process is complete. Make sure you URL encode the value. For
+     example, <code class="literal">RelayState=http%3A%2F%2Fforgerock.com</code>
+     takes the user to <code class="literal">http://forgerock.com</code>.</p></dd></dl></div><div class="variablelist"><a id="spsloinit-parameters"/><p class="title"><strong><code class="filename">spSingleLogoutInit.jsp</code> Parameters</strong></p><dl class="variablelist"><dt><span class="term"><code class="literal">binding</code></span></dt><dd><p>(Required) Use this parameter to indicate what binding to use for the
+     operation. The full, long name format is required for this parameter to work.
+     For example, specify <code class="literal">binding=urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST</code> 
+     to use HTTP POST binding with a self-submitting form rather than the default
+     HTTP redirect binding. In addition, you can use 
+     <code class="literal">binding=urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Artifact</code>.</p></dd><dt><span class="term"><code class="literal">idpEntityID</code></span></dt><dd><p>(Required for Fedlets) Use this parameter to indicate the remote
+     identity provider. If the <code class="literal">binding</code> is not set, then
+     OpenAM uses this parameter to find the default binding. Make sure you URL
+     encode the value. For example, specify
+     <code class="literal">idpEntityID=http://www.sp.example:8080/openam</code> as
+     <code class="literal">idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam</code>.</p></dd><dt><span class="term"><code class="literal">NameIDValue</code></span></dt><dd><p>(Required for Fedlets) Use this parameter to indicate the SAML Name
+     Identifier for the user.</p></dd><dt><span class="term"><code class="literal">SessionIndex</code></span></dt><dd><p>(Required for Fedlets) Use this parameter to indicate the
+     <code class="literal">sessionIndex</code> of the user session to terminate.</p></dd><dt><span class="term"><code class="literal">Consent</code></span></dt><dd><p>(Optional) Use this parameter to specify a URI that is a SAML Consent
+     Identifier.</p></dd><dt><span class="term"><code class="literal">Destination</code></span></dt><dd><p>(Optional) Use this parameter to specify a URI Reference indicating
+     the address to which the request is sent.</p></dd><dt><span class="term"><code class="literal">Extension</code></span></dt><dd><p>(Optional) Use this parameter to specify a list of Extensions as
+     string objects.</p></dd><dt><span class="term"><code class="literal">goto</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+     when the process is complete. <code class="literal">RelayState</code> takes
+     precedence over this parameter.</p></dd><dt><span class="term"><code class="literal">RelayState</code></span></dt><dd><p>(Optional) Use this parameter to specify where to redirect the user
+     when the process is complete. Make sure you URL encode the value. For
+     example, <code class="literal">RelayState=http%3A%2F%2Fforgerock.com</code>
+     takes the user to <code class="literal">http://forgerock.com</code>.</p></dd><dt><span class="term"><code class="literal">spEntityID</code></span></dt><dd><p>(Optional, for Fedlets) Use this parameter to indicate the Fedlet
+     entity ID. When missing, OpenAM uses the first entity ID in the
+     metadata.</p></dd></dl></div><div class="example"><a id="example-saml2-sso-slo"/><p class="title"><strong>Example 12.1. SSO &amp; SLO From the Service Provider</strong></p><div class="example-contents"><p>The following URL takes the user from the service provider side to
+   authenticate at the identity provider and then come back to the end user
+   profile page at the service provider after successful SSO. Lines are folded
+   to show you the query string parameters.</p><pre class="programlisting">http://www.sp.example:8080/openam/saml2/jsp/spSSOInit.jsp?metaAlias=/sp
+&amp;idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+&amp;RelayState=http%3A%2F%2Fwww.sp.example%3A8080%2Fopenam%2Fidm%2FEndUser</pre><p>The following URL initiates SLO from the service provider side,
+   leaving the user at <code class="literal">http://forgerock.com</code>.</p><pre class="programlisting">http://www.sp.example:8080/openam/saml2/jsp/spSingleLogoutInit.jsp?
+&amp;idpEntityID=http%3A%2F%2Fwww.idp.example%3A8080%2Fopenam
+&amp;RelayState=http%3A%2F%2Fforgerock.com</pre></div></div><div class="procedure"><a id="show-saml2-sso-login-progress"/><p class="title"><strong>Procedure 12.12. To Indicate Progress During SSO</strong></p><p>During SSO log in, OpenAM presents users with a self-submitting form
+   when access has been validated. This page is otherwise blank. If you want to
+   present users with something to indicate that the operation is in progress,
+   then customize the necessary templates.</p><ol class="procedure"><li class="step"><p>Modify the templates to add a clue that SSO is in progress, such as
+    an image.</p><p>Edit the templates found in OpenAM sources, <a class="link" href="http://sources.forgerock.org/browse/openam/trunk/openam/openam-federation/openam-federation-library/src/main/resources/saml2login.template?r=HEAD" target="_blank"><code class="filename">saml2login.template</code></a> and <a class="link" href="http://sources.forgerock.org/browse/openam/trunk/openam/openam-federation/openam-federation-library/src/main/resources/saml2loginwithrelay.template?r=HEAD" target="_blank"><code class="filename">saml2loginwithrelay.template</code></a>.</p><p>When you add an image or other presentation element, make sure that
+    you retain the form and JavaScript as is. Also, as the files are templates,
+    what you add must be static HTML.</p></li><li class="step"><p>Unpack , and add your modified template files
+    under <code class="filename">WEB-INF/classes/</code> where you unpacked the .war.</p><p>Also include any images you reference in the page.</p></li><li class="step"><p>Pack up your custom version of OpenAM, and then deploy it in your
+    web container.</p></li></ol></div></div></body></html>

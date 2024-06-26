@@ -1,0 +1,865 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>Chapter 2. Installing OpenAM Core Services -  - OpenAM Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Installation Guide" />
+      <link rel="up" href="index.html" title="OpenAM Installation Guide" />
+      <link rel="prev" href="prepare-ibm-websphere.html" title="1.13. Preparing IBM WebSphere" />
+      <link rel="next" href="chap-install-tools.html" title="Chapter 3. Installing OpenAM Tools" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="Chapter 2. Installing OpenAM Core Services" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-3990";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Installation Guide<br />Chapter 2. Installing OpenAM Core Services
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="prepare-ibm-websphere.html">Prev</a> 
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-install-tools.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div xml:lang="en" class="chapter">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a id="chap-install-core"></a>Chapter 2. Installing OpenAM Core Services
+                     </h1>
+                  </div>
+               </div>
+            </div><a id="d0e1492" class="indexterm"></a><a id="d0e1497" class="indexterm"></a><p>This chapter covers tasks required for a full install of OpenAM server
+                with or without OpenAM Console.
+            </p>
+            <p>This chapter does not cover installation for enforcing policies on
+                resource servers. To manage access to resources on other servers, you can use
+                OpenIG or OpenAM policy agents.
+            </p>
+            <p><a class="link" href="http://openig.forgerock.org/" target="_blank">OpenIG</a>
+                is a high-performance reverse proxy server with specialized session management
+                and credential replay functionality. It can function as a standards-based 
+                policy enforcement point.
+            </p>
+            <p>OpenAM policy agents provide policy enforcement on supported
+                web servers and Java EE containers, and are tightly integrated with OpenAM. 
+                See the <a href="../web-install-guide/index.html" class="link"><em class="citetitle">OpenAM Web Policy
+                      Agent Installation Guide</em></a>, or <a href="../jee-install-guide/index.html" class="link"><em class="citetitle">OpenAM Java EE
+                      Policy Agent Installation Guide</em></a> for instructions on
+                installing OpenAM policy agents in supported web servers and Java EE
+                application containers.
+            </p>
+            <div class="table"><a id="decide-how-to-install"></a><p class="title"><strong>Table 2.1. Deciding How To Install OpenAM</strong></p>
+               <div class="table-contents">
+                  <table class="table" summary="Deciding How To Install OpenAM" width="100%" border="1">
+                     <colgroup>
+                        <col width="50%" />
+                        <col width="50%" />
+                     </colgroup>
+                     <thead>
+                        <tr>
+                           <th>If you want to...</th>
+                           <th>Then see...</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr>
+                           <td>Install quickly for evaluation using default settings</td>
+                           <td>
+                                    
+                              <p><a class="xref" href="chap-install-core.html#deploy-openam" title="Procedure 2.1. To Deploy OpenAM">Procedure 2.1, “To Deploy OpenAM”</a> and <a class="xref" href="chap-install-core.html#configure-openam-defaults" title="Procedure 2.2. To Configure OpenAM With Defaults">Procedure 2.2, “To Configure OpenAM With Defaults”</a></p>
+                              
+                                    
+                              <p>Alternatively, follow the full example in the <a href="../getting-started/index.html" class="link"><em class="citetitle">Getting
+                                             Started</em></a> guide.
+                              </p>
+                                   
+                           </td>
+                        </tr>
+                        <tr>
+                           <td>Install OpenAM server and console, choosing settings</td>
+                           <td><a class="xref" href="chap-install-core.html#deploy-openam" title="Procedure 2.1. To Deploy OpenAM">Procedure 2.1, “To Deploy OpenAM”</a> and <a class="xref" href="chap-install-core.html#configure-openam-custom" title="Procedure 2.4. To Configure OpenAM">Procedure 2.4, “To Configure OpenAM”</a></td>
+                        </tr>
+                        <tr>
+                           <td>Erase the configuration and start over</td>
+                           <td><a class="xref" href="chap-install-core.html#delete-config-start-over" title="Procedure 2.3. To Delete an OpenAM Configuration Before Redeploying">Procedure 2.3, “To Delete an OpenAM Configuration Before Redeploying”</a></td>
+                        </tr>
+                        <tr>
+                           <td>Add an OpenAM server to a site</td>
+                           <td><a class="xref" href="chap-install-core.html#deploy-openam" title="Procedure 2.1. To Deploy OpenAM">Procedure 2.1, “To Deploy OpenAM”</a>, and
+                                   <a class="xref" href="chap-install-core.html#add-servers-to-site" title="Procedure 2.5. To Add a Server to a Site">Procedure 2.5, “To Add a Server to a Site”</a></td>
+                        </tr>
+                        <tr>
+                           <td>Install OpenAM server only (no console)</td>
+                           <td><a class="xref" href="chap-install-core.html#which-war-to-deploy" title="Table 2.2. Determine Which War File to Deploy">Table 2.2, “Determine Which War File to Deploy”</a>,
+                                   <a class="xref" href="chap-install-core.html#deploy-openam" title="Procedure 2.1. To Deploy OpenAM">Procedure 2.1, “To Deploy OpenAM”</a>, and
+                                   <a class="xref" href="chap-install-core.html#deploy-coreonly" title="Procedure 2.6. To Deploy OpenAM Core Server (No Console)">Procedure 2.6, “To Deploy OpenAM Core Server (No Console)”</a></td>
+                        </tr>
+                        <tr>
+                           <td>Install <span class="command"><strong>ssoadm</strong></span> for CLI configuration
+                           </td>
+                           <td><a href="../install-guide/chap-install-tools.html" class="link"><em class="citetitle">Installing
+                                         OpenAM Tools</em></a>, or <a href="../admin-guide/openam-ssoadm-jsp-overview.html" class="link">OpenAM ssoadm.jsp</a>
+                                   in the <em class="citetitle">Administration Guide</em></td>
+                        </tr>
+                        <tr>
+                           <td>Perform a command-line install</td>
+                           <td><a href="../install-guide/chap-install-tools.html#install-openam-config-tools" class="link"><em class="citetitle">To Set Up
+                                         Configuration Tools</em></a></td>
+                        </tr>
+                        <tr>
+                           <td>Install OpenAM in your DMZ</td>
+                           <td><a href="../install-guide/chap-install-das.html" class="link"><em class="citetitle">Installing
+                                         OpenAM Distributed Authentication</em></a></td>
+                        </tr>
+                        <tr>
+                           <td>Skin OpenAM for your organization</td>
+                           <td><a href="../install-guide/chap-custom-ui.html" class="link"><em class="citetitle">Customizing
+                                         the OpenAM End User Pages</em></a></td>
+                        </tr>
+                        <tr>
+                           <td>Uninstall OpenAM</td>
+                           <td><a href="../install-guide/chap-uninstall.html" class="link"><em class="citetitle">Removing
+                                         OpenAM Software</em></a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </div><br class="table-break" /><p>Select the <code class="filename">.war</code> file based on the type of
+                 deployment you need, as defined in the following table.
+            </p>
+            <div class="table"><a id="which-war-to-deploy"></a><p class="title"><strong>Table 2.2. Determine Which War File to Deploy</strong></p>
+               <div class="table-contents">
+                  <table class="table" summary="Determine Which War File to Deploy" width="100%" border="1">
+                     <colgroup>
+                        <col width="50%" />
+                        <col width="50%" />
+                     </colgroup>
+                     <thead>
+                        <tr>
+                           <th>If you want to...</th>
+                           <th>Use...</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr>
+                           <td>Install an OpenAM server including OpenAM Console</td>
+                           <td><code class="filename"></code></td>
+                        </tr>
+                        <tr>
+                           <td>Install OpenAM server without OpenAM Console</td>
+                           <td><code class="filename"></code></td>
+                        </tr>
+                        <tr>
+                           <td>Install OpenAM distributed authentication UI</td>
+                           <td><code class="filename"></code></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </div><br class="table-break" /><div class="procedure"><a id="deploy-openam"></a><p class="title"><strong>Procedure 2.1. To Deploy OpenAM</strong></p>
+               <p>The <code class="filename"></code> file contains OpenAM
+                    server with OpenAM Console. How you deploy the .war file depends on your web
+                    application container.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Deploy the .war file on your container.</p>
+                     <p>For example, copy the file to deploy on Apache Tomcat.</p><pre class="screen">$ cp  /path/to/tomcat/webapps/openam.war</pre><p>You change the file name to <code class="filename">openam.war</code> when
+                           deploying in Tomcat so that the deployment URI is
+                           <code class="literal">/openam</code>.
+                     </p>
+                     <p>It can take several seconds for OpenAM to be deployed in your
+                           container.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Browse to the initial configuration screen, for example at
+                           <code class="literal">http://openam.example.com:8080/openam</code>.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-start"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-start.png" align="middle" height="360" alt="Initial OpenAM configuration screen" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-start.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="configure-openam-defaults"></a><p class="title"><strong>Procedure 2.2. To Configure OpenAM With Defaults</strong></p>
+               <p>The default configuration option configures the embedded OpenDJ server
+                    using default ports—if the ports are already in use, OpenAM uses
+                    free ports—as both configuration store and identity store.
+               </p>
+               <p>The default configuration sets the cookie domain based on the fully
+                    qualified domain name of the system. For an FQDN
+                    <code class="literal">openam.example.com</code>, the cookie domain is set to
+                    <code class="literal">.example.com</code>.
+               </p>
+               <p>Configuration settings are saved to the home directory of the user
+                    running the web application container in a directory named after the
+                    deployment URI. In other words if OpenAM is deployed under
+                    <code class="literal">/openam</code>, then the configuration is saved under
+                    <code class="filename">$HOME/openam/</code>.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>In the initial configuration screen, click
+                           Create Default Configuration under Default Configuration.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Provide different passwords for the default OpenAM administrator,
+                           <code class="literal">amadmin</code>, and default Policy Agent users.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-default-conf"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-default-conf.png" align="middle" height="360" alt="OpenAM default configuration" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-default-conf.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>When the configuration completes, click Proceed to Login, and then
+                           login as the OpenAM administrator with the first of the two passwords you
+                           provided.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-first-login"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-first-login.png" align="middle" height="360" alt="OpenAM first login" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-first-login.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>After successful login, OpenAM redirects you to OpenAM Console.</p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-console-first-time"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-console.png" align="middle" height="360" alt="OpenAM Console home page" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-console-first-time.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="delete-config-start-over"></a><p class="title"><strong>Procedure 2.3. To Delete an OpenAM Configuration Before Redeploying</strong></p><a id="d0e1756" class="indexterm"></a><p>If you are unhappy with your configuration and want to start over from
+                    the beginning, follow these steps.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Stop the OpenAM web application to clear the configuration held
+                           in memory.
+                     </p>
+                     <p>The following example shuts down Tomcat for example.</p><pre class="screen">$ /path/to/tomcat/bin/shutdown.sh
+Password: 
+Using CATALINA_BASE:   /path/to/tomcat
+Using CATALINA_HOME:   /path/to/tomcat
+Using CATALINA_TMPDIR: /path/to/tomcat/temp
+Using JRE_HOME:        /path/to/jdk/jre
+Using CLASSPATH:
+       /path/to/tomcat/bin/bootstrap.jar:/path/to/tomcat/bin/tomcat-juli.jar</pre></li>
+                  <li class="step">
+                     <p>Delete OpenAM configuration files, by default under the
+                           <code class="filename">$HOME</code> of the user running the web application
+                           container.
+                     </p><pre class="screen">$ rm -rf $HOME/openam $HOME/.openamcfg</pre><p>When using the internal OpenAM configuration store, this step
+                           deletes the embedded directory server and all of its contents. This is why
+                           you stop the application server before removing the configuration.
+                     </p>
+                     <p>If you use an external configuration store, also delete the entries
+                           under the configured OpenAM suffix (by default
+                           ).
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Restart the OpenAM web application.</p>
+                     <p>The following example starts the Tomcat container.</p><pre class="screen">$ /path/to/tomcat/bin/startup.sh
+Password: 
+Using CATALINA_BASE:   /path/to/tomcat
+Using CATALINA_HOME:   /path/to/tomcat
+Using CATALINA_TMPDIR: /path/to/tomcat/temp
+Using JRE_HOME:        /path/to/jdk/jre
+Using CLASSPATH:
+       /path/to/tomcat/bin/bootstrap.jar:/path/to/tomcat/bin/tomcat-juli.jar</pre></li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="configure-openam-custom"></a><p class="title"><strong>Procedure 2.4. To Configure OpenAM</strong></p><a id="d0e1795" class="indexterm"></a><ol class="procedure" type="1">
+                  <li class="step">
+                     <p>In the initial configuration screen, click
+                           Create New Configuration under Custom Configuration.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Provide a password having at least 8 characters for the OpenAM
+                           Administrator, <code class="literal">amadmin</code>.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-conf-amadmin"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-conf-amadmin.png" align="middle" height="360" alt="OpenAM amadmin password" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-conf-amadmin.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>Make sure the server settings are valid for your configuration.</p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-conf-server-settings"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-conf-server-settings.png" align="middle" height="360" alt="OpenAM server settings" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-conf-server-settings.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <div class="variablelist">
+                        <dl class="variablelist">
+                           <dt><span class="term">Server URL</span></dt>
+                           <dd>
+                              <p>Provide a valid URL to the base of your OpenAM web
+                                       container, including a fully qualified domain name (FQDN).
+                              </p>
+                              <p>In a test environment, you can fake the FQDN by adding it to
+                                       your <code class="filename">/etc/hosts</code> as an alias. The following excerpt
+                                       shows lines from the <code class="filename">/etc/hosts</code> file on a Linux
+                                       system where OpenAM is installed.
+                              </p><pre class="programlisting">127.0.0.1 localhost.localdomain localhost
+::1 localhost6.localdomain6 localhost6
+127.0.1.1 openam openam.example.com</pre></dd>
+                           <dt><span class="term">Cookie Domain</span></dt>
+                           <dd>
+                              <p>Starts with a dot (<code class="literal">.</code>).
+                              </p>
+                           </dd>
+                           <dt><span class="term">Platform Locale</span></dt>
+                           <dd>
+                              <p>Supported locales include en_US (English), de (German),
+                                       es (Spanish), fr (French), ja (Japanese), ko (Korean),
+                                       zh_CN (Simplified Chinese), and zh_TW (Traditional Chinese).
+                              </p>
+                           </dd>
+                           <dt><span class="term">Configuration Directory</span></dt>
+                           <dd>
+                              <p>Location on server for OpenAM configuration files. OpenAM must
+                                       be able to write to this directory.
+                              </p>
+                           </dd>
+                        </dl>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>In the Configuration Store screen, you can accept the defaults
+                           to allow OpenAM to store configuration data in an embedded directory.
+                           The embedded directory can be configured separately to replicate data
+                           for high availability if necessary.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-conf-store"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-conf-store.png" align="middle" height="360" alt="OpenAM configuration store" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-conf-store.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>You can also add this OpenAM installation to an existing deployment,
+                           providing the URL of the site. See <a class="xref" href="chap-install-core.html#add-servers-to-site" title="Procedure 2.5. To Add a Server to a Site">Procedure 2.5, “To Add a Server to a Site”</a>
+                           for details.
+                     </p>
+                     <p>Alternatively, if you already manage an OpenDJ or DSEE deployment,
+                           you can choose to store OpenAM configuration data in your existing
+                           directory service. You must, however, create the suffix to store
+                           configuration data on the directory server before you configure
+                           OpenAM. OpenAM does not create the suffix when you use an external
+                           configuration store.
+                     </p>
+                     <p>When you create a new OpenAM custom configuration that uses an
+                           external LDAP directory server for the configuration data store, you must
+                           use a root suffix DN with at least two domain components, such as
+                           <code class="literal">dc=example,dc=com</code>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the User Store screen, you configure where OpenAM looks for
+                           user identities.
+                     </p>
+                     <p>OpenAM must have write access to the directory service you choose,
+                           as it adds to the directory schema needed to allow OpenAM to manage access
+                           for users in the user store.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-conf-user-store"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-conf-user-store.png" align="middle" height="360" alt="OpenAM user store settings" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-conf-user-store.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <div class="variablelist">
+                        <dl class="variablelist">
+                           <dt><span class="term">User Data Store Type</span></dt>
+                           <dd>
+                              <p>If you have a directory service already provisioned with users in
+                                       a supported user data store, then select that type of directory from the
+                                       options available.
+                              </p>
+                           </dd>
+                           <dt><span class="term">SSL/TLS Enabled</span></dt>
+                           <dd>
+                              <p>To use a secure connection, check this box, then make sure
+                                       the Port you define corresponds to the port on which the directory
+                                       listens for StartTLS or SSL connections. When using this option you also
+                                       need to make sure the trust store used by the JVM running OpenAM has the
+                                       necessary certificates installed.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Directory Name</span></dt>
+                           <dd>
+                              <p>FQDN for the host housing the directory service</p>
+                           </dd>
+                           <dt><span class="term">Port</span></dt>
+                           <dd>
+                              <p>LDAP directory port. The default for LDAP and LDAP with StartTLS
+                                       to protect the connection is port 389. The default for LDAP over SSL
+                                       is port 636. Your directory service might use a different port.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Root Suffix</span></dt>
+                           <dd>
+                              <p>Base distinguished name (DN) where user data are stored</p>
+                           </dd>
+                           <dt><span class="term">Login ID</span></dt>
+                           <dd>
+                              <p>Directory administrator user DN. The administrator must be capable
+                                       of updating schema and user data.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Password</span></dt>
+                           <dd>
+                              <p>Password for the directory administrator user</p>
+                           </dd>
+                        </dl>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>In the Site Configuration screen, you can set up OpenAM as part of
+                           a site where the load is balanced across multiple OpenAM servers.
+                     </p>
+                     <p>If you have a site configuration with a load balancer, you can enable
+                           session high availability persistence and failover. OpenAM then stores
+                           sessions across server restarts, so that users do not have to login
+                           again.
+                     </p>
+                     <p>If you then add additional servers to this OpenAM site, OpenAM performs
+                           <em class="firstterm">session failover</em>, storing session data in a directory
+                           service that is shared by different OpenAM servers. The shared storage means
+                           that if an OpenAM server fails, other OpenAM servers in the site have access
+                           to the user's session data and can serve requests about that user. As a
+                           result the user does not have to log in again. If session failover is
+                           important for your deployment, also follow the instructions in <a href="../install-guide/chap-session-failover.html" class="link"><em class="citetitle">Setting Up
+                                 OpenAM Session Failover</em></a>.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-conf-site"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-conf-site.png" align="middle" height="360" alt="OpenAM site configuration" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-conf-site.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>It is possible to set up a site after initial installation and
+                           configuration. Doing so is described in the chapter on
+                           <em class="citetitle">Setting Up OpenAM Session Failover</em>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the Agent Information screen, provide a password having at least
+                           8 characters to be used by policy agents to connect to OpenAM.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-conf-pa"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-conf-pa.png" align="middle" height="360" alt="OpenAM policy agent password" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-conf-pa.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>Check the summary screen, and if necessary click Previous to return to
+                           earlier screens if necessary to fix configuration errors.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-conf-summary"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-conf-summary.png" align="middle" height="360" alt="OpenAM configuration summary" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-conf-summary.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>After you click Create Configuration in the summary screen,
+                           configuration proceeds, logging progress that you can read in your browser
+                           and later in the installation log. The process ends, and OpenAM shows the
+                           Proceed to Login prompt.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-proceed-to-login"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-proceed-to-login.png" align="middle" height="360" alt="OpenAM proceed to login prompt" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-proceed-to-login.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>When the configuration completes, click Proceed to Login, and then
+                           login as the OpenAM administrator, <code class="literal">amadmin</code>.
+                     </p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-first-login-admin"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-first-login.png" align="middle" height="360" alt="OpenAM first login" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-first-login-admin.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>After login, OpenAM redirects you to the OpenAM Console page.</p>
+                     <div class="mediaobject" align="center"><a id="figure-openam-console"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                           <tr>
+                              <td align="center"><img src="images/openam-console.png" align="middle" height="360" alt="OpenAM Console home page" /></td>
+                           </tr>
+                        </table>
+                        <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-openam-console.html" target="longdesc">D</a>]</span></div>
+                     </div>
+                     <p>You can also access OpenAM Console by browsing to the Console URL, such
+                           as <code class="literal">http://openam.example.com:8080/openam/console</code>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Restrict permissions to the configuration directory (by default
+                           <code class="filename">$HOME/openam</code>, where
+                           $HOME corresponds to the user who runs the web container). Prevent other
+                           users from accessing files in the configuration directory.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="add-servers-to-site"></a><p class="title"><strong>Procedure 2.5. To Add a Server to a Site</strong></p>
+               <p>High availability requires redundant servers in case of failure.
+                    With OpenAM, you configure an OpenAM site with multiple servers in a
+                    pool behind a load balancing service the exposes a single URL as an entry
+                    point to the site.
+               </p>
+               <p>Follow these steps to configure a server to belong to an existing
+                    site.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>In the initial configuration screen, under Custom Configuration click
+                           Create New Configuration.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the first screen, enter the same password entered for the OpenAM
+                           Administrator, <code class="literal">amadmin</code>, when you configured the first
+                           server in the site.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Configure server settings as required.</p>
+                     <p>The cookie domain should be identical to that of the first server in
+                           the site.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the configuration store screen, select Add to Existing Deployment,
+                           and enter as the Server URL the URL of the first OpenAM server in the
+                           site.
+                     </p>
+                     <p>The directory used to store configuration data should belong to the
+                           same directory service used for this purpose by other OpenAM servers in
+                           the site. If you use the embedded OpenDJ directory server, for example,
+                           you can have the configurator set up data replication with embedded directory
+                           servers used by other servers in the site.
+                     </p>
+                     <p>Settings for the user store are then shared with the existing server,
+                           so the corresponding wizard screen is skipped.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the site configuration screen, select <code class="literal">Yes</code> and
+                            enter the same site configuration details as you did for the first server
+                            in the site.
+                     </p>
+                     <p>Settings for agent information are also shared with the existing server,
+                           so the corresponding wizard screen is skipped.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the summary screen, verify the settings you chose, and then click
+                           Create Configuration.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>When the configuration process finishes, click Proceed to Login,
+                           and then login as the OpenAM administrator to access OpenAM Console.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="deploy-coreonly"></a><p class="title"><strong>Procedure 2.6. To Deploy OpenAM Core Server (No Console)</strong></p>
+               <p>You can deploy OpenAM server without OpenAM console by performing the
+                    following steps.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Deploy the <code class="filename"></code> file 
+                            in your container.
+                     </p>
+                     <p>For example, copy the file to deploy on Apache Tomcat.</p><pre class="screen">$ cp  /path/to/tomcat/webapps/coreonly.war</pre></li>
+                  <li class="step">
+                     <p>Browse to the configuration application, such as
+                            <code class="literal">http://openam.example.com:8080/coreonly/</code>, and configure
+                            OpenAM core services as in <a class="xref" href="chap-install-core.html#configure-openam-custom" title="Procedure 2.4. To Configure OpenAM">Procedure 2.4, “To Configure OpenAM”</a>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>After configuration, restrict permissions to the configuration
+                           directory, such as <code class="filename">$HOME/coreonly/</code> where
+                           <code class="literal">$HOME</code> corresponds to the user who runs the web
+                           container. Prevent other users from accessing files in the configuration
+                           directory.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-prepare-install.html" tabindex="1">1. Preparing For Installation</a></span><ul>
+                              <li><span class="file"><a href="prepare-networking.html" tabindex="1">1.1. Preparing a Fully-Qualified Domain Name</a></span></li>
+                              <li><span class="file"><a href="prepare-java.html" tabindex="1">1.2. Preparing a Java Environment</a></span><ul>
+                                    <li><span class="file"><a href="prepare-java-sun.html" tabindex="1">1.2.1. Settings For Sun/Oracle Java Environments</a></span></li>
+                                    <li><span class="file"><a href="prepare-java-ibm.html" tabindex="1">1.2.2. Settings For IBM Java Environments</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="prerequisites-file-descriptors.html" tabindex="1">1.3. Setting Maximum File Descriptors</a></span></li>
+                              <li><span class="file"><a href="prepare-configuration-store.html" tabindex="1">1.4. Preparing a Configuration Data Store</a></span></li>
+                              <li><span class="file"><a href="prepare-identity-repository.html" tabindex="1">1.5. Preparing an Identity Repository</a></span></li>
+                              <li><span class="file"><a href="download-openam-software.html" tabindex="1">1.6. Obtaining OpenAM Software</a></span></li>
+                              <li><span class="file"><a href="prepare-apache-tomcat.html" tabindex="1">1.7. Preparing Apache Tomcat</a></span></li>
+                              <li><span class="file"><a href="prepare-glassfish.html" tabindex="1">1.8. Preparing GlassFish</a></span><ul>
+                                    <li><span class="file"><a href="prepare-glassfish-v2.html" tabindex="1">1.8.1. Preparing GlassFish v2</a></span></li>
+                                    <li><span class="file"><a href="prepare-glassfish-v3.html" tabindex="1">1.8.2. Preparing GlassFish v3</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="prepare-jboss-5.html" tabindex="1">1.9. Preparing OpenAM &amp; JBoss 4 or 5</a></span></li>
+                              <li><span class="file"><a href="prepare-jboss-7.html" tabindex="1">1.10. Preparing OpenAM &amp; JBoss AS 7 / EAP 6</a></span></li>
+                              <li><span class="file"><a href="prepare-jetty.html" tabindex="1">1.11. Preparing Jetty</a></span></li>
+                              <li><span class="file"><a href="prepare-oracle-weblogic.html" tabindex="1">1.12. Preparing Oracle WebLogic</a></span></li>
+                              <li><span class="file"><a href="prepare-ibm-websphere.html" tabindex="1">1.13. Preparing IBM WebSphere</a></span></li>
+                           </ul>
+                        </li>
+                        <li id="webhelp-currentid"><span class="file"><a href="chap-install-core.html" tabindex="1">2. Installing OpenAM Core Services</a></span></li>
+                        <li><span class="file"><a href="chap-install-tools.html" tabindex="1">3. Installing OpenAM Tools</a></span></li>
+                        <li><span class="file"><a href="chap-install-das.html" tabindex="1">4. Installing OpenAM Distributed Authentication</a></span></li>
+                        <li><span class="file"><a href="chap-custom-ui.html" tabindex="1">5. Customizing the OpenAM End User Pages</a></span><ul>
+                              <li><span class="file"><a href="update-classic-ui.html" tabindex="1">5.1. Updating the Classic UI</a></span></li>
+                              <li><span class="file"><a href="lookup-for-ui-files.html" tabindex="1">5.2. How OpenAM Looks Up UI Files</a></span></li>
+                              <li><span class="file"><a href="basic-xui-configuration.html" tabindex="1">5.3. Configuring the XUI</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-cts.html" tabindex="1">6. Configuring the Core Token Service (CTS)</a></span><ul>
+                              <li><span class="file"><a href="cts-config.html" tabindex="1">6.1. CTS Configuration Parameters</a></span></li>
+                              <li><span class="file"><a href="cts-schema.html" tabindex="1">6.2. Preparing an OpenDJ Directory Service for CTS</a></span></li>
+                              <li><span class="file"><a href="cts-acis.html" tabindex="1">6.3. CTS Access Control Instructions</a></span></li>
+                              <li><span class="file"><a href="cts-replication.html" tabindex="1">6.4. CTS and OpenDJ Replication</a></span></li>
+                              <li><span class="file"><a href="cts-deployment.html" tabindex="1">6.5. CTS Deployment Scenario</a></span></li>
+                              <li><span class="file"><a href="cts-token-size.html" tabindex="1">6.6. Managing CTS Tokens</a></span></li>
+                              <li><span class="file"><a href="cts-general-recommend.html" tabindex="1">6.7. General Recommendations for CTS Configuration</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-session-failover.html" tabindex="1">7. Setting Up OpenAM Session Failover</a></span></li>
+                        <li><span class="file"><a href="chap-uninstall.html" tabindex="1">8. Removing OpenAM Software</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. How J2EE Policy Agents are Configured</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="j2ee-agent-configuration"/>1.2. How J2EE Policy Agents are Configured</h1></div></div></div><p>You install J2EE policy agents in the web application containers
+  serving web applications that you want to protect. J2EE policy agents are
+  themselves web applications running in the container whose applications you
+  configure OpenAM to protect. By default, the J2EE policy agent has only
+  enough configuration at installation time to connect to OpenAM in order to
+  get the rest of its configuration from the OpenAM configuration store. With
+  nearly all configuration stored centrally, you can manage policy agents
+  centrally from the OpenAM console.<a href="#ftn.d0e280" class="footnote" id="d0e280"><sup class="footnote">[1]</sup></a></p><p>For each web application that you protect, you also configure at least
+  the deployment descriptor to filter requests through the policy agent.
+  ForgeRock delivers the J2EE policy agents with a sample application under
+  <code class="filename">j2ee_agents/<em class="replaceable"><code>container</code></em>_agent/sampleapp/</code>
+  demonstrating the configuration to use to protect your web application.</p><p>You configure J2EE policy agents per OpenAM realm. Thus to access
+  centralized configuration, you select Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Agents &gt; J2EE &gt; <em class="replaceable"><code>Agent
+  Name</code></em>. J2EE policy agent configuration is distinct from
+  policy configuration. The only policy-like configuration that you apply to
+  J2EE policy agents is indicating which URLs in the web server can be
+  ignored (<em class="firstterm">not enforced URLs</em>) and which client IP
+  address are exempt from policy enforcement (<em class="firstterm">not enforced
+  IPs</em>).</p><p>For each aspect of J2EE policy agent configuration, you can configure
+  the policy agent through the OpenAM console during testing, and then
+  export the resulting configuration in order to script configuration in
+  your production environment.</p><div class="footnotes"><br/><hr/><div id="ftn.d0e280" class="footnote"><p><a href="#d0e280" class="para"><sup class="para">[1] </sup></a>You can opt to store the
+  agent configuration locally if necessary.</p></div></div></div></body></html>

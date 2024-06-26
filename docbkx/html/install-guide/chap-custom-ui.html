@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;5.&nbsp;Customizing the OpenAM End User Pages</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Installation Guide"><link rel="up" href="index.html" title="OpenAM Installation Guide"><link rel="prev" href="chap-install-das.html" title="Chapter&nbsp;4.&nbsp;Installing OpenAM Distributed Authentication"><link rel="next" href="chap-cts.html" title="Chapter&nbsp;6.&nbsp;Configuring the Core Token Service (CTS)"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;5.&nbsp;Customizing the OpenAM End User Pages</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-install-das.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-cts.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-custom-ui"></a>Chapter&nbsp;5.&nbsp;Customizing the OpenAM End User Pages</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-custom-ui.html#update-classic-ui">5.1. Updating the Classic UI</a></span></dt><dt><span class="section"><a href="chap-custom-ui.html#lookup-for-ui-files">5.2. How OpenAM Looks Up UI Files</a></span></dt><dt><span class="section"><a href="chap-custom-ui.html#basic-xui-configuration">5.3. Configuring the XUI</a></span></dt></dl></div><a class="indexterm" name="d0e2694"></a><p>When you deploy OpenAM to protect your web-based applications, users
+ can be redirected to OpenAM pages for login and logout. ForgeRock provides
+ pages localized for English, French, German, Spanish, Japanese, Korean,
+ Simplified Chinese, and Traditional Chinese, but you might require additional
+ language support for your organization.</p><p>Also, by default the end user pages have ForgeRock styling and branding.
+ You likely want to change at least the images to reflect your organization.
+ You might want to have different page customizations for different realms as
+ well. This chapter address how to get started customizing OpenAM end user
+ pages for your organizations and supported locales.</p><div class="note"><h3 class="title">Note</h3><p>There is an evolving alternative UI available for OpenAM, known
+  informally as the XUI. You can enable XUI in OpenAM Console under
+  Configuration &gt; Authentication &gt; Core &gt; Global Attributes, by selecting XUI
+  Interface Enabled and saving your work. See <a class="xref" href="chap-custom-ui.html#basic-xui-configuration" title="5.3.&nbsp;Configuring the XUI">Section&nbsp;5.3, &#8220;Configuring the XUI&#8221;</a> for more.</p></div><p>To customize the classic UI, first you copy the pages to customize to the
+ proper location, and then you customize the files themselves.</p><div class="note"><h3 class="title">Note</h3><p>Case mismatch can cause failures in the UI lookup for some systems. To ensure
+  lookup success and for consistency, use lowercase names for your customized
+  directories. All of the default directories are already lowercase.</p></div><p>Classic UI images described in this chapter are located in
+ <code class="filename">/path/to/tomcat/webapps/openam/images/</code>, and CSS in
+ <code class="filename">/path/to/tomcat/webapps/openam/css/</code>. If you choose
+ to modify images for your deployment, you can maintain the sizes to avoid
+ having to customize page layout extensively.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="update-classic-ui"></a>5.1.&nbsp;Updating the Classic UI</h2></div></div></div><p>When developing with a web container that deploys
+         OpenAM in a temporary location, such as JBoss or Jetty, restarting the
+         container can overwrite your changes with the deployable .war content. For
+         those web containers, you should also prepare a deployable .war containing
+         your changes, and redeploy that file to check your work.</p><div class="tip"><h3 class="title">Tip</h3><p>For production deployment you must package your changes in a custom
+         OpenAM deployable .war file. To create a deployable .war, unpack the
+         OpenAM .war file from <code class="filename">~/Downloads/openam</code>
+         into a staging directory, apply your changes in the staging directory, and
+         use the <span class="command"><strong>jar</strong></span> command  to prepare the deployable .war.</p></div><div class="itemizedlist"><p>The procedures below describe how to update a deployed version of
+             OpenAM, so that you can see your changes without redeploying the application.
+             This approach works for development as long as your web container does
+             not overwrite changes.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><a class="xref" href="chap-custom-ui.html#copy-ui-to-customize-top-level-realm" title="Procedure&nbsp;5.1.&nbsp;To Copy the Pages to Customize For the Top-Level Realm">Procedure&nbsp;5.1, &#8220;To Copy the Pages to Customize For the Top-Level Realm&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-custom-ui.html#copy-ui-to-customize-subrealm" title="Procedure&nbsp;5.2.&nbsp;To Copy the Pages to Customize For Another Realm">Procedure&nbsp;5.2, &#8220;To Copy the Pages to Customize For Another Realm&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-custom-ui.html#customize-ui-copy" title="Procedure&nbsp;5.3.&nbsp;To Customize Files You Copied">Procedure&nbsp;5.3, &#8220;To Customize Files You Copied&#8221;</a></p></li></ul></div><div class="procedure"><a name="copy-ui-to-customize-top-level-realm"></a><div class="procedure-title">Procedure&nbsp;5.1.&nbsp;To Copy the Pages to Customize For the Top-Level Realm</div><p>Rather than changing the default pages, customize your own copy.</p><ol class="procedure" type="1"><li class="step"><p>Change to the <code class="filename">config/auth</code> directory where
+   you deployed OpenAM.</p><div class="screen"><pre>$ cd /path/to/tomcat/webapps/openam/config/auth</pre></div></li><li class="step"><p>Copy the default files and optionally the localized files to
+   <code class="filename"><em class="replaceable"><code>suffix</code></em>[_<em class="replaceable"><code>locale</code></em>]/html</code>,
+   where <em class="replaceable"><code>suffix</code></em> is the value of the RDN of the
+   configuration suffix, such as <code class="literal">openam</code> if you use the
+   default configuration suffix <code class="literal"></code>,
+   and the optional <em class="replaceable"><code>locale</code></em> is, for example,
+   <code class="literal">jp</code> for Japanese, or <code class="literal">zh_CN</code> for
+   Simplified Chinese.</p><p>The following example copies the files for the Top-Level Realm
+   (<code class="literal">/</code>) for a custom French locale.</p><div class="screen"><pre>$ mkdir -p openam/html
+$ cp -r default/* openam/html
+$ mkdir -p openam_fr/html
+$ cp -r default_fr/* openam_fr/html</pre></div><p>See <a class="link" href="chap-custom-ui.html#lookup-for-ui-files" title="5.2.&nbsp;How OpenAM Looks Up UI Files"><em class="citetitle">How OpenAM Looks Up
+   UI files</em></a> for details.</p></li></ol></div><div class="procedure"><a name="copy-ui-to-customize-subrealm"></a><div class="procedure-title">Procedure&nbsp;5.2.&nbsp;To Copy the Pages to Customize For Another Realm</div><p>As for the top-level realm, customize your own copy rather than the
+  default pages.</p><ol class="procedure" type="1"><li class="step"><p>Change to the <code class="filename">config/auth</code> directory where
+   you deployed OpenAM.</p><div class="screen"><pre>$ cd /path/to/tomcat/webapps/openam/config/auth</pre></div></li><li class="step"><p>Depending on which locale you want to customize, copy the default
+   files and optionally the localized files to
+   <code class="filename"><em class="replaceable"><code>suffix</code></em>[_<em class="replaceable"><code>locale</code></em>]/services/<em class="replaceable"><code>realm</code></em>/html</code>, where
+   <em class="replaceable"><code>suffix</code></em> is the value of the RDN of the
+   configuration suffix, which is <code class="literal">openam</code> if you use the
+   default configuration suffix <code class="literal"></code>.</p><p>The following example copies the files for a custom French locale and
+   a realm named <code class="literal">ventes</code>.</p><div class="screen"><pre>$ mkdir -p openam/html/ventes/html
+$ cp -r default/* openam/services/ventes/html
+$ mkdir -p openam_fr/services/ventes/html
+$ cp -r default_fr/* openam_fr/services/ventes/html</pre></div></li></ol></div><div class="procedure"><a name="customize-ui-copy"></a><div class="procedure-title">Procedure&nbsp;5.3.&nbsp;To Customize Files You Copied</div><p>The .jsp files from the <code class="filename">default/</code> directory
+  reference the images used in the OpenAM pages, and retrieve localized text
+  from the .xml files. Thus you customize appearance through the .jsp files,
+  being careful not to change the functionality itself. You customize the
+  localized text through the .xml files.</p><ol class="procedure" type="1"><li class="step"><p>Modify appearance if you must by editing the .jsp, image, and
+   CSS files without changing any of the JSP tags that govern how the pages
+   work.</p></li><li class="step"><p>Modify the localized text, using UTF-8 without escaped characters, by
+   changing only the original text strings in the .xml files.</p><p>For example, to change the text in the default OpenAM login screen in
+   the top-level realm for the French locale, edit
+   <code class="filename">openam_fr/html/DataStore.xml</code>.</p></li><li class="step"><p>If necessary, restart OpenAM or the web container to test the changes
+   you have made.</p><p>The following screen shot shows a customized French login page
+   where the string <code class="literal">Nom d'utilisateur</code> has been replaced
+   with the string <code class="literal">Votre identifiant</code>, and the string
+   <code class="literal">Mot de passe</code> has been replaced with the string
+   <code class="literal">Votre mot de passe</code> in
+   <code class="filename">openam_fr/html/DataStore.xml</code>.</p><div class="mediaobject" align="center"><a name="figure-modified-fr-login"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/modified-fr-login.png" align="middle" height="360" alt="Example customized OpenAM login page"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-modified-fr-login.html" target="longdesc">D</a>]</span></div></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="lookup-for-ui-files"></a>5.2.&nbsp;How OpenAM Looks Up UI Files</h2></div></div></div><p>This section provides a more complete description of how OpenAM looks
+  up UI files.</p><div class="variablelist"><p>OpenAM uses the following information to look up the UI files.</p><dl class="variablelist"><dt><span class="term">Configuration suffix RDN</span></dt><dd><p>When you set up the OpenAM to store its configuration in a directory
+     server, you provide the distinguished name of the configuration suffix,
+     by default <code class="literal"></code>, therefore, the
+     relative distinguished name attribute value is <code class="literal">openam</code>.</p></dd><dt><span class="term">Client (browser) locale language</span></dt><dd><p>The client can specify a locale, which can consist of both a
+     language and a territory, such as <code class="literal">en_GB</code> for British
+     English. The language in this case is <code class="literal">en</code>.</p></dd><dt><span class="term">Client (browser) locale territory</span></dt><dd><p>If the client local is <code class="literal">en_GB</code>, then the territory
+     in this case is <code class="literal">GB</code>.</p></dd><dt><span class="term">Platform locale language</span></dt><dd><p>The platform locale, defined for the platform where OpenAM runs,
+     can also consist of both a language and a territory, such as
+     <code class="literal">hu_HU</code>. In this example the platform locale language is
+     <code class="literal">hu</code> for Hungarian.</p></dd><dt><span class="term">Platform locale territory</span></dt><dd><p>If the platform locale is <code class="literal">hu_HU</code>, the platform
+     locale territory is <code class="literal">HU</code> for Hungary.</p></dd><dt><span class="term">Realm</span></dt><dd><p>Realms can be nested. OpenAM uses the nesting as necessary to look
+     for files specific to a sub-realm before looking in the parent
+     realm.</p><p>For all realms below the top level realm, OpenAM adds a 
+     <code class="filename">services</code> directory before the realm to the search
+     path.</p></dd><dt><span class="term">Client name</span></dt><dd><p>Client names identify the type of client. The default,
+     <code class="literal">html</code>, is the only client name used unless client
+     detection mode is enabled. When client detection mode is enabled, the
+     client name can be different for mobile clients, for example.</p></dd><dt><span class="term">File name</span></dt><dd><p>File names are not themselves localized. Thus
+     <code class="filename">Login.jsp</code> has the same name for all locales, for
+     example.</p></dd></dl></div><p>OpenAM tries first to find the most specific file for the realm and
+  local requested, gradually falling back on less specific alternatives, then
+  on other locales. The first and most specific location as follows.</p><div class="literallayout"><p><em class="replaceable"><code>suffix</code></em>_<em class="replaceable"><code>client-locale-language</code></em>_<em class="replaceable"><code>client-locale-territory</code></em>/services/<em class="replaceable"><code>realm</code></em>/<em class="replaceable"><code>client-name</code></em>/<em class="replaceable"><code>file-name</code></em></p></div><div class="example"><a name="example-ui-file-lookup"></a><div class="example-title">Example&nbsp;5.1.&nbsp;UI File Lookup</div><div class="example-contents"><p>OpenAM looks up <code class="filename">Login.jsp</code> in the following order
+   for a realm named <code class="literal">realm</code>, with the browser requesting
+   <code class="literal">en_GB</code> locale, the platform locale being
+   <code class="literal">hu_HU</code>, and the configuration suffix named
+   <code class="literal">o=openam</code>. The client name used in this example is the
+   generic client name <code class="literal">html</code>.</p><pre class="brush: shell;">openam_en_GB/services/realm/html/Login.jsp
+openam_en_GB/services/realm/Login.jsp
+openam_en_GB/services/html/Login.jsp
+openam_en_GB/services/Login.jsp
+openam_en_GB/html/Login.jsp
+openam_en_GB/Login.jsp
+openam_en/services/realm/html/Login.jsp
+openam_en/services/realm/Login.jsp
+openam_en/services/html/Login.jsp
+openam_en/services/Login.jsp
+openam_en/html/Login.jsp
+openam_en/Login.jsp
+openam_hu_HU/services/realm/html/Login.jsp
+openam_hu_HU/services/realm/Login.jsp
+openam_hu_HU/services/html/Login.jsp
+openam_hu_HU/services/Login.jsp
+openam_hu_HU/html/Login.jsp
+openam_hu_HU/Login.jsp
+openam_hu/services/realm/html/Login.jsp
+openam_hu/services/realm/Login.jsp
+openam_hu/services/html/Login.jsp
+openam_hu/services/Login.jsp
+openam_hu/html/Login.jsp
+openam_hu/Login.jsp
+openam/services/realm/html/Login.jsp
+openam/services/realm/Login.jsp
+openam/services/html/Login.jsp
+openam/services/Login.jsp
+openam/html/Login.jsp
+openam/Login.jsp
+default_en_GB/services/realm/html/Login.jsp
+default_en_GB/services/realm/Login.jsp
+default_en_GB/services/html/Login.jsp
+default_en_GB/services/Login.jsp
+default_en_GB/html/Login.jsp
+default_en_GB/Login.jsp
+default_en/services/realm/html/Login.jsp
+default_en/services/realm/Login.jsp
+default_en/services/html/Login.jsp
+default_en/services/Login.jsp
+default_en/html/Login.jsp
+default_en/Login.jsp
+default_hu_HU/services/realm/html/Login.jsp
+default_hu_HU/services/realm/Login.jsp
+default_hu_HU/services/html/Login.jsp
+default_hu_HU/services/Login.jsp
+default_hu_HU/html/Login.jsp
+default_hu_HU/Login.jsp
+default_hu/services/realm/html/Login.jsp
+default_hu/services/realm/Login.jsp
+default_hu/services/html/Login.jsp
+default_hu/services/Login.jsp
+default_hu/html/Login.jsp
+default_hu/Login.jsp
+default/services/realm/html/Login.jsp
+default/services/realm/Login.jsp
+default/services/html/Login.jsp
+default/services/Login.jsp
+default/html/Login.jsp
+default/Login.jsp</pre></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="basic-xui-configuration"></a>5.3.&nbsp;Configuring the XUI</h2></div></div></div><p>XUI is a new, still evolving UI for OpenAM, based on the Backbone.js
+     JavaScript Model-View-Controller (MVC) framework, Handlebars.js for
+     templating the "View" in the MVC framework, Underscore.js for the
+     JavaScript-related utility functions, and a programmable LESS CSS, working
+     with the OpenAM REST API.</p><p>Interface Stability: <a href="../../admin-guide/index/appendix-interface-stability.html#interface-stability" class="link">Internal</a> (not supported)</p><p>XUI is not supported for production use.</p><p>The main XUI configuration file is based on LESS CSS; for more
+     information, see <a class="link" href="http://lesscss.org/" target="_blank"><em class="citetitle">LESS, the Dynamic Stylesheet Language</em></a>.
+     If desired, you can incorporate additional LESS CSS features in the XUI,
+     above and beyond what is shown in the <code class="filename">themeConfig.json</code>
+     file described in this section.</p><p>If you want to test the XUI, the first step is to enable it on the login screen. To do so, login
+     to the OpenAM console as the administrator, and browse to Configuration &gt; Authentication &gt;
+     Core &gt; XUI Interface &gt; Enabled. The next time you start OpenAM, you will see the following screen:</p><div class="mediaobject" align="center"><a name="figure-xui-login"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/xui-login.png" align="middle" height="360" alt="The XUI Login Screen"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-xui-login.html" target="longdesc">D</a>]</span></div></div><p>The look and feel of this login screen and user profile page are defined by the main XUI configuration
+     file, <code class="filename">themeConfig.json</code>. You can find this file in the
+     <code class="filename">/path/to/openam/webapps/XUI</code> directory.</p><p>You can customize the settings in the <code class="filename">themeConfig.json</code> file. For
+     more information on each parameter in this file, see the Reference Guide chapter on <a href="../../reference/index/chap-xui-parameters.html" class="link">
+     <em class="citetitle">XUI Configuration Parameters</em></a>.</p><p>If desired, you can create themes for different realms. This assumes that you have already
+     configured a realm named <code class="literal">realm1</code>. For more information, see <a href="../../admin-guide/index/chap-realms.html" class="link">
+     <em class="citetitle">Configuring Realms</em></a> in the OpenAM Administration Guide.</p><p>Now to create a theme for the second realm, open the
+     <code class="filename">themeConfig.json</code> file in a text editor. Make a copy of all lines between the
+     left curly bracket <code class="literal">{</code> after the <code class="literal">themes</code> parameter, and the corresponding
+     right curly bracket <code class="literal">}</code> towards the end of the file.</p><div class="screen"><pre>{
+     "themes": [
+        {
+            "name": "default",
+            "path": "",
+            "realms": [".*"],
+            "regex": true,
+
+        . . .
+
+                "footer": {
+                    "mailto": "info@forgerock.com",
+                    "phone": "+47 2150108"
+                }
+            }
+        }
+     ]
+}</pre></div><p>For a new realm named <code class="literal">realm1</code>, the revised <code class="filename">themeConfig.json</code> file
+     should look similar to:</p><div class="screen"><pre>{
+     "themes": [
+         {
+            "name": "default",
+            "path": "",
+            "realms": [".*"],
+            "regex"" true,
+
+         . . .
+
+                 "footer": {
+                    "mailto": "info@forgerock.com",
+                    "phone": "+47 2150108"
+                 }
+             }
+         },
+         {
+            "name": "realm1",
+            "path": "path/to/realm1/",
+            "realms": ["realm1.*"],
+            "regex": true,
+
+         . . .
+
+                "footer": {
+                    "mailto": "info@example.com",
+                    "phone": "+1 555 555 5555"
+                }
+            }
+         }
+     ]
+}</pre></div><p>Be careful with the syntax. Do not forget the comma between realms. If in doubt about your JSON syntax,
+     refer to a validation tool such as <a class="link" href="http://jsonlint.com" target="_blank"><em class="citetitle">The
+     JSON Validator</em></a>.</p><p>If you want to keep a parameter used in the default realm, just delete it from the later realm. Except
+     for the following parameters, realm parameters inherit values from the default: <code class="literal">name</code>,
+     <code class="literal">path</code>, <code class="literal">realms</code>, and <code class="literal">regex</code>.</p><p>When configuring new or revised parameters, keep the following tips in mind:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>The <code class="literal">path</code> to the directory with custom realm settings require a
+             trailing forward slash <code class="literal">/</code>.</p></li><li class="listitem"><p>Logos may require custom height and width parameters.</p></li><li class="listitem"><p>Each of the <code class="literal">lessVars</code> parameters are based on variables defined in files
+             in the <code class="filename">/path/to/webapps/openam/XUI/css/user</code> directory.</p></li><li class="listitem"><p>After making changes, use available tools to make sure the file uses correct JSON syntax.</p></li><li class="listitem"><p>Each realm after the default requires at least the <code class="literal">name</code>,
+             <code class="literal">path</code>, <code class="literal">realms</code>, and <code class="literal">regex</code>
+             parameters.</p></li></ul></div><p>When testing different options, make sure to clear the browser cache on a regular basis. Otherwise, changes
+     that you have made may not be shown in your browser.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-install-das.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-cts.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;4.&nbsp;Installing OpenAM Distributed Authentication&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;6.&nbsp;Configuring the Core Token Service (CTS)</td></tr></table></div>
+</html>

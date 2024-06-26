@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>6.2. Installing the Jetty Policy Agent -  - OpenAM Java EE Policy Agent Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Java EE Policy Agent Installation Guide" />
+      <link rel="up" href="chap-jetty.html" title="Chapter 6. Installing the Jetty Server Policy Agent" />
+      <link rel="prev" href="before-jetty-agent-install.html" title="6.1. Before You Install" />
+      <link rel="next" href="silent-jetty-agent-installation.html" title="6.3. Silent Jetty Policy Agent Installation" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="6.2. Installing the Jetty Policy Agent" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-3095";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM Java EE Policy Agent  Installation Guide<br />Chapter 6. Installing the Jetty Server Policy Agent
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="before-jetty-agent-install.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-jetty.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="silent-jetty-agent-installation.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="install-jetty-agent"></a>6.2. Installing the Jetty Policy Agent
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <p>Complete the following procedures to install the policy agent.</p>
+            <div class="procedure"><a id="create-jetty-agent-profile"></a><p class="title"><strong>Procedure 6.1. To Create the Jetty Agent Profile</strong></p>
+               <p>Regardless of whether you store configurations centrally in OpenAM
+                     or locally with your agents, the agent requires a profile so that it can
+                     connect to and communicate with OpenAM.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>In the OpenAM console, browse to Access Control &gt;
+                            <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; J2EE,
+                            and then click the New... button in the Agent table.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Complete the web form using the following hints.</p>
+                     <div class="variablelist">
+                        <dl class="variablelist">
+                           <dt><span class="term">Name</span></dt>
+                           <dd>
+                              <p>The name for the agent profile used when you install the
+                                        agent
+                              </p>
+                           </dd>
+                           <dt><span class="term">Password</span></dt>
+                           <dd>
+                              <p>Password the agent uses to authenticate to OpenAM</p>
+                           </dd>
+                           <dt><span class="term">Configuration</span></dt>
+                           <dd>
+                              <p>Centralized configurations are stored in the OpenAM configuration
+                                        store. You can manage the centralized configuration through the OpenAM
+                                        console. Local configurations are stored in a file alongside the
+                                        agent.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Server URL</span></dt>
+                           <dd>
+                              <p>The full URL to an OpenAM instance, or if OpenAM is deployed in
+                                        a site configuration (behind a load balancer) then the site URL
+                              </p>
+                              <p>In centralized configuration mode, the Server URL is used to
+                                        populate the agent profile for services such as Login, Logout, Naming,
+                                        and Cross Domain SSO.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Agent URL</span></dt>
+                           <dd>
+                              <p>The URL to the J2EE agent application, such as
+                                        <code class="literal">http://www.example.com:8080/agentapp</code></p>
+                              <p>In centralized configuration mode, the Agent URL is used to
+                                        populate the Agent Profile for services such as notifications.
+                              </p>
+                           </dd>
+                        </dl>
+                     </div>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="create-jetty-agent-pwdfile"></a><p class="title"><strong>Procedure 6.2. To Create the Password File</strong></p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Create a text file containing only the password.</p><pre class="screen">$ echo password &gt; /tmp/pwd.txt</pre></li>
+                  <li class="step">
+                     <p>Protect the password file you create as appropriate for your
+                            operating system.
+                     </p><pre class="screen">$ chmod 400 /tmp/pwd.txt</pre></li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-agent-into-jetty"></a><p class="title"><strong>Procedure 6.3. To Install the Policy Agent into Jetty</strong></p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Shut down the Jetty server where you plan to install the
+                            agent.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Make sure OpenAM is running.</p>
+                  </li>
+                  <li class="step">
+                     <p>Run <span class="command"><strong>agentadmin --install</strong></span> to install the agent.
+                     </p><pre class="screen">$ /path/to/j2ee_agents/jetty_v61_agent/bin/agentadmin --install
+...
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Jetty Server Config Directory : /path/to/jetty/etc
+OpenAM server URL : http://openam.example.com:8080/openam
+Jetty installation directory. : /path/to/jetty
+Agent URL : http://www.example.com:8080/agentapp
+Agent Profile name : Jetty Agent
+Agent Profile Password file name : /tmp/pwd.txt
+
+...
+SUMMARY OF AGENT INSTALLATION
+-----------------------------
+Agent instance name: Agent_001
+Agent Bootstrap file location:
+/path/to/j2ee_agents/jetty_v61_agent/Agent_001/config/
+ 
+Agent Configuration file location
+/path/to/j2ee_agents/jetty_v61_agent/Agent_001/config/
+ 
+Agent Audit directory location:
+/path/to/j2ee_agents/jetty_v61_agent/Agent_001/logs/audit
+Agent Debug directory location:
+/path/to/j2ee_agents/jetty_v61_agent/Agent_001/logs/debug
+
+
+Install log file location:
+/path/to/j2ee_agents/jetty_v61_agent/installer-logs/audit/install.log
+...</pre><p>Upon successful completion, the installer has updated Jetty's
+                            <code class="filename">start.jar</code> to reference the agent, set up the agent
+                            web application, and also set up configuration and log directories for the
+                            agent.
+                     </p>
+                     <div class="note" style="font-style: italic;">
+                        <table border="0" summary="Note">
+                           <tr>
+                              <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="common/images/admon/note.png" /></td>
+                              <th align="left">Note</th>
+                           </tr>
+                           <tr>
+                              <td align="left" valign="top">
+                                 <p>If the agent is in a different domain than the server, refer to <em class="citetitle">Administration Guide</em> procedure, <a href="../admin-guide/chap-cdsso.html" class="link"><em class="citetitle">Configuring Cross-Domain
+                                             Single Sign On</em></a>.
+                                 </p>
+                              </td>
+                           </tr>
+                        </table>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>Take note of the configuration files and log locations.</p>
+                     <p>Each agent instance that you install on the system has its own
+                            numbered configuration and logs directory. The first agent's configuration
+                            and logs are thus located under the directory
+                            <code class="filename">j2ee_agents/jetty_v61_agent/Agent_001/</code>.
+                     </p>
+                     <div class="variablelist">
+                        <dl class="variablelist">
+                           <dt><span class="term"><code class="filename">config/</code></span></dt>
+                           <dd>
+                              <p>Used to bootstrap the J2EE policy agent, allowing the agent to
+                                        connect to OpenAM and download its configuration
+                              </p>
+                           </dd>
+                           <dt><span class="term"><code class="filename">config/</code></span></dt>
+                           <dd>
+                              <p>Only used if you configured the J2EE policy agent to use local
+                                        configuration
+                              </p>
+                           </dd>
+                           <dt><span class="term"><code class="filename">logs/audit/</code></span></dt>
+                           <dd>
+                              <p>Operational audit log directory, only used if remote logging
+                                        to OpenAM is disabled
+                              </p>
+                           </dd>
+                           <dt><span class="term"><code class="filename">logs/debug/</code></span></dt>
+                           <dd>
+                              <p>Debug directory where the <code class="filename">debug.out</code> debug
+                                        file resides. Useful in troubleshooting policy agent issues.
+                              </p>
+                           </dd>
+                        </dl>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>If your policy agent configuration is not in the top-level realm (/),
+                               then you must edit config/ to identify
+                               the sub-realm that has your policy agent configuration.
+                               Find com.sun.identity.agents.config.organization.name and change
+                               the / to the path to your policy agent profile. This allows the policy agent
+                               to properly identify itself to the OpenAM server. 
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>To protect a web application, you must add the following filter
+                            to the application's <code class="filename">web.xml</code> configuration,
+                            following the opening &lt;web-app&gt; tag. The file for the sample 
+                            application delivered with the agent is 
+                            <code class="filename">/path/to/j2ee_agents/jetty_v61_agent/sampleapp/etc/web.xml</code>.
+                     </p><pre class="programlisting"> &lt;filter&gt;
+  &lt;filter-name&gt;Agent&lt;/filter-name&gt;
+  &lt;display-name&gt;Agent&lt;/display-name&gt;
+  &lt;description&gt;OpenAM Policy Agent Filter&lt;/description&gt;
+ &lt;filter-class&gt;com.sun.identity.agents.filter.AmAgentFilter&lt;/filter-class&gt;
+ &lt;/filter&gt;
+ &lt;filter-mapping&gt;
+  &lt;filter-name&gt;Agent&lt;/filter-name&gt;
+  &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+  &lt;dispatcher&gt;REQUEST&lt;/dispatcher&gt;
+  &lt;dispatcher&gt;INCLUDE&lt;/dispatcher&gt;
+  &lt;dispatcher&gt;FORWARD&lt;/dispatcher&gt;
+  &lt;dispatcher&gt;ERROR&lt;/dispatcher&gt;
+ &lt;/filter-mapping&gt;</pre></li>
+                  <li class="step">
+                     <p>Start the Jetty server where you installed the agent.</p><pre class="screen">$ cd /path/to/jetty ; java -jar start.jar
+...
+2011-09-15 12:49:55.469:INFO::Extract file:/path/to/jetty/webapps/agentapp.war
+...
+2011-09-15 12:50:14.163:INFO::Started SelectChannelConnector@0.0.0.0:8080</pre></li>
+                  <li class="step">
+                     <p>If you have a policy configured, you can test your policy agent.
+                            For example, try to browse to a resource that your policy agent protects.
+                            You should be redirected to OpenAM to authenticate, for example as user
+                            <code class="literal">demo</code>, password <code class="literal">changeit</code>. After
+                            you authenticate, OpenAM then redirects you back to the resource you tried
+                            to access.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-about-jee-agents.html" tabindex="1">1. About OpenAM Java EE Policy Agents</a></span><ul>
+                              <li><span class="file"><a href="example-j2ee-agent-interaction.html" tabindex="1">1.1. How the User, Application, Policy Agent, &amp; OpenAM Interact</a></span></li>
+                              <li><span class="file"><a href="j2ee-agent-configuration.html" tabindex="1">1.2. How J2EE Policy Agents are Configured</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-apache-tomcat.html" tabindex="1">2. Installing the Apache Tomcat Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-tomcat-agent-install.html" tabindex="1">2.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-tomcat-agent.html" tabindex="1">2.2. Installing the Tomcat Policy Agent</a></span></li>
+                              <li><span class="file"><a href="silent-tomcat-agent-installation.html" tabindex="1">2.3. Silent Tomcat Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-tomcat-agent.html" tabindex="1">2.4. Remove Tomcat Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-glassfish.html" tabindex="1">3. Installing the GlassFish Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-glassfish-agent-install.html" tabindex="1">3.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-glassfish-agent.html" tabindex="1">3.2. Installing the GlassFish Policy Agent</a></span></li>
+                              <li><span class="file"><a href="silent-glassfish-agent-installation.html" tabindex="1">3.3. Silent GlassFish Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-glassfish-agent.html" tabindex="1">3.4. Removing GlassFish Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-jboss-4and5.html" tabindex="1">4. Installing the JBoss 4 and 5 Application Server Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-jboss4and5-agent-install.html" tabindex="1">4.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-jboss4and5-agent.html" tabindex="1">4.2. Installing the JBoss Policy Agent</a></span></li>
+                              <li><span class="file"><a href="silent-jboss4and5-agent-installation.html" tabindex="1">4.3. Silent JBoss Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall4and5-jboss-agent.html" tabindex="1">4.4. Removing JBoss Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-jboss-7.html" tabindex="1">5. Installing the JBoss 7 Application Server Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-jboss7-agent-install.html" tabindex="1">5.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-jboss7-agent.html" tabindex="1">5.2. Installing the JBoss Policy Agent</a></span></li>
+                              <li><span class="file"><a href="silent-jboss7-agent-installation.html" tabindex="1">5.3. Silent JBoss Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-jboss7-agent.html" tabindex="1">5.4. Removing JBoss Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-jetty.html" tabindex="1">6. Installing the Jetty Server Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-jetty-agent-install.html" tabindex="1">6.1. Before You Install</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="install-jetty-agent.html" tabindex="1">6.2. Installing the Jetty Policy Agent</a></span></li>
+                              <li><span class="file"><a href="silent-jetty-agent-installation.html" tabindex="1">6.3. Silent Jetty Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-jetty-agent.html" tabindex="1">6.4. Removing Jetty Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-weblogic.html" tabindex="1">7. Installing the Oracle WebLogic Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-weblogic-agent-install.html" tabindex="1">7.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-weblogic-agent.html" tabindex="1">7.2. Installing the WebLogic Policy Agent</a></span></li>
+                              <li><span class="file"><a href="silent-weblogic-agent-installation.html" tabindex="1">7.3. Silent WebLogic Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="post-weblogic-agent-installation.html" tabindex="1">7.4. Post Installation of WebLogic Policy Agent</a></span></li>
+                              <li><span class="file"><a href="uninstall-weblogic-agent.html" tabindex="1">7.5. Removing WebLogic Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-websphere.html" tabindex="1">8. Installing the IBM WebSphere Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-websphere-agent-install.html" tabindex="1">8.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-websphere-agent.html" tabindex="1">8.2. Installing the WebSphere Policy Agent</a></span></li>
+                              <li><span class="file"><a href="silent-websphere-agent-installation.html" tabindex="1">8.3. Silent WebSphere Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-websphere-agent.html" tabindex="1">8.4. Removing WebSphere Policy Agent Software</a></span></li>
+                              <li><span class="file"><a href="websphere-network-deployment.html" tabindex="1">8.5. Notes About WebSphere Network Deployment</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-troubleshooting.html" tabindex="1">9. Troubleshooting</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

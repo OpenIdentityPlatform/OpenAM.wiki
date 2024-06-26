@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 9. Troubleshooting</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-troubleshooting"/>Chapter 9. Troubleshooting</h1></div></div></div><a id="d0e2973" class="indexterm"/><p>This chapter offers solutions to issues during installation of OpenAM
+  policy agents.</p><div class="qandaset"><h2 class="title"><a id="solutions-to-common-issues"/>Solutions to Common Issues</h2><p>This section offers solutions to common problems when installing 
+   OpenAM policy agents.</p><table border="0"><colgroup><col align="left" width="1%"/><col/></colgroup><tbody><tr class="question"><td align="left" valign="top"><a id="cannot-install-over-https"/><a id="d0e2984"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>I am trying to install a policy agent, connecting to OpenAM over
+    HTTPS, and seeing the following error.</p><pre class="screen">OpenAM server URL: https://openam.example.com:8443/openam
+
+WARNING: Unable to connect to OpenAM server URL. Please specify the
+correct OpenAM server URL by hitting the Back button (&lt;) or if the OpenAM
+server URL is not started and you want to start it later, please proceed with
+the installation.
+If OpenAM server is SSL enabled and the root CA certificate for the OpenAM
+server certificate has been not imported into installer JVMs key store (see
+installer-logs/debug/Agent.log for detailed exception), import the root
+CA certificate and restart the installer; or continue installation without
+verifying OpenAM server URL.</pre><p>What should I do?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>The Java platform includes certificates from many Certificate
+    Authorities (CAs). If however you run your own CA, or you use self-signed
+    certificates for HTTPS on the container where you run OpenAM, then the
+    <span class="command"><strong>agentadmin</strong></span> command cannot trust the certificate
+    presented during connection to OpenAM, and so cannot complete installation
+    correctly.</p><p>After setting up the container where you run OpenAM to use HTTPS,
+    get the certificate to trust in a certificate file. The certificate you
+    want is the that of the CA who signed the container certificate, or the
+    certificate itself if the container certificate is self-signed.</p><p>Copy the certificate file to the system where you plan to install the
+    policy agent. Import the certificate into a trust store that you will use
+    during policy agent installation. If you import the certificate into the
+    default trust store for the Java platform, then the
+    <span class="command"><strong>agentadmin</strong></span> command can recognize it without additional
+    configuration.</p><p>Export and import of self-signed certificates is demonstrated in the
+    <em class="citetitle">Administration Guide</em> chapter on <span class="olink"><em class="citetitle">Managing
+    Certificates</em></span>.</p></td></tr><tr class="question"><td align="left" valign="top"><a id="cannot-install-with-ibm-java"/><a id="d0e3015"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>I am trying to install the WebSphere policy agent on Linux.
+    The system has IBM Java. When I run <span class="command"><strong>agentadmin --install</strong></span>,
+    the script fails to encrypt the password from the password file, ending
+    with this message:</p><pre class="literallayout">ERROR: An unknown error has occurred (null). Please try again.</pre><p>What should I do?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>You must edit <span class="command"><strong>agentadmin</strong></span> to use IBMJCE, and then
+    try again.</p><p>See <span class="olink"><em class="citetitle">To Install
+    With IBM Java</em></span>.</p></td></tr><tr class="question"><td align="left" valign="top"><a id="websphere-SRVE0190E-file-not-found"/><a id="d0e3038"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>After installing a Java EE policy agent on WebSphere AS 7 or 8,
+    accessing a URL for a folder in a protected application such as
+    <code class="literal">http://openam.example.com:9080/test/</code> results in
+    <code class="literal">Error 404: SRVE0190E: File not found: {0}</code>, and
+    redirection fails. What should I do to work around this problem?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>Perform the following steps to work around the problem, by setting
+    the WebSphere custom property
+    <code class="literal">com.ibm.ws.webcontainer.invokeFiltersCompatibility=true</code>.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>In the administration console, browse to Servers &gt; Server Types,
+      and then click WebSphere application servers.</p></li><li class="listitem"><p>Click the server for which to apply the custom property.</p></li><li class="listitem"><p>Browse to Configuration &gt; Container settings &gt; Web Container
+      Settings &gt; Web container.</p></li><li class="listitem"><p>Under Configuration &gt; Additional Properties, click Custom
+      Properties.</p></li><li class="listitem"><p>In the Custom Properties page, click New.</p></li><li class="listitem"><p>In the settings page, enter the Name
+      <code class="literal">com.ibm.ws.webcontainer.invokeFiltersCompatibility</code> and
+      Value <code class="literal">true</code> for the custom property.</p><p>Some properties are case sensitive.</p></li><li class="listitem"><p>Click Apply or OK as applicable.</p></li><li class="listitem"><p>Click Save in the Message box that appears.</p></li><li class="listitem"><p>Restart the server for the custom property to take effect.</p></li></ol></div><p>See the IBM documentation on <a class="link" href="http://www-01.ibm.com/support/docview.wss?uid=swg21284395" target="_blank"><em class="citetitle">Setting webcontainer custom properties</em></a>
+    for additional information.</p></td></tr></tbody></table></div></div></body></html>

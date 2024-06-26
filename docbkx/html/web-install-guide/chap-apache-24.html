@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;3.&nbsp;Installing the Apache 2.4 Policy Agent</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Web Policy Agent Installation Guide"><link rel="up" href="index.html" title="OpenAM Web Policy Agent Installation Guide"><link rel="prev" href="chap-apache-22.html" title="Chapter&nbsp;2.&nbsp;Installing the Apache 2.2 Policy Agent"><link rel="next" href="chap-msiis-6.html" title="Chapter&nbsp;4.&nbsp;Installing the Microsoft IIS 6 Policy Agent"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;3.&nbsp;Installing the Apache 2.4 Policy Agent</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-apache-22.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-msiis-6.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-apache-24"></a>Chapter&nbsp;3.&nbsp;Installing the Apache 2.4 Policy Agent</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-apache-24.html#before-apache24-agent-install">3.1. Before You Install</a></span></dt><dt><span class="section"><a href="chap-apache-24.html#install-apache24-web-agent">3.2. Installing Apache 2.4 Web Policy Agent</a></span></dt><dt><span class="section"><a href="chap-apache-24.html#custom-apache24-agent-installation">3.3. Custom Apache 2.4 Web Policy Agent Installation</a></span></dt><dt><span class="section"><a href="chap-apache-24.html#uninstall-apache24-agent">3.4. Remove Apache 2.4 Web Policy Agent Software</a></span></dt></dl></div><a class="indexterm" name="d0e692"></a><p>This chapter covers installation of the policy agent for Apache
+ HTTP Server 2.4.x.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="before-apache24-agent-install"></a>3.1.&nbsp;Before You Install</h2></div></div></div><p>Make sure OpenAM is installed, running, that you can contact OpenAM
+  from the system running the policy agent. Next, create a profile for your
+  policy agent as described in the <em class="citetitle">Administration Guide</em>
+  section on <a href="../../admin-guide/index/chap-agents.html#create-agent-profiles" class="link"><em class="citetitle">Creating Agent
+  Profiles</em></a>. To protect resources with the agent also create
+  at least one policy as described in the section on <a href="../../admin-guide/index/chap-authz-policy.html#configure-authz-policy" class="link"><em class="citetitle">Configuring
+  Policies</em></a>. Consider creating a simple policy, such as a
+  policy that allows only authenticated users to access your resources, in order
+  to test your policy agent after installation.</p><p>You must install Apache HTTP Server before you install the policy
+  agent, and you must stop the server during installation.</p><p>You must install a supported version of the Java runtime environment.
+         Please review the <a href="../../release-notes/index/chap-before-you-install.html#java-requirements" class="link">
+             <em class="citetitle">OpenAM Release Notes</em></a> for the currently supported version
+         of Java, and set the <code class="literal">JAVA_HOME</code> environment
+         variable accordingly. The policy agent installer requires Java.</p><p>Go to <a href="../../install-guide/index/chap-prepare-install.html#download-openam-software" class="link"><em class="citetitle">Obtaining OpenAM Software</em></a>
+  to determine which version of the agent to download and download the agent.
+  Also verify the checksum of the file you download against the checksum
+  posted on the download page.</p><p>Unzip the file in the directory where you plan to install the web
+  policy agent. The agent you install stores its configuration and logs
+  under this directory.</p><div class="variablelist"><p>When you unzip the policy agent .zip download, you find the following
+   directories under the <code class="filename">web_agents/apache24_agent</code>
+   directory.</p><dl class="variablelist"><dt><span class="term"><code class="filename">bin</code></span></dt><dd><p>Contains the installation and configuration program,
+     <span class="command"><strong>agentadmin</strong></span>; the certificate management tool
+     <span class="command"><strong>certutil</strong></span> and the password hashing tool
+     <span class="command"><strong>crypt_util</strong></span>.</p></dd><dt><span class="term"><code class="filename">config</code></span></dt><dd><p>Configuration templates used by the <span class="command"><strong>agentadmin</strong></span>
+     command during installation</p></dd><dt><span class="term"><code class="filename">data</code></span></dt><dd><p>Not used</p></dd><dt><span class="term"><code class="filename">etc</code></span></dt><dd><p>Apache configuration template used during installation</p></dd><dt><span class="term"><code class="filename">installer-logs</code></span></dt><dd><p>Location for log files written during installation</p></dd><dt><span class="term"><code class="filename">lib</code></span></dt><dd><p>Shared libraries used by the web policy agent</p></dd><dt><span class="term"><code class="filename">locale</code></span></dt><dd><p>Property files used by the installation program</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="install-apache24-web-agent"></a>3.2.&nbsp;Installing Apache 2.4 Web Policy Agent</h2></div></div></div><p>Complete the following procedures to install the policy agent.</p><div class="procedure"><a name="create-apache24-agent-profile"></a><div class="procedure-title">Procedure&nbsp;3.1.&nbsp;To Create the Apache 2.4 Web Agent Profile</div><p>Regardless of whether you store configurations centrally in OpenAM
+   or locally with your agents, the agent requires a profile so that it can
+   connect to and communicate with OpenAM.</p><ol class="procedure" type="1"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em>&gt; Agents &gt; Web,
+    and then click the New... button in the Agent table.</p></li><li class="step"><p>Complete the web form using the following hints.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Name</span></dt><dd><p>The name for the agent profile used when you install the
+       agent</p></dd><dt><span class="term">Password</span></dt><dd><p>Password the agent uses to authenticate to OpenAM</p></dd><dt><span class="term">Configuration</span></dt><dd><p>Centralized configurations are stored in the OpenAM configuration
+       store. You can manage the centralized configuration through the OpenAM
+       console. Local configurations are stored in a file alongside the
+       agent.</p></dd><dt><span class="term">Server URL</span></dt><dd><p>The full URL to an OpenAM instance, or if OpenAM is deployed in
+       a site configuration (behind a load balancer) then the site URL</p><p>In centralized configuration mode, the Server URL is used to
+       populate the agent profile for services such as Login, Logout, Naming,
+       and Cross Domain SSO.</p></dd><dt><span class="term">Agent URL</span></dt><dd><p>The web server URL that the agent protects</p><p>In centralized configuration mode, the Agent URL is used to
+       populate the Agent Profile for services such as notifications.</p></dd></dl></div></li></ol></div><div class="procedure"><a name="create-apache24-agent-pwdfile"></a><div class="procedure-title">Procedure&nbsp;3.2.&nbsp;To Create the Password File</div><ol class="procedure" type="1"><li class="step"><p>Create a text file containing only the password.</p><div class="screen"><pre>$ echo password &gt; /tmp/pwd.txt</pre></div></li><li class="step"><p>Protect the password file you create as appropriate for your
+    operating system.</p><div class="screen"><pre>$ chmod 400 /tmp/pwd.txt</pre></div></li></ol></div><div class="procedure"><a name="install-agent-into-apache24"></a><div class="procedure-title">Procedure&nbsp;3.3.&nbsp;To Install the Policy Agent into Apache 2.4</div><ol class="procedure" type="1"><li class="step"><p>Shut down the Apache 2.4 server where you plan to install the
+    agent.</p><div class="screen"><pre>$ /path/to/apache24/bin/apachectl -k stop</pre></div></li><li class="step"><p>Make sure OpenAM is running.</p></li><li class="step"><p>Run <span class="command"><strong>./agentadmin --install</strong></span> to install the
+    agent.</p><div class="screen"><pre>$ cd /path/to/web_agents/apache24_agent/bin/
+$ ./agentadmin --install
+...
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Apache Server Config Directory : /path/to/apache24/conf 
+OpenAM server URL : http://openam.example.com:8080/openam 
+Agent URL : http://www.example.com:80
+Agent Profile name : Apache Web Agent 
+Agent Profile Password file name : /tmp/pwd.txt 
+
+...
+SUMMARY OF AGENT INSTALLATION
+-----------------------------
+Agent instance name: Agent_001
+Agent Bootstrap file location:
+/path/to/web_agents/apache24_agent/Agent_001/config/
+ OpenSSOAgentBootstrap.properties
+Agent Configuration Tag file location
+/path/to/web_agents/apache24_agent/Agent_001/config/
+ OpenSSOAgentConfiguration.properties
+Agent Audit directory location:
+/path/to/web_agents/apache24_agent/Agent_001/logs/audit
+Agent Debug directory location:
+/path/to/web_agents/apache24_agent/Agent_001/logs/debug
+
+
+Install log file location:
+/path/to/web_agents/apache24_agent/installer-logs/audit/install.log
+...</pre></div><p>Upon successful completion, the installer has added the agent as
+    a module to the Apache 2.4 configuration, and also set up configuration
+    and log directories for the agent. You can find a backup Apache HTTPD
+    configuration file, <code class="filename">http.conf-preAmAgent-*</code>,
+    in the Apache HTTPD configuration directory.</p><div class="note"><h3 class="title">Note</h3><p>If the agent is in a different domain than the OpenAM server,
+     refer to the <em class="citetitle">Administration Guide</em> procedure,
+     <a href="../../admin-guide/index/chap-cdsso.html" class="link"><em class="citetitle">Configuring
+     Cross-Domain Single Sign On</em></a>.</p></div></li><li class="step"><p>Take note of the configuration files and log locations.</p><p>Each agent instance that you install on the system has its own
+    numbered configuration and logs directory. The first agent's configuration
+    and logs are thus located under the directory
+    <code class="filename">web_agents/apache24_agent/Agent_001/</code>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">config/OpenSSOAgentBootstrap.properties</code></span></dt><dd><p>Used to bootstrap the web policy agent, allowing the agent to
+       connect to OpenAM and download its configuration</p></dd><dt><span class="term"><code class="filename">config/OpenSSOAgentConfiguration.properties</code></span></dt><dd><p>Only used if you configured the web policy agent to use local
+       configuration</p></dd><dt><span class="term"><code class="filename">logs/audit/</code></span></dt><dd><p>Operational audit log directory, only used if remote logging
+       to OpenAM is disabled</p></dd><dt><span class="term"><code class="filename">logs/debug/</code></span></dt><dd><p>Debug directory where the <code class="filename">amAgent</code> debug file
+       resides. Useful in troubleshooting policy agent issues.</p></dd></dl></div></li><li class="step"><p>If your policy agent configuration is not in the top-level realm (/),
+       then you must edit
+       <code class="filename">config/OpenSSOAgentBootstrap.properties</code> to
+       indentify the sub-realm that has your policy agent configuration.
+       Find com.sun.identity.agents.config.organization.name and change
+       the / to the path to your policy agent profile. This allows the
+       policy agent to properly identify itself to the OpenAM server.</p></li><li class="step"><p>Start the Apache 2.4 server where you installed the agent.</p><div class="screen"><pre>$ /path/to/apache24/bin/apachectl -k start</pre></div></li></ol></div><div class="procedure"><a name="check-apache24-agent-installation"></a><div class="procedure-title">Procedure&nbsp;3.4.&nbsp;To Check the Policy Agent Installation</div><ol class="procedure" type="1"><li class="step"><p>Check the Apache 2.4 error log after you start the server to make
+    sure startup completed successfully.</p><div class="screen"><pre>$ tail -n 2 /path/to/apache24/logs/error_log
+[Fri Sep 14 12:48:55.765192 2012] [dsame:notice] [pid 18991:tid 3075335872]
+ Policy web agent shared memory configuration: notif_shm_size[2099200],
+ pdp_shm_size[3213312], max_pid_count[256], max_pdp_count[256]
+[Fri Sep 14 12:48:55.774790 2012] [mpm_event:notice] [pid 18991:tid 3075335872]
+ AH00489: Apache/2.4.3 (Unix) DSAME/3.0 configured
+ -- resuming normal operations</pre></div></li><li class="step"><p>Check the <code class="filename">amAgent</code> debug log to verify that
+    no errors occurred on startup.</p><div class="screen"><pre>$ tail /path/to/web_agents/apache24_agent/Agent_001/logs/debug/amAgent
+2012-09-14 12:48:55.613      -1 18991:85fdd48 all: ==============...=====
+2012-09-14 12:48:55.614      -1 18991:85fdd48 all: Version: ...
+2012-09-14 12:48:55.614      -1 18991:85fdd48 all: Revision: ...
+2012-09-14 12:48:55.614      -1 18991:85fdd48 all: Build Date: ...
+2012-09-14 12:48:55.614      -1 18991:85fdd48 all: Build Machine: ...
+2012-09-14 12:48:55.614      -1 18991:85fdd48 all: ==============...=====</pre></div></li><li class="step"><p>If you have a policy configured, you can test your policy agent.
+    For example, try to browse to a resource that your policy agent protects.
+    You should be redirected to OpenAM to authenticate, for example as user
+    <code class="literal">demo</code>, password <code class="literal">changeit</code>. After
+    you authenticate, OpenAM then redirects you back to the resource you tried
+    to access.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-apache24-agent-installation"></a>3.3.&nbsp;Custom Apache 2.4 Web Policy Agent Installation</h2></div></div></div><p>When running multiple Apache 2.4 servers on the same host, use
+  <span class="command"><strong>./agentadmin --custom-install</strong></span>.</p><p>When performing a scripted, silent installation, use
+  <span class="command"><strong>./agentadmin --install --saveResponse
+  <em class="replaceable"><code>response-file</code></em></strong></span>
+  to create a response file for scripted installation. Then install silently
+  using <span class="command"><strong>./agentadmin --install --useResponse
+  <em class="replaceable"><code>response-file</code></em></strong></span>.</p><p>With <span class="command"><strong>./agentadmin --custom-install</strong></span>, you can opt to
+  create the policy agent profile during installation. The OpenAM administrator
+  must first create an agent administrator user, as described in <a href="../../admin-guide/index/chap-agents.html#delegate-agent-profile-creation" class="link"><em class="citetitle">Delegating Agent
+  Profile Creation</em></a>, and provide you with the agent
+  administrator user name and password. Before running the
+  <span class="command"><strong>./agentadmin --custom-install</strong></span> command, put the password
+  alone in a read-only file only the user installing can access, as for the
+  agent password. When the <span class="command"><strong>agentadmin</strong></span> command prompts you to
+  create the profile during installation, enter <code class="literal">true</code>, and
+  then respond to the <span class="command"><strong>agentadmin</strong></span> prompts for the agent
+  administrator user name and password file.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="uninstall-apache24-agent"></a>3.4.&nbsp;Remove Apache 2.4 Web Policy Agent Software</h2></div></div></div><p>Shut down the Apache 2.4 server before you uninstall the
+    policy agent.</p><div class="screen"><pre>$ /path/to/apache24/bin/apachectl -k stop</pre></div><p>To remove the web policy agent, use <span class="command"><strong>./agentadmin
+  --uninstall</strong></span>.</p><div class="screen"><pre>$ ./agentadmin --uninstall
+...
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Apache Server Config Directory : /path/to/apache24/conf 
+
+...
+Deleting the config directory
+/path/to/web_agents/apache24_agent/Agent_001/config
+...DONE.
+
+Removing Agent parameters from /path/to/apache24/conf/httpd.conf file
+...DONE.
+
+
+Uninstall log file location:
+/path/to/web_agents/apache24_agent/installer-logs/audit/uninstall.log
+...</pre></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-apache-22.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-msiis-6.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;2.&nbsp;Installing the Apache 2.2 Policy Agent&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;4.&nbsp;Installing the Microsoft IIS 6 Policy Agent</td></tr></table></div>
+</html>

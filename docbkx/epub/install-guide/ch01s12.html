@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.12. Preparing Oracle WebLogic</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-oracle-weblogic"/>1.12. Preparing Oracle WebLogic</h1></div></div></div><p>Before you deploy OpenAM, update the JVM options as described in
+  <a class="xref" href="ch01s02.html" title="1.2. Preparing a Java Environment">Section 1.2, “Preparing a Java Environment”</a>.</p><div class="orderedlist"><p>
+    In addition, edit the WebLogic domain configuration
+    to allow basic authentication credentials to be passed back to OpenAM.
+   </p><p>
+    By default WebLogic attempts to resolve authentication credentials itself.
+    When you change the WebLogic domain configuration, you make sure that
+    OpenAM OAuth 2.0 providers receive basic authentication credentials
+    for OAuth 2.0 grants that rely on basic authentication.
+   </p><ol class="orderedlist"><li class="listitem"><p>
+     Stop WebLogic server.
+    </p></li><li class="listitem"><p>
+     Edit the WebLogic domain configuration,
+     <code class="filename">/path/to/wlsdomain/config/config.xml</code>,
+     setting <code class="literal">&lt;enforce-valid-basic-auth-credentials&gt;</code>
+     to <code class="literal">false</code> in the
+     <code class="literal">&lt;security-configuration</code> element.
+    </p><div class="informalexample"><pre class="programlisting">
+  &lt;security-configuration&gt;
+    &lt;enforce-valid-basic-auth-credentials&gt;false&lt;/enforce-valid-basic-auth-credentials&gt;
+  &lt;/security-configuration&gt;
+     </pre></div></li><li class="listitem"><p>
+     Start WebLogic server.
+    </p></li></ol></div><p>
+    When deploying OpenAM on WebLogic 11g (version 10.3.x),
+    use the SOAP with Attachments API for Java (SAAJ) implementation
+    from the Java Runtime Environment, rather than the WebLogic implementation.
+
+    The WebLogic implementation can cause OpenAM to throw exceptions with the
+    message <code class="literal">java.lang.UnsupportedOperationException:
+    This class does not support SAAJ 1.1</code>,
+    and to fail to authenticate users in some cases.
+
+    No change is necessary when deploying OpenAM on WebLogic 12c.
+   </p><p>
+    To use the Sun/Oracle Java SAAJ implementation,
+    edit the WebLogic start up script for the domain where OpenAM runs, such as
+    <code class="filename">/path/to/weblogic/user_projects/domains/wlsdomain/bin/startWebLogic.sh</code>.
+
+    Change the following line:
+
+    </p><pre class="programlisting">${DOMAIN_HOME}/bin/startWebLogic.sh $*</pre><p>
+
+    To set the <code class="literal">javax.xml.soap.MessageFactory</code> property:
+
+    </p><pre class="programlisting">${DOMAIN_HOME}/bin/startWebLogic.sh \
+-Djavax.xml.soap.MessageFactory=\
+com.sun.xml.internal.messaging.saaj.soap.ver1_1.SOAPMessageFactory1_1Impl $*</pre><p>
+   </p><p>
+    Restart WebLogic for the change to take effect.
+   </p></div></body></html>

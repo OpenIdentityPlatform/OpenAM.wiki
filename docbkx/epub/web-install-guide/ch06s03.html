@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.3. Custom Oracle iPlanet Web Policy Agent Installation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="custom-sjsws-agent-installation"/>6.3. Custom Oracle iPlanet Web Policy Agent Installation</h1></div></div></div><p>For alternative installations, use <span class="command"><strong>agentadmin
+  --custom-install</strong></span>.</p><p>When performing a scripted, silent installation, use
+  <span class="command"><strong>agentadmin --install --saveResponse
+  <em class="replaceable"><code>response-file</code></em></strong></span>
+  to create a response file for scripted installation. Then install silently
+  using <span class="command"><strong>agentadmin --install --useResponse
+  <em class="replaceable"><code>response-file</code></em></strong></span>.</p><p>With <span class="command"><strong>./agentadmin --custom-install</strong></span>, you can opt to
+  create the policy agent profile during installation. The OpenAM administrator
+  must first create an agent administrator user, as described in <span class="olink"><em class="citetitle">Delegating Agent
+  Profile Creation</em></span>, and provide you with the agent
+  administrator user name and password. Before running the
+  <span class="command"><strong>./agentadmin --custom-install</strong></span> command, put the password
+  alone in a read-only file only the user installing can access, as for the
+  agent password. When the <span class="command"><strong>agentadmin</strong></span> command prompts you to
+  create the profile during installation, enter <code class="literal">true</code>, and
+  then respond to the <span class="command"><strong>agentadmin</strong></span> prompts for the agent
+  administrator user name and password file.</p></div></body></html>

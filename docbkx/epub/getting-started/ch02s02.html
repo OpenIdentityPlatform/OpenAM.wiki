@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.2. Single Sign On</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sso-features"/>2.2. Single Sign On</h1></div></div></div><p>Single sign on (SSO) is a core feature of OpenAM. Once you have set up
+  OpenAM you protect as many applications in the network domain as you want.
+  Simply install policy agents for the additional servers, and add policies
+  for the resources served by the applications. Users can then authenticate
+  to start a session on any site in the domain, and they remain authenticated
+  for all sites in the domain. No need to log in again (unless the session
+  ends, or unless a policy requires stronger authentication). See the
+  <em class="citetitle">Administration Guide</em> chapter, <span class="olink"><em class="citetitle">Configuring
+  Single Sign-On within One Domain</em></span> for details.</p><p>Many organizations manage more than one domain. When you have multiple
+  distinct domains in a single organization, cookies set in one domain are not
+  returned to servers in another domain. Also in many organizations, sub-domains
+  are controlled independently, leading to the need to protect against someone
+  setting up a rogue sub-domain to hijack session cookies. OpenAM's cross
+  domain single sign on (CDSSO) provides a safe mechanism for your OpenAM
+  servers in one domain to work with policy agents from other domains,
+  protecting against potential session cookie hijacking. CDSSO allows users to
+  sign on in one of your domains and not have to sign on again when they visit
+  another of your domains.</p><p>CDSSO works through cooperation between policy agents and the
+  <code class="literal">CDCServlet</code> in OpenAM. Together, the policy agents and
+  OpenAM use federation capabilities to translate from one domain to another.
+  For details on how to configure policy agents for CDSSO, see the
+  <em class="citetitle">Administration Guide</em> chapter, <span class="olink"><em class="citetitle">Configuring
+  Cross-Domain Single Sign On</em></span>.</p></div></body></html>

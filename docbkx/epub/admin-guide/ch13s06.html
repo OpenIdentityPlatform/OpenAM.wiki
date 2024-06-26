@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.6. Configuring OpenAM as Both SAML 2.0 Service Provider &amp; OAuth 2.0 Authorization Server</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="oauth2-sp-and-authz"/>13.6. Configuring OpenAM as Both SAML 2.0 Service Provider &amp; OAuth 2.0
+  Authorization Server</h1></div></div></div><p>As described in <a class="xref" href="ch13.html#oauth2-saml2-bearer" title="13.1.1.5. SAML 2.0 Bearer Assertion Profiles">Section 13.1.1.5, “SAML 2.0 Bearer Assertion Profiles”</a>, OpenAM as
+  OAuth 2.0 authorization server can handle the profile where a SAML 2.0
+  assertion borne by the client functions as an authorization grant to get
+  an access token. This lets a client get an access token when a resource owner
+  completes SAML 2.0 Web Single Sign-On.</p><p>You can configure OpenAM as both SAML 2.0 service provider and OAuth
+  2.0 authorization server, using an built-in adapter class to POST assertions
+  returned to the service provider to the access token endpoint of the
+  authorization server. This allows clients to send a resource owner to the
+  identity provider for SAML 2.0 web SSO, get an assertion at the service
+  provider, and retrieve an access token from the authorization server. In other
+  words, once this scenario is configured, the client must only direct the
+  resource owner to start web SSO as described in <span class="olink"><em class="citetitle">Using SAML 2.0
+  Single Sign-On &amp; Single Logout</em></span>, and then retrieve the
+  access token on success or handle the error condition on failure.</p><div class="procedure"><a id="configure-oauth2-sp-and-authz"/><p class="title"><strong>Procedure 13.4. To Get an Access Token From SAML 2.0 Web SSO</strong></p><div class="itemizedlist"><p>For this scenario to work, the following conditions must be met.</p><ul class="itemizedlist"><li class="listitem"><p>The client must make the resource owner understand that by
+     authenticating to the SAML 2.0 identity provider the resource owner grants
+     the client access to the protected resources. OpenAM does not present the
+     resource owner with an authorization decision.</p></li><li class="listitem"><p>The SAML 2.0 identity provider issuing the assertion must sign the
+     assertion, and must correctly handle the name ID for the subject.</p></li><li class="listitem"><p>OpenAM as relying party must request that assertions are signed, must
+     verify the signatures on assertions, must correctly handle name IDs
+     from the issuer, and must use the built-in
+     <code class="literal">org.forgerock.restlet.ext.oauth2.flow.OAuth2Saml2GrantSPAdapter</code>
+     adapter class in the service provider configuration to POST assertions
+     to the OAuth 2.0 authorization service.</p></li><li class="listitem"><p>The OAuth 2.0 authorization service and SAML 2.0 service provider
+     must be configured together on the same OpenAM server.</p></li><li class="listitem"><p>An OAuth 2.0 client configuration on OpenAM with the same name as
+     the service provider entity ID must be set up on OpenAM.</p></li><li class="listitem"><p>The OAuth 2.0 client initiating the process must be able to consume
+     the access token and to handle errors if necessary.</p></li></ul></div><p>Follow these steps. The test configuration hints in this procedure let
+   you prepare configuration to test with the demo user created in OpenAM by
+   default.</p><ol class="procedure"><li class="step"><p>Make sure the SAML 2.0 identity provider signs assertions and that
+    name IDs are correctly configured to map resource owner accounts.</p><p>When configuring OpenAM as a hosted identity provider follow these
+    steps.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>Make sure the Signing Key is properly configured on setup.</p><p>For a test configuration, select the <code class="literal">test</code>
+      certificate shown in the Common Tasks &gt; Create Hosted Service Provider
+      wizard.</p></li><li class="step"><p>Make sure name IDs are properly configured.</p><p>For a test configuration, in the OpenAM console under Federation
+      &gt; Entity Providers &gt; <em class="replaceable"><code>IDP name</code></em> &gt;
+      NameID Value Map, add
+      <code class="literal">urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified=cn</code>
+      and then Save your work.</p></li></ol><p>For more detail on configuring OpenAM as a SAML 2.0 identity provider,
+    see <span class="olink"><em class="citetitle">Configuring
+    Identity Providers</em></span>.</p></li><li class="step"><p>Configure OpenAM as service provider.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>Set up a hosted service provider in OpenAM console under
+      Common Tasks &gt; Create Hosted Service Provider, keeping track of
+      the name, such as <code class="literal">https://www.sp.example:8443/openam</code>,
+      and selecting Use default attribute mapping from Identity Provider.</p><p>For details on configuring OpenAM as a SAML 2.0 service provider,
+      see <span class="olink"><em class="citetitle">Configuring
+      Service Providers</em></span>.</p></li><li class="step"><p>Under Federation &gt; Entity Providers &gt; <em class="replaceable"><code>SP
+      name</code></em> &gt; Assertion Content &gt; Request/Response Signing,
+      check Assertions Signed.</p></li><li class="step"><p>For a test configuration, in Federation &gt; Entity Providers &gt;
+      <em class="replaceable"><code>SP name</code></em> &gt; Assertion Content &gt; NameID
+      Format List, remove all but
+      <code class="literal">urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</code>,
+      and then Save your work.</p></li><li class="step"><p>In Federation &gt; Entity Providers &gt; <em class="replaceable"><code>SP
+      name</code></em> &gt; Assertion Processing &gt; Adapter, add
+      <code class="literal">org.forgerock.restlet.ext.oauth2.flow.OAuth2Saml2GrantSPAdapter</code>,
+      and then Save your work.</p><p>This is the adapter class that POSTs the SAML 2.0 assertion to
+      the OAuth 2.0 access token endpoint.</p></li><li class="step"><p>Use the wizard under Common Tasks &gt; Register Remote Identity
+      Provider to import the identity provider metadata.</p></li></ol></li><li class="step"><p>Make sure the identity provider imports the metadata for your
+    service provider.</p><p>If your service provider is at
+    <code class="literal">https://www.sp.example:8443/openam</code>, then the metadata
+    can be accessed at
+    <code class="literal">https://www.sp.example:8443/openam/saml2/jsp/exportmetadata.jsp</code>.</p></li><li class="step"><p>On the service provider OpenAM server, set up the OAuth 2.0
+    authorization server as described in
+    <a class="xref" href="ch13s02.html" title="13.2. Configuring the OAuth 2.0 Authorization Service">Section 13.2, “Configuring the OAuth 2.0 Authorization Service”</a>.</p><p>For a test configuration, set the realm to <code class="literal">/</code>, and
+    accept the defaults.</p></li><li class="step"><p>On the service provider and authorization server OpenAM server, set
+    up an OAuth 2.0 client profile with the same name as the service
+    provider under Access Control &gt; <em class="replaceable"><code>realm</code></em> &gt;
+    Agents &gt; OAuth 2.0 Client &gt; New...</p><p>For example, if the service provider name is
+    <code class="literal">https://www.sp.example:8443/openam</code>, then that is also
+    the name of the OAuth 2.0 client profile.</p><p>You can make additional changes to the client profile if necessary.
+    See <a class="xref" href="ch13s03.html" title="13.3. Registering OAuth 2.0 Clients With the Authorization Service">Section 13.3, “Registering OAuth 2.0 Clients With the Authorization Service”</a> for details.</p></li><li class="step"><p>Test your configuration.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>Logout of all OpenAM servers.</p></li><li class="step"><p>Initiate SAML 2.0 Web SSO.</p><p>For example, if your identity provider is at
+      <code class="literal">https://www.idp.example:8443/openam</code> with meta alias
+      <code class="literal">/idp</code> and your service provider is at
+      <code class="literal">https://www.sp.example:8443/openam</code>, then browse to the
+      following URL (without line breaks or spaces).</p><pre class="programlisting">http://www.idp.example:8443/openam/saml2/jsp/idpSSOInit.jsp
+ ?metaAlias=/idp&amp;spEntityID=http://www.sp.example:8443/openam</pre><p>For other configurations, see <span class="olink"><em class="citetitle">Using SAML 2.0
+      Single Sign-On &amp; Single Logout</em></span>.</p></li><li class="step"><p>Login to the identity provider.</p><p>For OpenAM, login with user name <code class="literal">demo</code> and
+      password <code class="literal">changeit</code>.</p></li><li class="step"><p>Login to the service provider.</p><p>For OpenAM, login with user name <code class="literal">demo</code> and
+      password <code class="literal">changeit</code>.</p></li><li class="step"><p>See the resulting access token on successful login.</p><p>The result looks something like this, all on one line.</p><pre class="programlisting">{
+    "expires_in": 59,
+    "token_type": "Bearer",
+    "access_token": "f0f731e0-6013-47e3-9c07-da598157a85f"
+}</pre></li></ol></li></ol></div></div></body></html>

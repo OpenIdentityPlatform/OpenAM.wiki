@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;4.&nbsp;Installing OpenAM Distributed Authentication</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Installation Guide"><link rel="up" href="index.html" title="OpenAM Installation Guide"><link rel="prev" href="chap-install-tools.html" title="Chapter&nbsp;3.&nbsp;Installing OpenAM Tools"><link rel="next" href="chap-custom-ui.html" title="Chapter&nbsp;5.&nbsp;Customizing the OpenAM End User Pages"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;4.&nbsp;Installing OpenAM Distributed Authentication</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-install-tools.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-custom-ui.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-install-das"></a>Chapter&nbsp;4.&nbsp;Installing OpenAM Distributed Authentication</h1></div></div></div><a class="indexterm" name="d0e2475"></a><p>You can minimize the exposure of OpenAM to the Internet. It is a relatively standard
+ practice to protect an enterprise network with a pair of firewalls. Systems that require
+ external access are placed between the firewalls in a semi-secure area known as a demilitarized
+ zone (DMZ). You can deploy a small subset of OpenAM as the login interface in a DMZ. That
+ subset is known as the distributed authentication service (DAS). Logins through the DAS are
+ forwarded through the internal firewall to the OpenAM core server. For more information see
+ the OpenAM Administration Guide section on <a href="../../admin-guide/index/chap-securing.html#protect-network-access" class="link"><em class="citetitle">Protecting Network
+ Access</em></a>.</p><p>To deploy the DAS securely, select a system in your DMZ. Then take the following
+ general steps:</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p>Make sure the cookie domain for the DAS is configured in OpenAM under
+   Configuration &gt; System &gt; Platform.</p></li><li class="listitem"><p>Make sure the realms used have a Realm/DNS alias for the DAS
+   configured in OpenAM under Access Control &gt; <em class="replaceable"><code>Realm
+   Name</code></em> &gt; General.</p></li><li class="listitem"><p>Deploy the  file into your web application container.</p><p>How you deploy the DAS .war file depends on your web application
+   container. The procedure in this section shows how to deploy on
+   Apache Tomcat.</p></li><li class="listitem"><p>Configure the DAS UI to access OpenAM core services.</p></li><li class="listitem"><p>Configure your firewall to allow end user access to the DAS.</p><p>Firewall configuration is not described here.</p></li></ol></div><div class="important"><h3 class="title">Important</h3><p>The DAS relies on the classic OpenAM UI. If you customize the end
+  user pages, follow the procedures for the classic UI described in
+  <a href="../../install-guide/index/chap-custom-ui.html" class="link"><em class="citetitle">Customizing the
+  OpenAM End User Pages</em></a>.</p></div><div class="procedure"><a name="deploy-distributed-auth-on-tomcat"></a><div class="procedure-title">Procedure&nbsp;4.1.&nbsp;To Deploy the DAS on Tomcat</div><ol class="procedure" type="1"><li class="step"><p>Copy the <code class="filename"></code> file into the 
+   <code class="filename">webapps/</code> directory.</p><div class="screen"><pre>cp ~/Downloads/openam/
+ /path/to/tomcat/webapps</pre></div></li><li class="step"><p>Check that you see the initial DAS configuration screen
+   in your browser.</p></li></ol></div><div class="procedure"><a name="configure-distributed-auth"></a><div class="procedure-title">Procedure&nbsp;4.2.&nbsp;To Configure the DAS</div><ol class="procedure" type="1"><li class="step"><p>Configure the DAS using the agent profile to connect to OpenAM.</p><div class="mediaobject" align="center"><a name="figure-das-complete-config"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/das-complete-config.png" align="middle" height="360" alt="Completed DAS configuration screen"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-das-complete-config.html" target="longdesc">D</a>]</span></div></div><p>Most DAS configuration choices require no clarification. Hints for
+   equivocal parameters follow.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Debug Level</span></dt><dd><p>Default is <code class="literal">error</code>. Other options include
+      <code class="literal">error</code>, <code class="literal">warning</code>,
+      <code class="literal">message</code>, and <code class="literal">off</code>.</p></dd><dt><span class="term">Encryption Key</span></dt><dd><p>Do not change the password encryption key.</p></dd><dt><span class="term">Application User Name</span></dt><dd><p>The DAS uses this identity, such as
+      <code class="literal">UrlAccessAgent</code>, to authenticate to OpenAM.</p></dd><dt><span class="term">Application User Password</span></dt><dd><p>The DAS uses this password to authenticate to OpenAM.</p></dd></dl></div></li><li class="step"><p>Login through the DAS to access OpenAM services.</p><p>For testing, you can login as user <code class="literal">demo</code>,
+   password <code class="literal">changeit</code>.</p><div class="mediaobject" align="center"><a name="figure-das-login-success"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/das-login-success.png" align="middle" height="360" alt="Successfully logged in through the DAS"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-das-login-success.html" target="longdesc">D</a>]</span></div></div><p>When the <code class="literal">/openam/idm/EndUser</code> page is inside the
+   firewall, and therefore not visible to users outside, redirect the
+   browser after successful login to a page that exists. One way to do this
+   is to use the <code class="literal">goto</code> parameter in the URL.</p><pre class="literallayout">https://das.example.com/das/UI/Login?goto=<em class="replaceable"><code>absolute-successful-redirect-URL</code></em></pre><p>On successful login, your browser stores an
+   <code class="literal">AMDistAuthConfig</code> cookie that identifies the DAS.</p></li><li class="step"><p>Restrict permissions to the configuration for the DAS under the
+   <code class="filename">$HOME/FAMDistAuth</code> directory of the user who runs the
+   web container where you deployed the service.</p><p>The configuration file name ends in
+   <code class="filename">AMDistAuthConfig.properties</code>.</p><p>If you deploy multiple DAS servers, you can configure them to forward
+   requests to each other based on the <code class="literal">AMDistAuthConfig</code>
+   cookie by setting the <code class="literal">com.sun.identity.distauth.cluster</code>
+   property in this file. The following example lines are wrapped to fit on the
+   page, but you put the entire property on a single line in the configuration
+   file.</p><pre class="brush: plain;">com.sun.identity.distauth.cluster=
+ http://das.example.com:8080/das/UI/Login,
+ http://das2.example.com:8080/das/UI/Login</pre></li><li class="step"><p>If your deployment includes multiple OpenAM servers, then edit the
+   DAS configuration file, <code class="filename">$HOME/FAMDistAuth/*AmDistAuthConfig.properties</code>,
+   to include <code class="literal">X-Forwarded-For</code> in the list of
+   <a href="../../reference/index/chap-config-ref.html#openam-retained-http-request-headers" class="link"><code class="literal">openam.retained.http.request.headers</code></a>.</p><p>Example: <code class="literal">openam.retained.http.request.headers=X-DSAMEVersion,X-Forwarded-For</code></p><p>This ensures the authoritative OpenAM authentication server gets
+   the client IP address in this header of the forwarded HTTP request. You can
+   also add the header to the list for the
+   <code class="literal">openam.retained.http.headers</code> property to have OpenAM copy
+   the header to the response.</p></li><li class="step"><p>Some application servers such as JBoss 7 mount the content of the
+   deployed .war file in a temporary location that can change on restart. To
+   make sure that the DAS can find its bootstrap configuration in this case,
+   specify the path to the bootstrap configuration file as a Java runtime option
+   for the DAS, as in the following example. The property to set is
+   <code class="literal">openam.das.bootstrap.file</code>.</p><pre class="brush: plain;">-Dopenam.das.bootstrap.file=/home/openam/FAMDistAuth/AMDistAuthConfig.properties</pre><p>You must make sure that the value of the option corresponds to the path
+   to the correct <code class="filename">AMDistAuthConfig.properties</code> file.</p></li></ol></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-install-tools.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-custom-ui.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;3.&nbsp;Installing OpenAM Tools&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;5.&nbsp;Customizing the OpenAM End User Pages</td></tr></table></div>
+</html>

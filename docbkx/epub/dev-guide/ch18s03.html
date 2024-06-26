@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>18.3. Configuring Your Post Authentication Plugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-post-authentication-plugin"/>18.3. Configuring Your Post Authentication Plugin</h1></div></div></div><p>You can configure the post authentication plugin for a realm, for a
+  service (authentication chain), or for a role. Where you configure the plugin
+  depends on the scope to which the plugin should apply. Configuring the plugin
+  at the realm level as shown here, for example, ensures that OpenAM calls your
+  plugin for all authentications to the realm.</p><p>In the OpenAM console, browse to Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Authentication &gt; All Core Settings... In the
+  Authentication Post Processing Classes list, add the sample plugin class,
+  <code class="literal">com.forgerock.openam.examples.SamplePAP</code>, and then click
+  Save.</p><p>Alternatively, you can configure sample plugin for the realm by using
+  the <span class="command"><strong>ssoadm</strong></span> command.</p><pre class="screen">$ ssoadm
+ set-svc-attrs
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMAuthService
+ --realm /realm
+ --attributevalues iplanet-am-auth-post-login-process-class=
+ com.forgerock.openam.examples.SamplePAP
+
+iPlanetAMAuthService under /realm was modified.</pre></div></body></html>

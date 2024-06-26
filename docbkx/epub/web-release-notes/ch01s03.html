@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.3. Before You Install OpenAM Web Policy Agents</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="before-you-start-web-agents"/>1.3. Before You Install OpenAM Web Policy Agents</h1></div></div></div><p>This section covers software and hardware prerequisites for installing
+  and running OpenAM web policy agents.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="java-requirements-web-agents"/>1.3.1. Web Agents Java Requirements</h2></div></div></div><p> ForgeRock recommends the most recent update of the supported version of
+   Java to ensure you have the latest security fixes.</p><p>All web policy agents except those associated with 
+   Microsoft IIS require a Java 6 or 7 runtime environment for installation.
+   ForgeRock recommends the most recent update of Java 6 or 7 to ensure you
+   have the latest security fixes.</p><p>ForgeRock has tested this release with Oracle Java SE JDK.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="browser-requirements-web-agents"/>1.3.2. Web Agents Browsers Tested</h2></div></div></div><div class="itemizedlist"><p>ForgeRock has tested this web policy agent release with the following
+    web browsers.</p><ul class="itemizedlist"><li class="listitem"><p>Chrome release 16 and later</p></li><li class="listitem"><p>Firefox 3.6 and later</p></li><li class="listitem"><p>Internet Explorer 7 and later</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="web-server-requirements-web-agents"/>1.3.3. Web Server Requirements</h2></div></div></div><div class="itemizedlist"><p>Web policy agents support the following web servers.</p><ul class="itemizedlist"><li class="listitem"><p/></li><li class="listitem"><p/></li><li class="listitem"><p/></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="platform-requirements-web-agents"/>1.3.4. Web Agents Platform Requirements</h2></div></div></div><p>Apache HTTP web policy agents run on Linux 2.6.18 or later,
+    and on Oracle Solaris 10 or later.</p><p>The Microsoft IIS 6 web policy agent has been tested on Windows Server
+    2003.</p><p>The Microsoft IIS 7 web policy agent has been tested on Windows Server
+    2008 R2.</p><p>The Microsoft IIS 8 web policy agent has been tested on Windows Server
+    2012.</p><p>
+     Before installing web policy agents on Linux,
+     make sure the system can run <span class="command"><strong>gcc</strong></span> 4.4.7.
+     <code class="literal">libc.so.6</code> must be available
+     and it must support the GLIBC_2.3 ABI.
+     You can check this by running the following command:
+     <span class="command"><strong>strings libc.so.6 | grep GLIBC_2</strong></span>.
+     Also, <code class="literal">libstdc++.so.6</code> must be available
+     and it must support GLIBCXX_3.4 and CXXABI_1.3.
+     You can check this by running the following commands:
+     <span class="command"><strong>strings libstdc++.so.6 | grep GLIBCXX_3</strong></span>
+     and <span class="command"><strong>strings libstdc++.so.6 | grep CXXABI_1</strong></span>.
+    </p><p>Before installing web policy agents on Solaris 10, make sure you have
+    applied the latest shared library patch for C++, at least 119963-16 on SPARC,
+    or 119964-12 on x86.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="hardware-requirements-web-agents"/>1.3.5. Web Agents Hardware Requirements</h2></div></div></div><p>You can deploy OpenAM web policy agents on any hardware supported for
+    the combination of software required.</p><p>ForgeRock has tested this release on x86 and x64 based systems,
+    and also on Solaris SPARC systems.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="special-requests"/>1.3.6. Special Requests</h2></div></div></div><p>
+     <span class="strong"><strong>If you have a special request regarding support
+     for a combination not listed here, contact ForgeRock at
+     <a class="link" href="mailto:info@forgerock.com">info@forgerock.com</a>.</strong></span>
+    </p></div></div></body></html>

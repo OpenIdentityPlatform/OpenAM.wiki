@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>Chapter 5. Installing the Microsoft IIS 7 Policy Agent -  - OpenAM Web Policy Agent Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Web Policy Agent Installation Guide" />
+      <link rel="up" href="index.html" title="OpenAM Web Policy Agent Installation Guide" />
+      <link rel="prev" href="uninstall-iis6-agent.html" title="4.4. Remove IIS 6 Web Policy Agent Software" />
+      <link rel="next" href="before-iis7-agent-install.html" title="5.1. Before You Install" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="Chapter 5. Installing the Microsoft IIS 7 Policy Agent" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-2825";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM Web Policy Agent  Installation Guide<br />Chapter 5. Installing the Microsoft IIS 7 Policy Agent
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="uninstall-iis6-agent.html">Prev</a> 
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="before-iis7-agent-install.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div xml:lang="en" class="chapter">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a id="chap-msiis-7"></a>Chapter 5. Installing the Microsoft IIS 7 Policy Agent
+                     </h1>
+                  </div>
+               </div>
+            </div>
+            <div class="toc">
+               <p><strong>Table of Contents</strong></p>
+               <dl class="toc">
+                  <dt><span class="section"><a href="before-iis7-agent-install.html">5.1. Before You Install</a></span></dt>
+                  <dt><span class="section"><a href="install-iis7-web-agent.html">5.2. Installing IIS 7 Web Policy Agent</a></span></dt>
+                  <dt><span class="section"><a href="custom-iis7-agent-installation.html">5.3. Custom IIS 7 Web Policy Agent Installation</a></span></dt>
+                  <dt><span class="section"><a href="iis7-enable-basic-auth.html">5.4. Enable IIS 7 Basic Authentication &amp; Password Replay Support</a></span></dt>
+                  <dt><span class="section"><a href="uninstall-iis7-agent.html">5.5. Remove IIS 7 Web Policy Agent Software</a></span></dt>
+               </dl>
+            </div><a id="d0e1364" class="indexterm"></a><p>This chapter covers installation of the policy agent for Microsoft 
+                Internet Information Services 7.
+            </p>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-about-web-agents.html" tabindex="1">1. About OpenAM Web Policy Agents</a></span><ul>
+                              <li><span class="file"><a href="example-agent-interaction.html" tabindex="1">1.1. How the User, Web Policy Agent, &amp; OpenAM Interact</a></span></li>
+                              <li><span class="file"><a href="web-agent-configuration.html" tabindex="1">1.2. How Web Policy Agents are Configured</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-apache-22.html" tabindex="1">2. Installing the Apache 2.2 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-apache22-agent-install.html" tabindex="1">2.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-apache22-web-agent.html" tabindex="1">2.2. Installing Apache 2.2 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-apache22-agent-installation.html" tabindex="1">2.3. Custom Apache 2.2 Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-apache22-agent.html" tabindex="1">2.4. Remove Apache 2.2 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-apache-24.html" tabindex="1">3. Installing the Apache 2.4 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-apache24-agent-install.html" tabindex="1">3.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-apache24-web-agent.html" tabindex="1">3.2. Installing Apache 2.4 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-apache24-agent-installation.html" tabindex="1">3.3. Custom Apache 2.4 Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-apache24-agent.html" tabindex="1">3.4. Remove Apache 2.4 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-msiis-6.html" tabindex="1">4. Installing the Microsoft IIS 6 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-iis6-agent-install.html" tabindex="1">4.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-iis6-web-agent.html" tabindex="1">4.2. Installing IIS 6 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-iis6-agent-installation.html" tabindex="1">4.3. Custom IIS 6 Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-iis6-agent.html" tabindex="1">4.4. Remove IIS 6 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li id="webhelp-currentid"><span class="file"><a href="chap-msiis-7.html" tabindex="1">5. Installing the Microsoft IIS 7 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-iis7-agent-install.html" tabindex="1">5.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-iis7-web-agent.html" tabindex="1">5.2. Installing IIS 7 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-iis7-agent-installation.html" tabindex="1">5.3. Custom IIS 7 Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="iis7-enable-basic-auth.html" tabindex="1">5.4. Enable IIS 7 Basic Authentication &amp; Password Replay Support</a></span></li>
+                              <li><span class="file"><a href="uninstall-iis7-agent.html" tabindex="1">5.5. Remove IIS 7 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-sun-websvr.html" tabindex="1">6. Installing the Oracle iPlanet/Sun Web Server Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-sjsws-agent-install.html" tabindex="1">6.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-sjsws-web-agent.html" tabindex="1">6.2. Installing Oracle iPlanet Web Server Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-sjsws-agent-installation.html" tabindex="1">6.3. Custom Oracle iPlanet Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-sjsws-agent.html" tabindex="1">6.4. Remove Oracle iPlanet Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-varnish.html" tabindex="1">7. Installing the Varnish Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-varnish-agent-install.html" tabindex="1">7.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-varnish-web-agent.html" tabindex="1">7.2. Installing Varnish Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-varnish-agent-installation.html" tabindex="1">7.3. Custom Varnish Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-varnish-agent.html" tabindex="1">7.4. Remove Varnish Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-troubleshooting.html" tabindex="1">8. Troubleshooting</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

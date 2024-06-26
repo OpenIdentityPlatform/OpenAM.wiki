@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 8. Requesting a XACML Policy Decision Using OpenAM Java SDK</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-xacml"/>Chapter 8. Requesting a XACML Policy Decision Using OpenAM Java SDK</h1></div></div></div><p>This chapter shows how to request a XACML policy decision with OpenAM
+ Java SDK, using the sample client,
+ <code class="filename">source/samples/xacml/XACMLClientSample.java</code>.
+ The sample client relies on an OpenAM server acting as a policy decision point
+ and another OpenAM server acting as a policy enforcement point.</p><p>The sample client uses the XACML <code class="literal">ContextFactory</code> to
+ create the XACML request. It then uses the
+ <code class="literal">XACMLRequestProcessor</code> to get a decision as XACML
+ <code class="literal">Response</code> from OpenAM. Most of the work in the sample
+ is done setting up the request.</p><p>The implementation of the <code class="literal">XACMLClientSample</code> class
+ follows.</p><pre class="programlisting">package samples.xacml;
+
+import com.sun.identity.saml2.common.SAML2Exception;
+
+import com.sun.identity.xacml.client.XACMLRequestProcessor;
+import com.sun.identity.xacml.common.XACMLConstants;
+import com.sun.identity.xacml.common.XACMLException;
+import com.sun.identity.xacml.context.ContextFactory;
+import com.sun.identity.xacml.context.Action;
+import com.sun.identity.xacml.context.Attribute;
+import com.sun.identity.xacml.context.Environment;
+import com.sun.identity.xacml.context.Request;
+import com.sun.identity.xacml.context.Resource;
+import com.sun.identity.xacml.context.Response;
+import com.sun.identity.xacml.context.Subject;
+
+import java.net.URI;
+import java.net.URISyntaxException;
+
+import java.io.PrintWriter;
+
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.MissingResourceException;
+import java.util.Properties;
+import java.util.ResourceBundle;
+
+public class XACMLClientSample {
+
+
+    public XACMLClientSample() {
+    }
+
+    public static void main(String[] args) throws Exception {
+        XACMLClientSample clientSample = new XACMLClientSample();
+        clientSample.runSample(args);
+        System.exit(0);
+    }
+
+    public void runSample(String[] args) throws Exception {
+        if (args.length == 0 || args.length &gt; 1) {
+            System.out.println("Missing argument:"
+                    + "properties file name not specified");
+        } else {
+            System.out.println("Using properties file:" + args[0]);
+            Properties sampleProperties = getProperties(args[0]);
+            testProcessRequest(
+                (String)sampleProperties.get("pdp.entityId"),
+                (String)sampleProperties.get("pep.entityId"),
+                (String)sampleProperties.get("subject.id"),
+                (String)sampleProperties.get("subject.id.datatype"),
+                (String)sampleProperties.get("subject.category"),
+                (String)sampleProperties.get("resource.id"),
+                (String)sampleProperties.get("resource.id.datatype"),
+                (String)sampleProperties.get("resource.servicename"),
+                (String)sampleProperties.get("resource.servicename.datatype"),
+                (String)sampleProperties.get("action.id"),
+                (String)sampleProperties.get("action.id.datatype")
+            );
+        }
+    }
+
+    private void testProcessRequest(
+            String pdpEntityId, String pepEntityId,
+            String subjectId, String subjectIdType,
+            String subjectCategory,
+            String resourceId, String resourceIdType,
+            String serviceName, String serviceNameType,
+            String actionId, String actionIdType) 
+            throws XACMLException, SAML2Exception, 
+            URISyntaxException, Exception {
+
+        Request xacmlRequest = createSampleXacmlRequest(
+            subjectId, subjectIdType,
+            subjectCategory,
+            resourceId, resourceIdType,
+            serviceName, serviceNameType,
+            actionId, actionIdType); 
+
+        System.out.println("\ntestProcessRequest():xacmlRequest:\n" 
+                + xacmlRequest.toXMLString(true, true));
+
+        Response xacmlResponse = XACMLRequestProcessor.getInstance()
+                .processRequest(xacmlRequest, pdpEntityId, pepEntityId);
+
+        System.out.println("testProcessRequest():xacmlResponse:\n"
+                + xacmlResponse.toXMLString(true, true));
+    }
+
+    private Request createSampleXacmlRequest(
+            String subjectId, String subjectIdType,
+            String subjectCategory,
+            String resourceId, String resourceIdType,
+            String serviceName, String serviceNameType,
+            String actionId, String actionIdType) 
+            throws XACMLException, URISyntaxException {
+
+        Request request = ContextFactory.getInstance().createRequest();
+
+        //Subject
+        Subject subject = ContextFactory.getInstance().createSubject();
+        subject.setSubjectCategory(new URI(subjectCategory));
+
+        //set subject id
+        Attribute attribute = ContextFactory.getInstance().createAttribute();
+        attribute.setAttributeId(new URI(XACMLConstants.SUBJECT_ID));
+        attribute.setDataType(new URI(subjectIdType));
+        List valueList = new ArrayList();
+        valueList.add(subjectId); 
+        attribute.setAttributeStringValues(valueList);
+        List attributeList = new ArrayList();
+        attributeList.add(attribute);
+        subject.setAttributes(attributeList);
+
+
+        //set Subject in Request
+        List subjectList = new ArrayList();
+        subjectList.add(subject);
+        request.setSubjects(subjectList);
+
+        //Resource
+        Resource resource = ContextFactory.getInstance().createResource();
+
+        //set resource id
+        attribute = ContextFactory.getInstance().createAttribute();
+        attribute.setAttributeId(new URI(XACMLConstants.RESOURCE_ID));
+        attribute.setDataType( new URI(resourceIdType));
+        valueList = new ArrayList();
+        valueList.add(resourceId);
+        attribute.setAttributeStringValues(valueList);
+        attributeList = new ArrayList();
+        attributeList.add(attribute);
+
+        //set serviceName
+        attribute = ContextFactory.getInstance().createAttribute();
+        attribute.setAttributeId(new URI(XACMLConstants.TARGET_SERVICE));
+        attribute.setDataType(new URI(serviceNameType));
+        valueList = new ArrayList();
+        valueList.add(serviceName);
+        attribute.setAttributeStringValues(valueList);
+        attributeList.add(attribute);
+        resource.setAttributes(attributeList);
+
+        //set Resource in Request
+        List resourceList = new ArrayList();
+        resourceList.add(resource);
+        request.setResources(resourceList);
+
+        //Action
+        Action action = ContextFactory.getInstance().createAction();
+        attribute = ContextFactory.getInstance().createAttribute();
+        attribute.setAttributeId(new URI(XACMLConstants.ACTION_ID));
+        attribute.setDataType(new URI(actionIdType));
+
+        //set actionId
+        valueList = new ArrayList();
+        valueList.add(actionId);
+        attribute.setAttributeStringValues(valueList);
+        attributeList = new ArrayList();
+        attributeList.add(attribute);
+        action.setAttributes(attributeList);
+
+        //set Action in Request
+        request.setAction(action);
+
+        //Environment, our PDP does not use environment now
+        Environment environment = ContextFactory.getInstance()
+            .createEnvironment();
+        request.setEnvironment(environment);
+        return request;
+    }
+
+    private Properties getProperties(String file)
+        throws MissingResourceException {
+        Properties properties = new Properties();
+        ResourceBundle bundle = ResourceBundle.getBundle(file);
+        Enumeration e = bundle.getKeys();
+        System.out.println("sample properties:");
+        while (e.hasMoreElements()) {
+            String key = (String) e.nextElement();
+            String value = bundle.getString(key);
+            properties.put(key, value);
+            System.out.println(key + ":" + value);
+        }
+        return properties;
+    }
+}</pre><p>Before running the sample client, you must set up the configuration as
+ described in the comments at the outset of the
+ <code class="filename">scripts/run-xacml-client-sample.sh</code> script.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Edit <code class="filename">resources/xacmlClientSample.properties</code>
+   and <code class="filename">resources/policyEvaluationSample.properties</code>
+   to set up the configuration for the sample client.</p><p>The relevant settings from
+   <code class="filename">resources/xacmlClientSample.properties</code> are the
+   following.</p><pre class="programlisting">pdp.entityId=xacmlPdpEntity
+pep.entityId=xacmlPepEntity
+subject.id=id=demo,ou=user,
+subject.id.datatype=urn:oasis:names:tc:xacml:1.0:data-type:x500Name
+subject.category=urn:oasis:names:tc:xacml:1.0:subject-category:access-subject
+resource.id=http://www.example.com:80/banner.html
+resource.id.datatype=http://www.w3.org/2001/XMLSchema#string
+resource.servicename=iPlanetAMWebAgentService
+resource.servicename.datatype=http://www.w3.org/2001/XMLSchema#string
+action.id=GET
+action.id.datatype=http://www.w3.org/2001/XMLSchema#string</pre><p>The relevant settings from
+   <code class="filename">resources/policyEvaluationSample.properties</code> are the
+   following.</p><pre class="programlisting">user.name=demo
+user.password=changeit
+service.name=iPlanetAMWebAgentService
+resource.name=http://www.example.com:80/banner.html
+action.name=GET</pre></li><li class="listitem"><p>The client accesses an OpenAM server acting as the policy enforcement
+    point, configured in a circle of trust with the OpenAM server acting as the
+    policy decision point. When you set up the sample clients, you pointed them
+    to an OpenAM server. For this example, configure that server to function
+    as a policy enforcement point and also as a policy decision point.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>In OpenAM console, browse to Configuration &gt; Global &gt; SAMLv2
+      SOAP Binding, and configure a new request handler with Key
+      <code class="literal">/xacmlPdpEntity</code> and Class
+      <code class="literal">com.sun.identity.xacml.plugins.XACMLAuthzDecisionQueryHandler</code>.</p></li><li class="listitem"><p>Set up the circle of trust, and then create and import the metadata
+      for the policy enforcement point and the policy decision point. In the
+      following simplified example, both the policy enforcement point and policy
+      decision point are hosted on the same OpenAM server. You could also set
+      up the policy enforcement point and policy decision point on separate
+      servers, as long as the circles of trust on both servers each include both
+      the policy enforcement point and the policy decision point. You can
+      set up the trust relationship between the two entities either by using
+      the <span class="command"><strong>ssoadm</strong></span> command as shown below, or by using the
+      <code class="literal">ssoadm.jsp</code> page, which you can activate as described in
+      <span class="olink"><em class="citetitle">OpenAM
+      ssoadm.jsp</em></span>.</p><pre class="screen">$ ssoadm
+ create-cot
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --cot cot
+
+Circle of trust, cot was created.
+$ ssoadm
+ create-metadata-templ
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --entityid xacmlPepEntity
+ --xacmlpep /xacmlPepEntity
+ --meta-data-file xacmlPep.xml
+ --extended-data-file xacmlPep-extended.xml
+
+Hosted entity configuration was written to xacmlPep-extended.xml.
+Hosted entity descriptor was written to xacmlPep.xml.
+$ ssoadm
+ import-entity
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --cot cot
+ --meta-data-file xacmlPep.xml
+ --extended-data-file xacmlPep-extended.xml
+
+Import file, xacmlPep.xml.
+Import file, xacmlPep-extended.xml.
+$ ssoadm
+ create-metadata-templ
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --entityid xacmlPdpEntity
+ --xacmlpep /xacmlPdpEntity
+ --meta-data-file xacmlPdp.xml
+ --extended-data-file xacmlPdp-extended.xml
+
+Hosted entity configuration was written to xacmlPdp-extended.xml.
+Hosted entity descriptor was written to xacmlPdp.xml.
+$ ssoadm
+ import-entity
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --cot cot
+ --meta-data-file xacmlPdp.xml
+ --extended-data-file xacmlPdp-extended.xml
+
+Import file, xacmlPdp.xml.
+Import file, xacmlPdp-extended.xml.</pre></li></ol></div></li><li class="listitem"><p>Create a policy that allows
+   authenticated users to perform an HTTP <code class="literal">GET</code> on the sample
+   <code class="literal">resource.id</code> URL you configured, such as
+   <code class="literal">http://www.example.com:80/banner.html</code>.</p><p>See <span class="olink"><em class="citetitle">Configuring Policies</em></span> for details.</p></li></ul></div><p>After you have configured OpenAM and the properties files, run the
+ sample client script, and observe the XACML request and response.</p><pre class="screen">$ sh scripts/run-xacml-client-sample.sh
+Using properties file:xacmlClientSample
+sample properties:
+subject.id.datatype:urn:oasis:names:tc:xacml:1.0:data-type:x500Name
+pdp.entityId:xacmlPdpEntity
+resource.servicename.datatype:http://www.w3.org/2001/XMLSchema#string
+resource.id:http://www.example.com:80/banner.html
+resource.servicename:iPlanetAMWebAgentService
+action.id.datatype:http://www.w3.org/2001/XMLSchema#string
+resource.id.datatype:http://www.w3.org/2001/XMLSchema#string
+action.id:GET
+subject.category:urn:oasis:names:tc:xacml:1.0:subject-category:access-subject
+pep.entityId:xacmlPepEntity
+subject.id:id=demo,ou=user,dc=openam,dc=forgerock,dc=org
+
+testProcessRequest():xacmlRequest:
+
+&lt;xacml-context:Request
+ xmlns:xacml-context="urn:oasis:names:tc:xacml:2.0:context:schema:os"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="urn:oasis:names:tc:xacml:2.0:context:schema:os
+  http://docs.oasis-open.org/xacml/access_control-xacml-2.0-context-schema-os.xsd"&gt;
+&lt;Subject SubjectCategory=
+ "urn:oasis:names:tc:xacml:1.0:subject-category:access-subject"&gt;
+&lt;Attribute
+ AttributeId="urn:oasis:names:tc:xacml:1.0:subject:subject-id"
+ DataType="urn:oasis:names:tc:xacml:1.0:data-type:x500Name" &gt;
+&lt;AttributeValue
+ &gt;id=demo,ou=user,&lt;/AttributeValue&gt;
+&lt;/Attribute&gt;
+&lt;/Subject&gt;
+&lt;xacml-context:Resource&gt;
+&lt;Attribute
+ AttributeId="ResourceId"
+ DataType="http://www.w3.org/2001/XMLSchema#string" &gt;
+&lt;AttributeValue&gt;http://www.example.com:80/banner.html&lt;/AttributeValue&gt;
+&lt;/Attribute&gt;
+&lt;Attribute
+  AttributeId="urn:sun:names:xacml:2.0:resource:target-service"
+  DataType="http://www.w3.org/2001/XMLSchema#string" &gt;
+&lt;AttributeValue&gt;iPlanetAMWebAgentService&lt;/AttributeValue&gt;
+&lt;/Attribute&gt;
+&lt;/xacml-context:Resource&gt;
+&lt;xacml-context:Action&gt;
+&lt;Attribute
+ AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+ DataType="http://www.w3.org/2001/XMLSchema#string" &gt;
+&lt;AttributeValue&gt;GET&lt;/AttributeValue&gt;
+&lt;/Attribute&gt;
+&lt;/xacml-context:Action&gt;
+&lt;xacml-context:Environment&gt;&lt;/xacml-context:Environment&gt;
+&lt;/xacml-context:Request&gt;
+
+testProcessRequest():xacmlResponse:
+&lt;xacml-context:Response
+ xmlns:xacml-context="urn:oasis:names:tc:xacml:2.0:context:schema:os" &gt;
+&lt;xacml-context:Result ResourceId="http://www.example.com:80/banner.html"&gt;
+&lt;xacml-context:Decision&gt;Permit&lt;/xacml-context:Decision&gt;
+&lt;xacml-context:Status&gt;
+&lt;xacml-context:StatusCode
+ Value="urn:oasis:names:tc:xacml:1.0:status:ok"&gt;
+&lt;/xacml-context:StatusCode&gt;
+&lt;xacml-context:StatusMessage&gt;ok&lt;/xacml-context:StatusMessage&gt;
+&lt;xacml-context:StatusDetail
+ xmlns:xacml-context="urn:oasis:names:tc:xacml:2.0:context:schema:cd:04"&gt;
+&lt;xacml-context:StatusDetail/&gt;&lt;/xacml-context:StatusDetail&gt;
+&lt;/xacml-context:Status&gt;
+&lt;/xacml-context:Result&gt;
+&lt;/xacml-context:Response&gt;</pre></div></body></html>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 10. Configuring Cross-Domain Single Sign On</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-cdsso"/>Chapter 10. Configuring Cross-Domain Single Sign On</h1></div></div></div><p>This chapter shows you how to configure cross-domain single sign on
+ (CDSSO). When you have multiple domains in a single organization, CDSSO lets
+ your OpenAM servers in one domain work with policy agents from other
+ domains.</p><p>CDSSO is an OpenAM-specific capability. For single sign on across
+ multiple organizations or when integrating with other access management
+ software, use OpenAM's federation capabilities.</p><a id="d0e13620" class="indexterm"/><p><em class="firstterm">Cross-domain single sign on</em> provides
+ a safe mechanism for managing access across multiple different domains that
+ you control. CDSSO lets OpenAM authenticate users redirected by policy agents
+ in other DNS domains.</p><p>Single sign on depends on cookies to store session information. Yet for
+ for security reasons, browsers do not let a web site in one domain to get
+ access to a cookie from another domain. With CDSSO, the policy agents work
+ around this by negotiating with OpenAM to allow access.</p><p>The Java EE policy agent allows CDSSO by using a mechanism to write
+ the SSO token from OpenAM authentication to a cookie with the domain
+ the host where the agent runs. The following sequence diagram illustrates
+ this mechanism.</p><div class="mediaobject" style="text-align: center"><a id="figure-cdsso-jee-sequence"/><img src="images/cdsso-jee-sequence.png" style="text-align: middle" height="360" alt="Java EE policy agent mechanism for CDSSO"/></div><p>Whereas the Java EE policy agent has an endpoint specifically to handle
+ the cookie domain translation, the web policy agent handles the request
+ directly as shown in the following sequence diagram.</p><div class="mediaobject" style="text-align: center"><a id="figure-cdsso-web-sequence"/><img src="images/cdsso-web-sequence.png" style="text-align: middle" height="360" alt="Web policy agent mechanism for CDSSO"/></div><div class="itemizedlist"><p>This chapter includes the following procedures.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch10.html#enable-cdsso-jee-agent" title="Procedure 10.1. To Enable CDSSO For a Java EE Policy Agent">Procedure 10.1, “To Enable CDSSO For a Java EE Policy Agent”</a></p></li><li class="listitem"><p><a class="xref" href="ch10.html#enable-cdsso-web-agent" title="Procedure 10.2. To Enable CDSSO For a Web Policy Agent">Procedure 10.2, “To Enable CDSSO For a Web Policy Agent”</a></p></li><li class="listitem"><p><a class="xref" href="ch10.html#show-cdsso-login-progress" title="Procedure 10.3. To Indicate Progress During CDSSO Login">Procedure 10.3, “To Indicate Progress During CDSSO Login”</a></p></li><li class="listitem"><p><a class="xref" href="ch10.html#enable-cdsso-cookie-hijacking-protection" title="Procedure 10.4. To Protect Against CDSSO Cookie Hijacking">Procedure 10.4, “To Protect Against CDSSO Cookie Hijacking”</a></p></li><li class="listitem"><p><a class="xref" href="ch10.html#using-saml2-with-policy-agents" title="Procedure 10.5. Using SAML 2.0 With Policy Agents">Procedure 10.5, “Using SAML 2.0 With Policy Agents”</a></p></li></ul></div><div class="procedure"><a id="enable-cdsso-jee-agent"/><p class="title"><strong>Procedure 10.1. To Enable CDSSO For a Java EE Policy Agent</strong></p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+   <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; J2EE &gt;
+   <em class="replaceable"><code>Agent Name</code></em> &gt; SSO.</p></li><li class="step"><p>Scroll down and enable Cross Domain SSO.</p></li><li class="step"><p>Check that the CDSSO Redirect URI is set.</p><p>Depending on where you deployed your Java EE agent application, the
+   default is something like <code class="literal">/agentapp/sunwCDSSORedirectURI</code>.</p></li><li class="step"><p>Set the list of URLs for CDSSO Servlet URL to the Cross Domain
+   Controller Servlet URLs of the servers the agent accesses, such as
+   <code class="literal">http://openam.example.com:8080/openam/cdcservlet</code>.</p><p>If the agent accesses OpenAM through a load balancer, use the load
+   balancer URLs, such as
+   <code class="literal">http://load-balancer.example.com:8080/openam/cdcservlet</code>.</p></li><li class="step"><p>Leave the CDSSO Clock Skew set to 0.</p><p>Make sure instead that the clocks on the servers where you run OpenAM
+   and policy agents are synchronized.</p></li><li class="step"><p>Set the list of URLs for CDSSO Trusted ID Provider to the Cross Domain
+   Controller Servlet URLs of the OpenAM servers the agent accesses, such
+   <code class="literal">http://openam.example.com:8080/openam/cdcservlet</code>.</p><p>This list should include one CDC Servlet URL for every OpenAM server
+   the agent might access. You do not need to include site or load balancer
+   URLs.</p></li><li class="step"><p>To protect the SSO token from network snooping, you can select CDSSO
+   Secure Enable to mark the SSO token cookie as secure.</p><p>If you select this, then the SSO token cookie can only be sent over
+   a secure connection (HTTPS).</p></li><li class="step"><p>Add the domains involved in CDSSO in the CDSSO Domain List.</p></li><li class="step"><p>If necessary, update the Agent Root URL for CDSSO list on the Global
+   tab page.</p><p>If the policy agent is on a server with virtual host names, add the
+   virtual host URLs to the list.</p><p>If the policy agent is behind a load balancer, add the load balancer
+   URL to the list.</p></li><li class="step"><p>Save your work.</p></li></ol></div><div class="procedure"><a id="enable-cdsso-web-agent"/><p class="title"><strong>Procedure 10.2. To Enable CDSSO For a Web Policy Agent</strong></p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+   <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; Web &gt;
+   <em class="replaceable"><code>Agent Name</code></em> &gt; SSO.</p></li><li class="step"><p>Enable Cross Domain SSO.</p></li><li class="step"><p>Set the list of URLs for CDSSO Servlet URL to the Cross Domain
+   Controller Servlet URLs of the servers the agent accesses, such as
+   <code class="literal">http://openam.example.com:8080/openam/cdcservlet</code>.</p><p>If the agent accesses OpenAM through a load balancer, use the load
+   balancer URLs, such as
+   <code class="literal">http://load-balancer.example.com:8080/openam/cdcservlet</code>.</p></li><li class="step"><p>Add the domains involved in CDSSO in the Cookies Domain List.</p></li><li class="step"><p>If necessary, update the Agent Root URL for CDSSO list on the Global
+   tab page.</p><p>If the policy agent is on a server with virtual host names, add the
+   virtual host URLs to the list.</p><p>If the policy agent is behind a load balancer, add the load balancer
+   URL to the list.</p></li><li class="step"><p>Save your work.</p></li></ol></div><div class="procedure"><a id="show-cdsso-login-progress"/><p class="title"><strong>Procedure 10.3. To Indicate Progress During CDSSO Login</strong></p><p>The default self-submitting form page that OpenAM presents to users
+  contains hidden fields, but is otherwise blank. If you want to show users
+  that the operation is in progress, then customize the necessary JSP.</p><ol class="procedure"><li class="step"><p>Edit a copy of the file
+   <code class="filename">config/federation/default/cdclogin.jsp</code> to add a
+   clue that SSO is in progress, such as an image.</p><p>You can find this file where you deployed OpenAM, such as
+   <code class="filename">/path/to/tomcat/webapps/openam/config/federation/default/cdclogin.jsp</code>.</p><p>When you add an image or other presentation element, make sure that
+   you retain the form and JavaScript as is.</p></li><li class="step"><p>Unpack , and replace the file with your
+   modified version.</p><p>Also include any images you reference in the page.</p></li><li class="step"><p>Pack up your custom version of OpenAM, and then deploy it in your
+   web container.</p></li></ol></div><div class="procedure"><a id="enable-cdsso-cookie-hijacking-protection"/><p class="title"><strong>Procedure 10.4. To Protect Against CDSSO Cookie Hijacking</strong></p><p>When cookies are set for an entire domain such as
+  <code class="literal">.example.com</code>, an attacker who steals a cookie can use it
+  from any host in the domain such as <code class="literal">untrusted.example.com</code>.
+  Cookie hijacking protection restricts cookies to the fully-qualified domain
+  name (FQDN) of the host where they are issued, such as
+  <code class="literal">openam-server.example.com</code> and
+  <code class="literal">server-with-agent.example.com</code>, using CDSSO to handle
+  authentication and authorization.</p><p>For CDSSO with cookie hijacking protection, when a client successfully
+  authenticates OpenAM issues the master SSO token cookie for its FQDN.
+  OpenAM issues <em class="firstterm">restricted token</em> cookies for the
+  other FQDNs where the policy agents reside. The client ends up with cookies
+  having different session identifiers for different FQDNs, and the OpenAM
+  server stores the correlation between the master SSO token and restricted
+  tokens, such that the client only has one master session internally in
+  OpenAM.</p><p>To protect against cookie hijacking you restrict the OpenAM server
+  domain to the server where OpenAM runs. This sets the domain of the SSO token
+  cookie to the host running the OpenAM server that issued the token. You also
+  enable use of a unique SSO token cookie. For your Java EE policy agents, you
+  enable use of the unique SSO token cookie in the agent configuration as
+  well.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Configuration &gt; System &gt;
+   Platform.</p></li><li class="step"><p>Remove the domain such as <code class="literal">.example.com</code> from the
+   Cookies Domains list, and replace it with the server host name such as
+   <code class="literal">openam.example.com</code>, or if OpenAM is behind a load
+   balancer with the load balancer host name, such as
+   <code class="literal">load-balancer.example.com</code>.</p></li><li class="step"><p>Save your work.</p></li><li class="step"><p>In the OpenAM console, browse to Configuration &gt; Servers and Sites
+   &gt; Default Server Settings &gt; Advanced, and then make the necessary
+   changes.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>Change the setting for the property
+     <code class="literal">com.sun.identity.enableUniqueSSOTokenCookie</code> to
+     <code class="literal">true</code>, from the default <code class="literal">false</code>.</p></li><li class="step"><p>Make sure that the property
+     <code class="literal">com.sun.identity.authentication.uniqueCookieName</code> is
+     set to the name of the cookie that will hold the URL to the OpenAM server
+     that authenticated the user.</p><p>The default name is <code class="literal">sunIdentityServerAuthNServer</code>.</p></li></ol><p>Save your work.</p></li><li class="step"><p>Browse to Configuration &gt; Servers and Sites &gt; <em class="replaceable"><code>Server
+   Name</code></em> &gt; Advanced, and add the property
+   <code class="literal">com.sun.identity.authentication.uniqueCookieDomain</code>,
+   setting the value to the fully-qualified domain name of the current OpenAM
+   server, such as <code class="literal">openam.example.com</code>.</p><p>Then Save your work.</p></li><li class="step"><p>For each Java EE policy agent, browse in the OpenAM console to Access
+   Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; J2EE &gt;
+   <em class="replaceable"><code>Agent Name</code></em> &gt; Advanced &gt; Custom Properties,
+   and add <code class="literal">com.sun.identity.enableUniqueSSOTokenCookie=true</code>
+   to the list.</p></li><li class="step"><p>Save your work.</p></li><li class="step"><p>Restart OpenAM or the container in which it runs for the configuration
+   changes to take effect.</p></li></ol></div><div class="procedure"><a id="using-saml2-with-policy-agents"/><p class="title"><strong>Procedure 10.5. Using SAML 2.0 With Policy Agents</strong></p><p>The federation mechanism associated with SAML can be used as an alternative to
+   CDSSO for both Web and Java EE policy agents. This assumes OpenAM is configured as an
+   IDP on one domain, and the desired policy agent protects resources on behalf of a second
+   instance of OpenAM, where that instance acts as an SP on a second domain.</p><p>While using SAML 2.0 adds complexity, it supports attribute
+   mapping, which may be useful when the two domains are associated with datastores
+   with different attributes.</p><ol class="procedure"><li class="step"><p>Install a policy agent. The basic process for installing policy agents is available in the
+    <a class="link" href="web-install-guide" target="_blank"><em class="citetitle">OpenAM Web Policy Agent
+    Installation Guide</em></a> and the <a class="link" href="jee-install-guide" target="_blank"><em class="citetitle">OpenAM Java EE Policy Agent
+    Installation Guide</em></a>.</p></li><li class="step"><p>Now you can replace the given OpenAM Login URL and OpenAM Logout URLs with SAML2 URLs
+    configured in the section on <span class="olink"><em class="citetitle">Managing SAML 2.0 Federation</em>
+    </span>.</p></li><li class="step"><ul class="stepalternatives">
+     <li class="step"><p>If you have configured the Web policy agents to store their properties centralized on an
+       OpenAM server, navigate to the URL for the OpenAM console.
+       Select Access Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; Web &gt;
+       <em class="replaceable"><code>Agent Name</code></em> &gt; OpenAM Services. </p><p>For the Web Agent, under the OpenAM Services tab, in the Agent Logout URL section, set up a
+       list of application logout URLs. In the Logout Redirect URL text box, enter an appropriate URL to
+       redirect the user after logout.</p></li>
+      <li class="step"><p>Alternatively, if the Web policy agents are set up to store properties on local systems, find
+       the <code class="filename">OpenSSOAgentConfiguration.properties</code> file in the
+       <code class="filename">/path/to/agent/config/</code> directory. You can specify OpenAM Login and Logout URLs
+       with the <code class="literal">com.sun.identity.agents.config.login.url</code> and
+       <code class="literal">com.sun.identity.agents.config.logout.url</code> attributes, respectively.</p></li>
+     </ul></li></ol></div></div></body></html>

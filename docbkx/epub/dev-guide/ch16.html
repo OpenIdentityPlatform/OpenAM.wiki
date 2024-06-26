@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 16. Customizing Authentication Modules</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-auth-spi"/>Chapter 16. Customizing Authentication Modules</h1></div></div></div><a id="d0e5698" class="indexterm"/><p>This chapter shows how to customize authentication with a sample custom
+ authentication module. For deployments with particular requirements not met by
+ existing OpenAM authentication modules, determine whether you can adapt one of
+ the built-in or extension modules for your needs. If not, build the
+ functionality into a custom authentication module.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-custom-auth-module"/>16.1. About the Sample Authentication Module</h1></div></div></div><p>The sample authentication module prompts for a user name and password
+  to authenticate the user, and handles error conditions. The sample shows how
+  you integrate an authentication module into OpenAM such that you can
+  configure the module through OpenAM console, and also localize the user
+  interface.</p><div class="variablelist"><p>The <a class="link" href="https://github.com/markcraig/openam-auth-sample" target="_blank">sample authentication module source</a> is available
+   online. Get a local clone so that you can try the sample on your system.
+   In the sources you find the following files.</p><dl class="variablelist"><dt><span class="term"><code class="filename">pom.xml</code></span></dt><dd><p>Apache Maven project file for the module</p><p>This file specifies how to build the sample authentication module,
+     and also specifies its dependencies on OpenAM components and on the
+     Java Servlet API.</p></dd><dt><span class="term"><code class="filename">src/main/java/org/forgerock/openam/examples/SampleAuth.java</code></span></dt><dd><p>Core class for the sample authentication module</p><p>This class is called by OpenAM to initialize the module and to
+     process authentication. See
+     <a class="xref" href="ch16s04.html" title="16.4. The Sample Authentication Logic">Section 16.4, “The Sample Authentication Logic”</a> for details.</p></dd><dt><span class="term"><code class="filename">src/main/java/org/forgerock/openam/examples/SampleAuthPrincipal.java</code></span></dt><dd><p>Class implementing <code class="literal">java.security.Principal</code>
+     interface that defines how to map credentials to identities</p><p>This class is used to process authentication. See
+     <a class="xref" href="ch16s05.html" title="16.5. The Sample Auth Principal">Section 16.5, “The Sample Auth Principal”</a> for details.</p></dd><dt><span class="term"><code class="filename">src/main/resources/amAuthSampleAuth.properties</code></span></dt><dd><p>Properties file mapping UI strings to property values</p><p>This file makes it easier to localize the UI. See
+     <a class="xref" href="ch16s02.html" title="16.2. Sample Auth Properties">Section 16.2, “Sample Auth Properties”</a> for details.</p></dd><dt><span class="term"><code class="filename">src/main/resources/amAuthSampleAuth.xml</code></span></dt><dd><p>Configuration file for the sample authentication service</p><p>This file is used when registering the authentication module with
+     OpenAM. See <a class="xref" href="ch16s06.html" title="16.6. The Sample Auth Service Configuration">Section 16.6, “The Sample Auth Service Configuration”</a> for details.</p></dd><dt><span class="term"><code class="filename">src/main/resources/config/auth/default/SampleAuth.xml</code></span></dt><dd><p>Callback file for OpenAM classic UI authentication pages</p><p>The sample authentication module does not include localized versions
+     of this file. See <a class="xref" href="ch16s03.html" title="16.3. Sample Auth Callbacks">Section 16.3, “Sample Auth Callbacks”</a> for
+     details.</p></dd></dl></div></div></div></body></html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.11. Logging</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-logging"/>3.11. Logging</h1></div></div></div><p>You can send OpenAM messages to log, specifying the message content
+  and the log file in which to write your message.</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/log?
+ appid=AQIC5wM2LY4SfcwyCZkk-1JXzx6q1EzgagabHfBjMidb5jI.*AAJTSQACMDE.*
+ &amp;subjectid=AQIC5wM2LY4SfcxuxIP0VnP2lVjs7ypEM6VDx6srk56CN1Q.*AAJTSQACMDE.*
+ &amp;logname=rest.access
+ &amp;message=Hello%20World"</pre><p>Logging takes a valid <code class="literal">appid</code> token for the subject
+  with access to log the message, and also a <code class="literal">subjectid</code> token
+  for the user whom the message concerns. If the tokens are valid and the
+  access rights correct, your message ends up in the log specified.</p><pre class="screen">$ cat openam/openam/log/rest.access 
+#Version: 1.0
+#Fields: time   Data    LoginID ContextID   IPAddr  LogLevel    Domain 
+ LoggedBy    MessageID   ModuleName  NameID  HostName    
+"2011-09-14 16:38:17"   /home/mark/openam/openam/log/
+   "cn=dsameuser,ou=DSAME Users,o=openam"  aa307b2dcb721d4201
+   "Not Available" INFO    o=openam    "cn=dsameuser,ou=DSAME Users,o=openam"
+   LOG-1   rest.access "Not Available"192.168.56.2 
+"2011-09-14 16:38:17"   "Hello World"   id=bjensen,ou=user,o=openam
+   8a4025a2b3af291d01  "Not Available" INFO    o=openam
+   id=amadmin,ou=user,o=openam "Not Available" rest.access "Not Available"
+   192.168.56.2</pre></div></body></html>

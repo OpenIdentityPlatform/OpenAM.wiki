@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>13.3. Registering OAuth 2.0 Clients With the Authorization Service -  - OpenAM Administration Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Administration Guide" />
+      <link rel="up" href="chap-oauth2.html" title="Chapter 13. Managing OAuth 2.0 Authorization" />
+      <link rel="prev" href="configure-oauth2-authz.html" title="13.2. Configuring the OAuth 2.0 Authorization Service" />
+      <link rel="next" href="oauth2-manage-tokens.html" title="13.4. Managing OAuth 2.0 Tokens" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="13.3. Registering OAuth 2.0 Clients With the Authorization Service" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-21463";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Administration Guide<br />Chapter 13. Managing OAuth 2.0 Authorization
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="configure-oauth2-authz.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-oauth2.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="oauth2-manage-tokens.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="register-oauth2-client"></a>13.3. Registering OAuth 2.0 Clients With the Authorization Service
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <p>You register an OAuth 2.0 client with the OpenAM OAuth 2.0 authorization
+                 service by creating and configuring an OAuth 2.0 Client agent profile.
+            </p>
+            <p>At minimum you must have the client identifier and client password
+                 in order to register your OAuth 2.0 client.
+            </p>
+            <div class="procedure"><a id="create-oauth2-client-profile"></a><p class="title"><strong>Procedure 13.2. To Create an OAuth 2.0 Client Agent Profile</strong></p>
+               <ul class="procedure">
+                  <li class="step">
+                     <p>Use either of these two facilities.</p>
+                     <ul class="stepalternatives">
+                             
+                        <li class="step">
+                           <p>In the OpenAM console, access the client registration endpoint
+                                    at <code class="literal">/oauth2/registerClient.jsp</code>.
+                           </p>
+                           <p>The full URL depends on where you deployed OpenAM. For example,
+                                    <code class="literal">https://openam.example.com:8443/openam/oauth2/registerClient.jsp</code>.
+                           </p>
+                           <p>The Register a Client page lets you quickly create and configure
+                                    an OAuth 2.0 client in a simple web page without inline help.
+                           </p>
+                        </li>
+                             
+                        <li class="step">
+                           <p>In the OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm
+                                          Name</code></em> &gt; Agents &gt; OAuth 2.0 Client &gt; Agent, click
+                                    New, then provide the client identifier and client password, and
+                                    finally click Create to create the profile.
+                           </p>
+                           <p>This page requires that you perform additional configuration
+                                    separately.
+                           </p>
+                        </li>
+                            
+                     </ul>
+                  </li>
+               </ul>
+            </div>
+            <div class="procedure"><a id="configure-oauth2-client-profile"></a><p class="title"><strong>Procedure 13.3. To Configure an OAuth 2.0 Client Agent Profile</strong></p>
+               <p>After initially registering or creating a client agent profile as
+                     necessary.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>In the OpenAM console, browse to Access Control &gt;
+                            <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; OAuth 2.0 Client
+                            &gt; Agent &gt; <em class="replaceable"><code>Client Name</code></em> to open the Edit
+                            <em class="replaceable"><code>Client Name</code></em> page.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Adjust the configuration as needed using the inline help for hints,
+                            and also the documentation section <a href="../admin-guide/configure-oauth2-client.html" class="link"><em class="citetitle">Configuring
+                                  OAuth 2.0 &amp; OpenID Connect 1.0 Clients</em></a>.
+                     </p>
+                     <p>Examine the client type option. An important decision to make at this
+                            point is whether your client is a confidential client or a public client.
+                            This depends on whether your client can keep its credentials confidential,
+                            or whether its credentials can be exposed to the resource owner or other parties.
+                            If your client is a web-based application running on a server, such as the OpenAM
+                            OAuth 2.0 client, then you can keep its credentials confidential. If your client is
+                            a user-agent based client, such as a JavaScript client running in a browser,
+                            or a native application installed on a device used by the resource owner,
+                            then yours is a public client.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>When finished, Save your work.</p>
+                  </li>
+               </ol>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-admin-tools.html" tabindex="1">1. Administration Interfaces &amp; Tools</a></span><ul>
+                              <li><span class="file"><a href="openam-console-overview.html" tabindex="1">1.1. OpenAM Web-Based Console</a></span></li>
+                              <li><span class="file"><a href="openam-cli-overview.html" tabindex="1">1.2. OpenAM Command-Line Tools</a></span></li>
+                              <li><span class="file"><a href="openam-ssoadm-jsp-overview.html" tabindex="1">1.3. OpenAM ssoadm.jsp</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-auth-services.html" tabindex="1">2. Defining Authentication Services</a></span><ul>
+                              <li><span class="file"><a href="what-is-authn.html" tabindex="1">2.1. About Authentication in OpenAM</a></span></li>
+                              <li><span class="file"><a href="configure-authn-modules.html" tabindex="1">2.2. Configuring Authentication Modules</a></span><ul>
+                                    <li><span class="file"><a href="ad-module-conf-hints.html" tabindex="1">2.2.1. Hints For the Active Directory Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="adaptive-auth-module-conf-hints.html" tabindex="1">2.2.2. Hints For the Adaptive Risk Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="anon-module-conf-hints.html" tabindex="1">2.2.3. Hints For the Anonymous Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="cert-module-conf-hints.html" tabindex="1">2.2.4. Hints For the Certificate Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="core-module-conf-hints.html" tabindex="1">2.2.5. Hints For the Core Authentication Module</a></span><ul>
+                                          <li><span class="file"><a href="auth-core-global.html" tabindex="1">2.2.5.1. Core - Global Attributes</a></span></li>
+                                          <li><span class="file"><a href="auth-core-realm-attributes.html" tabindex="1">2.2.5.2. Core - Realm Attributes</a></span></li>
+                                          <li><span class="file"><a href="auth-core-persistent-cookie.html" tabindex="1">2.2.5.3. Core - Persistent Cookie (Legacy)</a></span></li>
+                                          <li><span class="file"><a href="auth-core-account-lockout.html" tabindex="1">2.2.5.4. Core - Account Lockout</a></span></li>
+                                          <li><span class="file"><a href="auth-core-general.html" tabindex="1">2.2.5.5. Core - General</a></span></li>
+                                          <li><span class="file"><a href="auth-core-security.html" tabindex="1">2.2.5.6. Core - Security</a></span></li>
+                                          <li><span class="file"><a href="auth-core-post-auth.html" tabindex="1">2.2.5.7. Core - Post Authentication Processing</a></span></li>
+                                       </ul>
+                                    </li>
+                                    <li><span class="file"><a href="datastore-module-conf-hints.html" tabindex="1">2.2.6. Hints For the Data Store Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="device-print-auth-module-conf-hints.html" tabindex="1">2.2.7. Hints For the Device Print Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="federation-module-conf-hints.html" tabindex="1">2.2.8. Hints For the Federation Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="hotp-module-conf-hints.html" tabindex="1">2.2.9. Hints For the HOTP Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="http-module-conf-hints.html" tabindex="1">2.2.10. Hints For the HTTP Basic Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="jdbc-module-conf-hints.html" tabindex="1">2.2.11. Hints For the JDBC Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="ldap-module-conf-hints.html" tabindex="1">2.2.12. Hints For the LDAP Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="membership-module-conf-hints.html" tabindex="1">2.2.13. Hints For the Membership Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="msisdn-module-conf-hints.html" tabindex="1">2.2.14. Hints For the MSISDN Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="OATH-module-conf-hints.html" tabindex="1">2.2.15. Hints For the OATH Module</a></span></li>
+                                    <li><span class="file"><a href="oauth2-module-conf-hints.html" tabindex="1">2.2.16. Hints For the OAuth 2.0 Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="persistent-cookie.html" tabindex="1">2.2.17. Hints for the Persistent Cookie Module</a></span></li>
+                                    <li><span class="file"><a href="radius-module-conf-hints.html" tabindex="1">2.2.18. Hints For the RADIUS Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="sae-module-conf-hints.html" tabindex="1">2.2.19. Hints For the SAE Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="securid-module-conf-hints.html" tabindex="1">2.2.20. Hints For the SecurID Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="desktop-module-conf-hints.html" tabindex="1">2.2.21. Hints For the Windows Desktop SSO Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="winnt-module-conf-hints.html" tabindex="1">2.2.22. Hints For the Windows NT Authentication Module</a></span></li>
+                                    <li><span class="file"><a href="wss-module-conf-hints.html" tabindex="1">2.2.23. Hints For the WSSAuth Authentication Module</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-authn-chains.html" tabindex="1">2.3. Configuring Authentication Chains</a></span></li>
+                              <li><span class="file"><a href="authn-post-auth-plugins.html" tabindex="1">2.4. Post Authentication Plugins</a></span></li>
+                              <li><span class="file"><a href="authn-from-browser.html" tabindex="1">2.5. Authenticating To OpenAM</a></span></li>
+                              <li><span class="file"><a href="configure-account-lockout.html" tabindex="1">2.6. Configuring Account Lockout</a></span></li>
+                              <li><span class="file"><a href="configure-session-quotas.html" tabindex="1">2.7. Configuring Session Quotas</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-authz-policy.html" tabindex="1">3. Defining Authorization Policies</a></span><ul>
+                              <li><span class="file"><a href="what-is-authz.html" tabindex="1">3.1. About Authorization in OpenAM</a></span></li>
+                              <li><span class="file"><a href="configure-authz-policy.html" tabindex="1">3.2. Configuring Policies</a></span></li>
+                              <li><span class="file"><a href="policy-resolution.html" tabindex="1">3.3. How OpenAM Reaches Policy Decisions</a></span></li>
+                              <li><span class="file"><a href="script-policy.html" tabindex="1">3.4. Managing Policies Outside the Console</a></span></li>
+                              <li><span class="file"><a href="delegate-policy.html" tabindex="1">3.5. Delegating Policy Management &amp; Decisions</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-entitlements.html" tabindex="1">4. Defining Entitlements</a></span><ul>
+                              <li><span class="file"><a href="about-entitlements.html" tabindex="1">4.1. About Entitlements</a></span></li>
+                              <li><span class="file"><a href="managing-entitlements-cli.html" tabindex="1">4.2. Managing Entitlements on the Command Line</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-realms.html" tabindex="1">5. Configuring Realms</a></span></li>
+                        <li><span class="file"><a href="chap-agents.html" tabindex="1">6. Configuring Policy Agent Profiles</a></span><ul>
+                              <li><span class="file"><a href="gateway-or-policy-agent.html" tabindex="1">6.1. Identity Gateway or Policy Agent?</a></span></li>
+                              <li><span class="file"><a href="kinds-of-agent-profiles.html" tabindex="1">6.2. Kinds of Agent Profiles</a></span></li>
+                              <li><span class="file"><a href="create-agent-profiles.html" tabindex="1">6.3. Creating Agent Profiles</a></span></li>
+                              <li><span class="file"><a href="delegate-agent-profile-creation.html" tabindex="1">6.4. Delegating Agent Profile Creation</a></span></li>
+                              <li><span class="file"><a href="configure-web-policy-agent.html" tabindex="1">6.5. Configuring Web Policy Agents</a></span><ul>
+                                    <li><span class="file"><a href="configure-web-pa-global-props.html" tabindex="1">6.5.1. Configuring Web Policy Agent Global Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-web-pa-application-props.html" tabindex="1">6.5.2. Configuring Web Policy Agent Application Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-web-pa-sso-props.html" tabindex="1">6.5.3. Configuring Web Policy Agent SSO Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-web-pa-services-props.html" tabindex="1">6.5.4. Configuring Web Policy Agent OpenAM Services Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-web-pa-misc-props.html" tabindex="1">6.5.5. Configuring Web Policy Agent Miscellaneous Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-web-pa-advanced-props.html" tabindex="1">6.5.6. Configuring Web Policy Agent Advanced Properties</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-j2ee-policy-agent.html" tabindex="1">6.6. Configuring J2EE Policy Agents</a></span><ul>
+                                    <li><span class="file"><a href="configure-j2ee-pa-global-props.html" tabindex="1">6.6.1. Configuring J2EE Policy Agent Global Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-j2ee-pa-application-props.html" tabindex="1">6.6.2. Configuring J2EE Policy Agent Application Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-j2ee-pa-sso-props.html" tabindex="1">6.6.3. Configuring J2EE Policy Agent SSO Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-j2ee-pa-services-props.html" tabindex="1">6.6.4. Configuring J2EE Policy Agent OpenAM Services Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-j2ee-pa-misc-props.html" tabindex="1">6.6.5. Configuring J2EE Policy Agent Miscellaneous Properties</a></span></li>
+                                    <li><span class="file"><a href="configure-j2ee-pa-advanced-props.html" tabindex="1">6.6.6. Configuring J2EE Policy Agent Advanced Properties</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-wsp-policy-agent.html" tabindex="1">6.7. Configuring Web Service Provider Policy Agents</a></span></li>
+                              <li><span class="file"><a href="configure-wsc-policy-agent.html" tabindex="1">6.8. Configuring Web Service Client Policy Agents</a></span></li>
+                              <li><span class="file"><a href="configure-sts-policy-agent.html" tabindex="1">6.9. Configuring Security Token Service Client Policy Agents</a></span></li>
+                              <li><span class="file"><a href="configure-22-policy-agent.html" tabindex="1">6.10. Configuring Version 2.2 Policy Agents</a></span></li>
+                              <li><span class="file"><a href="configure-oauth2-client.html" tabindex="1">6.11. Configuring OAuth 2.0 &amp; OpenID Connect 1.0 Clients</a></span></li>
+                              <li><span class="file"><a href="configure-agent-auth.html" tabindex="1">6.12. Configuring Agent Authenticators</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-mobile.html" tabindex="1">7. Working with Mobile Devices &amp; Applications</a></span><ul>
+                              <li><span class="file"><a href="mobile-oauth.html" tabindex="1">7.1. Simplifying Access on Mobile Devices</a></span></li>
+                              <li><span class="file"><a href="mobile-oath.html" tabindex="1">7.2. Protecting Access for Mobile Users</a></span></li>
+                              <li><span class="file"><a href="mobile-rest.html" tabindex="1">7.3. Simplifying Access with REST APIs</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-pwd-reset.html" tabindex="1">8. Configuring Password Reset</a></span><ul>
+                              <li><span class="file"><a href="about-pwd-reset.html" tabindex="1">8.1. About Password Reset</a></span></li>
+                              <li><span class="file"><a href="forgotten-pwd-reset.html" tabindex="1">8.2. Resetting Forgotten Passwords</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-sso.html" tabindex="1">9. Configuring Single Sign-On within One Domain</a></span><ul>
+                              <li><span class="file"><a href="sso-cookies.html" tabindex="1">9.1. The Basics of the HTTP Cookie</a></span></li>
+                              <li><span class="file"><a href="sso-process.html" tabindex="1">9.2. Cookies and the SSO Session Process</a></span></li>
+                              <li><span class="file"><a href="sso-problems.html" tabindex="1">9.3. Potential Problems</a></span></li>
+                              <li><span class="file"><a href="configure-sso-one-domain.html" tabindex="1">9.4. Configure SSO on One Domain</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-cdsso.html" tabindex="1">10. Configuring Cross-Domain Single Sign On</a></span></li>
+                        <li><span class="file"><a href="chap-dashboard.html" tabindex="1">11. Configuring the Dashboard Service</a></span><ul>
+                              <li><span class="file"><a href="about-the-dashboard.html" tabindex="1">11.1. About the Dashboard Service</a></span></li>
+                              <li><span class="file"><a href="dashboard-setup.html" tabindex="1">11.2. Setting Up the Dashboard Service</a></span></li>
+                              <li><span class="file"><a href="dashboard-realms.html" tabindex="1">11.3. Configuring Dashboard Service for a Realm</a></span></li>
+                              <li><span class="file"><a href="dashboard-users.html" tabindex="1">11.4. Adding Applications to a User's Dashboard</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-federation.html" tabindex="1">12. Managing SAML 2.0 Federation</a></span><ul>
+                              <li><span class="file"><a href="about-federation.html" tabindex="1">12.1. About SAML 2.0 SSO &amp; Federation</a></span></li>
+                              <li><span class="file"><a href="set-up-federation.html" tabindex="1">12.2. Setting Up SAML 2.0 SSO</a></span><ul>
+                                    <li><span class="file"><a href="deploy-idp-discovery.html" tabindex="1">12.2.1. Deploying the Identity Provider Discovery Service</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-idp.html" tabindex="1">12.3. Configuring Identity Providers</a></span><ul>
+                                    <li><span class="file"><a href="idp-assertion-content.html" tabindex="1">12.3.1. Hints for Assertion Content</a></span></li>
+                                    <li><span class="file"><a href="idp-assertion-processing.html" tabindex="1">12.3.2. Hints for Assertion Processing</a></span></li>
+                                    <li><span class="file"><a href="idp-services.html" tabindex="1">12.3.3. Hints for Services</a></span></li>
+                                    <li><span class="file"><a href="idp-advanced.html" tabindex="1">12.3.4. Hints for Advanced Settings</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-sp.html" tabindex="1">12.4. Configuring Service Providers</a></span><ul>
+                                    <li><span class="file"><a href="sp-assertion-content.html" tabindex="1">12.4.1. Hints for Assertion Content</a></span></li>
+                                    <li><span class="file"><a href="sp-assertion-processing.html" tabindex="1">12.4.2. Hints for Assertion Processing</a></span></li>
+                                    <li><span class="file"><a href="sp-services.html" tabindex="1">12.4.3. Hints for Services</a></span></li>
+                                    <li><span class="file"><a href="sp-advanced.html" tabindex="1">12.4.4. Hints for Advanced Settings</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-cot.html" tabindex="1">12.5. Configuring Circles of Trust</a></span></li>
+                              <li><span class="file"><a href="google-apps-as-sp.html" tabindex="1">12.6. Configuring Google Apps as a Remote Service Provider</a></span></li>
+                              <li><span class="file"><a href="salesforce-as-sp.html" tabindex="1">12.7. Configuring Salesforce CRM as a Remote Service Provider</a></span></li>
+                              <li><span class="file"><a href="using-saml2-sso-slo.html" tabindex="1">12.8. Using SAML 2.0 Single Sign-On &amp; Single Logout</a></span></li>
+                              <li><span class="file"><a href="saml2-ecp-config.html" tabindex="1">12.9. Configuring OpenAM For the ECP Profile</a></span></li>
+                              <li><span class="file"><a href="federation-linking-accounts.html" tabindex="1">12.10. Managing Federated Accounts</a></span><ul>
+                                    <li><span class="file"><a href="transient-federation.html" tabindex="1">12.10.1. Using Transient Federation Identifiers</a></span></li>
+                                    <li><span class="file"><a href="persistent-federation.html" tabindex="1">12.10.2. Using Persistent Federation Identifiers</a></span></li>
+                                    <li><span class="file"><a href="change-federation.html" tabindex="1">12.10.3. Changing Federation of Persistently Linked Accounts</a></span></li>
+                                    <li><span class="file"><a href="terminate-federation.html" tabindex="1">12.10.4. Terminating Federation of Persistently Linked Accounts</a></span></li>
+                                    <li><span class="file"><a href="auto-federation.html" tabindex="1">12.10.5. Configuring Auto-Federation</a></span></li>
+                                    <li><span class="file"><a href="bulk-federation.html" tabindex="1">12.10.6. Linking Federated Accounts in Bulk</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="using-saml2-artifacts.html" tabindex="1">12.11. Using SAML 2.0 Artifacts</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-oauth2.html" tabindex="1">13. Managing OAuth 2.0 Authorization</a></span><ul>
+                              <li><span class="file"><a href="about-oauth2-support.html" tabindex="1">13.1. About OAuth 2.0 Support in OpenAM</a></span><ul>
+                                    <li><span class="file"><a href="openam-oauth2-authz-server.html" tabindex="1">13.1.1. OpenAM as OAuth 2.0 Authorization Server</a></span><ul>
+                                          <li><span class="file"><a href="oauth2-authz.html" tabindex="1">13.1.1.1. OAuth 2.0 Authorization Grant</a></span></li>
+                                          <li><span class="file"><a href="oauth2-implicit.html" tabindex="1">13.1.1.2. OAuth 2.0 Implicit Grant</a></span></li>
+                                          <li><span class="file"><a href="oauth2-ropc.html" tabindex="1">13.1.1.3. OAuth 2.0 Resource Owner Password Credentials Grant</a></span></li>
+                                          <li><span class="file"><a href="oauth2-client-cred.html" tabindex="1">13.1.1.4. OAuth 2.0 Client Credentials Grant</a></span></li>
+                                          <li><span class="file"><a href="oauth2-saml2-bearer.html" tabindex="1">13.1.1.5. SAML 2.0 Bearer Assertion Profiles</a></span></li>
+                                          <li><span class="file"><a href="oauth2-endpoints.html" tabindex="1">13.1.1.6. OpenAM OAuth 2.0 Endpoints</a></span></li>
+                                       </ul>
+                                    </li>
+                                    <li><span class="file"><a href="openam-oauth2-client.html" tabindex="1">13.1.2. OpenAM as OAuth 2.0 Client &amp; Resource Server Solution</a></span></li>
+                                    <li><span class="file"><a href="oauth2-byo-client.html" tabindex="1">13.1.3. Using Your Own Client &amp; Resource Server</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-oauth2-authz.html" tabindex="1">13.2. Configuring the OAuth 2.0 Authorization Service</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="register-oauth2-client.html" tabindex="1">13.3. Registering OAuth 2.0 Clients With the Authorization Service</a></span></li>
+                              <li><span class="file"><a href="oauth2-manage-tokens.html" tabindex="1">13.4. Managing OAuth 2.0 Tokens</a></span></li>
+                              <li><span class="file"><a href="oauth2-client-plus-authz.html" tabindex="1">13.5. Configuring OpenAM as Authorization Server &amp; Client</a></span></li>
+                              <li><span class="file"><a href="oauth2-sp-and-authz.html" tabindex="1">13.6. Configuring OpenAM as Both SAML 2.0 Service Provider &amp; OAuth 2.0
+                                         Authorization Server</a></span></li>
+                              <li><span class="file"><a href="oauth2-security-considerations.html" tabindex="1">13.7. Security Considerations</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-openid-connect.html" tabindex="1">14. Managing OpenID Connect 1.0 Authorization</a></span><ul>
+                              <li><span class="file"><a href="about-openid-connect-support.html" tabindex="1">14.1. About OpenID Connect 1.0 Support in OpenAM</a></span><ul>
+                                    <li><span class="file"><a href="openam-openid-basic-client-profile.html" tabindex="1">14.1.1. OpenID Connect Basic Client Profile</a></span></li>
+                                    <li><span class="file"><a href="openam-openid-implicit-client-profile.html" tabindex="1">14.1.2. OpenID Connect Implicit Client Profile</a></span></li>
+                                    <li><span class="file"><a href="openam-openid-discovery.html" tabindex="1">14.1.3. OpenID Connect Discovery</a></span></li>
+                                    <li><span class="file"><a href="openam-openid-client-registration.html" tabindex="1">14.1.4. OpenID Connect Client Registration</a></span></li>
+                                    <li><span class="file"><a href="openam-openid-session-management.html" tabindex="1">14.1.5. OpenID Connect Session Management</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configure-openid-connect-provider.html" tabindex="1">14.2. Configuring OpenAM As an OpenID Connect Provider</a></span></li>
+                              <li><span class="file"><a href="configure-openid-connect-discovery.html" tabindex="1">14.3. Configuring OpenAM For OpenID Connect Discovery</a></span></li>
+                              <li><span class="file"><a href="register-openid-connect-clients.html" tabindex="1">14.4. Registering OpenID Connect Clients</a></span></li>
+                              <li><span class="file"><a href="manage-sessions-openid-connect.html" tabindex="1">14.5. Managing User Sessions</a></span></li>
+                              <li><span class="file"><a href="openid-connect-examples.html" tabindex="1">14.6. Client Examples</a></span></li>
+                              <li><span class="file"><a href="openid-connect-security-considerations.html" tabindex="1">14.7. Security Considerations</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-backup-restore.html" tabindex="1">15. Backing Up and Restoring OpenAM Configurations</a></span></li>
+                        <li><span class="file"><a href="chap-certs-keystores.html" tabindex="1">16. Managing Certificates</a></span></li>
+                        <li><span class="file"><a href="chap-monitoring.html" tabindex="1">17. Monitoring OpenAM Services</a></span><ul>
+                              <li><span class="file"><a href="monitoring-interfaces.html" tabindex="1">17.1. Monitoring Interfaces</a></span><ul>
+                                    <li><span class="file"><a href="monitoring-web-pages.html" tabindex="1">17.1.1. Web Based Monitoring</a></span></li>
+                                    <li><span class="file"><a href="monitoring-jmx.html" tabindex="1">17.1.2. JMX Monitoring</a></span></li>
+                                    <li><span class="file"><a href="monitoring-snmp.html" tabindex="1">17.1.3. SNMP Monitoring</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="is-openam-alive.html" tabindex="1">17.2. Is OpenAM Running?</a></span></li>
+                              <li><span class="file"><a href="log-mgmt.html" tabindex="1">17.3. Log Management</a></span><ul>
+                                    <li><span class="file"><a href="log-mgmt-core.html" tabindex="1">17.3.1. Logging in OpenAM Core Services</a></span></li>
+                                    <li><span class="file"><a href="log-mgmt-agents.html" tabindex="1">17.3.2. Logging in OpenAM Policy Agents</a></span></li>
+                                    <li><span class="file"><a href="log-debug-selective-capture.html" tabindex="1">17.3.3. Debug Logging by Service</a></span></li>
+                                    <li><span class="file"><a href="log-rotate-debug.html" tabindex="1">17.3.4. Rotating Debug Logs</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="session-mgmt.html" tabindex="1">17.4. Session Management</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-tuning.html" tabindex="1">18. Tuning OpenAM</a></span><ul>
+                              <li><span class="file"><a href="tuning-openam-server.html" tabindex="1">18.1. OpenAM Server Settings</a></span><ul>
+                                    <li><span class="file"><a href="tuning-general-settings.html" tabindex="1">18.1.1. General Settings</a></span></li>
+                                    <li><span class="file"><a href="tuning-ldap-settings.html" tabindex="1">18.1.2. LDAP Settings</a></span></li>
+                                    <li><span class="file"><a href="tuning-notification-settings.html" tabindex="1">18.1.3. Notification Settings</a></span></li>
+                                    <li><span class="file"><a href="tuning-session-settings.html" tabindex="1">18.1.4. Session Settings</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="tuning-jvm-for-openam.html" tabindex="1">18.2. Java Virtual Machine Settings</a></span></li>
+                              <li><span class="file"><a href="caching.html" tabindex="1">18.3. Caching in OpenAM</a></span><ul>
+                                    <li><span class="file"><a href="caching-server-settings.html" tabindex="1">18.3.1. Overall Server Cache Settings</a></span></li>
+                                    <li><span class="file"><a href="java-ee-policy-agent-and-sdk-caching.html" tabindex="1">18.3.2. Caching Properties For Java EE Policy Agents &amp; SDK Clients</a></span></li>
+                                    <li><span class="file"><a href="caching-properties.html" tabindex="1">18.3.3. Cache Settings</a></span></li>
+                                 </ul>
+                              </li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-change-hosts.html" tabindex="1">19. Changing Host Names</a></span></li>
+                        <li><span class="file"><a href="chap-securing.html" tabindex="1">20. Securing OpenAM</a></span><ul>
+                              <li><span class="file"><a href="avoid-obvious-defaults.html" tabindex="1">20.1. Avoiding Obvious Defaults</a></span></li>
+                              <li><span class="file"><a href="protect-network-access.html" tabindex="1">20.2. Protecting Network Access</a></span></li>
+                              <li><span class="file"><a href="secure-openam-administration.html" tabindex="1">20.3. Securing OpenAM Administration</a></span></li>
+                              <li><span class="file"><a href="secure-communications.html" tabindex="1">20.4. Securing Communications</a></span></li>
+                              <li><span class="file"><a href="amadmin-changes.html" tabindex="1">20.5. Administering the amadmin Account</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-troubleshooting.html" tabindex="1">21. Troubleshooting</a></span></li>
+                        <li><span class="file"><a href="openam-glossary.html" tabindex="1">OpenAM Glossary</a></span></li>
+                        <li><span class="file"><a href="appendix-interface-stability.html" tabindex="1">Release Levels &amp; Interface Stability</a></span><ul>
+                              <li><span class="file"><a href="release-levels.html" tabindex="1">1. ForgeRock Product Release Levels</a></span></li>
+                              <li><span class="file"><a href="interface-stability.html" tabindex="1">2. ForgeRock Product Interface Stability</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

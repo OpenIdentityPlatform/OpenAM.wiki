@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>16.7. Building &amp; Installing the Sample Auth Module</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="build-config-sample-auth-module"/>16.7. Building &amp; Installing the Sample Auth Module</h1></div></div></div><p>Build the module with Apache Maven, and install the module in
+  OpenAM.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="building-sample-auth-module"/>16.7.1. Building the Module</h2></div></div></div><p>Build the module using Apache Maven.</p><pre class="screen">$ cd /path/to/openam-auth-sample
+$ mvn install
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Building openam-auth-sample 1.0.0-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+...
+
+[INFO]
+[INFO] --- maven-jar-plugin:2.3.1:jar (default-jar) @ openam-auth-sample ---
+[INFO] Building jar: ...target/openam-auth-sample-1.0.0-SNAPSHOT.jar
+...
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 3.651s
+[INFO] Finished at: Thu Oct 03 11:19:07 CEST 2013
+[INFO] Final Memory: 20M/226M
+[INFO] ------------------------------------------------------------------------</pre><p>After you successfully build the module, you find the .jar in
+   the <code class="filename">target/</code> directory of the project.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="installing-sample-auth-module"/>16.7.2. Installing the Module</h2></div></div></div><p>Installing the sample authentication module consists of copying the
+   .jar to OpenAM's <code class="filename">WEB-INF/lib/</code> directory, registering
+   the module with OpenAM, and then restarting OpenAM or the web application
+   container where it runs.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Copy the sample authentication module .jar file to
+     <code class="filename">WEB-INF/lib/</code> where OpenAM is deployed.</p><pre class="screen">$ cp target/openam-auth-sample*.jar /path/to/tomcat/webapps/openam/WEB-INF/lib/</pre></li><li class="listitem"><p>Register the module with OpenAM using the <span class="command"><strong>ssoadm</strong></span>
+     command.</p><pre class="screen">$ ssoadm
+ create-svc
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --xmlfile amAuthSampleAuth.xml
+
+Service was added.
+$ ssoadm
+ register-auth-module
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --authmodule org.forgerock.openam.examples.SampleAuth
+
+Authentication module was registered.</pre><p>See the <span class="olink"><span class="command"><strong>ssoadm</strong></span>
+     reference</span> a full list of Authentication Service Management
+     subcommands.</p></li><li class="listitem"><p>Restart OpenAM or the container in which it runs.</p><p>For example if you deployed OpenAM in Apache Tomcat, then you shut
+     down Tomcat and start it again.</p><pre class="screen">$ /path/to/tomcat/bin/shutdown.sh
+$ /path/to/tomcat/bin/startup.sh
+$ tail -1 /path/to/tomcat/logs/catalina.out
+INFO: Server startup in 14736 ms</pre></li></ol></div></div></div></body></html>

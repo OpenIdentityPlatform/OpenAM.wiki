@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>20.2. Identity Repository Plugin Implementation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="idrepo-plugin-implementation"/>20.2. Identity Repository Plugin Implementation</h1></div></div></div><p>Your IdRepo plugin implements operational methods depending on what
+  you support. These methods perform the operations in your data store.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Create</span></dt><dd><p>OpenAM calls <code class="literal">create()</code> to provision a new identity
+     in the repository, where <code class="literal">name</code> is the new identity's
+     name, and <code class="literal">attrMap</code> holds the attributes names and
+     values.</p><pre class="programlisting">public String create(SSOToken token, IdType type, String name, Map attrMap)
+  throws IdRepoException, SSOException</pre></dd><dt><span class="term">Read</span></dt><dd><p>OpenAM calls the following methods to retrieve subjects in the
+     identity repository, and to check account activity. If your data store
+     does not support binary attributes, return an empty <code class="literal">Map</code>
+     for <code class="literal">getBinaryAttributes()</code>.</p><pre class="programlisting">public boolean isExists(
+  SSOToken token,
+  IdType type,
+  String name
+) throws IdRepoException, SSOException
+
+public boolean isActive(
+  SSOToken token,
+  IdType type,
+  String name
+) throws IdRepoException, SSOException
+
+public Map getAttributes(
+  SSOToken token,
+  IdType type,
+  String name
+) throws IdRepoException, SSOException
+
+public Map getAttributes(
+  SSOToken token,
+  IdType type,
+  String name,
+  Set attrNames
+) throws IdRepoException, SSOException
+
+public Map getBinaryAttributes(
+  SSOToken token,
+  IdType type,
+  String name,
+  Set attrNames
+) throws IdRepoException, SSOException
+
+public RepoSearchResults search(
+  SSOToken token,
+  IdType type,
+  String pattern,
+  Map avPairs,
+  boolean recursive,
+  int maxResults,
+  int maxTime,
+  Set returnAttrs
+) throws IdRepoException, SSOException
+
+public RepoSearchResults search(
+  SSOToken token,
+  IdType type,
+  String pattern,
+  int maxTime,
+  int maxResults,
+  Set returnAttrs,
+  boolean returnAllAttrs,
+  int filterOp,
+  Map avPairs,
+  boolean recursive
+) throws IdRepoException, SSOException</pre></dd><dt><span class="term">Edit</span></dt><dd><p>OpenAM calls the following methods to update a subject in the
+     identity repository.</p><pre class="programlisting">public void setAttributes(
+  SSOToken token,
+  IdType type,
+  String name,
+  Map attributes,
+  boolean isAdd
+) throws IdRepoException, SSOException
+
+public void setBinaryAttributes(
+  SSOToken token,
+  IdType type,
+  String name,
+  Map attributes,
+  boolean isAdd
+) throws IdRepoException, SSOException
+
+public void removeAttributes(
+  SSOToken token,
+  IdType type,
+  String name,
+  Set attrNames
+) throws IdRepoException, SSOException
+
+public void modifyMemberShip(
+  SSOToken token,
+  IdType type,
+  String name,
+  Set members,
+  IdType membersType,
+  int operation
+) throws IdRepoException, SSOException
+
+public void setActiveStatus(
+  SSOToken token,
+  IdType type,
+  String name,
+  boolean active
+)</pre></dd><dt><span class="term">Authenticate</span></dt><dd><p>OpenAM calls <code class="literal">authenticate()</code> with the credentials
+     from the <code class="literal">DataStore</code> authentication module.</p><pre class="programlisting">public boolean authenticate(Callback[] credentials)
+  throws IdRepoException, AuthLoginException</pre></dd><dt><span class="term">Delete</span></dt><dd><p>The <code class="literal">delete()</code> method removes the subject from
+     the identity repository. The <code class="literal">name</code> specifies the
+     subject.</p><pre class="programlisting">public void delete(SSOToken token, IdType type, String name)
+  throws IdRepoException, SSOException</pre></dd><dt><span class="term">Service</span></dt><dd><p>The <code class="literal">IdOperation.SERVICE</code> operation is rarely used
+     in recent OpenAM deployments.</p></dd></dl></div></div></body></html>

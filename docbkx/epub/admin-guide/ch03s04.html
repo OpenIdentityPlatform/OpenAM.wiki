@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.4. Managing Policies Outside the Console</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="script-policy"/>3.4. Managing Policies Outside the Console</h1></div></div></div><a id="d0e6544" class="indexterm"/><a id="d0e6549" class="indexterm"/><p>When you first create policies, the OpenAM console helps you to get
+  started quickly. Yet, when you have many policies to manage you might find
+  it easier to script operations, starting from policies originally created
+  in the console, then exported to XML.</p><div class="procedure"><a id="export-policy-to-xml"/><p class="title"><strong>Procedure 3.3. To Export Policies From the Console</strong></p><p>You can export policies created in the console to an XML Policies
+   document.</p><ul class="procedure"><li class="step"><p>Use the <span class="command"><strong>ssoadm list-policies</strong></span> command.</p><pre class="screen">$ ssoadm
+ list-policies
+ --realm "/"
+ --adminid amadmin
+ --password-file /tmp/pwd.txt 
+
+Policy definitions were returned under realm, /.
+&lt;?xml version="1.0" encoding="ISO-8859-1"?&gt;
+&lt;!DOCTYPE Policies 
+PUBLIC "-//OpenSSO Policy Administration DTD//EN"
+"jar://com/sun/identity/policy/policyAdmin.dtd"&gt;
+
+&lt;!-- extracted from realm, / --&gt;
+&lt;Policies&gt;
+&lt;Policy name="URL Policy" createdby="id=amadmin,ou=user,o=openam"
+ lastmodifiedby="id=amadmin,ou=user,o=openam" creationdate="1312553988059"
+ lastmodifieddate="1315403023466" referralPolicy="false" active="true" &gt;
+&lt;Rule name="Allow GET with parameters"&gt;
+&lt;ServiceName name="iPlanetAMWebAgentService" /&gt;
+&lt;ResourceName name="http://www.example.com/ching/*?*" /&gt;
+&lt;AttributeValuePair&gt;
+&lt;Attribute name="GET" /&gt;
+&lt;Value&gt;allow&lt;/Value&gt;
+&lt;/AttributeValuePair&gt;
+&lt;/Rule&gt;
+&lt;Rule name="Allow GET and POST"&gt;
+&lt;ServiceName name="iPlanetAMWebAgentService" /&gt;
+&lt;ResourceName name="http://www.example.com/ching/*" /&gt;
+&lt;AttributeValuePair&gt;
+&lt;Attribute name="POST" /&gt;
+&lt;Value&gt;allow&lt;/Value&gt;
+&lt;/AttributeValuePair&gt;
+&lt;AttributeValuePair&gt;
+&lt;Attribute name="GET" /&gt;
+&lt;Value&gt;allow&lt;/Value&gt;
+&lt;/AttributeValuePair&gt;
+&lt;/Rule&gt;
+&lt;Subjects name="Subjects:1312553593870WmIuFvI=" description=""&gt;
+&lt;Subject name="All Authenticated Users" type="AuthenticatedUsers"
+ includeType="inclusive"&gt;
+&lt;/Subject&gt;
+&lt;/Subjects&gt;
+&lt;/Policy&gt;
+&lt;/Policies&gt;</pre></li></ul></div><div class="procedure"><a id="import-policy-from-xml"/><p class="title"><strong>Procedure 3.4. To Import Policies Using the Command Line</strong></p><p>In a production environment where you manage operations using scripts
+   rather than the console, use exported, file-based policies edited for your
+   needs, and then import the policies using <span class="command"><strong>ssoadm</strong></span>.</p><ol class="procedure"><li class="step"><p>Create your XML policy file.</p><pre class="screen">$ cat policy.xml
+&lt;?xml version="1.0" encoding="ISO-8859-1"?&gt;
+&lt;!DOCTYPE Policies 
+PUBLIC "-//OpenSSO Policy Administration DTD//EN"
+"jar://com/sun/identity/policy/policyAdmin.dtd"&gt;
+&lt;!-- New policy, same as the old policy --&gt;
+&lt;Policies&gt;
+&lt;Policy name="New Policy" referralPolicy="false" active="true" &gt;
+&lt;Rule name="Allow GET with parameters"&gt;
+&lt;ServiceName name="iPlanetAMWebAgentService" /&gt;
+&lt;ResourceName name="http://www.example.com/ching/*?*" /&gt;
+&lt;AttributeValuePair&gt;
+&lt;Attribute name="GET" /&gt;
+&lt;Value&gt;allow&lt;/Value&gt;
+&lt;/AttributeValuePair&gt;
+&lt;/Rule&gt;
+&lt;Rule name="Allow GET and POST"&gt;
+&lt;ServiceName name="iPlanetAMWebAgentService" /&gt;
+&lt;ResourceName name="http://www.example.com/ching/*" /&gt;
+&lt;AttributeValuePair&gt;
+&lt;Attribute name="POST" /&gt;
+&lt;Value&gt;allow&lt;/Value&gt;
+&lt;/AttributeValuePair&gt;
+&lt;AttributeValuePair&gt;
+&lt;Attribute name="GET" /&gt;
+&lt;Value&gt;allow&lt;/Value&gt;
+&lt;/AttributeValuePair&gt;
+&lt;/Rule&gt;
+&lt;Subjects name="Subjects" description="Everybody authenticated"&gt;
+&lt;Subject name="All Authenticated Users" type="AuthenticatedUsers"
+ includeType="inclusive"&gt;
+&lt;/Subject&gt;
+&lt;/Subjects&gt;
+&lt;/Policy&gt;
+&lt;/Policies&gt;</pre></li><li class="step"><p>Use the <span class="command"><strong>ssoadm create-policies</strong></span> command.</p><pre class="screen">$ ssoadm
+ create-policies
+ --realm "/"
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --xmlfile policy.xml
+
+Policies were created under realm, /.</pre></li></ol></div></div></body></html>

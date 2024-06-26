@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.4. Remove Apache 2.2 Web Policy Agent Software</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="uninstall-apache22-agent"/>2.4. Remove Apache 2.2 Web Policy Agent Software</h1></div></div></div><p>Shut down the Apache 2.2 server before you uninstall the
+    policy agent.</p><pre class="screen">$ /path/to/apache22/bin/apachectl -k stop</pre><p>To remove the web policy agent, use <span class="command"><strong>./agentadmin
+  --uninstall</strong></span>.</p><pre class="screen">$ ./agentadmin --uninstall
+...
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Apache Server Config Directory : /path/to/apache22/conf 
+
+...
+Deleting the config directory
+/path/to/web_agents/apache22_agent/Agent_001/config
+...DONE.
+
+Removing Agent parameters from /path/to/apache22/conf/httpd.conf file
+...DONE.
+
+
+Uninstall log file location:
+/path/to/web_agents/apache22_agent/installer-logs/audit/uninstall.log
+...</pre></div></body></html>

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>Chapter 6. Supported Standards -  - OpenAM Reference</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Reference" />
+      <link rel="up" href="index.html" title="OpenAM Reference" />
+      <link rel="prev" href="chap-l10n.html" title="Chapter 5. Localization" />
+      <link rel="next" href="chap-endpoints.html" title="Chapter 7. Service Endpoints" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="Chapter 6. Supported Standards" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-46509";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Reference<br />Chapter 6. Supported Standards
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="chap-l10n.html">Prev</a> 
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-endpoints.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div xml:lang="en" class="chapter">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a id="chap-standards"></a>Chapter 6. Supported Standards
+                     </h1>
+                  </div>
+               </div>
+            </div>
+            <p>OpenAM implements the following RFCs, Internet-Drafts, and standards.</p>
+            <div class="variablelist">
+               <dl class="variablelist">
+                  <dt><a id="oauth-2"></a><span class="term"><a class="link" href="http://oauth.net/2/" target="_top">OAuth 2.0</a></span></dt>
+                  <dd><a id="d0e41779" class="indexterm"></a><p><a class="link" href="http://tools.ietf.org/html/rfc6749" target="_blank">The OAuth 2.0 Authorization Framework</a>, in which OpenAM can play the
+                            roles of authorization server and of client.
+                     </p>
+                     <p><a class="link" href="http://tools.ietf.org/html/rfc6750" target="_blank">The OAuth 2.0 Authorization Framework: Bearer Token Usage</a>, in which
+                            OpenAM plays the role of authorization server.
+                     </p>
+                     <p><a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-assertions" target="_blank">Assertion Framework for OAuth 2.0</a>, which is an Internet-Draft.
+                     </p>
+                     <p><a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-saml2-bearer" target="_blank">SAML 2.0 Bearer Assertion Profiles for OAuth 2.0</a>, which is an
+                            Internet-Draft.
+                     </p>
+                     <p><a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-jwt-bearer" target="_blank">JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and
+                               Authorization Grants</a>, which is an Internet-Draft.
+                     </p>
+                  </dd>
+                  <dt><a id="openid-connect-1"></a><span class="term"><a class="link" href="http://openid.net/connect/" target="_top">OpenID Connect 1.0</a></span></dt>
+                  <dd><a id="d0e41809" class="indexterm"></a><p>OpenAM plays the role of OpenID provider. The OpenID Connect
+                            specifications also depend on OAuth 2.0, JSON Web Token, and Simple Web
+                            Discovery and related specifications. The following descriptions are from
+                            the OpenID Connect 1.0 web site.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/openid-connect-basic-1_0.html" target="_blank">Basic Client Profile</a>. Lightweight simple self-contained
+                            specification for a web-based Relying Party using the OAuth code flow.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/openid-connect-implicit-1_0.html" target="_blank">Implicit Client Profile</a>. Lightweight simple self-contained
+                            specification for a web-based Relying Party using the OAuth implicit flow.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/openid-connect-discovery-1_0.html" target="_blank">Discovery</a>. Defines how user and provider endpoints are dynamically
+                            discovered.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/openid-connect-registration-1_0.html" target="_blank">Dynamic Registration</a>. Defines how clients dynamically register with
+                            OpenID Providers.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/openid-connect-standard-1_0.html" target="_blank">Standard</a>. Full HTTP binding specification, for both clients and
+                            OpenID Providers; references Messages.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/openid-connect-messages-1_0.html" target="_blank">Messages</a>. Lists all the messages that are used in OpenID Connect.
+                            You can use this to create additional bindings for Connect, such as an
+                            OpenID Connect binding for XMPP.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/openid-connect-session-1_0.html" target="_blank">Session Management</a>. Defines how to manage OpenID Connect sessions.
+                     </p>
+                     <p><a class="link" href="http://openid.net/specs/oauth-v2-multiple-response-types-1_0.html" target="_blank">OAuth 2.0 Multiple Response Types</a>. Registration document for several
+                            specific new response types, in accordance with the stipulations of the
+                            OAuth Parameters Registry.
+                     </p>
+                  </dd>
+                  <dt><a id="rest"></a><span class="term"><a class="link" href="http://en.wikipedia.org/wiki/Representational_state_transfer" target="_top">Representational State Transfer (REST)</a></span></dt>
+                  <dd><a id="d0e41853" class="indexterm"></a><p>Style of software architecture for web-based, distributed
+                            systems.
+                     </p>
+                  </dd>
+                  <dt><a id="saml-2"></a><span class="term"><a class="link" href="http://saml.xml.org/" target="_top">Security Assertion Markup
+                              Language (SAML)</a></span></dt>
+                  <dd><a id="d0e41865" class="indexterm"></a><p>Standard, XML-based framework for creating and exchanging security
+                            information between online partners. OpenAM supports multiple versions
+                            of SAML including 2.0.
+                     </p>
+                  </dd>
+                  <dt><a id="liberty-id-ff"></a><span class="term"><a class="link" href="http://projectliberty.org/resource_center/specifications/liberty_alliance_id_ff_1_2_specifications/?f=resource_center/specifications/liberty_alliance_id_ff_1_2_specifications" target="_top">Liberty Alliance Project Identity Federation Framework (Liberty
+                              ID-FF)</a></span></dt>
+                  <dd><a id="d0e41877" class="indexterm"></a><p>Federation standard, whose concepts and capabilities contributed to
+                            SAML 2.0.
+                     </p>
+                  </dd>
+                  <dt><a id="soap"></a><span class="term"><a class="link" href="http://www.w3.org/TR/soap/" target="_top">Simple Object Access
+                              Protocol</a></span></dt>
+                  <dd><a id="d0e41889" class="indexterm"></a><p>Lightweight protocol intended for exchanging structured information
+                            in a decentralized, distributed environment.
+                     </p>
+                  </dd>
+                  <dt><a id="wsdl"></a><span class="term"><a class="link" href="http://www.w3.org/TR/wsdl" target="_top">Web Services Description
+                              Language (WSDL)</a></span></dt>
+                  <dd><a id="d0e41901" class="indexterm"></a><p>XML format for describing network services as a set of endpoints
+                            operating on messages containing either document-oriented or
+                            procedure-oriented information.
+                     </p>
+                  </dd>
+                  <dt><a id="ws-federation"></a><span class="term"><a class="link" href="http://en.wikipedia.org/wiki/WS-Federation" target="_blank">Web Services Federation Language (WS-Federation)</a></span></dt>
+                  <dd><a id="d0e41913" class="indexterm"></a><p>Identity federation standard, part of the Web Services Security
+                            framework.
+                     </p>
+                  </dd>
+                  <dt><a id="xacml"></a><span class="term"><a class="link" href="http://wiki.oasis-open.org/xacml/" target="_top">eXtensible Access
+                              Control Markup Language (XACML)</a></span></dt>
+                  <dd><a id="d0e41925" class="indexterm"></a><p>Declarative access control policy language implemented in XML, and
+                            also a processing model, describing how to interpret policies.
+                     </p>
+                  </dd>
+               </dl>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Reference</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="rn01.html" tabindex="1">OpenAM Command Line Tools</a></span><ul>
+                              <li><span class="file"><a href="agentadmin-1.html" tabindex="1">agentadmin</a></span></li>
+                              <li><span class="file"><a href="agentadmin-varnish.html" tabindex="1">agentadmin</a></span></li>
+                              <li><span class="file"><a href="ampassword-1.html" tabindex="1">ampassword</a></span></li>
+                              <li><span class="file"><a href="amverifyarchive-1.html" tabindex="1">amverifyarchive</a></span></li>
+                              <li><span class="file"><a href="man-configurator-jar-1.html" tabindex="1">configurator.jar</a></span></li>
+                              <li><span class="file"><a href="ssoadm-1.html" tabindex="1">ssoadm</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-config-ref.html" tabindex="1">1. Configuration Reference</a></span><ul>
+                              <li><span class="file"><a href="authentication-configuration.html" tabindex="1">1.1. Authentication Configuration</a></span></li>
+                              <li><span class="file"><a href="console-configuration.html" tabindex="1">1.2. Console Configuration</a></span></li>
+                              <li><span class="file"><a href="system-configuration.html" tabindex="1">1.3. System Configuration</a></span></li>
+                              <li><span class="file"><a href="global-configuration.html" tabindex="1">1.4. Global Configuration</a></span></li>
+                              <li><span class="file"><a href="servers-and-sites-configuration.html" tabindex="1">1.5. Servers and Sites Configuration</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-log-messages.html" tabindex="1">2. Log Files and Messages</a></span><ul>
+                              <li><span class="file"><a href="log-files.html" tabindex="1">2.1. Log Files</a></span><ul>
+                                    <li><span class="file"><a href="log-audit-files.html" tabindex="1">2.1.1. Audit Log Files</a></span></li>
+                                    <li><span class="file"><a href="log-debug-files.html" tabindex="1">2.1.2. Debug Log Files</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="log-messages.html" tabindex="1">2.2. Log Messages</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-error-messages.html" tabindex="1">3. Error Messages</a></span></li>
+                        <li><span class="file"><a href="chap-ports-used.html" tabindex="1">4. Ports Used</a></span></li>
+                        <li><span class="file"><a href="chap-l10n.html" tabindex="1">5. Localization</a></span></li>
+                        <li id="webhelp-currentid"><span class="file"><a href="chap-standards.html" tabindex="1">6. Supported Standards</a></span></li>
+                        <li><span class="file"><a href="chap-endpoints.html" tabindex="1">7. Service Endpoints</a></span><ul>
+                              <li><span class="file"><a href="jsp-endpoints.html" tabindex="1">7.1. JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="maindirectory-jsp-endpoints.html" tabindex="1">7.2. Main Directory JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="ui-jsp-endpoints.html" tabindex="1">7.3. User Interface JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="default-authentication-configuration-jsp-endpoints.html" tabindex="1">7.4. Default Authentication JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="default-federation-jsp-endpoints.html" tabindex="1">7.5. Default Federation JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-agent-configuration-jsp-endpoints.html" tabindex="1">7.6. Console Agent Configuration JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-ajax-jsp-endpoints.html" tabindex="1">7.7. Console Ajax JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-authentication-jsp-endpoints.html" tabindex="1">7.8. Console Authentication JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-base-jsp-endpoints.html" tabindex="1">7.9. Base Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-delegation-jsp-endpoints.html" tabindex="1">7.10. Delegation Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-federation-jsp-endpoints.html" tabindex="1">7.11. Federation Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-policy-jsp-endpoints.html" tabindex="1">7.12. Policy Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-idm-jsp-endpoints.html" tabindex="1">7.13. IDM Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-realm-jsp-endpoints.html" tabindex="1">7.14. Console Realm JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-service-jsp-endpoints.html" tabindex="1">7.15. Service Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-session-jsp-endpoints.html" tabindex="1">7.16. Session Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-task-jsp-endpoints.html" tabindex="1">7.17. Task Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-user-jsp-endpoints.html" tabindex="1">7.18. User Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-web-services-jsp-endpoints.html" tabindex="1">7.19. Web Services Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="oauth-jsp-endpoints.html" tabindex="1">7.20. OAuth JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="password-jsp-endpoints.html" tabindex="1">7.21. Password JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="saml2-jsp-endpoints.html" tabindex="1">7.22. SAML2 JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="wsfederation-jsp-endpoints.html" tabindex="1">7.23. WS Federation JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="web-inf-endpoints.html" tabindex="1">7.24. WEB-INF Endpoints</a></span></li>
+                              <li><span class="file"><a href="json-rest-endponts.html" tabindex="1">7.25. JSON REST Endpoints</a></span></li>
+                              <li><span class="file"><a href="well-known-endpoints.html" tabindex="1">7.26. Well-Known Endpoints</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-xui-parameters.html" tabindex="1">8. XUI Configuration Parameters</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

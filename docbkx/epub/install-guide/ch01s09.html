@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.9. Preparing OpenAM &amp; JBoss 4 or 5</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-jboss-5"/>1.9. Preparing OpenAM &amp; JBoss 4 or 5</h1></div></div></div><p>OpenAM must be able to store its configuration between restarts. If
+  you plan to deploy OpenAM as a single archive file, then unpack the .war,
+  edit <code class="filename">WEB-INF/classes/bootstrap.properties</code> to set the
+  <code class="literal">configuration.dir</code> property to the location where OpenAM
+  has write access to store its configuration.</p><pre class="screen">$ mkdir openam
+$ cd openam
+$ jar -xf ~/Downloads/openam/
+$ vi WEB-INF/classes/bootstrap.properties
+$ grep ^config WEB-INF/classes/bootstrap.properties
+configuration.dir=/home/jboss-user/openam</pre><p>Also, OpenAM .jar libraries that conflict with JBoss libraries must
+  be loaded first. Add a <code class="filename">WEB-INF/jboss-web.xml</code> to ensure
+  this happens. (If you deploy the exploded .war, you also need to add this
+  file.)</p><pre class="screen">$ vi WEB-INF/jboss-web.xml
+$ cat WEB-INF/jboss-web.xml</pre><pre class="programlisting">&lt;!DOCTYPE jboss-web PUBLIC
+  "-//JBoss//DTD Web Application 5.0//EN"
+  "http://www.jboss.org/j2ee/dtd/jboss-web_5_0.dtd"&gt;
+&lt;jboss-web&gt;
+  &lt;class-loading java2ClassLoadingCompliance='true'&gt;
+    &lt;loader-repository&gt;
+    jbia.loader:loader=opensso
+    &lt;loader-repository-config&gt;java2ParentDelegaton=true&lt;/loader-repository-config&gt;
+    &lt;/loader-repository&gt;
+  &lt;/class-loading&gt;
+&lt;/jboss-web&gt;</pre><p>Repack the .war file that you can then deploy.</p><pre class="screen">$ jar -cf ../openam.war *</pre><p>Before you deploy OpenAM, update the JVM options as described in
+  <a class="xref" href="ch01s02.html" title="1.2. Preparing a Java Environment">Section 1.2, “Preparing a Java Environment”</a>.</p></div></body></html>

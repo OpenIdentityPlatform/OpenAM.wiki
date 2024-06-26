@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 19. Customizing Policy Evaluation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-policy-spi"/>Chapter 19. Customizing Policy Evaluation</h1></div></div></div><a id="d0e6329" class="indexterm"/><p>OpenAM policies let you restrict access to resources based both on
+ identity and group membership, and also on a range of conditions including
+ session age, authentication chain or module used, authentication level, realm,
+ session properties, IP address and DNS name, user profile content, resource
+ environment, date, day, time of day, and time zone. Yet, some deployments
+ require further distinctions for policy evaluation. This chapter explains how
+ to customize policy evaluation for deployments with particular requirements
+ not met by built-in OpenAM functionality.</p><p>OpenAM comes with sample plugins that demonstrate how to customize
+ policy evaluation. This chapter shows how to compile the samples, and how
+ to configure OpenAM to use one of the plugins.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-sample-policy-plugins"/>19.1. About the Sample Plugins</h1></div></div></div><p>The OpenAM policy framework lets you build plugins to extend subjects,
+  conditions, and response providers for policies, and also extend referrals
+  for policy delegation. You can find Java code for sample
+  policy evaluation plugins in the <a class="link" href="http://sources.forgerock.org/browse/~br=trunk/openam/trunk/openam/openam-distribution/src/main/amserver/samples/server/source/com/sun/identity/samples/policy" target="_blank">OpenAM project source code</a>. Download the sample Java class
+  files into a suitable location, such as
+  <code class="filename">~/Downloads/com/sun/identity/samples/policy/</code>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">SampleCondition.java</code></span></dt><dd><p>Extends the <code class="literal">Condition</code> interface. Shows an
+     implementation of a condition to base the policy decision on the length
+     of the user name.</p></dd><dt><span class="term"><code class="filename">SampleReferral.java</code></span></dt><dd><p>Extends the <code class="literal">Referral</code> interface. Shows an
+     implementation of a policy referral for delegation.</p></dd><dt><span class="term"><code class="filename">SampleResponseProvider.java</code></span></dt><dd><p>Extends the <code class="literal">ResponseProvider</code> interface. Shows an
+     implementation of a response provider to send an attribute from the user
+     profile with the response.</p></dd><dt><span class="term"><code class="filename">SampleSubject.java</code></span></dt><dd><p>Extends the <code class="literal">Subject</code> interface. Shows an
+     implementation that defines the users to whom the policy applies, in this
+     case all authenticated users.</p></dd></dl></div><p>Before including the plugins in OpenAM, you compile the four files, and
+  package the classes into a .jar for deployment.</p><p>The sample policy evaluation code relies on two .jar files deployed
+  with OpenAM.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename"/></span></dt><dd><p>When you deploy OpenAM, the file is
+      <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/lib/</code>.</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>When you deploy OpenAM, the file is
+      <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/lib/</code>.</p></dd></dl></div><pre class="screen">$ cd /path/to/tomcat/webapps/openam/
+$ mkdir classes
+$ javac -d classes
+ -classpath /path/to/tomcat/webapps/openam/WEB-INF/lib/:
+  /path/to/tomcat/webapps/openam/WEB-INF/lib/
+  ~/Downloads/com/sun/identity/samples/policy/Sample*.java
+$ cd classes/
+$ jar cf ../policy-plugins.jar .</pre><p>The .jar belongs under
+  <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/lib/</code>.</p><pre class="screen">$ cp ../policy-plugins.jar /path/to/tomcat/webapps/openam/WEB-INF/lib</pre><p>Alternatively, you can add individual classes under
+  <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/classes/</code>.</p></div></div></body></html>

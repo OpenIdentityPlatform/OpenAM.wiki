@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.5. CTS Deployment Scenario</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cts-deployment"/>6.5. CTS Deployment Scenario</h1></div></div></div><p>When properly configured, CTS can help your deployment avoid single points of failure (SPOF). Session
+    and SAML 2.0 tokens which are normally stored only in the memory of a single server are also written to the
+    CTS as a secondary token store. If the OpenAM instance that owns the session or SAML 2.0 token fails, a second
+    instance of OpenAM can allow access to the session or token. To reduce the impact of any given failure,
+    consider the following options:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Start your implementation, if possible, with the CTS options available with the
+            OpenDJ instance embedded in OpenAM. You can still set up a different backend on the embedded
+            OpenDJ server. If the embedded OpenDJ server can handle your requirements, it
+            will simplify implementation of CTS.</p></li><li class="listitem"><p>Isolate the user, configuration, and session stores from OpenAM in separate
+            external OpenDJ servers.</p></li><li class="listitem"><p>Configure multiple directory stores for CTS, set up with load balancer(s).</p></li><li class="listitem"><p>Add separate servers for data store replication. For more information on how this is done
+            with OpenDJ, see the OpenDJ documentation on <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/#repl-dedicated-servers" target="_blank">
+            <em class="citetitle">Stand-alone Replication Servers</em></a>.</p></li><li class="listitem"><p>Set up redundancy in the load balancer connections between OpenAM and the external
+            data store.</p></li></ul></div><p>Deployment is easier if your requirements can be handled by the embedded instance of OpenDJ. But that
+    may not be a viable for all situations. A relatively simplified method for configuring a more complex
+    CTS deployment is depicted here:</p><div class="mediaobject" style="text-align: center"><a id="cts-deploy"/><img src="images/cts-deploy.png" style="text-align: middle" height="360" alt="A Simplified CTS Deployment"/></div><p>For clarity, the diagram does not include options that may be appropriate for a production deployment
+    such as firewalls and OpenAM agents. It also does not include options required for multiple data centers.</p></div></body></html>

@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>5.4. Enable IIS 7 Basic Authentication &amp; Password Replay Support -  - OpenAM Web Policy Agent Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Web Policy Agent Installation Guide" />
+      <link rel="up" href="chap-msiis-7.html" title="Chapter 5. Installing the Microsoft IIS 7 Policy Agent" />
+      <link rel="prev" href="custom-iis7-agent-installation.html" title="5.3. Custom IIS 7 Web Policy Agent Installation" />
+      <link rel="next" href="uninstall-iis7-agent.html" title="5.5. Remove IIS 7 Web Policy Agent Software" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="5.4. Enable IIS 7 Basic Authentication &amp; Password Replay Support" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-2825";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM Web Policy Agent  Installation Guide<br />Chapter 5. Installing the Microsoft IIS 7 Policy Agent
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="custom-iis7-agent-installation.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-msiis-7.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="uninstall-iis7-agent.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="iis7-enable-basic-auth"></a>5.4. Enable IIS 7 Basic Authentication &amp; Password Replay Support
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <div class="itemizedlist">
+               <p>The IIS 7 web policy agent now supports IIS 7 basic authentication and
+                     password replay. You must use the appropriate software versions.
+               </p>
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p>For Microsoft Office integration, you must use Microsoft Office 2007
+                            SP2 or later.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>For Microsoft SharePoint integration, you must use Microsoft
+                            SharePoint Server 2007 SP2 or later.
+                     </p>
+                  </li>
+               </ul>
+            </div>
+            <div class="variablelist">
+               <p>You must also apply workarounds as described for the following
+                     Microsoft issues.
+               </p>
+               <dl class="variablelist">
+                  <dt><span class="term">Microsoft Support Issue: 841215</span></dt>
+                  <dd>
+                     <p>Link: <a class="link" href="http://support.microsoft.com/kb/841215" target="_blank">http://support.microsoft.com/kb/841215</a></p>
+                     <p>Description: Error message when you try to connect to a Windows
+                             SharePoint document library: "System error 5 has occurred"
+                     </p>
+                     <p>Summary: Enable Basic Authentication on the client computer.</p>
+                  </dd>
+                  <dt><span class="term">Microsoft Support Issue: 870853</span></dt>
+                  <dd>
+                     <p>Link: <a class="link" href="http://support.microsoft.com/kb/870853" target="_blank">http://support.microsoft.com/kb/870853</a></p>
+                     <p>Description: Office 2003 and 2007 Office documents open read-only
+                             in Internet Explorer
+                     </p>
+                     <p>Summary: Add registry keys as described in Microsoft's support
+                             document.
+                     </p>
+                  </dd>
+                  <dt><span class="term">Microsoft Support Issue: 928692</span></dt>
+                  <dd>
+                     <p>Link: <a class="link" href="http://support.microsoft.com/kb/928692" target="_blank">http://support.microsoft.com/kb/928692</a></p>
+                     <p>Description: Error message when you open a Web site by using Basic
+                             authentication in Expression Web on a computer that is running Windows
+                             Vista: "The folder name is not valid"
+                     </p>
+                     <p>Summary: Edit the registry as described in Microsoft's support
+                             document.
+                     </p>
+                  </dd>
+                  <dt><span class="term">Microsoft Support Issue: 932118</span></dt>
+                  <dd>
+                     <p>Link: <a class="link" href="http://support.microsoft.com/kb/932118" target="_blank">http://support.microsoft.com/kb/932118</a></p>
+                     <p>Description: Persistent cookies are not shared between Internet
+                             Explorer and Office applications
+                     </p>
+                     <p>Summary: Add the web site the list of trusted sites.</p>
+                  </dd>
+                  <dt><span class="term">Microsoft Support Issue: 943280</span></dt>
+                  <dd>
+                     <p>Link: <a class="link" href="http://support.microsoft.com/kb/943280" target="_blank">http://support.microsoft.com/kb/943280</a></p>
+                     <p>Description: Prompt for Credentials When Accessing FQDN Sites From a
+                             Windows Vista or Windows 7 Computer
+                     </p>
+                     <p>Summary: Edit the registry as described in Microsoft's support
+                             document.
+                     </p>
+                  </dd>
+                  <dt><span class="term">Microsoft Support Issue: 968851</span></dt>
+                  <dd>
+                     <p>Link: <a class="link" href="http://support.microsoft.com/kb/968851" target="_blank">http://support.microsoft.com/kb/968851</a></p>
+                     <p>Description: SharePoint Server 2007 Cumulative Update Server
+                             Hotfix Package (MOSS server-package): April 30, 2009
+                     </p>
+                     <p>Summary: Apply the fix from Microsoft if you use SharePoint.</p>
+                  </dd>
+                  <dt><span class="term">Microsoft Support Issue: 2123563</span></dt>
+                  <dd>
+                     <p>Link: <a class="link" href="http://support.microsoft.com/kb/2123563" target="_blank">http://support.microsoft.com/kb/2123563</a></p>
+                     <p>Description: You cannot open Office file types directly from a
+                             server that supports only Basic authentication over a non-SSL
+                             connection
+                     </p>
+                     <p>Summary: Enable SSL encryption on the web server.</p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="procedure"><a id="configure-ii7-basic-auth"></a><p class="title"><strong>Procedure 5.5. To Configure IIS 7 Basic Authentication &amp; Password Replay Support</strong></p>
+               <p>Follow these steps.</p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Generate and store an encryption key.</p>
+                     <ol type="a" class="substeps">
+                        <li class="step">
+                           <p>Generate the key using
+                                    <code class="literal">com.sun.identity.common.DESGenKey</code> using the .jars
+                                    where you deployed OpenAM, as in the following example.
+                           </p><pre class="screen">$ cd /path/to/tomcat/webapps/openam/WEB-INF/lib
+$ java -cp openam-core-.jar:openam-shared-.jar
+ com.sun.identity.common.DESGenKey
+Key ==&gt; sxVoaDRAN0o=</pre></li>
+                        <li class="step">
+                           <p>Store the key in the agent configuration on the property in the
+                                    OpenAM console under Access Control &gt;
+                                    <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+                                    <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Microsoft IIS
+                                    Server &gt; Replay Password Key (property name:
+                                    <code class="literal">com.sun.identity.agents.config.replaypasswd.key</code>),
+                                    and then Save your work.
+                           </p>
+                        </li>
+                        <li class="step">
+                           <p>Store the key in the server configuration in the OpenAM console
+                                    under Configuration &gt; Servers and Sites &gt;
+                                    <em class="replaceable"><code>server-name</code></em> &gt; Advanced &gt; Add... to add
+                                    the property <code class="literal">com.sun.am.replaypasswd.key</code> with the
+                                    key you generated as the value, and then Save your work.
+                           </p>
+                        </li>
+                     </ol>
+                  </li>
+                  <li class="step">
+                     <p>In the OpenAM console under Access Control &gt;
+                              <em class="replaceable"><code>realm-name</code></em> &gt; Authentication &gt; All Core
+                              Settings... &gt; Authentication Post Processing Classes, add the class
+                              <code class="literal">com.sun.identity.authentication.spi.ReplayPasswd</code>,
+                              and then Save your work.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>If you require Windows logon, or you need to use basic authentication
+                            with SharePoint or OWA, then you must configure Active Directory as a
+                            user date store, and you must configure the IIS 7 policy agent profile
+                            User ID Parameter and User ID Parameter Type so that the policy agent
+                            requests OpenAM to provide the appropriate account information from
+                            Active Directory in its policy response.
+                     </p>
+                     <p>Skip this step if you do not use SharePoint or OWA and no Windows
+                            logon is required.
+                     </p>
+                     <p>Make sure OpenAM data store is configured to use Active Directory as
+                            the user data store.
+                     </p>
+                     <p>In the OpenAM console under Access Control &gt;
+                            <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+                            <em class="replaceable"><code>agent-name</code></em> &gt; OpenAM Services &gt; Policy
+                            Client Service, set User ID Parameter and User ID Parameter Type, and then
+                            Save your work. For example if the real username for Windows domain logon
+                            in Active Directory is stored on the <code class="literal">samaccountname</code>
+                            attribute, then set the User ID Parameter to
+                            <code class="literal">samaccountname</code>, and the User ID Parameter Type to
+                            <code class="literal">LDAP</code>.
+                     </p>
+                     <p>Setting the User ID Parameter Type to <code class="literal">LDAP</code> causes
+                            the policy agent to request that OpenAM get the value of the User ID
+                            Parameter attribute from the data store, in this case Active Directory.
+                            Given that information, the policy agent can set the HTTP headers
+                            <code class="literal">remote_user</code>, <code class="literal">auth_user</code>, or
+                            <code class="literal">logon_user</code> and <code class="literal">user_password</code> with
+                            Active Directory attribute values suitable for Windows logon, setting the
+                            remote user, and so forth.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>To set the encrypted password in the AUTH_PASSWORD header, in the
+                            OpenAM console under Access Control &gt;
+                            <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+                            <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Custom Properties, 
+                            add <code class="literal">com.sun.identity.agents.config.iis.password.header=true</code>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>To have the agent perform Windows logon (for user token
+                            impersonation), in the OpenAM console under Access Control &gt;
+                            <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+                            <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Custom Properties, 
+                            add <code class="literal">com.sun.identity.agents.config.iis.logonuser=true</code>.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>In the OpenAM console under Access Control &gt;
+                            <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+                            <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Microsoft IIS
+                            Server, set Authentication Type to basic, and then Save your work.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>To use the agent with SharePoint or Microsoft Office, configure
+                            OpenAM to support the <code class="literal">iPlanetDirectoryPro</code> as a persistent
+                            cookie.
+                     </p>
+                     <p>In the OpenAM console under Access Control &gt;
+                              <em class="replaceable"><code>realm-name</code></em> &gt; Authentication &gt; All Core
+                              Settings... &gt; Persistent Cookie Mode, select Enabled, and then Save
+                              your work.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-about-web-agents.html" tabindex="1">1. About OpenAM Web Policy Agents</a></span><ul>
+                              <li><span class="file"><a href="example-agent-interaction.html" tabindex="1">1.1. How the User, Web Policy Agent, &amp; OpenAM Interact</a></span></li>
+                              <li><span class="file"><a href="web-agent-configuration.html" tabindex="1">1.2. How Web Policy Agents are Configured</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-apache-22.html" tabindex="1">2. Installing the Apache 2.2 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-apache22-agent-install.html" tabindex="1">2.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-apache22-web-agent.html" tabindex="1">2.2. Installing Apache 2.2 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-apache22-agent-installation.html" tabindex="1">2.3. Custom Apache 2.2 Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-apache22-agent.html" tabindex="1">2.4. Remove Apache 2.2 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-apache-24.html" tabindex="1">3. Installing the Apache 2.4 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-apache24-agent-install.html" tabindex="1">3.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-apache24-web-agent.html" tabindex="1">3.2. Installing Apache 2.4 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-apache24-agent-installation.html" tabindex="1">3.3. Custom Apache 2.4 Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-apache24-agent.html" tabindex="1">3.4. Remove Apache 2.4 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-msiis-6.html" tabindex="1">4. Installing the Microsoft IIS 6 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-iis6-agent-install.html" tabindex="1">4.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-iis6-web-agent.html" tabindex="1">4.2. Installing IIS 6 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-iis6-agent-installation.html" tabindex="1">4.3. Custom IIS 6 Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-iis6-agent.html" tabindex="1">4.4. Remove IIS 6 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-msiis-7.html" tabindex="1">5. Installing the Microsoft IIS 7 Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-iis7-agent-install.html" tabindex="1">5.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-iis7-web-agent.html" tabindex="1">5.2. Installing IIS 7 Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-iis7-agent-installation.html" tabindex="1">5.3. Custom IIS 7 Web Policy Agent Installation</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="iis7-enable-basic-auth.html" tabindex="1">5.4. Enable IIS 7 Basic Authentication &amp; Password Replay Support</a></span></li>
+                              <li><span class="file"><a href="uninstall-iis7-agent.html" tabindex="1">5.5. Remove IIS 7 Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-sun-websvr.html" tabindex="1">6. Installing the Oracle iPlanet/Sun Web Server Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-sjsws-agent-install.html" tabindex="1">6.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-sjsws-web-agent.html" tabindex="1">6.2. Installing Oracle iPlanet Web Server Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-sjsws-agent-installation.html" tabindex="1">6.3. Custom Oracle iPlanet Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-sjsws-agent.html" tabindex="1">6.4. Remove Oracle iPlanet Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-varnish.html" tabindex="1">7. Installing the Varnish Policy Agent</a></span><ul>
+                              <li><span class="file"><a href="before-varnish-agent-install.html" tabindex="1">7.1. Before You Install</a></span></li>
+                              <li><span class="file"><a href="install-varnish-web-agent.html" tabindex="1">7.2. Installing Varnish Web Policy Agent</a></span></li>
+                              <li><span class="file"><a href="custom-varnish-agent-installation.html" tabindex="1">7.3. Custom Varnish Web Policy Agent Installation</a></span></li>
+                              <li><span class="file"><a href="uninstall-varnish-agent.html" tabindex="1">7.4. Remove Varnish Web Policy Agent Software</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-troubleshooting.html" tabindex="1">8. Troubleshooting</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

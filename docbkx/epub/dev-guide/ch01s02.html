@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. OpenAM SPIs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openam-spis"/>1.2. OpenAM SPIs</h1></div></div></div><p>OpenAM provides Java based service provider interfaces to let you
+  extend services for the requirements of your particular deployment.</p><div class="itemizedlist"><p>Some examples of the plugins you can write follow in the list below.
+   This guide demonstrates how to implement such plugins.</p><ul class="itemizedlist"><li class="listitem"><p>Custom OAuth 2.0 scopes plugins define how OpenAM playing the role
+    of authorization server handles scopes, including what token information to
+    return regarding scopes set when authorization was granted.</p></li><li class="listitem"><p>Custom authentication plugins let OpenAM authenticate users against
+    a new authentication service or an authentication service specific to your
+    deployment</p></li><li class="listitem"><p>Post authentication plugins perform additional processing at the end
+    of the authentication process, but before the subject is authenticated.
+    Post authentication plugins can for example store information about the
+    authentication in the user's profile, or call another system for audit
+    logging purposes.</p></li><li class="listitem"><p>Policy evaluation plugins implement new policy conditions, send
+    attributes from the user profile as part of a policy response, extend the
+    definition of the subjects to whom the policy applies, or customize how
+    policy management is delegated.</p></li><li class="listitem"><p>Identity repository plugins let OpenAM employ a new or custom user
+    data store, other than a directory server or JDBC-accessible
+    database.</p></li></ul></div></div></body></html>

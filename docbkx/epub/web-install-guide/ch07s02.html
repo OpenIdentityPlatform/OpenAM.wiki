@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.2. Installing Varnish Web Policy Agent</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="install-varnish-web-agent"/>7.2. Installing Varnish Web Policy Agent</h1></div></div></div><p>Complete the following procedure to install the policy agent.</p><div class="procedure"><a id="install-agent-into-varnish"/><p class="title"><strong>Procedure 7.5. To Install the Varnish Policy Agent</strong></p><ol class="procedure"><li class="step"><p>Stop Varnish.</p><pre class="screen">$ sudo service varnish stop</pre></li><li class="step"><p>Make sure OpenAM is running.</p></li><li class="step"><p>Run <span class="command"><strong>./agentadmin</strong></span> to install the agent.</p><pre class="screen">$ cd /path/to/web_agents/varnish/bin/
+$ ./agentadmin</pre><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>If the agent is in a different domain than the server, refer to the <em class="citetitle">Administration Guide</em> chapter, <span class="olink"><em class="citetitle">Configuring Cross-Domain
+     Single Sign On</em></span>.</p></div></li><li class="step"><p>Accept the ForgeRock Web Policy Agent License. Select Configure Varnish
+    Web Policy Agent instance from the subsequent window.</p></li><li class="step"><p>Click on Configure Varnish Web Policy Agent instance and enter the 
+    following information for each consecutive screen.</p><p>Press F3 to move to the next field, or F2 to return to the previous 
+    field to make a correction. Be careful as you make your entires, backspace will
+    erase the entire entry, not just the last character.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>URL where the OpenAM server runs</p><pre class="screen">Enter URL where the OpenAM server is running:
+   http://openam.example.com:8080/openam</pre></li><li class="listitem"><p>Agent URL that protects the web container</p><pre class="screen">Enter URL where Agent is protecting the Web Container:
+   http://www.website.example.com:80</pre></li><li class="listitem"><p>Profile ID and password</p><pre class="screen">Enter the Agent profile attributes in the OpenAM server:
+   Profile ID: webagent
+   Password: cangetin</pre></li><li class="listitem"><p>Path to Varnish modules directory</p><pre class="screen">Enter the path to Varnish modules directory    
+   /usr/lib/varnish/vmods</pre></li></ul></div><p>Once you have configured your agent, you will get a page displaying
+    the agent configuration results. Verify the information. Click F4 when you
+    are done.</p><pre class="screen">Agent configuration results:
+ OpenAM URL: http://openam.example.com:8080/openam
+  Agent URL: http://website.example.com
+    Profile: webagent
+ WebServer configuration:
+  /opt/webagent/web_agents/varnish/bin/instances/agent_1/config/am.vcl</pre></li><li class="step"><p>Encrypt the password if you want additional security.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>The new agent appears as <code class="literal">agent_1</code>. You can return
+     to this screen at any time by running <code class="literal">/path/to/web_agents/varnish/bin/agentadmin</code>
+     to remove it.</p></div></li><li class="step"><p>Exit the screen.</p></li><li class="step"><p>Take note of the configuration files and log locations.</p><p>Each agent instance that you install on the system has its own
+    numbered configuration and logs directory. The first agent's configuration
+    and logs are thus located under the directory
+    <code class="filename">/path/to/web_agents/varnish/instances/agent_1/</code>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">config/OpenAMAgentBootstrap.properties</code></span></dt><dd><p>Used to bootstrap the web policy agent, allowing the agent to
+       connect to OpenAM and download its configuration</p></dd><dt><span class="term"><code class="filename">config/OpenAMAgentConfiguration.properties</code></span></dt><dd><p>Only used if you configured the web policy agent to use local
+       configuration</p></dd><dt><span class="term"><code class="filename">logs/audit/</code></span></dt><dd><p>Operational audit log directory, only used if remote logging
+       to OpenAM is disabled</p></dd><dt><span class="term"><code class="filename">logs/debug/</code></span></dt><dd><p>Debug directory where the <code class="filename">amAgent</code> debug file
+       resides. Useful in troubleshooting policy agent issues.</p></dd></dl></div></li><li class="step"><p>If your policy agent configuration is not in the top-level realm (/),
+       then you must edit config/OpenAMAgentBootstrap.properties to identify
+       the sub-realm that has your policy agent configuration.
+       Find com.sun.identity.agents.config.organization.name and change
+       the / to the path to your policy agent profile. This allows the policy agent
+       to properly identify itself to the OpenAM server. </p></li><li class="step"><p>Setup the backend by updating the following lines in the VLC script.
+     Make sure port and host are set correctly.</p><pre class="screen">$ vi /path/to/web_agents/varnish/instances/agent_1/config/am.vcl
+ import am;
+ backend default {
+ .host = "127.0.0.1";
+ .port = "8080";
+ }</pre></li><li class="step"><p>Start Varnish with the following command. It will also load the 
+     VLC script.</p><pre class="screen">varnishd -u root -F -T localhost:8080 -f
+  /path/to/web_agents/varnish/instances/agent_1/config/am.vcl -a :80 -s malloc,50M</pre></li></ol></div><div class="procedure"><a id="check-varnish-agent-installation"/><p class="title"><strong>Procedure 7.6. To Check the Policy Agent Installation</strong></p><ol class="procedure"><li class="step"><p>Check the Varnish error log after you start the server to make
+    sure startup completed successfully.</p></li><li class="step"><p>Check the <code class="filename">amAgent</code> debug log to verify that
+    no errors occurred on startup.</p><pre class="screen">$ tail /path/to/web_agents/varnish/instances/agent_1/logs/debug/amAgent
+2011-09-03 13:28:16.971    -1 32686:9daae60 all: ==============...=====
+2011-09-03 13:28:16.972    -1 32686:9daae60 all: Version: ...
+2011-09-03 13:28:16.972    -1 32686:9daae60 all: Revision: ...
+2011-09-03 13:28:16.972    -1 32686:9daae60 all: Build Date: ...
+2011-09-03 13:28:16.972    -1 32686:9daae60 all: Build Machine: ..forgerock.com
+2011-09-03 13:28:16.972    -1 32686:9daae60 all: ==============...=====</pre></li><li class="step"><p>If you have a policy configured, you can test your policy agent.
+    For example, try to browse to a resource that your policy agent protects.
+    You should be redirected to OpenAM to authenticate, for example as user
+    <code class="literal">demo</code>, password <code class="literal">changeit</code>. After
+    you authenticate, OpenAM then redirects you back to the resource you tried
+    to access.</p></li></ol></div></div></body></html>

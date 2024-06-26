@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><title>OpenAM ${serverDocTargetVersion} Release Notes</title><link rel="stylesheet" type="text/css" href="docbook.css"/><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"/><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"/><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"/><script src="sh/js/shCore.js" type="text/javascript"/><script src="sh/js/shBrushAci.js" type="text/javascript"/><script src="sh/js/shBrushBash.js" type="text/javascript"/><script src="sh/js/shBrushCsv.js" type="text/javascript"/><script src="sh/js/shBrushHttp.js" type="text/javascript"/><script src="sh/js/shBrushJava.js" type="text/javascript"/><script src="sh/js/shBrushJScript.js" type="text/javascript"/><script src="sh/js/shBrushLDIF.js" type="text/javascript"/><script src="sh/js/shBrushPlain.js" type="text/javascript"/><script src="sh/js/shBrushProperties.js" type="text/javascript"/><script src="sh/js/shBrushXml.js" type="text/javascript"/><script src="sh/js/shAll.js" type="text/javascript"/><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/><meta name="description" content="Notes covering OpenAM prerequisites, fixes, known issues. OpenAM provides open source Authentication, Authorization, Entitlement and Federation software."/></head><body><div xml:lang="en" class="db-book" id="release-notes"><div class="titlepage"><div><div><h1 class="db-title">OpenAM ${serverDocTargetVersion} Release Notes</h1></div><div><div class="db-authorgroup"><div class="db-author"><h3 class="db-author"><span class="db-firstname">Mark</span> <span class="db-surname">Craig</span></h3></div><div class="db-author"><h3 class="db-author"><span class="db-firstname">Vanessa</span> <span class="db-surname">Richie</span></h3></div><div class="db-author"><h3 class="db-author"><span class="db-firstname">Mike</span> <span class="db-surname">Jang </span></h3></div></div></div><div><p class="db-releaseinfo">${softwareReleaseDate}</p></div><div><p class="db-copyright">Copyright © 2011-2014 ForgeRock AS</p></div><div><a href="legalnotice.xhtml">Legal Notice</a></div><div><p class="db-pubdate">${publicationDate}</p></div><div><div class="db-abstract"><div class="abstract-title">Abstract</div><p>Notes covering OpenAM prerequisites, fixes, known issues. OpenAM
+   provides open source Authentication, Authorization, Entitlement and
+   Federation software.</p></div></div></div><hr/></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="chapter"><a href="#chap-whats-new">1. What's New in OpenAM ${serverDocTargetVersion}</a></span></li><li><span class="chapter"><a href="#chap-before-you-install">2. Before You Install OpenAM ${serverDocTargetVersion} Software</a></span></li><li><span class="chapter"><a href="#chap-update-install">3. Updating &amp; Installing OpenAM</a></span></li><li><span class="chapter"><a href="#chap-compatibility">4. OpenAM Changes &amp; Deprecated Functionality</a></span></li><li><span class="chapter"><a href="#chap-issues">5. OpenAM Fixes, Limitations, &amp; Known Issues</a></span></li><li><span class="chapter"><a href="#chap-feedback">6. How to Report Problems &amp; Provide Feedback</a></span></li></ul></div><section xml:lang="en" class="db-chapter" id="chap-whats-new"><div class="titlepage"><div><div><h1 class="title">Chapter 1. What's New in OpenAM ${serverDocTargetVersion}</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="section"><a href="#product-enhancements">1.1. Product Enhancements</a></span></li><li><span class="section"><a href="#product-documentation">1.2. OpenAM Documentation</a></span></li><li><span class="section"><a href="#doc-changes">1.3. Documentation Changes</a></span></li></ul></div><div class="db-important"><h3 class="title">Important</h3><p>
+   OpenAM ${serverDocTargetVersion} is a maintenance release
+   that resolves a number of issues, including security issues in OpenAM.
+   It is strongly recommended that you update to this release
+   to make your deployment more secure,
+   and to take advantage of important functional fixes.
+   ForgeRock customers can contact support for help and further information.
+  </p></div><div class="db-itemizedlist"><p>
+   Before you install OpenAM or update your existing OpenAM installation,
+   read these release notes.
+   Then update or install OpenAM.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+    If you have already installed OpenAM, see <a href="../release-notes/index.xhtml#update-from-earlier-release" class="db-link"><em class="db-citetitle">To Update OpenAM From 11.0</em></a>.
+   </p><p>
+    Do <span class="db-emphasis"><em>not</em></span> perform an upgrade
+    by deploying the new version
+    and then importing an existing configuration
+    by running the <span class="db-command"><strong>ssoadm import-svc-config</strong></span> command.
+    Importing an outdated configuration can result in a corrupted installation.
+   </p></li><li class="db-listitem"><p>
+    If you are installing OpenAM for the first time, see <a href="../release-notes/index.xhtml#install-fresh" class="db-link"><em class="db-citetitle">To Install OpenAM</em></a>.
+   </p></li></ul></div><section class="db-section" id="product-enhancements"><div class="titlepage"><div><div><h2 class="title">1.1. Product Enhancements</h2></div></div></div><p>
+   In addition to fixes,
+   this release includes the following limited product enhancements.
+  </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>
+     <span class="db-bold"><strong>OAuth 2.0 Refresh Token Renewal</strong></span>.
+     OpenAM now issues a new refresh token when an access token is refreshed (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3951" target="_blank">OPENAM-3951</a>).
+    </p></li><li class="db-listitem"><p>
+     <span class="db-bold"><strong>Quicker UI Customization</strong></span>.
+     While customizing the UI, you can set the advanced server property,
+     <code class="db-literal">org.forgerock.openam.core.resource.lookup.cache.enabled</code>,
+     to <code class="db-literal">false</code> to allow OpenAM immediately to pick up changes
+     to the files as you customize them (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3989" target="_blank">OPENAM-3989</a>).
+     You can set advanced server properties in OpenAM Console under
+     Configuration &gt; Servers and Sites &gt; <em class="db-replaceable"><code>Server Name</code></em> &gt; Advanced.
+     For production servers, leave this set to the default, <code class="db-literal">true</code>.
+    </p></li><li class="db-listitem"><p>
+     <span class="db-bold"><strong>Whitelist for Custom Login URIs</strong></span>.
+     OpenAM now includes a property that specifies
+     a whitelist for custom login URIs
+     so that the CDCServlet and the Distributed Authentication UI (DAS)
+     can check login URI values against those in the whitelist.
+    </p><p>
+     The property name is <code class="db-literal">org.forgerock.openam.cdc.validLoginURIs</code>.
+     If you use custom login URIs in your deployment, add them to the whitelist,
+     separating URIs with commas,
+     setting <code class="db-literal">org.forgerock.openam.cdc.validLoginURIs</code>
+     to <code class="db-literal">/UI/Login,/customLoginURI</code> for example.
+     You can set this property in OpenAM console under
+     Configuration &gt; Servers and Sites &gt; Default Server Settings &gt; Advanced.
+     The default value is <code class="db-literal">/UI/Login</code>.
+    </p><p>
+     The CDCServlet and DAS accept only <code class="db-literal">loginURI</code> values
+     that match one of the values in the whitelist.
+     OpenAM strips query strings from <code class="db-literal">loginURI</code> values
+     before comparing them with the values in the whitelist,
+     so only include the URIs, not query string parameters.
+    </p></li><li class="db-listitem"><p>
+      <span class="db-bold"><strong>Configurable DN Cache for LDAP Data Stores</strong></span>.
+      OpenAM now has the capability to enable and disable DN caching.
+      DN caching helps avoid DN lookups
+      that can happen in bursts during authentication.
+      (
+      <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3822" target="_blank">OPENAM-3822</a>
+      ).
+     </p><p>
+      You can configure this feature as part of a Data Store profile.
+      To configure DN caching in OpenAM console,
+      browse to Access Control &gt; <em class="db-replaceable"><code>Realm Name</code></em>
+      &gt; Data Stores &gt; <em class="db-replaceable"><code>Data Store Name</code></em> &gt; Cache Control.
+     </p></li><li class="db-listitem"><p>
+     <span class="db-bold"><strong>CTS Connection Management Improvement</strong></span> (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3219" target="_blank">OPENAM-3219</a>).
+    </p></li><li class="db-listitem"><p>
+     <span class="db-bold"><strong>Debug Log Improvements</strong></span>.
+     AMSetupServlet now displays all configuration parameters
+     in debug logs when the log level is set to ERROR (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2089" target="_blank">OPENAM-2089</a>).
+    </p><p>
+     Debug log improvements have also reduced spurious stack traces
+     that were logged during authentication processing (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-371" target="_blank">OPENAM-371</a>).
+    </p></li><li class="db-listitem"><p>
+     <span class="db-bold"><strong>Attributes Populated on Dynamic User Creation</strong></span>.
+     When creating users dynamically, OpenAM now populates all attributes
+     that are provided and mapped for SAML 2.0 federation (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-474" target="_blank">OPENAM-474</a>).
+    </p></li><li class="db-listitem"><p>
+     <span class="db-bold"><strong>Policies Support Additional HTTP Operations</strong></span>.
+     Policies now support all types of HTTP operations, not just GET and POST (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-336" target="_blank">OPENAM-336</a>).
+    </p></li></ul></div></section><section class="db-section" id="product-documentation"><div class="titlepage"><div><div><h2 class="title">1.2. OpenAM Documentation</h2></div></div></div><div class="db-itemizedlist"><p>
+     You can read the following additional
+     <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/" target="_blank">product documentation for OpenAM 11.0.0</a>
+     online at <a class="db-link" href="http://docs.forgerock.org/" target="_blank">http://docs.forgerock.org/</a>.
+    </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/release-notes/" target="_blank">OpenAM 11.0.0 Release Notes</a>
+     </p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/install-guide/" target="_blank">OpenAM 11.0.0 Installation Guide</a></p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/upgrade-guide/" target="_blank">OpenAM 11.0.0 Upgrade Guide</a></p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/admin-guide/" target="_blank">OpenAM 11.0.0 Administration Guide</a>
+     </p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/dev-guide/" target="_blank">OpenAM 11.0.0 Developer's Guide</a>
+     </p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/reference/" target="_blank">OpenAM 11.0.0 Reference</a>
+     </p></li><li class="db-listitem"><p>
+      <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/apidocs/" target="_blank">OpenAM 11.0.0 Javadoc</a>
+     </p></li></ul></div></section><section class="db-section" id="doc-changes"><div class="titlepage"><div><div><h2 class="title">1.3. Documentation Changes</h2></div></div></div><p>
+   The following changes have been made to the documentation:
+  </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>
+     The installation instructions for the Distributed Authentication
+     (see
+     <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/install-guide#chap-install-das" target="_blank">Installing OpenAM Distributed Authentication</a>)
+           is missing a step.</p><p>
+      After "Step 2. Make sure the realms used have a Realm/DNS alias for the DAS
+      configured in OpenAM under Access Control &gt; <em class="db-replaceable"><code>Realm
+      Name</code></em> &gt; General."
+     </p><p>
+      Add step 3. "Create a 2.2 agent profile in OpenAM for the DAS to
+      connect to the server."
+     </p></li></ul></div></section></section><section xml:lang="en" class="db-chapter" id="chap-before-you-install"><div class="titlepage"><div><div><h1 class="title">Chapter 2. Before You Install OpenAM ${serverDocTargetVersion} Software</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="section"><a href="#java-requirements">2.1. Java Requirements</a></span></li><li><span class="section"><a href="#web-container-requirements">2.2. Web Application Container Requirements</a></span></li><li><span class="section"><a href="#data-store-requirements">2.3. Data Store Requirements</a></span></li><li><span class="section"><a href="#browsers-tested">2.4. Browsers Tested</a></span></li><li><span class="section"><a href="#platform-requirements">2.5. Platform Requirements</a></span></li><li><span class="section"><a href="#hardware-requirements">2.6. Hardware Requirements</a></span></li><li><span class="section"><a href="#special-requests">2.7. Special Requests</a></span></li></ul></div><p>This chapter covers software and hardware prerequisites for installing
+ and running OpenAM software.</p><div class="db-note"><h3 class="title">Note</h3><p>
+   The content of this chapter has not changed since OpenAM 11.0.0.
+  </p></div><section class="db-section" id="java-requirements"><div class="titlepage"><div><div><h2 class="title">2.1. Java Requirements</h2></div></div></div><p>This release of OpenAM requires Java Development Kit 6 or
+  Java Development Kit 7. ForgeRock recommends the most recent update
+  of Java 6 or 7 to ensure you have the latest security fixes.</p><p>ForgeRock has tested this release of OpenAM primarily with Oracle
+  Java SE JDK, and also tested OpenAM on WebSphere with IBM JDK.</p><p>OpenAM Java SDK requires Java Development Kit 6 or 7.</p></section><section class="db-section" id="web-container-requirements"><div class="titlepage"><div><div><h2 class="title">2.2. Web Application Container Requirements</h2></div></div></div><div class="db-itemizedlist"><p>This release of OpenAM runs in the following web application
+   containers.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Apache Tomcat 6, 7 (ForgeRock's preferred web container for OpenAM)</p></li><li class="db-listitem"><p>GlassFish v2, v3</p></li><li class="db-listitem"><p>IBM WebSphere 8.0, 8.5</p></li><li class="db-listitem"><p>JBoss Enterprise Application Platform 5, 6</p><p>JBoss Application Server 7</p></li><li class="db-listitem"><p>Jetty 7 (7.6.13 or later)</p><p>Jetty 8 (8.1.13 or later)</p></li><li class="db-listitem"><p>Oracle WebLogic Server 11g (10.3.5)</p><p>Oracle WebLogic Server 12c (12.1.1)</p></li></ul></div><p>If running as a non-root user, the web application container must be
+  able to write to its own home directory, where OpenAM stores configuration
+  files.</p></section><section class="db-section" id="data-store-requirements"><div class="titlepage"><div><div><h2 class="title">2.3. Data Store Requirements</h2></div></div></div><div class="db-itemizedlist"><p>This release of OpenAM works with the following CTS data stores.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Embedded (using ForgeRock OpenDJ for the data store)</p></li><li class="db-listitem"><p>External ForgeRock OpenDJ data store</p><p>The CTS is supported on OpenDJ versions 2.6.0 and later.</p></li></ul></div><div class="db-itemizedlist"><p>This release of OpenAM works with the following configuration data
+   stores.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Embedded (using ForgeRock OpenDJ for the data store)</p><p>When using the embedded configuration store for CTS or configuration,
+    you must deploy OpenAM on a local file system and not on an NFS-mounted file
+    system.</p></li><li class="db-listitem"><p>External ForgeRock OpenDJ data store</p><p>ForgeRock recommends updating to the latest stable release.</p></li><li class="db-listitem"><p>External Oracle Unified Directory 11g or later</p></li><li class="db-listitem"><p>External Oracle Directory Server Enterprise Edition data store,
+    version 6.3 or later</p></li></ul></div><div class="db-itemizedlist"><p>This release of OpenAM works with the following user profile data
+   stores.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>ForgeRock OpenDJ</p></li><li class="db-listitem"><p>Microsoft Active Directory (tested by ForgeRock on Windows Server
+    2008 R2 and 2012)</p></li><li class="db-listitem"><p>IBM Tivoli Directory Server 6.3</p></li><li class="db-listitem"><p>OpenDS, version 2 or later</p></li><li class="db-listitem"><p>Oracle Directory Server Enterprise Edition, version 6.3 or later</p></li></ul></div><p>OpenAM also works with other LDAPv3 compliant directory servers. Some
+  features of OpenAM depend on features supported by your directory service,
+  such as the following:</p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>Extensible LDAP schema, required to extend the schema for OpenAM.
+    First, install OpenAM to use a fresh instance of OpenDJ, such as the
+    embedded OpenDJ server. After installation, study the custom schema
+    definitions from the OpenDJ file,
+    <code class="db-filename">config/schema/99-user.ldif</code>, to see what schema
+    definitions you must add to your directory. You might need to adapt the
+    schema definition format before adding the definitions to your
+    directory.</p></li><li class="db-listitem"><p>The persistent search request control
+    (OID: <code class="db-literal">2.16.840.1.113730.3.4.3</code>).</p></li><li class="db-listitem"><p>The Behera Internet-Draft <a class="db-link" href="http://tools.ietf.org/html/draft-behera-ldap-password-policy-09" target="_blank">Password Policy for LDAP Directories</a> (in the context of the LDAP
+    authentication module only)</p></li></ul></div><p>If you plan to deploy with OpenLDAP or other LDAPv3 directory for user
+  data, make sure you test your solution before you deploy to ensure all OpenAM
+  features that you use work as expected.</p></section><section class="db-section" id="browsers-tested"><div class="titlepage"><div><div><h2 class="title">2.4. Browsers Tested</h2></div></div></div><div class="db-itemizedlist"><p>ForgeRock has tested many browsers with OpenAM console and end user
+   pages, including the following browsers.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Chrome and Chromium 16 and later</p></li><li class="db-listitem"><p>Firefox 3.6 and later</p></li><li class="db-listitem"><p>Internet Explorer 7 and later</p></li><li class="db-listitem"><p>Safari 5 and later</p></li></ul></div></section><section class="db-section" id="platform-requirements"><div class="titlepage"><div><div><h2 class="title">2.5. Platform Requirements</h2></div></div></div><div class="db-itemizedlist"><p>ForgeRock has tested this release of OpenAM on the following
+   platforms.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Linux 2.6, 3.0</p></li><li class="db-listitem"><p>Microsoft Windows Server 2008 R2, 2012</p></li><li class="db-listitem"><p>Oracle Solaris 10, 11</p></li></ul></div></section><section class="db-section" id="hardware-requirements"><div class="titlepage"><div><div><h2 class="title">2.6. Hardware Requirements</h2></div></div></div><p>You can deploy OpenAM on any hardware supported for the combination of
+  software required. Deploying OpenAM requires a minimum of 1 GB free RAM over
+  and above the RAM used by all other software on the system.</p><p>Minimum requirements are enough to start and to evaluate OpenAM.
+  Recommended hardware resources depend on your specific deployment
+  requirements. For more information, see the <em class="db-citetitle">Administration
+  Guide</em> chapter on <em class="db-citetitle">Tuning OpenAM</em>.</p><p>ForgeRock has tested this release of OpenAM primarily on x86 and x64
+  based systems.</p></section><section class="db-section" id="special-requests"><div class="titlepage"><div><div><h2 class="title">2.7. Special Requests</h2></div></div></div><p><span class="db-strong"><strong>If you have a special request regarding support
+  for a component or combination not listed here, contact ForgeRock at <a class="db-link" href="mailto:info@forgerock.com" target="_top">info@forgerock.com</a>.</strong></span></p></section></section><section xml:lang="en" class="db-chapter" id="chap-update-install"><div class="titlepage"><div><div><h1 class="title">Chapter 3. Updating &amp; Installing OpenAM</h1></div></div></div><p>
+  ForgeRock recommends that you update OpenAM 11.0 installations
+  to this release.
+  If you are installing OpenAM for the first time,
+  you can use the same installation instructions as for 11.0.0.
+ </p><div class="db-procedure" id="update-from-earlier-release"><div class="procedure-title">Procedure 3.1. To Update From OpenAM 11.0</div><p>If you have already installed OpenAM, follow these steps.</p><ol class="db-procedure" type="1"><li class="db-step"><p>
+    Download and unzip OpenAM ${serverDocTargetVersion}.
+   </p><p>
+    Find a link to the OpenAM download page from
+    <a class="db-link" href="http://forgerock.com/download-stack/" target="_blank">http://forgerock.com/download-stack/</a>.
+   </p></li><li class="db-step"><p>
+    If you have made any customizations,
+    apply them to the ${serverDocTargetVersion} .war file.
+   </p></li><li class="db-step"><p>
+    Redeploy the .war file to your web container,
+    using the web container administration console or deployment command.
+   </p></li><li class="db-step"><p>
+    Start OpenAM, and run the upgrade process for the server.
+   </p></li><li class="db-step"><p>
+    If you have deployed other components,
+    such as the Distributed Authentication UI (DAS),
+    Core Server only (no console),
+    or the <span class="db-command"><strong>ssoadm</strong></span> command,
+    also update those components.
+   </p></li></ol></div><div class="db-procedure" id="install-fresh"><div class="procedure-title">Procedure 3.2. To Install OpenAM</div><p>
+   If you have not yet installed OpenAM,
+   install this release instead of OpenAM 11.0.0.
+  </p><ol class="db-procedure" type="1"><li class="db-step"><p>
+    Download and unzip OpenAM ${serverDocTargetVersion}.
+   </p><p>
+    Find a link to the OpenAM download page from
+    <a class="db-link" href="http://forgerock.com/download-stack/" target="_blank">http://forgerock.com/download-stack/</a>.
+   </p></li><li class="db-step"><p>
+    Follow the instructions in the
+    <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/install-guide/" target="_blank"><em class="db-citetitle">OpenAM 11.0.0 Installation Guide</em></a>.
+   </p></li></ol></div></section><section xml:lang="en" class="db-chapter" id="chap-compatibility"><div class="titlepage"><div><div><h1 class="title">Chapter 4. OpenAM Changes &amp; Deprecated Functionality</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="section"><a href="#changes">4.1. Important Changes to Existing Functionality</a></span></li><li><span class="section"><a href="#deprecated">4.2. Deprecated Functionality</a></span></li><li><span class="section"><a href="#removed">4.3. Removed Functionality</a></span></li></ul></div><p>This chapter covers both major changes to existing functionality, and
+ also deprecated and removed functionality.</p><section class="db-section" id="changes"><div class="titlepage"><div><div><h2 class="title">4.1. Important Changes to Existing Functionality</h2></div></div></div><div class="db-itemizedlist"><p>
+    These changes are new in OpenAM ${serverDocTargetVersion}.
+   </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+     Valid loginURIs are now set using a property that specifies
+     a whitelist for custom login URIs
+     so that the CDCServlet and the Distributed Authentication UI (DAS)
+     can check login URI values against those in the whitelist.
+    </p><p>
+     For details, see the explanation in
+     <a href="../release-notes/index.xhtml#product-enhancements" class="db-link"><em class="db-citetitle">Product Enhancements</em></a>.
+    </p></li><li class="db-listitem"><p>
+     Attributes names in responses to REST API calls now
+     preserve the original case used in the request (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3159" target="_blank">OPENAM-3159</a>).
+     In other words, if the request asks for <code class="db-literal">userName</code>,
+     the response includes <code class="db-literal">userName</code>.
+     If the request asks for <code class="db-literal">username</code>,
+     the response includes <code class="db-literal">username</code>.
+    </p><p>
+     If you prefer that responses always use lower case names,
+     set the advanced server property,
+     <code class="db-literal">org.forgerock.openam.idm.attribute.names.lower.case</code>
+     to <code class="db-literal">true</code>.
+    </p></li><li class="db-listitem"><p>
+     The <code class="db-literal">AttributeQueryUtil</code> class now uses
+     the configured SP attribute mapper to map received attributes
+     in the same way as they come as part of an assertion (
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1655" target="_blank">OPENAM-1655</a>).
+    </p></li></ul></div><div class="db-itemizedlist"><p>
+    The following changes were listed for OpenAM 11.0.1.
+   </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+     Consistency has been improved in how OpenAM policy rules match resources.
+     Policy rules are now interpreted more consistently
+     in line with the documentation,
+     and more consistently across platforms and across self and subtree modes.
+     Before you upgrade, consider how these changes affect policy rules.
+    </p><div class="db-itemizedlist"><p>
+      Although the changes introduced by the improvements affect mainly edge cases,
+      they do impact deployments relying on previous, inconsistent behaviors.
+      The following points describe how OpenAM and policy agents behave
+      following upgrade to OpenAM 11.0.1 or later
+      and web policy agents 3.3.1 or later.
+     </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+       Policy agents configured to use subtree mode behave
+       as they did prior to 3.3.0.
+      </p></li><li class="db-listitem"><p>
+       If you created your policies with OpenAM 11.0.0 and web policy agents 3.3.0,
+       then note that trailing slashes are no longer stripped from resource names
+       (<a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3509" target="_blank">OPENAM-3509</a>).
+      </p><p>
+       In order to match a trailing slash, your rule must end in a slash,
+       or a slash followed by a wildcard.
+      </p></li><li class="db-listitem"><p>
+       When policy agents are configured to use self mode,
+       trailing wildcards, except after <code class="db-literal">?</code>,
+       match zero or more characters.
+      </p></li><li class="db-listitem"><p>
+       When policy agents are configured to use self mode,
+       previously a trailing wildcard after a slash, <code class="db-literal">/*</code>,
+       matched one or more characters, whereas it now matches zero or more.
+       This means that a resource ending in <code class="db-literal">/</code>
+       previously would not match a rule ending in <code class="db-literal">/*</code>,
+       whereas it now does.
+      </p><p>
+       If you already have two rules to allow access,
+       one ending in <code class="db-literal">/</code> and the other in <code class="db-literal">/*</code>,
+       then you have nothing to do.
+       Only the latter rule is now required.
+      </p><p>
+       If however you have only rules ending in <code class="db-literal">/*</code>
+       and intend these to deny access to resources ending in <code class="db-literal">/</code>,
+       then add rules ending in <code class="db-literal">/</code>
+       specifically to deny access to resources ending in <code class="db-literal">/</code>.
+      </p></li><li class="db-listitem"><p>
+       When web policy agents are configured to use self mode,
+       trailing wildcards after <code class="db-literal">?</code>
+       match <span class="db-emphasis"><em>one</em></span> or more characters.
+       This means that a resource with a trailing <code class="db-literal">?</code>
+       no longer matches a rule of the form <code class="db-literal">/*?*</code>,
+       whereas it would have matched with earlier versions.
+      </p><p>
+       To match the behavior of previous releases,
+       when using self mode with resources having empty query strings,
+       add additional rules without trailing wildcards as in <code class="db-literal">/*?</code>
+       before you upgrade OpenAM.
+      </p></li></ul></div></li><li class="db-listitem"><p>
+     OpenAM now handles SAML single logout (SLO) requests differently
+     when the user presents an invalid session
+     (<a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3437" target="_blank">OPENAM-3437</a>).
+    </p><p>
+     In this scenario OpenAM no longer follows
+     the <code class="db-literal">RelayState</code> without validation.
+     To ensure that the <code class="db-literal">RelayState</code> validation succeeds,
+     include the <code class="db-literal">metaAlias</code> request parameter
+     when invoking the SLO JSPs.
+    </p></li><li class="db-listitem"><p>
+     For LDAP and Active Directory data store configurations
+     the settings for the Authentication Naming Attribute
+     (<code class="db-literal">sun-idrepo-ldapv3-config-auth-naming-attr</code>)
+     and the LDAP Users Search Attribute
+     (<code class="db-literal">sun-idrepo-ldapv3-config-users-search-attribute</code>)
+     now have the same effects as they did in versions prior to 11.0.0
+     (<a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3428" target="_blank">OPENAM-3428</a>).
+    </p><p>
+     The Authentication Naming Attribute
+     is now used only to find the user when performing authentication.
+     The LDAP Users Search Attribute is used in other cases
+     when searching for users.
+     When upgrading from OpenAM 11.0.0,
+     make sure these attributes are correctly set in data store configurations.
+    </p></li><li class="db-listitem"><p>
+     The fix for
+     <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2327" target="_blank">OPENAM-2327</a>
+     adds a new <code class="db-literal">PrintWriter</code> argument
+     to the <code class="db-literal">postSingleSignOnSuccess</code> method of the
+     <a class="db-link" href="http://docs.forgerock.org/en/openam/11.0.0/apidocs/index.html?com/sun/identity/saml2/plugins/SAML2ServiceProviderAdapter.html" target="_blank"><code class="db-literal">SAML2ServiceProviderAdapter</code></a> class.
+     If you use a custom Service Provider adapter,
+     then you must update its implementation.
+    </p><p>
+     The new <code class="db-literal">PrintWriter</code> argument takes
+     the <code class="db-literal">PrintWriter</code> for presenting output.
+     It fits between the <code class="db-literal">HttpServletResponse response</code> argument
+     and the <code class="db-literal">Object session</code> argument.
+    </p></li></ul></div><div class="db-itemizedlist"><p>
+    The following changes were listed for OpenAM 11.0.0.
+   </p><ul class="db-itemizedlist"><li class="db-listitem"><p>The advanced server property used to set the HTTP header name,
+      <code class="db-literal">com.sun.identity.authentication.client.ipAddressHeader</code>,
+      has replaced the legacy OpenSSO property
+      <code class="db-literal">com.sun.identity.session.httpClientIPHeader</code> (<a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1879" target="_blank">OPENAM-1879</a>).</p></li><li class="db-listitem"><p>Legacy naming conventions have been changed to conform to the
+    current product name, OpenAM.</p><p><code class="db-filename">$HOME/.openamcfg/</code> is the new name for
+    <code class="db-filename">$HOME/.openssocfg/</code>. If you upgrade, OpenAM still
+    supports use of <code class="db-filename">$HOME/.openssocfg/</code>, and does not
+    rename the folder. For new OpenAM installs, OpenAM creates the directory
+    with the new name, <code class="db-filename">$HOME/.openamcfg/</code>, at configuration
+    time.</p><p>Other files, such as the <code class="db-filename">openam.war</code> file, and
+    paths have been modified to ensure consistency with the naming
+    conventions.</p></li><li class="db-listitem"><p>OpenAM now ships with multiple .war files. You no longer have to
+    build custom .war files for core server-only or distributed authentication
+    UI installations for example.</p></li><li class="db-listitem"><p>In versions before OpenAM 10.1.0 the default root suffix DN for OpenAM
+    configuration and profile data was <code class="db-literal">dc=opensso,dc=java,dc=net</code>.
+    The default root suffix is now <code class="db-literal"/>.</p></li><li class="db-listitem"><div class="db-itemizedlist"><p>The fix for <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1630" target="_blank">OPENAM-1630</a> changes SAML metadata signing in OpenAM to better
+     conform with the SAML 2.0 standard.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Metadata for hosted entities is signed using the
+      <code class="db-literal">metadataSigningKey</code> configured for the realm, or
+      inherited from the global configuration for the server.</p></li><li class="db-listitem"><p>OpenAM now signs the <code class="db-literal">EntityDescriptor</code> element
+      that contains child <code class="db-literal">SPSSODescriptor</code> or
+      <code class="db-literal">IDPSSODescriptor</code> elements.</p></li><li class="db-listitem"><p>When importing remote entity metadata with signatures, OpenAM does
+      not modify the signatures, but instead returns them as they were when they
+      were imported.</p></li><li class="db-listitem"><p>When OpenAM imports remote entity metadata that has no signature and
+      signed metadata is requested on export, OpenAM signs the metadata with
+      the <code class="db-literal">metadataSigningKey</code>.</p></li></ul></div></li><li class="db-listitem"><p>The default policy evaluation mode for new policy agent profiles is
+    now self rather than subtree, in order to better scale for large numbers of
+    policy rules.</p><p>Upgrade does not change existing policy agent profile configurations,
+    however. If you want to adopt the new default setting for existing policy
+    agents, you must change the setting manually.</p><p>To do so for Java EE policy agents, set
+    <code class="db-literal">com.sun.identity.policy.client.cacheMode=self</code>.</p><p>For web policy agents, set
+    <code class="db-literal">com.sun.identity.agents.config.fetch.from.root.resource=false</code>.</p></li><li class="db-listitem"><p>
+     You now specify rules for referrals in the same way as rules for policies.
+    </p><p>
+     For example, with previous releases a referral rule for
+     <code class="db-literal">http://example.com/</code> matched everything underneath.
+     Now you would need three rules, <code class="db-literal">http://example.com/</code>,
+     <code class="db-literal">http://example.com/*</code>,
+     and <code class="db-literal">http://example.com/*?*</code>.
+
+     When used at the end of a rule
+     <code class="db-literal">*</code> matches one or more characters,
+     rather than zero or more characters.
+    </p><p>
+     When you upgrade OpenAM, the upgrade tool converts existing referral rules.
+    </p></li><li class="db-listitem"><p>
+     The distributed authentication service (DAS) and cross-domain single sign-on
+     (CDSSO) do not support the <code class="db-literal">iPSPCookie/DProPCookie</code>
+     query string parameter to set a <code class="db-literal">DProPCookie</code> in the
+     user-agent as a mechanism for cookie persistence. Neither DAS nor CDSSO retains
+     <code class="db-literal">iPSPCookie=yes</code>.
+    </p></li></ul></div></section><section class="db-section" id="deprecated"><div class="titlepage"><div><div><h2 class="title">4.2. Deprecated Functionality</h2></div></div></div><p>
+   The following functionality is deprecated in OpenAM 11.0.0,
+   and is likely to be removed in a future release.
+  </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>With the implementation of OAuth 2.0 in this release, OAuth 1.0 has been 
+    deprecated. OAuth 1.0 support was originally provided in OpenAM 9.</p></li><li class="db-listitem"><p>The Netscape LDAP API is to be removed from OpenAM, with OpenAM
+    using the OpenDJ LDAP SDK instead. This affects all classes in
+    <code class="db-literal">com.sun.identity.shared.ldap.*</code> packages.</p></li><li class="db-listitem"><p>OpenAM currently uses Sun Java System Application Framework (JATO).
+    JATO is deprecated and is likely to be replaced in a future release.</p></li><li class="db-listitem"><p>With the implementation of the Persistent Cookie authentication module, the
+    Core Authentication module persistent cookie options are deprecated and are
+    likely to be removed in a future release.</p></li><li class="db-listitem"><p>Older REST services relying on the following end points are
+    deprecated.</p><table style="border: 0; " class="db-simplelist"><tr><td>/identity/attributes</td><td>/identity/logout</td></tr><tr><td>/identity/authenticate</td><td>/identity/read</td></tr><tr><td>/identity/create</td><td>/identity/search</td></tr><tr><td>/identity/delete</td><td>/identity/update</td></tr></table><p>The following table shows how legacy and newer end points
+    correspond.</p><div class="db-table" id="d204e951"><div class="table-title">Table 4.1. REST End Points</div><div class="db-table-contents"><table style="border-collapse: collapse; border-top: 1px solid ; border-bottom: 1px solid ; border-left: 1px solid ; border-right: 1px solid ; "><colgroup><col/><col/></colgroup><thead><tr><th>Deprecated URIs</th><th>Newer Evolving URIs</th></tr></thead><tbody><tr><td>/identity/attributes</td><td>/json/users</td></tr><tr><td>/identity/authenticate</td><td>/json/authenticate</td></tr><tr><td>/identity/create, /identity/delete, /identity/read,
+        /identity/search, /identity/update</td><td>/json/agents, /json/groups, /json/realms, /json/users</td></tr><tr><td>/identity/logout</td><td>/json/sessions/?_action=logout</td></tr><tr><td>N/A</td><td>/json/dashboard</td></tr><tr><td>N/A</td><td>/json/serverinfo</td></tr></tbody></table></div></div><br class="db-table-break"/><p>Find examples in the <em class="db-citetitle">Developer Guide</em> chapter on
+    <em class="db-citetitle">Using RESTful Web Services</em> OpenAM.</p><p>Support for the older REST services is likely to be removed in a
+    future release in favor of the newer REST services. Older REST services
+    will be removed only after replacement REST services are introduced.</p></li></ul></div></section><section class="db-section" id="removed"><div class="titlepage"><div><div><h2 class="title">4.3. Removed Functionality</h2></div></div></div><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>OpenAM Java SDK no longer supports JDK 5.</p></li><li class="db-listitem"><p>The <code class="db-literal">iplanet-am-auth-ldap-server-check</code> property for
+    LDAP and Active Directory authentication modules has been removed and
+    replaced with a heartbeat mechanism configurable through the LDAP Connection
+    Heartbeat Interval (<code class="db-literal">openam-auth-ldap-heartbeat-interval</code>)
+    and LDAP Connection Heartbeat Time Unit
+    (<code class="db-literal">openam-auth-ldap-heartbeat-interval</code>) properties for the
+    modules.</p><p>Set these new properties as necessary when you have firewalls or
+    load balancers that drop connections that remain idle for too long.</p></li><li class="db-listitem"><p>The advanced server property,
+    <code class="db-literal">openam.session.destroy_all_sessions</code>, has been replaced
+    by the built-in Global Session Service setting,
+    <code class="db-literal">DESTROY_OLD_SESSIONS</code>.</p></li><li class="db-listitem"><p>Javadoc for the client SDK is no longer delivered with the
+    distribution, but instead is available online.</p></li></ul></div></section></section><section xml:lang="en" class="db-chapter" id="chap-issues"><div class="titlepage"><div><div><h1 class="title">Chapter 5. OpenAM Fixes, Limitations, &amp; Known Issues</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="section"><a href="#fixes">5.1. Key Fixes</a></span></li><li><span class="section"><a href="#limitations">5.2. Limitations</a></span></li><li><span class="section"><a href="#known-issues">5.3. Known Issues</a></span></li></ul></div><div class="db-important"><h3 class="title">Important</h3><p>
+   OpenAM 11.0.1 and later together with OpenAM web policy agents 3.3.1 and later
+   address backward compatibility for policy evaluation.
+   For details, make sure that you read the release notes section on <a href="../release-notes/index.xhtml#changes" class="db-link"><em class="db-citetitle">Important Changes to Existing Functionality</em></a>.
+  </p></div><p>
+  OpenAM issues are tracked at
+  <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM" target="_top">https://bugster.forgerock.org/jira/browse/OPENAM</a>.
+  This chapter covers the status of key issues and limitations
+  in this release.
+ </p><section class="db-section" id="fixes"><div class="titlepage"><div><div><h2 class="title">5.1. Key Fixes</h2></div></div></div><p>
+   The following bugs were fixed in release ${serverDocTargetVersion}.
+   For details, see the <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM" target="_blank">OpenAM issue tracker</a>.
+  </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4235" target="_blank">OPENAM-4235</a>: RestAuthorizationDispatcherFilter is not thread-safe in its usage of the AuthZFilter</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4176" target="_blank">OPENAM-4176</a>: Concurrent access of non-thread safe objects possible in DelegationPolicyImpl</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4138" target="_blank">OPENAM-4138</a>: SMS*Object implementations can cache entry presence incorrectly</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4111" target="_blank">OPENAM-4111</a>: IdP Proxy should use supported binding when connecting to the remote IdP</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4066" target="_blank">OPENAM-4066</a>: RedirectCallbackHandler should use AuthClientUtils instead of AuthUtils</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4044" target="_blank">OPENAM-4044</a>: RestSecurity is instantiated every time user makes REST JSON request</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4041" target="_blank">OPENAM-4041</a>: Session fails to recover deleted session gracefully if  CTS compression enabled </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4023" target="_blank">OPENAM-4023</a>: Configurator should not ping the configuration store</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4005" target="_blank">OPENAM-4005</a>: REST logout session fails and does not produce a result message in 11.0.1</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3999" target="_blank">OPENAM-3999</a>: Adaptive module doesn't honor encoded cookies in user requests</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3995" target="_blank">OPENAM-3995</a>: Referral policies cannot be deactivated</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3993" target="_blank">OPENAM-3993</a>: CachingEntitlementCondition should call getState only once</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3989" target="_blank">OPENAM-3989</a>: ResourceLookup should cache results more aggresively</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3987" target="_blank">OPENAM-3987</a>: DAS fails to add cookie header from CAS when cookie.httponly=true</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3977" target="_blank">OPENAM-3977</a>: Review debug statements in IdServicesImpl and subclasses</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3967" target="_blank">OPENAM-3967</a>: PerThreadCache: move initialValue() call outside of critical section</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3965" target="_blank">OPENAM-3965</a>: Use char[] version of Base64 decoding</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3964" target="_blank">OPENAM-3964</a>: SessionService#addInternalSessionListener should not persist the token if the notification URL was already registered</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3959" target="_blank">OPENAM-3959</a>: auth chain miscalculates auth level </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3947" target="_blank">OPENAM-3947</a>: Upgrade removes user-added Advanced Properties from Default Server Settings </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3920" target="_blank">OPENAM-3920</a>: Remote IDP MetaData Import fails with Unable to verify signature under element "EntitiesDescriptor".</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3871" target="_blank">OPENAM-3871</a>: Configurator fails if password contains '%'</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3864" target="_blank">OPENAM-3864</a>: Policy evaluation results differs between clean and upgraded OpenAM instances</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3841" target="_blank">OPENAM-3841</a>: Export metadata produces XML Parsing Error after upgrade to AM11.0.1</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3830" target="_blank">OPENAM-3830</a>: LDAPUtils heartbeat timeout needs to be updated to keep in line with opendj-sdk timeout setting. </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3826" target="_blank">OPENAM-3826</a>: WindowsDesktopSSO auth-module does not log details about GSSException</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3811" target="_blank">OPENAM-3811</a>: Possible CME while serializing InternalSessions</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3809" target="_blank">OPENAM-3809</a>: The final SLO response should be sent using appropriate binding</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3790" target="_blank">OPENAM-3790</a>: Spurious authentication cookie can prevent logout</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3739" target="_blank">OPENAM-3739</a>: configurator tool fails when AuthClientUtil is initialized before the tool</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3731" target="_blank">OPENAM-3731</a>: Sun JDK 1.6.0_43: some requests cause never-ending loop in SAML2Utils.decodeFromRedirect</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3683" target="_blank">OPENAM-3683</a>: Version number on upgrade wizard is wrong if using a language other than English</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3660" target="_blank">OPENAM-3660</a>: RedirectCallbackHander uses HttpServletRequest.getRequestURL to construct AM_REDIRECT_BACK_SERVER_URL</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3659" target="_blank">OPENAM-3659</a>: OAuth2 auth module uses HttpServletRequest.getRequestURL() to construct ORIG_URL cookie</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3651" target="_blank">OPENAM-3651</a>: LoA based SAML2IDPFinder fails with NPE if the AuthnRequest did not contain RequestedAuthnContext</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3646" target="_blank">OPENAM-3646</a>: REST endpoint frrest/oauth2/token reports tokenName access_token when given a refresh_token</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3640" target="_blank">OPENAM-3640</a>: StackOverFlowError in WebtopNaming</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3633" target="_blank">OPENAM-3633</a>: SystemConfigurationUtil returning wrong information while config is reloaded in rare condition</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3626" target="_blank">OPENAM-3626</a>: Changes to policy rules only take effect after restarting OpenAM</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3447" target="_blank">OPENAM-3447</a>: CTS update fails due to attribute conflict</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3239" target="_blank">OPENAM-3239</a>: OAuth 2 client properties randomly disappears after upgrade from OpenAM 10.1 to OpenAM 11</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3207" target="_blank">OPENAM-3207</a>: PLLRequestServlet should log an error if the configured maximum request size is exceeded</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3184" target="_blank">OPENAM-3184</a>: Insufficient error logging when 'agent profile' can not be found by CDCServlet</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3065" target="_blank">OPENAM-3065</a>: Working with realms/sub-realms in site setup is not working properly. </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2712" target="_blank">OPENAM-2712</a>: Adaptive.getIdentity prints 'More than one user found' when no user was found</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2532" target="_blank">OPENAM-2532</a>: deleting ActiveDirectory DataStore from subrealm deleting parent's referrals too.</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2460" target="_blank">OPENAM-2460</a>: Policy evaluation may hang with large number of matching referral privileges</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1655" target="_blank">OPENAM-1655</a>: AttributeQueryUtil ignores configured SPAttributeMapper</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1642" target="_blank">OPENAM-1642</a>: Chain based UI customization is not case insensitive</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-752" target="_blank">OPENAM-752</a>: AgentsRepo#getAttributes fails to get agent information occasionally leading to server restart</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-294" target="_blank">OPENAM-294</a>: ssoadm: create and update </p></li></ul></div></section><section class="db-section" id="limitations"><div class="titlepage"><div><div><h2 class="title">5.2. Limitations</h2></div></div></div><p>When session failover is configured to use external OpenDJ directory
+  servers, OpenAM must access those directory servers through an LDAP load
+  balancer that can fail over connections from OpenAM whenever a directory
+  server goes offline. Otherwise, sessions could continue to persist after
+  users logout of OpenAM.</p><p>Do not run different versions of OpenAM together in the same OpenAM
+  site.</p><p>
+   OpenAM allows you to delete a referral policy
+   even if policies depending on the referral still exist in the target realm.
+   Deleting a referral policy that other policies depend on
+   can cause problems during policy evaluation.
+   You must therefore make sure that no policies
+   depend on any referrals that you delete.
+  </p><p>When deploying OpenAM components on Microsoft Windows in an IPv6 environment,
+  you must use the Java 7 Development Kit on Windows (due to <a class="db-link" href="http://bugs.sun.com/view_bug.do?bug_id=6230761" target="_blank">JDK-6230761</a>,
+  which is fixed only in Java 7).</p><p>The Database Repository type of data store is experimental and not
+  supported for production use.</p><p>By default OpenAM does not enforce session quotas when running in Site
+  mode without session failover. To work around this behavior, set the server
+  configuration property
+  <code class="db-literal">openam.session.useLocalSessionsInMultiServerMode=true</code>.
+  You can set this property in OpenAM console under Configuration &gt; Servers
+  and Sites &gt; Servers &gt; Server Name &gt; Advanced.</p><p>The XUI is experimental and not supported for production use. The only
+  language locale available for the XUI at this time is US English, in the
+  <code class="db-filename">/path/to/openam/webapps/XUI/locales</code> directory.</p><p>
+   On hosts with pure IPv6 networks, OpenAM configuration has been seen to fail
+   while starting the embedded OpenDJ directory server
+   (<a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3008" target="_blank">OPENAM-3008</a>).
+  </p></section><section class="db-section" id="known-issues"><div class="titlepage"><div><div><h2 class="title">5.3. Known Issues</h2></div></div></div><p>
+   The following important known issues remained open
+   at the time release ${serverDocTargetVersion} became available.
+   For details and information on other issues, see the
+   <a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM" target="_blank">OpenAM issue tracker</a>.
+  </p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4430" target="_blank">OPENAM-4430</a>: Upgrade wizard is not actual and not the same for the others languages than EN</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4320" target="_blank">OPENAM-4320</a>: NotificationServlet does not check for null before closing writer in finally block</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4262" target="_blank">OPENAM-4262</a>: IDP Proxy should set destination depending on the Binding</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4252" target="_blank">OPENAM-4252</a>: StatusCode SAML response missing space</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4225" target="_blank">OPENAM-4225</a>: Unable to modify some parts of policies in OpenAM console when not using amAdmin account. Unable to replace policy &lt;policy_name&gt; in organization dc=&lt;org&gt;</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4218" target="_blank">OPENAM-4218</a>: JAVA_HOME is not set correctly when installing admin tools (ssoadm, ampassword, amverifyarchive)</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4215" target="_blank">OPENAM-4215</a>: ScopingImpl#makeImmutable should perform null checks</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4213" target="_blank">OPENAM-4213</a>: Root cause of MetaData import is lost when debug level is set to 'error'</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3827" target="_blank">OPENAM-3827</a>: json/session endpoint not listing sessions</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3783" target="_blank">OPENAM-3783</a>: Device print check of installed plugins and fonts does not work</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3780" target="_blank">OPENAM-3780</a>: Max number and percentage of tolerated difference between installed fonts is replaced by each other</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3548" target="_blank">OPENAM-3548</a>: Items on the device print authn page are disordered</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3547" target="_blank">OPENAM-3547</a>: Typos and errors of 11.0 additional fields</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3466" target="_blank">OPENAM-3466</a>: LDAP authentication module does not apply the change of the password for the bind DN user until restart</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3390" target="_blank">OPENAM-3390</a>: Japanese translation for OpenAM 11.0</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3243" target="_blank">OPENAM-3243</a>: The Core Auth Module persistent cookie options are different from the Persistent Cookie Module</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3223" target="_blank">OPENAM-3223</a>: Policy Wildcard Matches doesn't work after OpenAM upgrade with an ODSEE</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3205" target="_blank">OPENAM-3205</a>: Missing labels in OAuth2 "Register a Client" page</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3159" target="_blank">OPENAM-3159</a>: Difference in case between results of identity/json/attributes REST API between first and subsequent calls</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3152" target="_blank">OPENAM-3152</a>: CTS -- External Store Passwords configured in default server settings shown in clear text elsewhere</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3109" target="_blank">OPENAM-3109</a>: Token conflicts can occur if OpenDJ servers are replicated</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3056" target="_blank">OPENAM-3056</a>: Retrieving roles may fail when using more than one data store</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3048" target="_blank">OPENAM-3048</a>: RESTful authentication using curl doesn't work on the WebLogic 12c (12.1.1.0) </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2874" target="_blank">OPENAM-2874</a>: The OpenID Connect client registration endpoint does not set idTokenSignedResponseAlg to its default</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2777" target="_blank">OPENAM-2777</a>: Default user profile name field in device print page is unused</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2715" target="_blank">OPENAM-2715</a>: Mandatory OAuth2 Provider settings not enforced in the UI</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2656" target="_blank">OPENAM-2656</a>: PrefixResourceName#compare() strips off trailing '/' in PathInfo</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2608" target="_blank">OPENAM-2608</a>: Restricted Token validation does not work in legacy REST API</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2564" target="_blank">OPENAM-2564</a>: resource-based authentication with DistAuth not working</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2537" target="_blank">OPENAM-2537</a>: SAML AuthContext mapper auth level setting inconsistencies</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2469" target="_blank">OPENAM-2469</a>: IdP initiated SSO endpoints should honor RelayState even when they're POSTed</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2453" target="_blank">OPENAM-2453</a>: HTTP GET /ws/1/entitlement/privilege? HTTP 400 with message "Unable to search privileges."</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2404" target="_blank">OPENAM-2404</a>: new_org.jsp is displayed from the original realm in case of session upgrade</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2262" target="_blank">OPENAM-2262</a>: Configure OAuth2 wizard always enables refresh tokens</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2170" target="_blank">OPENAM-2170</a>: Configure OAuth2 wizard fails to create policy in sub-realm</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2168" target="_blank">OPENAM-2168</a>: Authentication Success Rate and Authentication Failure Rate are always 0</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2155" target="_blank">OPENAM-2155</a>: Non printable characters in some files.  Looks like most should be copyright 0xA9</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2137" target="_blank">OPENAM-2137</a>: DSConfigMgr can hide exception root causes</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2090" target="_blank">OPENAM-2090</a>: OPENAM_HOME/.version file is not updated</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2085" target="_blank">OPENAM-2085</a>: Unreliable policy evaluation results with com.sun.identity.agents.config.fetch.from.root.resource enabled</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2023" target="_blank">OPENAM-2023</a>: Federation Connectivity Test fails with Account termination is not working </p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1946" target="_blank">OPENAM-1946</a>: Password change with AD does not work when old password is provided</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1945" target="_blank">OPENAM-1945</a>: Default Configuration create invalid domain cookie</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1921" target="_blank">OPENAM-1921</a>: REST GET for user "*" returning first user listed</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1892" target="_blank">OPENAM-1892</a>: Only Accept certificate for authentication if KeyUsage is correct</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1886" target="_blank">OPENAM-1886</a>: Session invalidated on OpenAM server is not deleted from SFO datastore</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1852" target="_blank">OPENAM-1852</a>: Oauth2 auth-module can not be used with DistAuth</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1831" target="_blank">OPENAM-1831</a>: OpenAM 10.0 subrealm DNS alias doesn't work as expected unless setting com.sun.identity.server.fqdnMap</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1811" target="_blank">OPENAM-1811</a>: DAS response serialization is not working as expected when using PAP</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1660" target="_blank">OPENAM-1660</a>: Read-access to SubjectEvaluationCache is not synchronized</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1659" target="_blank">OPENAM-1659</a>: Default Authentication Locale is not used as fallback</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1563" target="_blank">OPENAM-1563</a>: Servers and Sites pages may display password in clear text</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1505" target="_blank">OPENAM-1505</a>: LogoutViewBean does not use request information for finding the correct template</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1456" target="_blank">OPENAM-1456</a>: Change of the agent group in the J2EE policy agent profile causes profile corruption</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1323" target="_blank">OPENAM-1323</a>: Unable to create session service when no datastore is available</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1317" target="_blank">OPENAM-1317</a>: With ssoadm create-agent, default values are handled differently for web agents and j2ee agents</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1269" target="_blank">OPENAM-1269</a>: Entitlements are incorrectly converted to policies</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1219" target="_blank">OPENAM-1219</a>: SAML 2 metadata parsing breaks in glassfish 3.1.2</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1194" target="_blank">OPENAM-1194</a>: Unable to get AuthnRequest error in multiserver setup</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1181" target="_blank">OPENAM-1181</a>: Improperly defined applications cause the policy framework to throw NPE</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1137" target="_blank">OPENAM-1137</a>: Error message raised when adding a user to a group</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1111" target="_blank">OPENAM-1111</a>: Persistent search in LDAPv3EventService should be turned off if caching is disabled</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-1105" target="_blank">OPENAM-1105</a>: Init properties sometimes don't honor final settings</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-774" target="_blank">OPENAM-774</a>: Invalid characters check not performed.</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-291" target="_blank">OPENAM-291</a>: SelfWrite permissions are denied to sub realms</p></li><li class="db-listitem"><p><a class="db-link" href="https://bugster.forgerock.org/jira/browse/OPENAM-71" target="_blank">OPENAM-71</a>: SAML2 error handling in HTTP POST and Redirect bindings</p></li></ul></div></section></section><section xml:lang="en" class="db-chapter" id="chap-feedback"><div class="titlepage"><div><div><h1 class="title">Chapter 6. How to Report Problems &amp; Provide Feedback</h1></div></div></div><p>If you have questions regarding OpenAM which are not answered by the
+ documentation, there is a mailing list which can be found at
+ <a class="db-link" href="https://lists.forgerock.org/mailman/listinfo/openam" target="_blank">https://lists.forgerock.org/mailman/listinfo/openam</a>
+ where you are likely to find an answer.</p><p>If you have found issues or reproducible bugs within OpenAM
+ , report them in <a class="db-link" href="https://bugster.forgerock.org" target="_blank">https://bugster.forgerock.org</a>.</p><div class="db-itemizedlist"><p>When requesting help with a problem, include the following
+  information:</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Description of the problem, including when the problem occurs and
+   its impact on your operation</p></li><li class="db-listitem"><div class="db-itemizedlist"><p>Description of the environment, including the following
+    information:</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Machine type</p></li><li class="db-listitem"><p>Operating system and version</p></li><li class="db-listitem"><p>Web server or container and version</p></li><li class="db-listitem"><p>Java version</p></li><li class="db-listitem"><p>OpenAM version</p></li><li class="db-listitem"><p>Any patches or other software that might be affecting the problem</p></li></ul></div></li><li class="db-listitem"><p>Steps to reproduce the problem</p></li><li class="db-listitem"><p>Any relevant access and error logs, stack traces, or core dumps</p></li></ul></div></section></div></body></html>

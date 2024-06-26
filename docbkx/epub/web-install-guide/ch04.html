@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 4. Installing the Microsoft IIS 6 Policy Agent</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-msiis-6"/>Chapter 4. Installing the Microsoft IIS 6 Policy Agent</h1></div></div></div><a id="d0e1046" class="indexterm"/><p>This chapter covers installation of the policy agent for Microsoft 
+ Internet Information Services 6.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="before-iis6-agent-install"/>4.1. Before You Install</h1></div></div></div><p>Make sure OpenAM is installed, running, that you can contact OpenAM
+  from the system running the policy agent. Next, create a profile for your
+  policy agent as described in the <em class="citetitle">Administration Guide</em>
+  section on <span class="olink"><em class="citetitle">Creating Agent
+  Profiles</em></span>. To protect resources with the agent also create
+  at least one policy as described in the section on <span class="olink"><em class="citetitle">Configuring
+  Policies</em></span>. Consider creating a simple policy, such as a
+  policy that allows only authenticated users to access your resources, in order
+  to test your policy agent after installation.</p><p>You must install Microsoft IIS 6 before you install the policy agent,
+  and make sure that IIS 6 allows anonymous authentication. Make sure that IIS
+  6 listens on the URL used during the web policy agent installation, such as
+  <code class="literal">http://win2003.example.com:80/</code>. Furthermore, you
+  must reset IIS 6 after installing the policy agent.</p><p>Go to <span class="olink"><em class="citetitle">Obtaining OpenAM Software</em></span>
+  to determine which version of the agent to download and download the agent.
+  Also verify the checksum of the file you download against the checksum
+  posted on the download page.</p><p>Unpack the file in the directory where you plan to install the web
+  policy agent. The agent you install stores its configuration and logs
+  under this directory.</p><div class="variablelist"><p>When you unpack the policy agent you download, you find the following
+   directories under the <code class="filename">web_agents\iis6_agent\</code>
+   directory.</p><dl class="variablelist"><dt><span class="term"><code class="filename">bin</code></span></dt><dd><p>Contains the configuration creation script,
+     <span class="command"><strong>IIS6CreateConfig.vbs</strong></span>; the agent administration and
+     installation script, <span class="command"><strong>IIS6Admin.vbs</strong></span>; the certificate
+     management tool <span class="command"><strong>certutil.exe</strong></span>; the password hashing tool
+     <span class="command"><strong>cryptit.exe</strong></span>; additional .dll and support files.</p></dd><dt><span class="term"><code class="filename">config</code></span></dt><dd><p>Configuration templates used by the scripts during configuration
+     and installation</p></dd></dl></div></div></div></body></html>

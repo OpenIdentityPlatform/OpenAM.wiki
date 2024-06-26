@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.18. User Console JSP Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="console-user-jsp-endpoints"/>7.18. User Console JSP Endpoints</h1></div></div></div><a id="d0e44610" class="indexterm"/><p>Endpoints in the console/user subdirectory support account configuration tasks. Many of these
+        endpoints are accessible by realm. From the home page screen, select Access Control &gt;
+            <em class="replaceable"><code>[realm]</code></em> &gt; Subjects &gt; <em class="replaceable"><code>[name of user]</code></em>. This
+        should open up an Edit User screen</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">UMChangeUserPassword.jsp</code></span></dt><dd><p>This service endpoint is normally opened in a separate window to enable a user (or
+                        administrator) to change their login password. Accessible from the Edit User screen. All
+                    you need to do from the screen is click Edit next to the Password entry.</p></dd><dt><span class="term"><code class="literal">UMUserDiscoveryDescriptionAdd.jsp</code></span></dt><dd><p>Relates to the security mechanism identifier associated wih a user. To access from the screen
+                    for an individual user, select Services &gt; Discovery Service &gt; Add &gt; scroll down to the
+                    Service Description box &gt; New Description &gt; select and Add a Security Mechanism ID.
+                    Example IDs include urn:liberty:security:2003-08:ClientTLS:SAML, which relates to the former
+                    Liberty Alliance project, using Transaction Layer Security (TLS) on the client, with SAML
+                    assertions.</p></dd><dt><span class="term"><code class="literal">UMUserDiscoveryDescriptionEdit.jsp</code></span></dt><dd><p>Supports editing of the security mechanism identifier associated with a user. Closely related
+                        to the UMUserDiscoveryDescriptionAdd.jsp endpoint.</p></dd><dt><span class="term"><code class="literal">UMUserPasswordResetOptions.jsp</code></span></dt><dd><p>Allows you to "Force Change Password on Next Login". Accessible from the Edit User screen for
+                        a specific user, via the "Password Reset Options" entry near the bottom of the window.</p></dd><dt><span class="term"><code class="literal">UMUserResourceOffering.jsp</code></span></dt><dd><p>Accessible as an option to the Discovery Service for a specific user. To access from the Edit
+                        User screen for a specific user, select Services &gt; Discovery Service &gt; Add.</p></dd><dt><span class="term"><code class="literal">UMUserResourceOfferingAdd.jsp</code></span></dt><dd><p>Accessible as an option to the Discovery Service for a specific user. To access from the Edit
+                        User screen for a specific user, select Services &gt; Discovery Service &gt; Add.</p></dd><dt><span class="term"><code class="literal">UMUserResourceOfferingEdit.jsp</code></span></dt><dd><p>Accessible as an option to the Discovery Service for a specific user. To edit an existing
+                        resource offering, navigate to the Edit User screen for a specific user, select Services &gt;
+                        Discovery Service &gt; <em class="replaceable"><code>[some previously configured service]</code></em>.</p></dd></dl></div></div></body></html>

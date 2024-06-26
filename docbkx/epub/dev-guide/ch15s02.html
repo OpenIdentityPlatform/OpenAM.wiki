@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>15.2. Building an OAuth 2.0 Scopes Plugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="build-oauth2-scopes-plugin"/>15.2. Building an OAuth 2.0 Scopes Plugin</h1></div></div></div><p>As the plugin imports at least
+  <code class="literal">org.forgerock.openam.oauth2.model.AccessToken</code>
+  and <code class="literal">org.forgerock.openam.oauth2.provider.Scope</code>, add
+  <code class="filename"/> to
+  the classpath.</p><p>After compiling, put it in a .jar file that you can deploy with
+  OpenAM.</p><pre class="screen">$ mkdir classes
+$ javac -d classes
+ -cp /path/to/.../openam/WEB-INF/lib/
+ CustomScope.java
+$ cd classes/
+$ jar cf ../CustomScope.jar</pre></div></body></html>

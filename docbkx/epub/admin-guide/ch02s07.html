@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.7. Configuring Session Quotas</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-session-quotas"/>2.7. Configuring Session Quotas</h1></div></div></div><a id="d0e6030" class="indexterm"/><p>OpenAM lets you limit the number of active sessions for a user by
+  setting session quotas. You also configure session quota exhaustion actions
+  so that when a user goes beyond the session quota, OpenAM takes the
+  appropriate action.</p><div class="important" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Important</h3><p>To enforce session quotas across multiple servers in a site, configure
+   session failover as described in the <em class="citetitle">Installation Guide</em>
+   chapter, <span class="olink"><em class="citetitle">Setting Up OpenAM
+   Session Failover</em></span>.</p></div><div class="procedure"><a id="session-quotas-and-exhaustion-actions"/><p class="title"><strong>Procedure 2.3. To Configure Session Quotas &amp; Exhaustion Actions</strong></p><p>The session quota applies to all sessions opened for the same
+  user (as represented by the user's universal identifier).</p><ol class="procedure"><li class="step"><p>Log in to OpenAM Console as administrator, and then browse to
+   Configuration &gt; Global &gt; Session.</p></li><li class="step"><p>Set Enable Quota Constraints to <code class="literal">ON</code>.</p></li><li class="step"><p>Set Resulting behavior if session quota exhausted.</p><div class="variablelist"><p>The following settings are available by default.</p><dl class="variablelist"><dt><span class="term"><code class="literal">DENY_ACCESS</code></span></dt><dd><p>Deny access, preventing the user from creating an additional
+      session.</p></dd><dt><span class="term"><code class="literal">DESTROY_NEXT_EXPIRING</code></span></dt><dd><p>Remove the next session to expire, and create a new session for
+      the user. The next session to expire is the session with the minimum
+      time left until expiration.</p><p>This is the default setting.</p></dd><dt><span class="term"><code class="literal">DESTROY_OLDEST_SESSION</code></span></dt><dd><p>Remove the oldest session, and create a new session for the
+      user.</p></dd><dt><span class="term"><code class="literal">DESTROY_OLD_SESSIONS</code></span></dt><dd><p>Remove all existing sessions, and create a new session for the
+      user.</p></dd></dl></div><p>If none of these session quota exhaustion actions fit your deployment,
+   you can implement a custom session quota exhaustion action. See the
+   <em class="citetitle">Developer's Guide</em> chapter on <span class="olink"><em class="citetitle">Customizing
+   Session Quota Exhaustion Actions</em></span> for an example.</p></li><li class="step"><p>Set Active User Sessions to the session quota.</p><p>The default is 5 sessions.</p></li><li class="step"><p>Save your work.</p></li><li class="step"><p>If you have multiple servers but session failover is not configured,
+   configure multi-server mode as described below.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>If you have only a single OpenAM server, skip this step. OpenAM
+     enforces the session quota you set for the server.</p></li><li class="listitem"><p>If you have multiple servers with session failover configured, then
+     also skip this step. In this case OpenAM uses the session store to enforce
+     session quotas globally across your deployment. In other words when the
+     Set Active User Sessions is 5, a user can have a maximum of 5 active
+     sessions.</p></li><li class="listitem"><p>If you have multiple OpenAM servers but session failover is not
+     configured, configure multi-server mode for session quotas. Browse to
+     Configuration &gt; Servers and Sites &gt; Default Server Settings or
+     Configuration &gt; Servers and Sites &gt; <em class="replaceable"><code>Server
+     Name</code></em>, and then use the Advanced tab page to set the
+     following advanced server property.</p><div class="literallayout"><p>openam.session.useLocalSessionsInMultiServerMode = true</p></div><p>When you set this property to <code class="literal">true</code> for your OpenAM
+     servers, users can potentially reach the session quota for each individual
+     server before all session quotas are exhausted. In other words if you have
+     4 OpenAM servers and Set Active User Sessions is 5, then the user can have
+     a maximum of 20 (5 * 4) sessions.</p></li></ul></div></li></ol></div></div></body></html>

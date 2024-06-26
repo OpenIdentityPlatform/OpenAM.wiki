@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.2. Managing Entitlements on the Command Line</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="managing-entitlements-cli"/>4.2. Managing Entitlements on the Command Line</h1></div></div></div><a id="d0e6675" class="indexterm"/><a id="d0e6680" class="indexterm"/><a id="d0e6685" class="indexterm"/><p>To manage entitlements, you can use the <span class="command"><strong>ssoadm</strong></span>
+  command. The <span class="command"><strong>ssoadm</strong></span> command provides several other
+  subcommands for managing entitlements in addition to those shown here.</p><div class="procedure"><a id="export-entitlements-policy-cli"/><p class="title"><strong>Procedure 4.1. To List Current Policies</strong></p><ul class="procedure"><li class="step"><p>Use the <span class="command"><strong>ssoadm list-xacml</strong></span> command to list current
+    policies, ready for export.</p><pre class="screen">$ ssoadm list-xacml --realm / --adminid amadmin --password-file /tmp/pwd.txt
+
+&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+&lt;PolicySet PolicyCombiningAlgId="urn:oasis:names:tc:xacml:3.0:
+ rule-combining-algorithm:deny-overrides" Version="2011.10.07.12.22.04.705"
+ PolicySetId="/:2011.10.07.12.22.04.704" xmlns="urn:oasis:names:tc:xacml:3.0:
+ core:schema:cd-1"&gt;
+    &lt;Target/&gt;
+... other policies ...
+    &lt;Policy RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:
+ rule-combining-algorithm:deny-overrides" Version="2011.10.07.11.51.27.444"
+ PolicyId="New Policy"&gt;
+... policy content here ...
+    &lt;/Policy&gt;
+&lt;/PolicySet&gt;</pre></li></ul></div><div class="procedure"><a id="import-entitlements-policy-cli"/><p class="title"><strong>Procedure 4.2. To Import an Entitlements Policy</strong></p><ul class="procedure"><li class="step"><p>Use the <span class="command"><strong>ssoadm create-xacml</strong></span> command to import
+    a policy.</p><pre class="screen">$ ssoadm
+ create-xacml
+ --realm /
+ --xmlfile policy.xml
+ --adminid amadmin
+ --password-file /tmp/pwd.txt</pre></li></ul></div><div class="procedure"><a id="create-entitlements-application-cli"/><p class="title"><strong>Procedure 4.3. To Create an Application</strong></p><ul class="procedure"><li class="step"><p>Use the <span class="command"><strong>ssoadm create-appl</strong></span> command to create an
+    application type.</p><pre class="screen">$ cat application.txt
+resources=http://myapp.example.com:80/*
+subjects=com.sun.identity.admin.model.IdRepoUserViewSubject
+subjects=com.sun.identity.admin.model.VirtualViewSubject
+subjects=com.sun.identity.admin.model.OrViewSubject
+subjects=com.sun.identity.admin.model.AndViewSubject
+conditions=com.sun.identity.admin.model.DateRangeCondition
+conditions=com.sun.identity.admin.model.DaysOfWeekCondition
+conditions=com.sun.identity.admin.model.IpRangeViewCondition
+conditions=com.sun.identity.admin.model.DnsNameViewCondition
+conditions=com.sun.identity.admin.model.TimeRangeCondition
+conditions=com.sun.identity.admin.model.TimezoneCondition
+conditions=com.sun.identity.admin.model.OrViewCondition
+conditions=com.sun.identity.admin.model.AndViewCondition
+conditions=com.sun.identity.admin.model.NotViewCondition
+entitlementCombiner=com.sun.identity.entitlement.DenyOverride
+$ ssoadm
+ create-appl
+ --realm /
+ --applicationtype iPlanetAMWebAgentService
+ --name myApp
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --datafile application.txt
+
+myApp was created.</pre></li></ul></div></div></body></html>

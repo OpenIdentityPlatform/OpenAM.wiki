@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.6. Configuring Account Lockout</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-account-lockout"/>2.6. Configuring Account Lockout</h1></div></div></div><a id="d0e5976" class="indexterm"/><div class="itemizedlist"><p>OpenAM supports two different approaches to <em class="firstterm">account
+   lockout</em>, where OpenAM locks an account after repeated
+   authentication failures. Lockout works with modules for which users
+   can enter a password incorrectly.</p><ul class="itemizedlist"><li class="listitem"><p>Memory lockout locks the user account, keeping track of the locked
+    state only in memory, and then unlocking the account after a specified
+    delay. Memory lockout is also released when OpenAM restarts.</p></li><li class="listitem"><p>Persistent (physical) lockout sets the user account status to
+    <code class="literal">inactive</code> in the user profile. For persistent lockout,
+    OpenAM tracks failed authentication attempts by writing to the user
+    repository.</p><p>Persistent account lockout works independently of account lockout
+    mechanisms in the underlying directory server that serves as the user
+    data store.</p></li></ul></div><div class="itemizedlist"><p>You configure account lockout by editing settings for the <span class="olink">core authentication
+   module</span>. Access the settings in OpenAM console under Access Control
+   &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Authentication &gt; All
+   Core Settings..., and then scroll down to the Account Lockout section.
+   The inline help explains the settings in detail.</p><ul class="itemizedlist"><li class="listitem"><p>Enable lockout by checking Login Failure Lockout Mode, setting
+    the number of attempts, and setting the lockout interval and
+    duration.</p><p>You can also opt to warn users after several consecutive failures,
+    or to multiply the lockout duration on each successive lockout.</p></li><li class="listitem"><p>You can set up email notification upon lockout to an administrator
+    if OpenAM is configured to send mail. (Configuration &gt; Servers and Sites &gt;
+    Default Server Settings &gt; General &gt; Mail Server.)</p></li><li class="listitem"><p>For persistent lockout, OpenAM sets the value of the user's
+    <code class="literal">inetuserstatus</code> profile attribute to
+    <code class="literal">inactive</code>. You can also specify another attribute to
+    update on lockout. You can further set a non-default attribute on which
+    to store the number of failed authentication attempts. When you do store
+    the number of failed attempts in the data store, other OpenAM servers
+    accessing the user data store can also see the number.</p></li></ul></div><p>If you need to unlock a user's account, find the user under Access
+  Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Subjects &gt; User,
+  set the user's User Status to Active, and click Save.</p></div></body></html>

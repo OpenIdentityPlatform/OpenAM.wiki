@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.3. Custom Varnish Web Policy Agent Installation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="custom-varnish-agent-installation"/>7.3. Custom Varnish Web Policy Agent Installation</h1></div></div></div><p>Varnish is unique because modifications are done in Command Line Mode
+  where you can use it to create a new server configuration template/vcl file, 
+  such as instance/agent_1/config. This file is then used to start Varnish to 
+  create the file or directory links to the Varnish vmods, where it will be 
+  properly loaded when Varnish is started.</p><div class="itemizedlist"><p>You can use the following commands for customizing your Varnish policy
+   agent.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">agentadmin -l</code></p><p>Lists all of the agent instances</p></li><li class="listitem"><p><code class="literal">agentadmin -r agent_1</code></p><p>Removes the agent_1 instance create in the example</p></li><li class="listitem"><p><code class="literal">agentadmin -e password</code></p><p>Encrypts the password using an base64 output for the encoded password
+    and encryption key</p></li><li class="listitem"><p><code class="literal">agentadmin -o openamurl -a agenturl -i agent_profile_id
+    -p /path/to/passwordfile -c /usr/lib/varnish/vmods</code></p><p>Creates the agent instance with the configuration parameters. Based on 
+    the examples in the procedures, you would get the following:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>openamurl for the OpenAM server at <code class="literal">http://openam.example.com:80/openam</code></p></li><li class="listitem"><p>agenturl of the Agent server url is <code class="literal">http://www.website.example.com:80</code></p></li><li class="listitem"><p>agent_profile is the agent profile name shown in OpenAM</p></li><li class="listitem"><p>/path/to/passwordfile is the path where you saved the agent profile
+       password file</p></li><li class="listitem"><p>/path/to/varnish/vmod is the path to the Varnish vmods directory
+       <code class="literal">/usr/lib/varnish/vmods</code></p></li></ul></div></li><li class="listitem"><p><code class="literal">agentadmin -v</code></p><p>View the version</p></li><li class="listitem"><p><code class="literal">agentadmin -?</code></p><p>Displays a list of all possible options supported by Varnish</p></li></ul></div></div></body></html>

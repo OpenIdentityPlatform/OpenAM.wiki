@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 7. Setting Up OpenAM Session Failover</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-session-failover"/>Chapter 7. Setting Up OpenAM Session Failover</h1></div></div></div><a id="d0e3764" class="indexterm"/><a id="d0e3769" class="indexterm"/><p>This chapter covers setting up SFO when using multiple
+ instances of OpenAM in a site configuration for high availability. The basic
+ idea followed here is that you configure load balancing to be sticky, based
+ on the value of an OpenAM cookie, <code class="literal">amlbcookie</code>, different
+ for each OpenAM server. Should that server become unavailable, the load
+ balancer fails client requests over to another OpenAM server. The other OpenAM
+ server must then fail over the user session associated with the client.</p><p>SFO relies on a shared, highly available Core Token Service (CTS) to
+ store user session data. The service is shared with other OpenAM servers in the
+ same OpenAM site. When the OpenAM server where a user authenticated goes down,
+ other servers in the site read user session information from the CTS, so the
+ user with a valid session does not have to login again. When the original
+ OpenAM server becomes available again, it can also read session information
+ from the CTS, and can carry on serving users with active sessions.</p><div class="itemizedlist"><p>This chapter includes these procedures.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch07.html#configure-site-after-installation" title="Procedure 7.1. To Configure a Site with a First OpenAM Server">Procedure 7.1, “To Configure a Site with a First OpenAM Server”</a></p></li><li class="listitem"><p><a class="xref" href="ch07.html#configure-site-load-balancing" title="Procedure 7.2. To Configure Site Load Balancing">Procedure 7.2, “To Configure Site Load Balancing”</a></p></li><li class="listitem"><p><a class="xref" href="ch07.html#enable-session-failover" title="Procedure 7.3. To Configure Session Failover After Installation">Procedure 7.3, “To Configure Session Failover After Installation”</a></p></li></ul></div><div class="procedure"><a id="configure-site-after-installation"/><p class="title"><strong>Procedure 7.1. To Configure a Site with a First OpenAM Server</strong></p><p>Before you set up SFO, first configure OpenAM in a site configuration
+  with a load balancer as the entry point to the site. The most expedient way
+  to configure the site is to set it up during the initial OpenAM configuration.
+  However, you may already have a working instance before realizing that
+  multiple instances are necessary. The following steps walk you through setting
+  up the site configuration for the first OpenAM server.</p><p>Once you have set up a site for the first OpenAM server, see <span class="olink"><em class="citetitle">To Add a Server
+  to a Site</em></span> for instructions on configuring subsequent
+  servers in the site.</p><ol class="procedure"><li class="step"><p>Login to OpenAM Console as <code class="literal">amadmin</code>, and then browse
+   to Configuration &gt; Servers and Sites &gt; Sites.</p></li><li class="step"><p>Click New, and on the New Site page enter the site name, and set the
+   Primary URL to the load balancer URL that is the entry point for the site,
+   such as <code class="literal">https://lb.example.com/openam</code>.</p><p>The site URL is the URL to the load balancer in front of your OpenAM
+   servers in the site. For example, if your load balancer listens for HTTPS on
+   host <code class="literal">lb.example.com</code> and port <code class="literal">443</code>,
+   with OpenAM under <code class="literal">/openam</code>, then your site URL is
+   <code class="literal">https://lb.example.com/openam</code>.</p></li><li class="step"><p>Click Save to keep the site configuration.</p></li><li class="step"><p>Under Configuration &gt; Servers and Sites &gt; Server, click the link
+   to the server configuration.</p></li><li class="step"><p>On the server configuration General tab page, set the Parent Site to
+   the name of the site you just created, and then click Save to keep your
+   changes.</p><p>At this point the server is part of the site you have configured.</p></li></ol></div><div class="procedure"><a id="configure-site-load-balancing"/><p class="title"><strong>Procedure 7.2. To Configure Site Load Balancing</strong></p><p>If you did not set up the site during initial configuration,
+  first follow the instructions in <a class="xref" href="ch07.html#configure-site-after-installation" title="Procedure 7.1. To Configure a Site with a First OpenAM Server">Procedure 7.1, “To Configure a Site with a First OpenAM Server”</a>, and then follow all the
+  steps below.</p><ol class="procedure"><li class="step"><p>For each OpenAM server in the site, select Configuration &gt;
+   Servers and Sites &gt; Servers &gt; <em class="replaceable"><code>Server Name</code></em>,
+   and then set Parent Site to the site you created before saving your
+   work.</p></li><li class="step"><p>In an OpenAM site, the server that authenticated a user is the server
+   that continues to manage that user's session, unless the server is no longer
+   available. Therefore, you should use sticky load balancing. To do so,
+   configure your load balancer to inspect the value of the
+   <code class="literal">amlbcookie</code> so that it can determine which
+   OpenAM server should receive the client request.</p><p>As your load balancer depends on the <code class="literal">amlbcookie</code>
+   value, on each OpenAM server console in the site, select Configuration &gt;
+   Servers and Sites &gt; Servers &gt; <em class="replaceable"><code>Server Name</code></em>
+   &gt; Advanced, makes sure that
+   <code class="literal">com.iplanet.am.lbcookie.value</code> is unique. By default
+   the value of the <code class="literal">amlbcookie</code> is set to the server ID
+   for the OpenAM instance.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>When using SSL, the approach requires that you either terminate SSL
+    on the load balancer and re-encrypt traffic from the load balancer
+    to the OpenAM servers.</p></div><p>If you must change <code class="literal">amlbcookie</code> values to make them
+   unique, then your changes take effect after you restart the OpenAM server.
+   (To check, login to the console and check the cookie value in your
+   browser.)</p></li><li class="step"><p>Restart each OpenAM server or the web containers where the OpenAM
+   servers run so that all configuration changes take effect.</p></li></ol></div><div class="procedure"><a id="enable-session-failover"/><p class="title"><strong>Procedure 7.3. To Configure Session Failover After Installation</strong></p><p>Session failover requires a site configuration with one or more servers
+  and OpenDJ as a configuration store (embedded or external).</p><p>If you did not configure session persistence and availability during
+  initial configuration, first complete the steps in <a class="xref" href="ch07.html#configure-site-load-balancing" title="Procedure 7.2. To Configure Site Load Balancing">Procedure 7.2, “To Configure Site Load Balancing”</a>, and then follow these steps.</p><ol class="procedure"><li class="step"><p>In the OpenAM console for one of the servers in the site, under
+   Configuration &gt; Global, click Session.</p></li><li class="step"><p>Under Secondary Configuration Instance, click New.</p><p>If the server is not part of a site, or if you are not using OpenDJ
+   server, the New button is grayed out.</p></li><li class="step"><p>In the Add Sub Configuration page, check that the Name is set to the
+   name of the site.</p></li><li class="step"><p>Activate the Session Persistence and High Availability Failover Enabled option.</p></li><li class="step"><p>Click Add to save your work.</p></li></ol></div></div></body></html>

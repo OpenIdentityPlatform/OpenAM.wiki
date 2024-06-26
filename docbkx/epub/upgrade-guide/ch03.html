@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 3. Migrating Legacy Servers</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-legacy-servers"/>Chapter 3. Migrating Legacy Servers</h1></div></div></div><p>Rather than upgrade legacy servers (OpenAM 9.0, OpenSSO and Sun Access
+ Manager servers), you instead migrate from your existing deployment to a new
+ deployment.</p><p>For complex legacy deployments, ForgeRock can assist you in the
+ migration process. Send mail to <a class="link" href="mailto:info@forgerock.com">info@forgerock.com</a> for more information.</p><div class="procedure"><a id="upgrade-legacy"/><p class="title"><strong>Procedure 3.1. To Upgrade A Legacy Deployment</strong></p><ol class="procedure"><li class="step"><p>Prepare your customized OpenAM server .war file.</p></li><li class="step"><p>Prepare a new deployment, installing servers from the new, customized
+   .war file as described in the <em class="citetitle">Installation Guide</em>,
+   starting with the instructions in <span class="olink"><em class="citetitle">Installing OpenAM
+   Core Services</em></span>.</p></li><li class="step"><p>After installation, configure the new servers in the same way as the
+   old servers, adapting as necessary.</p><p>You can use the <span class="command"><strong>ssoadm do-batch</strong></span> command to apply
+   multiple changes with one command.</p></li><li class="step"><p>Validate that the new service is performing as expected.</p></li><li class="step"><p>Redirect client application traffic from the old deployment to the new
+   deployment.</p></li></ol></div></div></body></html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Administration Interfaces &amp; Tools</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-admin-tools"/>Chapter 1. Administration Interfaces &amp; Tools</h1></div></div></div><p>This chapter provides a brief introduction to the web-based OpenAM
+ console. It also lists and describes each command line interface (CLI)
+ administration tool.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openam-console-overview"/>1.1. OpenAM Web-Based Console</h1></div></div></div><a id="d0e230" class="indexterm"/><p>After you install OpenAM, login to the web-based console as OpenAM
+  Administrator, <code class="literal">amadmin</code> with the password you set during
+  installation. Navigate to a URL such as
+  <code class="literal">http://openam.example.com:8080/openam</code>. In this case,
+  communications proceed over the HTTP protocol to a FQDN
+  (<code class="literal">openam.example.com</code>), over a standard Java EE web container
+  port number (8080), to a specific deployment URI (<code class="literal">/openam</code>).</p><div class="mediaobject" style="text-align: center"><a id="figure-console-as-amadmin"/><img src="images/console-as-amadmin.png" style="text-align: middle" height="360" alt="How the console looks to amadmin"/></div><p>When you login as the OpenAM Administrator, <code class="literal">amadmin</code>,
+  you have access to the complete OpenAM console. In addition, OpenAM has set a
+  cookie in your browser that lasts until the session expires, you logout, or
+  you close your browser.<a href="#ftn.d0e260" class="footnote" id="d0e260"><sup class="footnote">[1]</sup></a></p><p>When you login to the OpenAM console as a non-administrative end user,
+  you do not have access to the administrative console. Your access is limited
+  to a configuration page with your account information.</p><div class="mediaobject" style="text-align: center"><a id="figure-console-as-bjensen"/><img src="images/console-as-bjensen.png" style="text-align: middle" height="360" alt="How the console looks to an end user"/></div><p>If you configure OpenAM to grant administrative capabilities to
+  another user, then that user also sees the console after login. For
+  instance, the OpenAM Administrator granted Kirsten Vaughan privileges to
+  administer the OpenAM Top Level Realm. (This can be done through the console
+  under Access Control &gt; / (Top Level Realm) &gt; Privileges. Kirsten
+  has authorization to read and write policy properties and configured
+  policy agent properties.) When Kirsten logs in, she sees only part of the
+  console capabilities.<a href="#ftn.d0e275" class="footnote" id="d0e275"><sup class="footnote">[2]</sup></a></p><div class="mediaobject" style="text-align: center"><a id="figure-console-as-kvaughan"/><img src="images/console-as-kvaughan.png" style="text-align: middle" height="360" alt="How the console looks to an administrator"/></div></div><div class="footnotes"><br/><hr/><div id="ftn.d0e260" class="footnote"><p><a href="#d0e260" class="para"><sup class="para">[1] </sup></a>Persistent cookies can remain valid when you
+  close your browser. This section reflects OpenAM default behavior before
+  you configure additional functionality.</p></div><div id="ftn.d0e275" class="footnote"><p><a href="#d0e275" class="para"><sup class="para">[2] </sup></a>For more on delegated administration,
+  see the chapter covering realms.</p></div></div></div></body></html>

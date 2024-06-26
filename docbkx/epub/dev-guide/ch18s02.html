@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>18.2. Building Your Sample Post Authentication Plugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="build-post-authentication-plugin"/>18.2. Building Your Sample Post Authentication Plugin</h1></div></div></div><p>The following example post authentication plugin sets a session
+  property during successful login, writing to its debug log if the operation
+  fails.</p><pre class="programlisting">package com.forgerock.openam.examples;
+
+import java.util.Map;
+
+import com.iplanet.sso.SSOException;
+import com.iplanet.sso.SSOToken;
+
+import com.sun.identity.authentication.spi.AMPostAuthProcessInterface;
+import com.sun.identity.authentication.spi.AuthenticationException;
+import com.sun.identity.shared.debug.Debug;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class SamplePAP implements AMPostAuthProcessInterface
+{
+  private final static String PROP_NAME = "MyProperty";
+  private final static String PROP_VALUE = "MyValue";
+  private final static String DEBUG_FILE = "SamplePAP";
+
+  protected Debug debug = Debug.getInstance(DEBUG_FILE);
+
+  public void onLoginSuccess(
+    Map requestParamsMap, 
+    HttpServletRequest request,
+    HttpServletResponse response,
+    SSOToken token
+  ) throws AuthenticationException
+  {
+    try {
+      token.setProperty(PROP_NAME, PROP_VALUE);
+    } catch (SSOException ssoe) {
+      debug.error("Unable to set property");
+    }
+  }
+
+  public void onLoginFailure(
+    Map requestParamsMap, 
+    HttpServletRequest request,
+    HttpServletResponse response
+  ) throws AuthenticationException
+  {
+    ; // Not used
+  }
+
+  public void onLogout(
+    HttpServletRequest request, 
+    HttpServletResponse response,
+    SSOToken token
+  ) throws AuthenticationException
+  {
+    ; // Not used
+  }
+}</pre><p>A post authentication plugin code relies on three .jar files, two
+  of which are deployed with OpenAM, and the third which is provided by your
+  web application container.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename"/></span></dt><dd><p>When you deploy OpenAM, the file is
+     <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/lib/</code>.</p></dd><dt><span class="term"><code class="filename"/></span></dt><dd><p>When you deploy OpenAM, the file is
+     <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/lib/</code>.</p></dd><dt><span class="term"><code class="filename">servlet-api.jar</code></span></dt><dd><p>This .jar provides the Java EE Servlet API.</p><p>If you use Apache Tomcat as your web application container, the file
+     is <code class="filename">/path/to/tomcat/lib/servlet-api.jar</code>.</p></dd></dl></div><p>Put the sample plugin in
+  <code class="filename">src/com/forgerock/openam/examples/SamplePAP.java</code>,
+  and compile the class.</p><pre class="screen">$ cd src
+$ mkdir ../classes
+$ javac
+ -d ../classes
+ -classpath /path/to/tomcat/webapps/openam/WEB-INF/lib/:
+ /path/to/tomcat/webapps/openam/WEB-INF/lib/:
+ /path/to/tomcat/lib/servlet-api.jar
+ com/forgerock/openam/examples/SamplePAP.java</pre><p>Copy the classes to the <code class="filename">WEB-INF/classes</code> directory
+  where you deployed OpenAM.</p><pre class="screen">$ cp -r ../classes/* /path/to/tomcat/webapps/openam/WEB-INF/classes/</pre><p>Restart OpenAM or your web container to ensure the post authentication
+  plugin class is loaded.</p><pre class="screen">$ /etc/init.d/tomcat stop
+$ /etc/init.d/tomcat start
+$ tail -1 /path/to/tomcat/logs/catalina.out
+INFO: Server startup in 32070 ms</pre></div></body></html>

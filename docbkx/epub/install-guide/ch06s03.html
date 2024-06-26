@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.3. CTS Access Control Instructions</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cts-acis"/>6.3. CTS Access Control Instructions</h1></div></div></div><p>
+     If you bind to the OpenDJ CTS server as a root DN user,
+     such <code class="literal">cn=Directory Manager</code>, you can skip this section.
+    </p><p>
+     If you bind as a regular administrative user,
+     you must give the user appropriate access to the CTS data.
+
+     Give the regular administrative user access to
+     add, delete, modify, read, and search CTS data,
+     by setting access control instructions on the Root Suffix entry for CTS data.
+
+     The user in examples shown here has DN
+     <code class="literal">uid=openam,ou=admins,dc=example,dc=com</code>.
+    </p><pre class="programlisting">aci: (version 3.0;acl "Add config entry"; allow (add)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetattr="*")(version 3.0;acl "Allow entry search"; allow (
+ search, read)(userdn = "ldap:///uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetattr="*")(version 3.0;acl "Modify entries"; allow (write)(
+ userdn = "ldap:///uid=openam,ou=admins,dc=example,dc=com");)
+aci: (version 3.0;acl "Delete entries"; allow (delete)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetcontrol="2.16.840.1.113730.3.4.3")(version 3.0;acl "Allow
+  persistent search"; allow (search, read)(userdn = "ldap:///uid=openam,
+ ou=admins,dc=example,dc=com");)</pre><p>For detailed information on ACIs, with examples showing how you can use the <span class="command"><strong>dsconfig</strong></span>,
+    as well as various <span class="command"><strong>ldap*</strong></span> commands to configure them, see the OpenDJ chapter on
+    <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/#chap-privileges-acis" target="_blank"><em class="citetitle">Configuring Privileges &amp; Access Control</em></a>.</p></div></body></html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.2. Installing Oracle iPlanet Web Server Web Policy Agent</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="install-sjsws-web-agent"/>6.2. Installing Oracle iPlanet Web Server Web Policy Agent</h1></div></div></div><p>Complete the following procedures to install the policy agent.</p><div class="procedure"><a id="create-sjsws-agent-profile"/><p class="title"><strong>Procedure 6.1. To Create the Oracle iPlanet Web Server Web Agent Profile</strong></p><p>Regardless of whether you store configurations centrally in OpenAM
+   or locally with your agents, the agent requires a profile so that it can
+   connect to and communicate with OpenAM.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em>&gt; Agents &gt; Web,
+    and then click the New... button in the Agent table.</p></li><li class="step"><p>Complete the web form using the following hints.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Name</span></dt><dd><p>The name for the agent profile used when you install the
+       agent</p></dd><dt><span class="term">Password</span></dt><dd><p>Password the agent uses to authenticate to OpenAM</p></dd><dt><span class="term">Configuration</span></dt><dd><p>Centralized configurations are stored in the OpenAM configuration
+       store. You can manage the centralized configuration through the OpenAM
+       console. Local configurations are stored in a file alongside the
+       agent.</p></dd><dt><span class="term">Server URL</span></dt><dd><p>The full URL to an OpenAM instance, or if OpenAM is deployed in
+       a site configuration (behind a load balancer) then the site URL</p><p>In centralized configuration mode, the Server URL is used to
+       populate the agent profile for services such as Login, Logout, Naming,
+       and Cross Domain SSO.</p></dd><dt><span class="term">Agent URL</span></dt><dd><p>The web server URL that the agent protects</p><p>In centralized configuration mode, the Agent URL is used to
+       populate the Agent Profile for services such as notifications.</p></dd></dl></div></li></ol></div><div class="procedure"><a id="create-sjsws-agent-pwdfile"/><p class="title"><strong>Procedure 6.2. To Create the Password File</strong></p><ol class="procedure"><li class="step"><p>Create a text file containing only the password.</p><pre class="screen">$ echo password &gt; /tmp/pwd.txt</pre></li><li class="step"><p>Protect the password file you create as appropriate for your
+    operating system.</p><pre class="screen">$ chmod 400 /tmp/pwd.txt</pre></li></ol></div><div class="procedure"><a id="install-agent-into-sjsws"/><p class="title"><strong>Procedure 6.3. To Install the Policy Agent into Oracle iPlanet Web Server</strong></p><ol class="procedure"><li class="step"><p>Shut down Oracle iPlanet Web Server instance where you plan to install
+    the agent.</p></li><li class="step"><p>Make sure OpenAM is running.</p></li><li class="step"><p>Run <span class="command"><strong>agentadmin --install</strong></span> to install the
+    agent.</p><pre class="screen">$ /path/to/web_agents/sjsws_agent/bin/agentadmin --install
+...
+-----------------------------------------------
+SUMMARY OF YOUR RESPONSES
+-----------------------------------------------
+Sun Java System Web Server Config Directory :
+/path/to/webserver7/https-www.example.com/config/
+OpenAM server URL : http://openam.example.com:8080/openam
+Agent URL : http://www.example.com:8080
+Agent Profile name : Sun Web Server Agent
+Agent Profile Password file name : /tmp/pwd.txt
+
+...
+SUMMARY OF AGENT INSTALLATION
+-----------------------------
+Agent instance name: Agent_001
+Agent Bootstrap file location:
+/path/to/web_agents/sjsws_agent/Agent_001/config/
+ 
+Agent Configuration Tag file location
+/path/to/web_agents/sjsws_agent/Agent_001/config/
+ 
+Agent Audit directory location:
+/path/to/web_agents/sjsws_agent/Agent_001/logs/audit
+Agent Debug directory location:
+/path/to/web_agents/sjsws_agent/Agent_001/logs/debug
+
+
+Install log file location:
+/path/to/web_agents/sjsws_agent/installer-logs/audit/install.log
+...</pre><p>Upon successful completion, the installer has backed up and updated
+    the Oracle iPlanet Web Server instance configuration, and has also set up
+    configuration and log directories for the agent.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>If the agent is in a different domain than the server, refer to <em class="citetitle">Administration Guide</em> procedure, <span class="olink"><em class="citetitle">Configuring Cross-Domain
+   Single Sign On</em></span>.</p></div></li><li class="step"><p>Take note of the configuration files and log locations.</p><p>Each agent instance that you install on the system has its own
+    numbered configuration and logs directory. The first agent's configuration
+    and logs are thus located under the directory
+    <code class="filename">web_agents/sjsws_agent/Agent_001/</code>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">config/</code></span></dt><dd><p>Used to bootstrap the web policy agent, allowing the agent to
+       connect to OpenAM and download its configuration</p></dd><dt><span class="term"><code class="filename">config/</code></span></dt><dd><p>Only used if you configured the web policy agent to use local
+       configuration</p></dd><dt><span class="term"><code class="filename">logs/audit/</code></span></dt><dd><p>Operational audit log directory, only used if remote logging
+       to OpenAM is disabled</p></dd><dt><span class="term"><code class="filename">logs/debug/</code></span></dt><dd><p>Debug log directory. Useful in troubleshooting policy agent
+       issues.</p></dd></dl></div></li><li class="step"><p>If your policy agent configuration is not in the top-level realm (/),
+       then you must edit config/ to identify
+       the sub-realm that has your policy agent configuration.
+       Find com.sun.identity.agents.config.organization.name and change
+       the / to the path to your policy agent profile. This allows the policy agent
+       to properly identify itself to the OpenAM server. </p></li><li class="step"><p>Set up ownership of the log directory. The default is to run as a 
+    webservd user instead of root. To post its logs, the agent needs permission to 
+    add the files to the directory.</p><pre class="screen">chown -R webservd:webservd /opt/web_agents/sjsws_agent/Agent_<em class="replaceable"><code>number</code></em>/logs</pre></li><li class="step"><p>Restart the Oracle iPlanet Web Server instance where you installed the
+    agent.</p></li><li class="step"><p>Check that the agent protects the web site.</p><p>If you have not yet configured any policies to allow access, then
+    you should receive an HTTP 403 Forbidden error. In the above example, when
+    accessing <code class="literal">http://www.example.com:8080/</code>, the content of
+    the page returned appears in the browser as follows.</p><div class="literallayout"><p><span class="strong"><strong>Forbidden</strong></span><br/>
+<br/>
+Your client is not allowed to access the requested object.</p></div><p>If it appears the protection is inadequate, complete one of the 
+    following steps.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>A potential cause for the protection failing is updates to the 
+       <code class="filename">server.xml</code> file for the <code class="literal">object-file</code>
+       property. A <code class="literal">object-file</code> property refers to the 
+       <code class="literal">obj.conf</code> file created during the web server installation.
+       Multiple servers create their own <code class="literal">obj.conf</code> files, which can
+       cause problems with protection. Also, admin changes can update the
+       <code class="literal">obj.conf</code> file. For more information, checkout the <a class="link" href="http://docs.oracle.com/cd/E19146-01/821-1827/abvag/index.html" target="_blank">
+       <em class="citetitle">Syntax and Use of obj.conf</em></a>.</p></div><ul class="stepalternatives">
+     <li class="step"><p>This step removes the <code class="filename">obj.conf</code> file if it is 
+      not needed.</p><p>Open the <code class="filename">server.xml</code> and remove the <code class="literal">object-file</code>
+      property. The web server will use the default <code class="filename">obj.conf</code>
+      configuration.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>Do not change the original file.</p></div><pre class="screen">$ vi /path/to/webserver7/config/server.xml
+ &lt;virtual-server&gt;
+  &lt;name&gt;virtual.example.com&lt;/name&gt;
+  &lt;http-listener-name&gt;http-listener-1&lt;/http-listenername&gt;
+  &lt;host&gt;virtual.example.com&lt;/host&gt;
+  -  &lt;object-file&gt;virtual.example.com-obj.conf&lt;/object-file&gt;
+  &lt;document-root&gt;/path/to/webserver7/htdocs&lt;/document-root&gt;
+  &lt;name&gt;virtual.example.com&lt;/name&gt;
+ &lt;/virtual-server&gt;</pre></li>
+     <li class="step"><p>This step updates the <code class="filename">obj.conf</code> file if it 
+      is needed.</p><p>Open the <code class="filename">server.xml</code> and manually update the 
+      <code class="literal">object-file</code> property to validate the location of
+      the <code class="filename">obj.conf</code> file.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>Do not change the original file.</p></div><pre class="screen">$ vi /path/to/webserver7/config/server.xml
+ &lt;Object path="*/dummypost/sunpostpreserve*"&gt;
+ Service type=text/* method=(GET) fn=append_post_data
+ &lt;/Object&gt;
+ &lt;Object path="*/UpdateAgentCacheServlet*"&gt;
+ Service type=text/* method=(POST) fn=process_notification
+ &lt;/Object&gt;</pre></li>
+    </ul></li><li class="step"><p>Save the file and restart the Oracle iPlanet Web Server.</p></li></ol></div></div></body></html>

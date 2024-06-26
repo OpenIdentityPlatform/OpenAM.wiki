@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;1.&nbsp;About Upgrading OpenAM</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Upgrade Guide"><link rel="up" href="index.html" title="OpenAM Upgrade Guide"><link rel="prev" href="preface.html" title="Preface"><link rel="next" href="chap-upgrade-servers.html" title="Chapter&nbsp;2.&nbsp;Upgrading OpenAM Servers"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;1.&nbsp;About Upgrading OpenAM</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="preface.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-upgrade-servers.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-about-upgrades"></a>Chapter&nbsp;1.&nbsp;About Upgrading OpenAM</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-about-upgrades.html#upgrade-planning">1.1. Planning the Upgrade</a></span></dt><dt><span class="section"><a href="chap-about-upgrades.html#upgrade-best-practices">1.2. Best Practices for Upgrades</a></span></dt></dl></div><p>This chapter covers common aspects of upgrading an OpenAM deployment,
+ whether you are moving to a new maintenance release, upgrading to a new major
+ release, or migrating from a legacy release to a newer OpenAM release.</p><p>Release levels, and how much change to expect in a maintenance, minor,
+ or major release, are defined in the <em class="citetitle">Administration Guide</em>
+ section, <a href="../../admin-guide/index/appendix-interface-stability.html#release-levels" class="link"><em class="citetitle">ForgeRock Product
+ Release Levels</em></a>. Release levels are identified by version
+ number.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="upgrade-planning"></a>1.1.&nbsp;Planning the Upgrade</h2></div></div></div><div class="itemizedlist"><p>How much you must do to upgrade OpenAM software depends on the
+   magnitude of the differences between the version you currently use and
+   the new version.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Maintenance releases have a limited effect on current functionality
+    but contain necessary bug and security fixes. You should keep up to date
+    with maintenance releases as the fixes are important and the risk of
+    affecting service is minimal.</p></li><li class="listitem"><p>When upgrading to a new major or minor release, always plan and test
+    the changes before carrying out the upgrade in production. Make sure you
+    read release notes for intervening versions with care, identifying any
+    changes likely to affect your deployment, and then plan accordingly.</p></li><li class="listitem"><p>These suggestions are true both for OpenAM server components, and
+    also for policy agents.</p></li></ul></div><p>To upgrade from OpenAM server 9.5 and later you can use the Upgrade
+  Wizard. The OpenAM server Upgrade Wizard, added in OpenAM 10.0.0, appears
+  when you replace a deployed OpenAM server .war with a newer version and browse
+  to the deployment URL. The Upgrade Wizard brings the OpenAM configuration,
+  including the version number, up to date with the new version. The CLI
+  counterpart of the Upgrade Wizard is ,
+  which you install as described in <a href="../../install-guide/index/chap-install-tools.html#install-openam-config-tools" class="link"><em class="citetitle">To Set Up Configuration Tools</em></a>.</p><p>For legacy releases, meaning OpenAM server version 9.0 and earlier
+  including Sun Access Manager and OpenSSO releases, you must reinstall and
+  configure OpenAM server rather than upgrade. Moving to a new release from a
+  legacy release is therefore a migration, rather than a simple upgrade.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="upgrade-best-practices"></a>1.2.&nbsp;Best Practices for Upgrades</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-about-upgrades.html#plan-upgrade-downtime">1.2.1. Route Around Servers During Downtime</a></span></dt><dt><span class="section"><a href="chap-about-upgrades.html#pre-upgrade-backup">1.2.2. Back Up the Deployment</a></span></dt><dt><span class="section"><a href="chap-about-upgrades.html#pre-upgrade-customization">1.2.3. Apply Customization Before Upgrading</a></span></dt><dt><span class="section"><a href="chap-about-upgrades.html#post-upgrade-rollback">1.2.4. Plan for Rollback</a></span></dt></dl></div><p>Be prepared before you begin an upgrade, even if the upgrade is for a
+   maintenance release.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="plan-upgrade-downtime"></a>1.2.1.&nbsp;Route Around Servers During Downtime</h3></div></div></div><p>Upgrading servers takes at least one of your OpenAM sites down while
+    the server configurations are being brought up to date with the newer
+    version. Plan for this site to be down, routing client applications to
+    another site until the upgrade process is complete and you have validated
+    the result. Make sure client application owners are well aware of the
+    change, and let them know what to expect.</p><p>If you only have a single OpenAM site, make sure the downtime happens
+    in a low usage window, and make sure you let client application owners plan
+    accordingly.</p><p>During an upgrade you must restrict access to OpenAM Console: The
+    Upgrade Wizard page does not require authorization; any user with access
+    to OpenAM Console immediately after you deploy the new .war can therefore
+    initiate the upgrade process.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="pre-upgrade-backup"></a>1.2.2.&nbsp;Back Up the Deployment</h3></div></div></div><p>Always back up your deployment before you upgrade, as you must be
+    able to roll back should something go wrong during the upgrade
+    process.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Backing up your configuration as described in <a href="../../admin-guide/index/chap-backup-restore.html" class="link"><em class="citetitle">Backing Up
+      and Restoring OpenAM Configurations</em></a> is good for
+      production environments.</p></li><li class="listitem"><p>In preparation for upgrading OpenAM servers and their
+      configurations, also take LDIF backups of the configuration store data
+      in the directory servers. If possible, stop servers before upgrading
+      and take a file system backup of the deployed servers and also of their
+      configuration directories as well. This can make it easier to roll back
+      from a failed upgrade.</p><p>For example, if you deploy OpenAM server in Apache Tomcat under
+      <code class="literal">/openam</code>, you might take a file system backup of the
+      following directories for each OpenAM server.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: circle; "><li class="listitem"><p><code class="filename">/path/to/tomcat/webapps/openam/</code></p></li><li class="listitem"><p><code class="filename">~/openam/</code></p></li><li class="listitem"><p><code class="filename">~/.openamcfg/</code></p></li></ul></div></li><li class="listitem"><p>When upgrading web policy agents, take a file system backup of the
+      policy agent installation and configuration directories.</p><p>When upgrading Java EE policy agents, it can be easier to uninstall
+      the new version and reinstall the old version than to restore from file
+      system backup.</p></li><li class="listitem"><p>When upgrading tools, keep copies of any tools scripts that you
+      have edited for your deployment. Also back up any trust stores used to
+      connect securely.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="pre-upgrade-customization"></a>1.2.3.&nbsp;Apply Customization Before Upgrading</h3></div></div></div><p>Before you upgrade OpenAM servers, prepare a .war file that contains
+    any customizations you require.</p><div class="itemizedlist"><p>Customizations include any changes you have made to the OpenAM
+     server installation, such as the following.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Plugin and extensions such as custom authentication modules,
+      response providers, post authentication plugins, SAML 2.0 attribute
+      mappers, and OAuth 2.0 scope implementations</p><p>These are described in the <a href="../../dev-guide/index/index.html" class="link"><em class="citetitle">Developer's
+      Guide</em></a>.</p></li><li class="listitem"><p>Customized JSPs, redesigned login or service pages, additional CSS
+      and visual content, and modified authentication module callback
+      files</p><p>These are described in the <a href="../../install-guide/index/chap-custom-ui.html" class="link"><em class="citetitle">Installation
+      Guide</em></a>.</p></li><li class="listitem"><p>Any changes to OpenAM classes</p></li><li class="listitem"><p>Any changes or additional Java class libraries (such as .jar files
+      in <code class="filename">WEB-INF/lib</code></p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="post-upgrade-rollback"></a>1.2.4.&nbsp;Plan for Rollback</h3></div></div></div><p>Sometimes even a well-planned upgrade operation fails to go smoothly.
+    In such cases, you need a plan to roll back smoothly to the pre-upgrade
+    version.</p><p>For OpenAM servers, you can roll back by restoring from file system
+    backup. If you use an external configuration directory service, restore the
+    old configuration from LDIF before restarting the old servers.</p><p>For web policy agents, you can roll back by restoring from file system
+    backup. If you used configuration only available to newer agents, restore
+    the pre-upgrade configuration before restarting the old agents.</p><p>For Java EE policy agents, uninstall the newer agents and reinstall
+    the older agents, including the old configurations.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="preface.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-upgrade-servers.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Preface&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;2.&nbsp;Upgrading OpenAM Servers</td></tr></table></div>
+</html>

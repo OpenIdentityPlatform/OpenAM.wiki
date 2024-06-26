@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;5.&nbsp;Installing the Microsoft IIS 7 Policy Agent</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Web Policy Agent Installation Guide"><link rel="up" href="index.html" title="OpenAM Web Policy Agent Installation Guide"><link rel="prev" href="chap-msiis-6.html" title="Chapter&nbsp;4.&nbsp;Installing the Microsoft IIS 6 Policy Agent"><link rel="next" href="chap-sun-websvr.html" title="Chapter&nbsp;6.&nbsp;Installing the Oracle iPlanet/Sun Web Server Policy Agent"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;5.&nbsp;Installing the Microsoft IIS 7 Policy Agent</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-msiis-6.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-sun-websvr.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-msiis-7"></a>Chapter&nbsp;5.&nbsp;Installing the Microsoft IIS 7 Policy Agent</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-msiis-7.html#before-iis7-agent-install">5.1. Before You Install</a></span></dt><dt><span class="section"><a href="chap-msiis-7.html#install-iis7-web-agent">5.2. Installing IIS 7 Web Policy Agent</a></span></dt><dt><span class="section"><a href="chap-msiis-7.html#custom-iis7-agent-installation">5.3. Custom IIS 7 Web Policy Agent Installation</a></span></dt><dt><span class="section"><a href="chap-msiis-7.html#iis7-enable-basic-auth">5.4. Enable IIS 7 Basic Authentication &amp; Password Replay Support</a></span></dt><dt><span class="section"><a href="chap-msiis-7.html#uninstall-iis7-agent">5.5. Remove IIS 7 Web Policy Agent Software</a></span></dt></dl></div><a class="indexterm" name="d0e1364"></a><p>This chapter covers installation of the policy agent for Microsoft 
+ Internet Information Services 7.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="before-iis7-agent-install"></a>5.1.&nbsp;Before You Install</h2></div></div></div><p>Make sure OpenAM is installed, running, that you can contact OpenAM
+  from the system running the policy agent. Next, create a profile for your
+  policy agent as described in the <em class="citetitle">Administration Guide</em>
+  section on <a href="../../admin-guide/index/chap-agents.html#create-agent-profiles" class="link"><em class="citetitle">Creating Agent
+  Profiles</em></a>. To protect resources with the agent also create
+  at least one policy as described in the section on <a href="../../admin-guide/index/chap-authz-policy.html#configure-authz-policy" class="link"><em class="citetitle">Configuring
+  Policies</em></a>. Consider creating a simple policy, such as a
+  policy that allows only authenticated users to access your resources, in order
+  to test your policy agent after installation.</p><p>You must install Microsoft IIS 7 before you install the policy agent,
+  and make sure that IIS 7 allows anonymous authentication. Make sure that IIS
+  7 listens on the URL used during the web policy agent installation, such as
+  <code class="literal">http://windows7.example.com:80/</code>. Furthermore, you
+  must reset IIS 7 after installing the policy agent.</p><p>Go to <a href="../../install-guide/index/chap-prepare-install.html#download-openam-software" class="link"><em class="citetitle">Obtaining OpenAM Software</em></a>
+  to determine which version of the agent to download and download the agent.
+  Also verify the checksum of the file you download against the checksum
+  posted on the download page.</p><p>Unpack the file in the directory where you plan to install the web
+  policy agent. The agent you install stores its configuration and logs
+  under this directory.</p><div class="variablelist"><p>When you unpack the policy agent you download, you find the following
+   directories under the <code class="filename">web_agents\iis7_agent\</code>
+   directory.</p><dl class="variablelist"><dt><span class="term"><code class="filename">bin</code></span></dt><dd><p>Contains the configuration creation script,
+     <span class="command"><strong>IIS7CreateConfig.vbs</strong></span>; the agent administration and
+     installation script, <span class="command"><strong>IIS7Admin.vbs</strong></span>; the certificate
+     management tool <span class="command"><strong>certutil.exe</strong></span>; the password hashing tool
+     <span class="command"><strong>cryptit.exe</strong></span>; additional .dll and support files.</p></dd><dt><span class="term"><code class="filename">config</code></span></dt><dd><p>Configuration templates used by the scripts during configuration
+     and installation</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="install-iis7-web-agent"></a>5.2.&nbsp;Installing IIS 7 Web Policy Agent</h2></div></div></div><p>Complete the following procedures to install the policy agent.</p><div class="procedure"><a name="create-iis7-agent-profile"></a><div class="procedure-title">Procedure&nbsp;5.1.&nbsp;To Create the IIS 7 Web Agent Profile</div><p>Regardless of whether you store configurations centrally in OpenAM
+   or locally with your agents, the agent requires a profile so that it can
+   connect to and communicate with OpenAM.</p><ol class="procedure" type="1"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em>&gt; Agents &gt; Web,
+    and then click the New... button in the Agent table.</p></li><li class="step"><p>Complete the web form using the following hints.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Name</span></dt><dd><p>The name for the agent profile used when you install the
+       agent</p></dd><dt><span class="term">Password</span></dt><dd><p>Password the agent uses to authenticate to OpenAM</p></dd><dt><span class="term">Configuration</span></dt><dd><p>Centralized configurations are stored in the OpenAM configuration
+       store. You can manage the centralized configuration through the OpenAM
+       console. Local configurations are stored in a file alongside the
+       agent.</p></dd><dt><span class="term">Server URL</span></dt><dd><p>The full URL to an OpenAM instance, or if OpenAM is deployed in
+       a site configuration (behind a load balancer) then the site URL</p><p>In centralized configuration mode, the Server URL is used to
+       populate the agent profile for services such as Login, Logout, Naming,
+       and Cross Domain SSO.</p></dd><dt><span class="term">Agent URL</span></dt><dd><p>The web server URL that the agent protects</p><p>In centralized configuration mode, the Agent URL is used to
+       populate the Agent Profile for services such as notifications.</p></dd></dl></div></li></ol></div><div class="procedure"><a name="create-iis7-agent-pwdfile"></a><div class="procedure-title">Procedure&nbsp;5.2.&nbsp;To Create the Password File</div><ol class="procedure" type="1"><li class="step"><p>Protect the password file you will create as appropriate.</p></li><li class="step"><p>Create a text file containing only the password.</p><div class="screen"><pre>C:\&gt;notepad C:\Windows\Temp\pwd.txt</pre></div></li></ol></div><div class="procedure"><a name="configure-iis7-agent-install"></a><div class="procedure-title">Procedure&nbsp;5.3.&nbsp;To Configure Policy Agent Installation</div><ol class="procedure" type="1"><li class="step"><p>Log on as a user with Administrator privileges.</p></li><li class="step"><p>Change to the directory where you unpacked the agent download.</p><div class="screen"><pre>C:\&gt;cd web_agents\iis7_agent\bin</pre></div></li><li class="step"><p>Create a configuration file using the
+    <span class="command"><strong>IIS7CreateConfig.vbs</strong></span> script.</p><div class="note"><h3 class="title">Note</h3><p>The Web Site Identifier is the value of <code class="literal">id</code>,
+     not the site name.</p></div><div class="screen"><pre>C:\web_agents\iis7_agent\bin&gt;cscript IIS7CreateConfig.vbs config.txt
+...
+Enter the Agent Resource File Name [IIS7Resource.en] :
+
+Enter the Agent URL (Example: http://agent.example.com:80) :
+<strong>http://windows7.example.com:80</strong>
+
+Displaying the list of Web Sites and its corresponding Identifiers (id)
+
+SITE "Default Web Site" (id:1,bindings:http/*:80:,state:Started)
+
+Web Site Identifier :
+<strong>1</strong>
+...
+Enter the URL where the OpenAM server is running...:
+<strong>http://openam.example.com:8080/openam</strong>
+
+Please enter the Agent Profile name :
+<strong>IIS 7 Web Agent</strong>
+
+Enter the Agent profile password file :
+<strong>C:\Windows\Temp\pwd.txt</strong>
+
+-----------------------------------------------------
+Agent Configuration file created : config.txt
+-----------------------------------------------------</pre></div></li></ol></div><div class="procedure"><a name="install-agent-into-iis7"></a><div class="procedure-title">Procedure&nbsp;5.4.&nbsp;To Install the Policy Agent into IIS 7</div><ol class="procedure" type="1"><li class="step"><p>Log on as a user with Administrator privileges.</p></li><li class="step"><p>Make sure OpenAM is running.</p></li><li class="step"><p>Run <span class="command"><strong>IIS7Admin.vbs</strong></span> to install the agent.</p><div class="screen"><pre>C:\web_agents\iis7_agent\bin&gt;cscript IIS7Admin.vbs -config config.txt
+...
+Enter the Agent Resource File Name [IIS7Resource.en] :
+
+Creating the Agent Config Directory
+Creating the  and
+  File
+Updating the Windows Product Registry
+Installing policy web agent module in IIS (status: 0)
+Adding policy web agent module to "Default Web Site" (status: 0)
+Completed Configuring the IIS 7.0 Agent</pre></div></li><li class="step"><p>Make sure the authentication method for IIS 7 is set to
+    anonymous.</p></li><li class="step"><p>Restart IIS 7.</p><div class="screen"><pre>C:\web_agents\iis7_agent\bin&gt;iisreset
+
+Attempting stop...
+Internet services successfully stopped
+Attempting start...
+Internet services successfully restarted</pre></div><div class="note"><h3 class="title">Note</h3><p>If the agent is in a different domain than the server, refer to <em class="citetitle">Administration Guide</em> procedure, <a href="../../admin-guide/index/chap-cdsso.html" class="link"><em class="citetitle">Configuring Cross-Domain
+   Single Sign On</em></a>.</p></div></li><li class="step"><p>Take note of the configuration files and log locations.</p><p>Each agent instance that you install on the system has its own
+    configuration and logs directory. The agent protecting the Default Web
+    Site (id: 1) shown in the examples above has configuration and logs located
+    under the directory
+    <code class="filename">web_agents\iis7_agent\Identifier_1</code>.
+    The number in the path to the agent configuration reflects the IIS site ID,
+    unlike the other agents for which the number in the path is a counter.
+    The number in the path therefore remains the same when you uninstall and
+    then reinstall an agent to protect the same site.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">config\</code></span></dt><dd><p>Used to bootstrap the web policy agent, allowing the agent to
+       connect to OpenAM and download its configuration</p></dd><dt><span class="term"><code class="filename">config\</code></span></dt><dd><p>Only used if you configured the web policy agent to use local
+       configuration</p></dd><dt><span class="term"><code class="filename">audit\</code></span></dt><dd><p>Operational audit log directory, only used if remote logging
+       to OpenAM is disabled</p></dd><dt><span class="term"><code class="filename">debug\</code></span></dt><dd><p>Debug directory where the <code class="filename">amAgent</code> debug file
+       resides. Useful in troubleshooting policy agent issues.</p></dd></dl></div></li><li class="step"><p>If your policy agent configuration is not in the top-level realm (/),
+       then you must edit config\ to identify
+       the sub-realm that has your policy agent configuration.
+       Find com.sun.identity.agents.config.organization.name and change
+       the / to the path to your policy agent profile. This allows the policy agent
+       to properly identify itself to the OpenAM server. </p></li><li class="step"><p>If you have a policy configured, you can test your policy agent.
+     For example, try to browse to a resource that your policy agent protects.
+     You should be redirected to OpenAM to authenticate, for example as user
+     <code class="literal">demo</code>, password <code class="literal">changeit</code>. After
+     you authenticate, OpenAM then redirects you back to the resource you tried
+     to access.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="custom-iis7-agent-installation"></a>5.3.&nbsp;Custom IIS 7 Web Policy Agent Installation</h2></div></div></div><p>When protecting multiple IIS 7 websites on the same host, use different
+  configuration files for each site.</p><p>When preparing a scripted, silent installation, notice that the
+  configuration file generated using <span class="command"><strong>IIS7CreateConfig.vbs</strong></span>
+  is a text file containing all of the configuration information in clear text
+  plus the encrypted password retrieved originally from the password
+  file. Encrypt passwords using <span class="command"><strong>cryptit.exe</strong></span>.</p><div class="screen"><pre>C:\web_agents\iis7_agent\bin&gt;cryptit.exe <em><strong>pwd-file</strong></em> <em><strong>encryption-key</strong></em></pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="iis7-enable-basic-auth"></a>5.4.&nbsp;Enable IIS 7 Basic Authentication &amp; Password Replay Support</h2></div></div></div><div class="itemizedlist"><p>The IIS 7 web policy agent now supports IIS 7 basic authentication and
+   password replay. You must use the appropriate software versions.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>For Microsoft Office integration, you must use Microsoft Office 2007
+    SP2 or later.</p></li><li class="listitem"><p>For Microsoft SharePoint integration, you must use Microsoft
+    SharePoint Server 2007 SP2 or later.</p></li></ul></div><div class="variablelist"><p>You must also apply workarounds as described for the following
+   Microsoft issues.</p><dl class="variablelist"><dt><span class="term">Microsoft Support Issue: 841215</span></dt><dd><p>Link: <a class="link" href="http://support.microsoft.com/kb/841215" target="_blank">http://support.microsoft.com/kb/841215</a></p><p>Description: Error message when you try to connect to a Windows
+     SharePoint document library: "System error 5 has occurred"</p><p>Summary: Enable Basic Authentication on the client computer.</p></dd><dt><span class="term">Microsoft Support Issue: 870853</span></dt><dd><p>Link: <a class="link" href="http://support.microsoft.com/kb/870853" target="_blank">http://support.microsoft.com/kb/870853</a></p><p>Description: Office 2003 and 2007 Office documents open read-only
+     in Internet Explorer</p><p>Summary: Add registry keys as described in Microsoft's support
+     document.</p></dd><dt><span class="term">Microsoft Support Issue: 928692</span></dt><dd><p>Link: <a class="link" href="http://support.microsoft.com/kb/928692" target="_blank">http://support.microsoft.com/kb/928692</a></p><p>Description: Error message when you open a Web site by using Basic
+     authentication in Expression Web on a computer that is running Windows
+     Vista: "The folder name is not valid"</p><p>Summary: Edit the registry as described in Microsoft's support
+     document.</p></dd><dt><span class="term">Microsoft Support Issue: 932118</span></dt><dd><p>Link: <a class="link" href="http://support.microsoft.com/kb/932118" target="_blank">http://support.microsoft.com/kb/932118</a></p><p>Description: Persistent cookies are not shared between Internet
+     Explorer and Office applications</p><p>Summary: Add the web site the list of trusted sites.</p></dd><dt><span class="term">Microsoft Support Issue: 943280</span></dt><dd><p>Link: <a class="link" href="http://support.microsoft.com/kb/943280" target="_blank">http://support.microsoft.com/kb/943280</a></p><p>Description: Prompt for Credentials When Accessing FQDN Sites From a
+     Windows Vista or Windows 7 Computer</p><p>Summary: Edit the registry as described in Microsoft's support
+     document.</p></dd><dt><span class="term">Microsoft Support Issue: 968851</span></dt><dd><p>Link: <a class="link" href="http://support.microsoft.com/kb/968851" target="_blank">http://support.microsoft.com/kb/968851</a></p><p>Description: SharePoint Server 2007 Cumulative Update Server
+     Hotfix Package (MOSS server-package): April 30, 2009</p><p>Summary: Apply the fix from Microsoft if you use SharePoint.</p></dd><dt><span class="term">Microsoft Support Issue: 2123563</span></dt><dd><p>Link: <a class="link" href="http://support.microsoft.com/kb/2123563" target="_blank">http://support.microsoft.com/kb/2123563</a></p><p>Description: You cannot open Office file types directly from a
+     server that supports only Basic authentication over a non-SSL
+     connection</p><p>Summary: Enable SSL encryption on the web server.</p></dd></dl></div><div class="procedure"><a name="configure-ii7-basic-auth"></a><div class="procedure-title">Procedure&nbsp;5.5.&nbsp;To Configure IIS 7 Basic Authentication &amp; Password Replay Support</div><p>Follow these steps.</p><ol class="procedure" type="1"><li class="step"><p>Generate and store an encryption key.</p><ol type="a" class="substeps"><li class="step"><p>Generate the key using
+      <code class="literal">com.sun.identity.common.DESGenKey</code> using the .jars
+      where you deployed OpenAM, as in the following example.</p><div class="screen"><pre>$ cd /path/to/tomcat/webapps/openam/WEB-INF/lib
+$ java -cp openam-core-.jar:openam-shared-.jar
+ com.sun.identity.common.DESGenKey
+Key ==&gt; sxVoaDRAN0o=</pre></div></li><li class="step"><p>Store the key in the agent configuration on the property in the
+      OpenAM console under Access Control &gt;
+      <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+      <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Microsoft IIS
+      Server &gt; Replay Password Key (property name:
+      <code class="literal">com.sun.identity.agents.config.replaypasswd.key</code>),
+      and then Save your work.</p></li><li class="step"><p>Store the key in the server configuration in the OpenAM console
+      under Configuration &gt; Servers and Sites &gt;
+      <em class="replaceable"><code>server-name</code></em> &gt; Advanced &gt; Add... to add
+      the property <code class="literal">com.sun.am.replaypasswd.key</code> with the
+      key you generated as the value, and then Save your work.</p></li></ol></li><li class="step"><p>In the OpenAM console under Access Control &gt;
+      <em class="replaceable"><code>realm-name</code></em> &gt; Authentication &gt; All Core
+      Settings... &gt; Authentication Post Processing Classes, add the class
+      <code class="literal">com.sun.identity.authentication.spi.ReplayPasswd</code>,
+      and then Save your work.</p></li><li class="step"><p>If you require Windows logon, or you need to use basic authentication
+    with SharePoint or OWA, then you must configure Active Directory as a
+    user date store, and you must configure the IIS 7 policy agent profile
+    User ID Parameter and User ID Parameter Type so that the policy agent
+    requests OpenAM to provide the appropriate account information from
+    Active Directory in its policy response.</p><p>Skip this step if you do not use SharePoint or OWA and no Windows
+    logon is required.</p><p>Make sure OpenAM data store is configured to use Active Directory as
+    the user data store.</p><p>In the OpenAM console under Access Control &gt;
+    <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+    <em class="replaceable"><code>agent-name</code></em> &gt; OpenAM Services &gt; Policy
+    Client Service, set User ID Parameter and User ID Parameter Type, and then
+    Save your work. For example if the real username for Windows domain logon
+    in Active Directory is stored on the <code class="literal">samaccountname</code>
+    attribute, then set the User ID Parameter to
+    <code class="literal">samaccountname</code>, and the User ID Parameter Type to
+    <code class="literal">LDAP</code>.</p><p>Setting the User ID Parameter Type to <code class="literal">LDAP</code> causes
+    the policy agent to request that OpenAM get the value of the User ID
+    Parameter attribute from the data store, in this case Active Directory.
+    Given that information, the policy agent can set the HTTP headers
+    <code class="literal">remote_user</code>, <code class="literal">auth_user</code>, or
+    <code class="literal">logon_user</code> and <code class="literal">user_password</code> with
+    Active Directory attribute values suitable for Windows logon, setting the
+    remote user, and so forth.</p></li><li class="step"><p>To set the encrypted password in the AUTH_PASSWORD header, in the
+    OpenAM console under Access Control &gt;
+    <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+    <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Custom Properties, 
+    add <code class="literal">com.sun.identity.agents.config.iis.password.header=true</code>.</p></li><li class="step"><p>To have the agent perform Windows logon (for user token
+    impersonation), in the OpenAM console under Access Control &gt;
+    <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+    <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Custom Properties, 
+    add <code class="literal">com.sun.identity.agents.config.iis.logonuser=true</code>.</p></li><li class="step"><p>In the OpenAM console under Access Control &gt;
+    <em class="replaceable"><code>realm-name</code></em> &gt; Agents &gt; Web &gt;
+    <em class="replaceable"><code>agent-name</code></em> &gt; Advanced &gt; Microsoft IIS
+    Server, set Authentication Type to basic, and then Save your work.</p></li><li class="step"><p>To use the agent with SharePoint or Microsoft Office, configure
+    OpenAM to support the <code class="literal">iPlanetDirectoryPro</code> as a persistent
+    cookie.</p><p>In the OpenAM console under Access Control &gt;
+      <em class="replaceable"><code>realm-name</code></em> &gt; Authentication &gt; All Core
+      Settings... &gt; Persistent Cookie Mode, select Enabled, and then Save
+      your work.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="uninstall-iis7-agent"></a>5.5.&nbsp;Remove IIS 7 Web Policy Agent Software</h2></div></div></div><p>To remove the web policy agent, log on as a user with Administrator
+  privileges, run <span class="command"><strong>cscript IIS7Admin.vbs -unconfig config.txt</strong></span>,
+  and then run <span class="command"><strong>iisreset</strong></span>.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-msiis-6.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-sun-websvr.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;4.&nbsp;Installing the Microsoft IIS 6 Policy Agent&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;6.&nbsp;Installing the Oracle iPlanet/Sun Web Server Policy Agent</td></tr></table></div>
+</html>

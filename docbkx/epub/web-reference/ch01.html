@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Web Agent Configuration Properties</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-web-config-properties"/>Chapter 1. Web Agent Configuration Properties</h1></div></div></div><p>Web agents use the following configuration properties. Bootstrap
+ properties are always configured locally, whereas other agent configuration
+ properties are either configured centrally in OpenAM or locally using the
+ agent properties file.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="web-bootstrap-configuration-properties"/>1.1. Bootstrap Configuration Properties</h1></div></div></div><p>These properties are set in
+  <code class="filename">config/</code>.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">com.forgerock.agents.ext.url.validation.default.url.set</code></span></dt><dd><p>This property takes a comma-separated list of indexes for URL values
+     indicating the order in which to fail over, where the indexes are taken
+     from the values set for
+     <code class="literal">com.sun.identity.agents.config.naming.url</code>,
+     <code class="literal">com.sun.identity.agents.config.login.url</code>,
+     <code class="literal">com.sun.identity.agents.config.cdsso.cdcservlet.url</code>, and
+     <code class="literal">com.sun.identity.agents.config.logout.url</code>.</p><p>For example if
+     <code class="literal">com.sun.identity.agents.config.naming.url</code> is set as
+     follows:</p><pre class="literallayout">com.sun.identity.agents.config.naming.url=
+ http://zero.example.com:8080/openam/namingservice
+ http://one.example.com:8080/openam/namingservice</pre><p>Then the following setting means first use OpenAM on
+     <code class="literal">zero.example.com</code>, then fail over if necessary to OpenAM
+     on <code class="literal">one.example.com</code>, assuming
+     <code class="literal">com.forgerock.agents.ext.url.validation.level</code> is set
+     to enable validation.</p><pre class="literallayout">com.forgerock.agents.ext.url.validation.default.url.set=0,1</pre><p>When using this failover capability make sure you synchronize URL
+     settings in <code class="literal">com.sun.identity.agents.config.naming.url</code>,
+     <code class="literal">com.sun.identity.agents.config.login.url</code>,
+     <code class="literal">com.sun.identity.agents.config.cdsso.cdcservlet.url</code>, and
+     <code class="literal">com.sun.identity.agents.config.logout.url</code> such that
+     each service shares the same index across all properties. In other words,
+     in the example above each service under
+     <code class="literal">http://zero.example.com:8080/openam</code> would be the first
+     item (index: 0) for each property. This ensures the policy agent fails over
+     and fails back from one server to another in synchronized fashion for all
+     services.</p><p>This property has no default setting.</p></dd><dt><span class="term"><code class="literal">com.forgerock.agents.ext.url.validation.level</code></span></dt><dd><p>This bootstrap configuration property lets you configure naming URL
+     validation during the initial bootstrap phase when the policy agent reads
+     its configuration, and then thereafter if the policy agent is configured
+     fail over when a naming URL becomes invalid.</p><p>When URL validation is fully disabled the policy agent does not need
+     to connect to OpenAM during the bootstrap phase.</p><p>If you leave naming URL validation disabled, then make sure that the
+     URLs in the policy agent bootstrap configuration file are valid and
+     correct. As the policy agent performs no further validation after the
+     bootstrap phase, incorrect naming URLs can cause the agent to crash.</p><p>To enable full URL validation, set the property as shown:</p><pre class="literallayout">com.forgerock.agents.ext.url.validation.level = 0</pre><div class="variablelist"><p>This property can take the following values.</p><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>Fully validate naming URLs specified by using the
+        <code class="literal">com.sun.identity.agents.config.naming.url</code> property.
+        The web policy agent logs into and logs out of OpenAM to check that
+        a naming URL is valid.</p></dd><dt><span class="term">1</span></dt><dd><p>Check that naming URLs are valid by performing an HTTP GET, which
+        should receive an HTTP 200 response.</p></dd><dt><span class="term">2 (Default)</span></dt><dd><p>Disable all naming URL validation.</p></dd></dl></div><div class="itemizedlist"><p>When naming URL validation is enabled, then set the following
+      properties.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">com.sun.identity.agents.config.connect.timeout</code></p></li><li class="listitem"><p><code class="literal">com.sun.identity.agents.config.receive.timeout</code></p></li></ul></div></dd><dt><span class="term"><code class="literal">com.forgerock.agents.ext.url.validation.ping.interval</code></span></dt><dd><p>Set this to the seconds between validation requests against the
+     current naming URL.</p><p>The sum of the values of
+     <code class="literal">com.sun.identity.agents.config.connect.timeout</code> and
+     <code class="literal">com.sun.identity.agents.config.receive.timeout</code> must not
+     exceed this value. Notice that the two timeout values are specified in
+     milliseconds, whereas this property's value is specified in seconds.</p><p>Default: 60 (seconds)</p></dd><dt><span class="term"><code class="literal">com.forgerock.agents.ext.url.validation.ping.miss.count</code></span></dt><dd><p>If validation requests against the current naming URL fail this
+     number of times in a row, the web policy agent fails over to the next
+     service in
+     <code class="literal">com.forgerock.agents.ext.url.validation.default.url.set</code>.</p><p>Default: 3</p></dd><dt><span class="term"><code class="literal">com.forgerock.agents.ext.url.validation.ping.ok.count</code></span></dt><dd><p>After failover, if validation requests against the default naming URL
+     succeed this number of times in a row, the web policy agent fails back to
+     that service, the first URL in the
+     <code class="literal">com.forgerock.agents.ext.url.validation.default.url.set</code>
+     list.</p><p>Default: 3</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.certdb.password</code></span></dt><dd><p>When SSL is configured, set this to the password for the certificate
+     database.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.certdb.prefix</code></span></dt><dd><p>When SSL is configured, set this property if the certificate
+     databases in the directory specified by
+     <code class="literal">com.sun.identity.agents.config.sslcert.dir</code> have a
+     prefix.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.certificate.alias</code></span></dt><dd><p>When SSL is configured, set this to the alias of the certificate
+     used to authenticate.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.connect.timeout</code></span></dt><dd><p>Set this to the number of milliseconds to keep the socket connection
+     open before timing out. If you have the web policy agent perform naming
+     URL validation, then set this property to a reasonable value such as
+     2000 (2 seconds). The default value is 0 which implies no timeout.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.debug.file</code></span></dt><dd><p>Set this to the full path of the agent's debug log file.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.debug.level</code></span></dt><dd><p>Default is <code class="literal">Error</code>. Increase to
+      <code class="literal">Message</code> or even <code class="literal">All</code> for
+      fine-grained detail.</p><p>Set the level in the configuration file by module using
+      the format <code class="literal"><em class="replaceable"><code>module</code></em>[:<em class="replaceable"><code>level</code></em>][,<em class="replaceable"><code>module</code></em>[:<em class="replaceable"><code>level</code></em>]]*</code>, where
+      <em class="replaceable"><code>module</code></em> is one of
+      <code class="literal">AuthService</code>, <code class="literal">NamingService</code>,
+      <code class="literal">PolicyService</code>, <code class="literal">SessionService</code>,
+      <code class="literal">PolicyEngine</code>, <code class="literal">ServiceEngine</code>,
+      <code class="literal">Notification</code>, <code class="literal">PolicyAgent</code>,
+      <code class="literal">RemoteLog</code>, or <code class="literal">all</code>,
+      and <em class="replaceable"><code>level</code></em> is one of the following.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">0</code>: Disable logging from specified module</p><p>At this level the agent nevertheless logs messages having the
+        level value <code class="literal">always</code>.</p></li><li class="listitem"><p><code class="literal">1</code>: Log error messages</p></li><li class="listitem"><p><code class="literal">2</code>: Log warning and error messages</p></li><li class="listitem"><p><code class="literal">3</code>: Log info, warning, and error messages</p></li><li class="listitem"><p><code class="literal">4</code>: Log debug, info, warning, and error messages</p></li><li class="listitem"><p><code class="literal">5</code>: Like level 4, but with even more debugging messages</p></li></ul></div><p>When you omit <em class="replaceable"><code>level</code></em>, the agent uses the
+      default level, which is the level associated with the
+      <code class="literal">all</code> module.</p><p>The following example used in the local configuration sets the
+      log overall level to debug for all messages.</p><pre class="literallayout">com.sun.identity.agents.config.debug.level=all:4</pre></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.forward.proxy.host</code></span></dt><dd><p>When OpenAM and the agent communicate through a web proxy server
+     configured in forward proxy mode, set this to the proxy server host
+     name.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.forward.proxy.password</code></span></dt><dd><p>When OpenAM and the agent communicate through a web proxy server
+     configured in forward proxy mode and the proxy server has the agent
+     authenticate using Basic Authentication, set this to the agent's
+     password.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.forward.proxy.port</code></span></dt><dd><p>When OpenAM and the agent communicate through a web proxy server
+     configured in forward proxy mode, set this to the proxy server port
+     number.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.forward.proxy.user</code></span></dt><dd><p>When OpenAM and the agent communicate through a web proxy server
+     configured in forward proxy mode and the proxy server has the agent
+     authenticate using Basic Authentication, set this to the agent's
+     user name.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.key</code></span></dt><dd><p>Set this to the encryption key used to encrypt the agent profile
+     password.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.local.logfile</code></span></dt><dd><p>Set this to the full path for agent's audit log file.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.naming.url</code></span></dt><dd><p>Set this to the naming service URL(s) used for naming lookups in
+     OpenAM. Separate multiple URLs with single space characters.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.organization.name</code></span></dt><dd><p>Set this to the realm name where the agent authenticates to
+     OpenAM.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.password</code></span></dt><dd><p>Set this to the encrypted version of the password for the agent
+     authenticator. Use the command <span class="command"><strong>./agentadmin --encrypt
+     <em class="replaceable"><code>agentInstance</code></em> <em class="replaceable"><code>passwordFile</code></em></strong></span> to get the encrypted version.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.profilename</code></span></dt><dd><p>Set this to the agent profile name.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.receive.timeout</code></span></dt><dd><p>Set this to the number of milliseconds to wait for a response from
+     OpenAM before timing out and dropping the connection. If you have the web
+     policy agent perform naming URL validation, then set this property to a
+     reasonable value such as 2000 (2 seconds). The default value is 0 which
+     implies no timeout.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.sslcert.dir</code></span></dt><dd><p>When SSL is configured, set this to the directory containing SSL
+     certificate databases.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.tcp.nodelay.enable</code></span></dt><dd><p>Set to <code class="literal">true</code> to enable the socket option
+     <code class="literal">TCP_NODELAY</code>. Default is <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.trust.server.certs</code></span></dt><dd><p>When SSL is configured, set to <code class="literal">false</code> to trust the
+     OpenAM SSL certificate only if the certificate is found to be correct and
+     valid. Default is <code class="literal">true</code> to make it easy to try SSL during
+     evaluation.</p><div class="important" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Important</h3><p>Notice that the default setting, <code class="literal">true</code>, means that
+      the web policy agent trusts all server certificates. Change this to
+      <code class="literal">false</code>, and test that your web policy agent can trust
+      server certificates before deploying the policy agent in production.</p></div></dd><dt><span class="term"><code class="literal">com.sun.identity.agents.config.username</code></span></dt><dd><p>Set this to the user name of the agent authenticator.</p></dd><dt><span class="term"><code class="literal">com.forgerock.agents.instance.id</code></span></dt><dd><p>When there are multiple agents on a single system, set this to a unique numeric value.</p></dd></dl></div></div></div></body></html>

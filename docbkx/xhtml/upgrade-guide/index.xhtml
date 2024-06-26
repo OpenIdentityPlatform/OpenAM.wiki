@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><title>OpenAM Upgrade Guide</title><link rel="stylesheet" type="text/css" href="docbook.css"/><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"/><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"/><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"/><script src="sh/js/shCore.js" type="text/javascript"/><script src="sh/js/shBrushAci.js" type="text/javascript"/><script src="sh/js/shBrushBash.js" type="text/javascript"/><script src="sh/js/shBrushCsv.js" type="text/javascript"/><script src="sh/js/shBrushHttp.js" type="text/javascript"/><script src="sh/js/shBrushJava.js" type="text/javascript"/><script src="sh/js/shBrushJScript.js" type="text/javascript"/><script src="sh/js/shBrushLDIF.js" type="text/javascript"/><script src="sh/js/shBrushPlain.js" type="text/javascript"/><script src="sh/js/shBrushProperties.js" type="text/javascript"/><script src="sh/js/shBrushXml.js" type="text/javascript"/><script src="sh/js/shAll.js" type="text/javascript"/><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/><meta name="description" content="This guide shows you how to upgrade OpenAM. OpenAM provides open source Authentication, Authorization, Entitlement, and Federation software."/></head><body><div xml:lang="en" class="db-book" id="upgrade-guide"><div class="titlepage"><div><div><h1 class="db-title">OpenAM  Upgrade Guide</h1></div><div><div class="db-authorgroup"><div class="db-author"><h3 class="db-author"><span class="db-firstname">Mark</span> <span class="db-surname">Craig</span></h3></div><div class="db-author"><h3 class="db-author"><span class="db-firstname">Vanessa</span> <span class="db-surname">Richie</span></h3></div><div class="db-author"><h3 class="db-author"><span class="db-firstname">Mike</span> <span class="db-surname">Jang</span></h3></div></div></div><div><p class="db-releaseinfo"/></div><div><p class="db-copyright">Copyright © 2011-2013 ForgeRock AS</p></div><div><a href="legalnotice.xhtml">Legal Notice</a></div><div><p class="db-pubdate">Publication date: June 26, 2024</p></div><div><div class="db-abstract"><div class="abstract-title">Abstract</div><p>This guide shows you how to upgrade OpenAM. OpenAM provides open source
+   Authentication, Authorization, Entitlement, and Federation software.</p></div></div></div><hr/></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="preface"><a href="#preface">Preface</a></span></li><li><span class="chapter"><a href="#chap-about-upgrades">1. About Upgrading OpenAM</a></span></li><li><span class="chapter"><a href="#chap-upgrade-servers">2. Upgrading OpenAM Servers</a></span></li><li><span class="chapter"><a href="#chap-legacy-servers">3. Migrating Legacy Servers</a></span></li><li><span class="chapter"><a href="#chap-upgrade-components">4. Upgrading OpenAM Components</a></span></li></ul></div><section xml:lang="en" class="db-preface" id="preface"><div class="titlepage"><div><div><h1 class="title">Preface</h1></div></div></div><p>This guide describes how to upgrade OpenAM servers, policy agents, and
+ tools.</p><section class="db-section" id="d594e119"><div class="titlepage"><div><div><h2 class="title">1. Who Should Use this Guide</h2></div></div></div><p>This guide is for anyone who needs to upgrade an OpenAM deployment.
+  This guide assumes you are familiar with OpenAM installation and
+  configuration, and that you are familiar with the current OpenAM
+  deployment that you plan to upgrade.</p><p>You do not need to be an OpenAM wizard to learn something from
+  this guide, though a background in access management and maintaining
+  web application software can help. You do need some background in
+  managing services on your operating systems and in your application
+  servers. You can nevertheless get started with this guide, and then
+  learn more as you go.</p></section><section xml:lang="en" class="db-section" id="formatting-conventions"><div class="titlepage"><div><div><h2 class="title">2. Formatting Conventions</h2></div></div></div><p>
+  Most examples in the documentation are created in GNU/Linux or Mac OS X
+  operating environments.
+
+  If distinctions are necessary between operating environments,
+  examples are labeled with the operating environment name in parentheses.
+
+  To avoid repetition file system directory names are often given
+  only in UNIX format as in <code class="db-filename">/path/to/server</code>,
+  even if the text applies to <code class="db-filename">C:\path\to\server</code> as well.
+ </p><p>
+  Absolute path names usually begin with the placeholder
+  <code class="db-filename">/path/to/</code>.
+
+  This path might translate to <code class="db-filename">/opt/</code>,
+  <code class="db-filename">C:\Program Files\</code>, or somewhere else on your system.
+ </p><p>
+  Command line, terminal sessions are formatted as follows:
+ </p><pre class="db-screen">$ <strong class="db-userinput"><code>echo $JAVA_HOME</code></strong>
+<code class="db-computeroutput">/path/to/jdk</code></pre><p>
+  Command output is sometimes formatted for narrower, more readable output
+  even though formatting parameters are not shown in the command.
+  In the following example,
+  the query string parameter <code class="db-literal">_prettyPrint=true</code> is omitted
+  and some of the output is replaced with an ellipsis (<code class="db-literal">...</code>):
+ </p><pre class="db-screen">
+$ <strong class="db-userinput"><code>curl https://bjensen:hifalutin@opendj.example.com:8443/users/newuser</code></strong>
+<code class="db-computeroutput">{
+  "_rev" : "000000005b337348",
+  "_id" : "newuser",
+  ...
+}</code>
+ </pre><p>
+  Program listings are formatted as follows:
+ </p><pre class="brush: plain;">
+class Test {
+    public static void main(String [] args)  {
+        System.out.println("This is a program listing.");
+    }
+}
+ </pre></section><section xml:lang="en" class="db-section" id="accessing-doc-online"><div class="titlepage"><div><div><h2 class="title">3. Accessing Documentation Online</h2></div></div></div><p>
+  ForgeRock core documentation, such as this document, aims to be
+  technically accurate and complete with respect to the software documented.
+ </p><div class="db-itemizedlist"><p>
+   Core documentation therefore follows a three-phase review process
+   designed to eliminate errors:
+  </p><ul class="db-itemizedlist"><li class="db-listitem"><p>
+    Product managers and software architects review project documentation design
+    with respect to the readers' software lifecycle needs.
+   </p></li><li class="db-listitem"><p>
+    Subject matter experts review proposed documentation changes for
+    technical accuracy and completeness
+    with respect to the corresponding software.
+   </p></li><li class="db-listitem"><p>
+    Quality experts validate implemented documentation changes
+    for technical accuracy, completeness in scope,
+    and usability for the readership.
+   </p></li></ul></div><p>
+  The review process helps to ensure that documentation published for
+  a ForgeRock release is technically accurate and complete.
+ </p><p>
+  Fully reviewed, published core documentation is available at
+  <a class="db-link" href="http://backstage.forgerock.com/" target="_blank">http://backstage.forgerock.com/</a>.
+  Use this documentation when working with a ForgeRock Enterprise release.
+ </p><p>
+  You can find pre-release draft documentation at the online
+  <a class="db-link" href="http://forgerock.org" target="_blank">community resource center</a>.
+  Use this documentation when trying a nightly build.
+ </p></section><section xml:lang="en" class="db-section" id="joining-the-community"><div class="titlepage"><div><div><h2 class="title">4. Joining the ForgeRock Community</h2></div></div></div><p>
+  Visit the
+  <a class="db-link" href="http://forgerock.org" target="_blank">community resource center</a>
+  where you can find information about each project,
+  download nightly builds, browse the resource catalog,
+  ask and answer questions on the forums, find community events near you,
+  and of course get the source code as well.
+ </p></section></section><section xml:lang="en" class="db-chapter" id="chap-about-upgrades"><div class="titlepage"><div><div><h1 class="title">Chapter 1. About Upgrading OpenAM</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc"><li><span class="section"><a href="#upgrade-planning">1.1. Planning the Upgrade</a></span></li><li><span class="section"><a href="#upgrade-best-practices">1.2. Best Practices for Upgrades</a></span></li></ul></div><p>This chapter covers common aspects of upgrading an OpenAM deployment,
+ whether you are moving to a new maintenance release, upgrading to a new major
+ release, or migrating from a legacy release to a newer OpenAM release.</p><p>Release levels, and how much change to expect in a maintenance, minor,
+ or major release, are defined in the <em class="db-citetitle">Administration Guide</em>
+ section, <a href="../admin-guide/index.xhtml#release-levels" class="db-link"><em class="db-citetitle">ForgeRock Product
+ Release Levels</em></a>. Release levels are identified by version
+ number.</p><section class="db-section" id="upgrade-planning"><div class="titlepage"><div><div><h2 class="title">1.1. Planning the Upgrade</h2></div></div></div><div class="db-itemizedlist"><p>How much you must do to upgrade OpenAM software depends on the
+   magnitude of the differences between the version you currently use and
+   the new version.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Maintenance releases have a limited effect on current functionality
+    but contain necessary bug and security fixes. You should keep up to date
+    with maintenance releases as the fixes are important and the risk of
+    affecting service is minimal.</p></li><li class="db-listitem"><p>When upgrading to a new major or minor release, always plan and test
+    the changes before carrying out the upgrade in production. Make sure you
+    read release notes for intervening versions with care, identifying any
+    changes likely to affect your deployment, and then plan accordingly.</p></li><li class="db-listitem"><p>These suggestions are true both for OpenAM server components, and
+    also for policy agents.</p></li></ul></div><p>To upgrade from OpenAM server 9.5 and later you can use the Upgrade
+  Wizard. The OpenAM server Upgrade Wizard, added in OpenAM 10.0.0, appears
+  when you replace a deployed OpenAM server .war with a newer version and browse
+  to the deployment URL. The Upgrade Wizard brings the OpenAM configuration,
+  including the version number, up to date with the new version. The CLI
+  counterpart of the Upgrade Wizard is ,
+  which you install as described in <a href="../install-guide/index.xhtml#install-openam-config-tools" class="db-link"><em class="db-citetitle">To Set Up Configuration Tools</em></a>.</p><p>For legacy releases, meaning OpenAM server version 9.0 and earlier
+  including Sun Access Manager and OpenSSO releases, you must reinstall and
+  configure OpenAM server rather than upgrade. Moving to a new release from a
+  legacy release is therefore a migration, rather than a simple upgrade.</p></section><section class="db-section" id="upgrade-best-practices"><div class="titlepage"><div><div><h2 class="title">1.2. Best Practices for Upgrades</h2></div></div></div><div class="toc"><ul class="toc"><li><span class="section"><a href="#plan-upgrade-downtime">1.2.1. Route Around Servers During Downtime</a></span></li><li><span class="section"><a href="#pre-upgrade-backup">1.2.2. Back Up the Deployment</a></span></li><li><span class="section"><a href="#pre-upgrade-customization">1.2.3. Apply Customization Before Upgrading</a></span></li><li><span class="section"><a href="#post-upgrade-rollback">1.2.4. Plan for Rollback</a></span></li></ul></div><p>Be prepared before you begin an upgrade, even if the upgrade is for a
+   maintenance release.</p><section class="db-section" id="plan-upgrade-downtime"><div class="titlepage"><div><div><h3 class="title">1.2.1. Route Around Servers During Downtime</h3></div></div></div><p>Upgrading servers takes at least one of your OpenAM sites down while
+    the server configurations are being brought up to date with the newer
+    version. Plan for this site to be down, routing client applications to
+    another site until the upgrade process is complete and you have validated
+    the result. Make sure client application owners are well aware of the
+    change, and let them know what to expect.</p><p>If you only have a single OpenAM site, make sure the downtime happens
+    in a low usage window, and make sure you let client application owners plan
+    accordingly.</p><p>During an upgrade you must restrict access to OpenAM Console: The
+    Upgrade Wizard page does not require authorization; any user with access
+    to OpenAM Console immediately after you deploy the new .war can therefore
+    initiate the upgrade process.</p></section><section class="db-section" id="pre-upgrade-backup"><div class="titlepage"><div><div><h3 class="title">1.2.2. Back Up the Deployment</h3></div></div></div><p>Always back up your deployment before you upgrade, as you must be
+    able to roll back should something go wrong during the upgrade
+    process.</p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p>Backing up your configuration as described in <a href="../admin-guide/index.xhtml#chap-backup-restore" class="db-link"><em class="db-citetitle">Backing Up
+      and Restoring OpenAM Configurations</em></a> is good for
+      production environments.</p></li><li class="db-listitem"><p>In preparation for upgrading OpenAM servers and their
+      configurations, also take LDIF backups of the configuration store data
+      in the directory servers. If possible, stop servers before upgrading
+      and take a file system backup of the deployed servers and also of their
+      configuration directories as well. This can make it easier to roll back
+      from a failed upgrade.</p><p>For example, if you deploy OpenAM server in Apache Tomcat under
+      <code class="db-literal">/openam</code>, you might take a file system backup of the
+      following directories for each OpenAM server.</p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p><code class="db-filename">/path/to/tomcat/webapps/openam/</code></p></li><li class="db-listitem"><p><code class="db-filename">~/openam/</code></p></li><li class="db-listitem"><p><code class="db-filename">~/.openamcfg/</code></p></li></ul></div></li><li class="db-listitem"><p>When upgrading web policy agents, take a file system backup of the
+      policy agent installation and configuration directories.</p><p>When upgrading Java EE policy agents, it can be easier to uninstall
+      the new version and reinstall the old version than to restore from file
+      system backup.</p></li><li class="db-listitem"><p>When upgrading tools, keep copies of any tools scripts that you
+      have edited for your deployment. Also back up any trust stores used to
+      connect securely.</p></li></ul></div></section><section class="db-section" id="pre-upgrade-customization"><div class="titlepage"><div><div><h3 class="title">1.2.3. Apply Customization Before Upgrading</h3></div></div></div><p>Before you upgrade OpenAM servers, prepare a .war file that contains
+    any customizations you require.</p><div class="db-itemizedlist"><p>Customizations include any changes you have made to the OpenAM
+     server installation, such as the following.</p><ul class="db-itemizedlist"><li class="db-listitem"><p>Plugin and extensions such as custom authentication modules,
+      response providers, post authentication plugins, SAML 2.0 attribute
+      mappers, and OAuth 2.0 scope implementations</p><p>These are described in the <a href="../dev-guide/index.xhtml#dev-guide" class="db-link"><em class="db-citetitle">Developer's
+      Guide</em></a>.</p></li><li class="db-listitem"><p>Customized JSPs, redesigned login or service pages, additional CSS
+      and visual content, and modified authentication module callback
+      files</p><p>These are described in the <a href="../install-guide/index.xhtml#chap-custom-ui" class="db-link"><em class="db-citetitle">Installation
+      Guide</em></a>.</p></li><li class="db-listitem"><p>Any changes to OpenAM classes</p></li><li class="db-listitem"><p>Any changes or additional Java class libraries (such as .jar files
+      in <code class="db-filename">WEB-INF/lib</code></p></li></ul></div></section><section class="db-section" id="post-upgrade-rollback"><div class="titlepage"><div><div><h3 class="title">1.2.4. Plan for Rollback</h3></div></div></div><p>Sometimes even a well-planned upgrade operation fails to go smoothly.
+    In such cases, you need a plan to roll back smoothly to the pre-upgrade
+    version.</p><p>For OpenAM servers, you can roll back by restoring from file system
+    backup. If you use an external configuration directory service, restore the
+    old configuration from LDIF before restarting the old servers.</p><p>For web policy agents, you can roll back by restoring from file system
+    backup. If you used configuration only available to newer agents, restore
+    the pre-upgrade configuration before restarting the old agents.</p><p>For Java EE policy agents, uninstall the newer agents and reinstall
+    the older agents, including the old configurations.</p></section></section></section><section xml:lang="en" class="db-chapter" id="chap-upgrade-servers"><div class="titlepage"><div><div><h1 class="title">Chapter 2. Upgrading OpenAM Servers</h1></div></div></div><p>This chapter covers upgrade from OpenAM core server 9.5 or later to the
+ current version. For other OpenAM components, see <a href="../admin-guide/index.xhtml#chap-backup-restore" class="db-link"><em class="db-citetitle">Upgrading OpenAM
+ Components</em></a>.</p><p>OpenAM server upgrade relies on the Upgrade Wizard to make the
+ necessary changes to the configuration store. You must then restart OpenAM or
+ the container in which it runs. Even a version number change requires that you
+ run the Upgrade Wizard, so needing to run the Upgrade Wizard says nothing about
+ the significance of the changes that have been made to OpenAM. You must run
+ the Upgrade Wizard even for maintenance releases.</p><p>Make sure you try upgrading OpenAM in a test environment before applying
+ the upgrade in your production environment.</p><div class="db-procedure" id="upgrade-server"><div class="procedure-title">Procedure 2.1. To Upgrade From OpenAM 9.5 or Later</div><p>Follow these steps to upgrade a site of OpenAM servers (version 9.5 or
+  later). During the upgrade process, you must take the OpenAM servers in the
+  site out of production, instead redirecting client application traffic
+  elsewhere. This is required because upgrade involves making changes to
+  OpenAM's configuration model. If the upgrade fails, you must be able to
+  roll back before the configuration changes impact other sites.</p><ol class="db-procedure" type="1"><li class="db-step"><p>Prepare your customized OpenAM server .war file.</p></li><li class="db-step"><p>Back up the deployment.</p></li><li class="db-step"><p>Route client application traffic to another site during the upgrade.</p></li><li class="db-step"><p>For servers in the site, stop OpenAM, or if necessary stop the
+   container where OpenAM runs.</p></li><li class="db-step"><p>For servers in the site, deploy your customized server .war file.</p><p>When you deploy the new .war file, you might have to delete working
+   files left by the old installation. For example, if you deploy on Apache
+   Tomcat, replacing <code class="db-filename">/path/to/tomcat/webapps/openam.war</code>,
+   then also recursively delete the
+   <code class="db-filename">/path/to/tomcat/webapps/openam/</code>
+   and <code class="db-filename">/path/to/tomcat/work/Catalina/localhost/openam/</code>
+   directories before restarting the server.</p></li><li class="db-step"><p>For servers in the site, restart OpenAM or the container where it runs.</p></li><li class="db-step"><p>For the first server in the site, follow the instructions in the
+   Upgrade Wizard.</p><p>Alternatively, you can use the
+   <code class="db-filename"/> command-line tool
+   to upgrade the server configuration. The procedure, <a href="../install-guide/index.xhtml#install-openam-config-tools" class="db-link"><em class="db-citetitle">To Set Up
+   Configuration Tools</em></a>, describes how to install the
+   tool.</p></li><li class="db-step"><p>If you want to configure the upgraded system with a different
+   directory service for the Core Token Service (CTS), read <a href="../install-guide/index.xhtml#chap-cts" class="db-link">
+   <em class="db-citetitle">Configuring the Core Token Service</em></a>.</p></li><li class="db-step"><p>Validate that the service is performing as expected.</p></li><li class="db-step"><p>Allow client application traffic to flow to the upgraded site.</p></li></ol></div><div class="db-procedure" id="after-upgrading-from-10-1"><div class="procedure-title">Procedure 2.2. To Complete Upgrade from OpenAM 10.1.0 Xpress</div><p>When upgrading from OpenAM 10.1.0 Xpress, the upgrade tool does not
+   change the Dashboard service LDAP schema, although the object IDs used in
+   the Dashboard service LDAP schema definitions are not correct.</p><p>You can fix the object IDs manually using the OpenDJ
+   <span class="db-command"><strong>ldapmodify</strong></span> command. The command is delivered with OpenDJ
+   directory server.</p><ol class="db-procedure" type="1"><li class="db-step"><p>Update the LDAP schema defined in the OpenDJ directory server where
+   OpenAM stores its configuration.</p><p>Make the change on one of the replicated OpenDJ configuration
+   directory servers.</p><p>The example command shown below uses the <span class="db-command"><strong>ldapmodify</strong></span>
+   command delivered with the embedded OpenDJ configuration directory server
+   for OpenAM with deployment URI <code class="db-literal">/openam</code>. When you use the
+   embedded OpenDJ configuration directory server, the password for the
+   <code class="db-literal">cn=Directory Manager</code> account is the same password used
+   by <code class="db-literal">amadmin</code>.</p><p>The LDAP schema definitions are stored on the LDAP subentry
+   with distinguished name <code class="db-literal">cn=schema</code>. You use the
+   following LDIF format definitions to correct the object IDs in the
+   definitions.</p><pre class="db-screen">$ cd ~/openam/opends/bin
+$ cat dash.ldif
+dn: cn=schema
+changetype: modify
+delete: objectClasses
+objectClasses: ( 1.3.6.1.4.1.1466.101.120.1433 NAME
+  'forgerock-am-dashboard-service' AUXILIARY MAY (
+   assignedDashboard ) X-ORIGIN 'Forgerock' )
+-
+delete: attributeTypes
+attributeTypes: ( 1.3.6.1.4.1.36733.2.1.9.2.811 NAME ( 'assignedDashboard' )
+  DESC 'Dashboard App registry' SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  X-ORIGIN 'OpenAM' )
+-
+add: attributeTypes
+attributeTypes: ( 1.3.6.1.4.1.36733.2.2.1.3.1 NAME ( 'assignedDashboard' )
+  DESC 'Dashboard App registry' SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  X-ORIGIN 'OpenAM' )
+-
+add: objectClasses
+objectClasses: ( 1.3.6.1.4.1.36733.2.2.2.3.1 NAME
+  'forgerock-am-dashboard-service' AUXILIARY MAY (
+  assignedDashboard ) X-ORIGIN 'Forgerock' )
+
+$ ./ldapmodify -p 50389 -D "cn=Directory Manager" -w password -f ./dash.ldif
+Processing MODIFY request for cn=schema
+MODIFY operation successful for DN cn=schema</pre></li><li class="db-step"><p>If you want to configure the upgraded system with a different
+   directory service for the Core Token Service (CTS), read <a href="../install-guide/index.xhtml#chap-cts" class="db-link">
+   <em class="db-citetitle">Configuring the Core Token Service</em></a>.</p></li></ol></div></section><section xml:lang="en" class="db-chapter" id="chap-legacy-servers"><div class="titlepage"><div><div><h1 class="title">Chapter 3. Migrating Legacy Servers</h1></div></div></div><p>Rather than upgrade legacy servers (OpenAM 9.0, OpenSSO and Sun Access
+ Manager servers), you instead migrate from your existing deployment to a new
+ deployment.</p><p>For complex legacy deployments, ForgeRock can assist you in the
+ migration process. Send mail to <a class="db-link" href="mailto:info@forgerock.com" target="_top">info@forgerock.com</a> for more information.</p><div class="db-procedure" id="upgrade-legacy"><div class="procedure-title">Procedure 3.1. To Upgrade A Legacy Deployment</div><ol class="db-procedure" type="1"><li class="db-step"><p>Prepare your customized OpenAM server .war file.</p></li><li class="db-step"><p>Prepare a new deployment, installing servers from the new, customized
+   .war file as described in the <em class="db-citetitle">Installation Guide</em>,
+   starting with the instructions in <a href="../install-guide/index.xhtml#chap-install-core" class="db-link"><em class="db-citetitle">Installing OpenAM
+   Core Services</em></a>.</p></li><li class="db-step"><p>After installation, configure the new servers in the same way as the
+   old servers, adapting as necessary.</p><p>You can use the <span class="db-command"><strong>ssoadm do-batch</strong></span> command to apply
+   multiple changes with one command.</p></li><li class="db-step"><p>Validate that the new service is performing as expected.</p></li><li class="db-step"><p>Redirect client application traffic from the old deployment to the new
+   deployment.</p></li></ol></div></section><section xml:lang="en" class="db-chapter" id="chap-upgrade-components"><div class="titlepage"><div><div><h1 class="title">Chapter 4. Upgrading OpenAM Components</h1></div></div></div><p>This chapter is concerned with upgrades for policy agents, OpenAM tools,
+ and the OpenAM distributed authentication UI.</p><div class="db-itemizedlist"><ul class="db-itemizedlist"><li class="db-listitem"><p><a class="db-xref" href="#upgrade-web-policy-agents" title="Procedure 4.1. To Upgrade Web Policy Agents">Procedure 4.1, “To Upgrade Web Policy Agents”</a></p></li><li class="db-listitem"><p><a class="db-xref" href="#upgrade-java-ee-policy-agents" title="Procedure 4.2. To Upgrade Java EE Policy Agents">Procedure 4.2, “To Upgrade Java EE Policy Agents”</a></p></li><li class="db-listitem"><p><a class="db-xref" href="#upgrade-tools" title="Procedure 4.3. To Upgrade OpenAM Tools">Procedure 4.3, “To Upgrade OpenAM Tools”</a></p></li><li class="db-listitem"><p><a class="db-xref" href="#upgrade-das" title="Procedure 4.4. To Upgrade OpenAM Distributed Authentication Server">Procedure 4.4, “To Upgrade OpenAM Distributed Authentication Server”</a></p></li></ul></div><div class="db-procedure" id="upgrade-web-policy-agents"><div class="procedure-title">Procedure 4.1. To Upgrade Web Policy Agents</div><ol class="db-procedure" type="1"><li class="db-step"><p>Back up the policy agent installation and configuration directories.</p><p>Also back up the configuration if it is stored centrally in OpenAM.</p></li><li class="db-step"><p>Redirect client traffic away from the protected application.</p></li><li class="db-step"><p>Stop the web server where the policy agent is installed.</p></li><li class="db-step"><p>Extract the new files over the old installation.</p></li><li class="db-step"><p>Start the web server where the policy agent is installed.</p><p>For new features, the policy agent uses the default configuration
+   until you make changes.</p></li><li class="db-step"><p>Validate that the policy agent is performing as expected.</p></li><li class="db-step"><p>Allow client traffic to flow to the protected application.</p></li></ol></div><div class="db-procedure" id="upgrade-java-ee-policy-agents"><div class="procedure-title">Procedure 4.2. To Upgrade Java EE Policy Agents</div><ol class="db-procedure" type="1"><li class="db-step"><p>Back up the policy agent installation and configuration directories.</p><p>Also back up the configuration if it is stored centrally in OpenAM.</p></li><li class="db-step"><p>Redirect client traffic away from the protected application.</p></li><li class="db-step"><p>Uninstall the old policy agent.</p></li><li class="db-step"><p>Install the new policy agent.</p><p>For new features, the policy agent uses the default configuration
+   until you make changes.</p></li><li class="db-step"><p>Validate that the policy agent is performing as expected.</p></li><li class="db-step"><p>Allow client traffic to flow to the protected application.</p></li></ol></div><div class="db-procedure" id="upgrade-tools"><div class="procedure-title">Procedure 4.3. To Upgrade OpenAM Tools</div><p>Since OpenAM 10.1, the session tools are no longer needed. Upgrading
+  other tools consists of installing new tools and customizing tools scripts
+  as necessary.</p><ol class="db-procedure" type="1"><li class="db-step"><p>Install new versions of the tools.</p></li><li class="db-step"><p>Apply any customizations you made to the scripts, referring to the
+   old tools installation as necessary.</p></li><li class="db-step"><p>Once the new tools are working, you can delete the old tools.</p></li></ol></div><div class="db-procedure" id="upgrade-das"><div class="procedure-title">Procedure 4.4. To Upgrade OpenAM Distributed Authentication Server</div><p>If you deployed the distributed authentication server (DAS) .war file,
+  then you should upgrade the DAS when you upgrade other OpenAM servers.</p><ol class="db-procedure" type="1"><li class="db-step"><p>Redirect client application traffic away from the server.</p></li><li class="db-step"><p>Stop the DAS or the container in which it runs.</p></li><li class="db-step"><p>Deploy the new DAS .war file.</p><p>When you deploy the new .war file, you might have to delete working
+   files left by the old installation.</p></li><li class="db-step"><p>Restart the DAS or the container in which it runs.</p></li><li class="db-step"><p>Validate that the DAS is working as expected.</p></li><li class="db-step"><p>Allow client application traffic to flow back to the server.</p></li></ol></div></section></div></body></html>

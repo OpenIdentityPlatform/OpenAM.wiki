@@ -1,0 +1,850 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.12. Identity Management</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-crud-identity"/>3.12. Identity Management</h1></div></div></div><a id="d0e1686" class="indexterm"/><p>This section shows how to create, read, update, delete, and list
+  identities using the RESTful APIs.</p><div class="important" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Important</h3><p>OpenAM is not primarily an identity data store, nor is it provisioning
+   software. For storing identity data, consider <a class="link" href="http://forgerock.com/what-we-offer/open-identity-stack/opendj/" target="_blank">OpenDJ</a>.
+   For provisioning, consider <a class="link" href="http://forgerock.com/what-we-offer/open-identity-stack/openidm/" target="_blank">OpenIDM</a>.
+   Both of these products provide REST APIs as well.</p></div><div class="itemizedlist"><p>OpenAM has two REST APIs for managing identities.</p><ul class="itemizedlist"><li class="listitem"><p>Under the <code class="literal">/json/agents</code>,
+    <code class="literal">/json/groups</code>, and <code class="literal">/json/users</code>,
+    you find the newer JSON-based APIs. The newer APIs follow the ForgeRock
+    common REST pattern creating, reading, updating, deleting, and querying
+    resources.</p><p>Examples in this section do not repeat the authentication shown
+    in <a class="xref" href="ch03s03.html" title="3.3. Authentication &amp; Logout">Section 3.3, “Authentication &amp; Logout”</a>. For browser-based clients, you
+    can rely on OpenAM cookies rather than construct the header in your
+    application. Managing agent profiles, groups, realms, and users with
+    these APIs of course require authorization. The examples shown in this
+    section were performed with the token ID gained after authenticating
+    as OpenAM administrator.</p><p>Although the examples here show user management, you can use
+    <code class="literal">/json/agents</code>, <code class="literal">/json/groups</code>,
+    <code class="literal">/json/realms</code> in similar fashion. See
+    <a class="xref" href="ch03s13.html" title="3.13. Realm Management">Section 3.13, “Realm Management”</a> for examples related to realms.</p><div class="itemizedlist"><p>The following sections cover this JSON-based API.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-create-identity" title="3.12.1. Creating Identities">Section 3.12.1, “Creating Identities”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-read-identity" title="3.12.2. Reading Identities">Section 3.12.2, “Reading Identities”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-update-identity" title="3.12.3. Updating Identities">Section 3.12.3, “Updating Identities”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-delete-identity" title="3.12.4. Deleting Identities">Section 3.12.4, “Deleting Identities”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-query-identity" title="3.12.5. Listing Identities">Section 3.12.5, “Listing Identities”</a></p></li></ul></div></li><li class="listitem"><p>Under the <code class="literal">/identity</code> endpoint, you find the
+    backwards-compatible, legacy API.</p><div class="itemizedlist"><p>The following sections cover this backwards-compatible API.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-create-legacy" title="3.12.6. Creating Identities (Legacy API)">Section 3.12.6, “Creating Identities (Legacy API)”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-read-legacy" title="3.12.7. Reading &amp; Searching for Identities (Legacy API)">Section 3.12.7, “Reading &amp; Searching for Identities (Legacy API)”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-update-legacy" title="3.12.8. Updating Identities (Legacy API)">Section 3.12.8, “Updating Identities (Legacy API)”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s12.html#rest-api-delete-legacy" title="3.12.9. Deleting Identities (Legacy API)">Section 3.12.9, “Deleting Identities (Legacy API)”</a></p></li></ul></div></li></ul></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-create-identity"/>3.12.1. Creating Identities</h2></div></div></div><p>OpenAM lets administrators create a user profile by making 
+   an HTTP POST of the JSON representation of the profile to
+   <code class="literal">/json/<em class="replaceable"><code>subrealm</code></em>/users/?_action=create</code>.
+   To add a user to the Top Level Realm, you do not need to specify the realm.</p><p>The following example shows an administrator creating a new user. The
+   only required fields are <code class="literal">username</code> and
+   <code class="literal">userpassword</code>. If no other name is provided, the entry
+   you make for <code class="literal">username</code> defaults to both the user id and the
+   user's last name.</p><pre class="screen">$ curl --request POST --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ --header "Content-Type: application/json"
+ --data '{ "username": "bjensen", "userpassword": "secret12",
+           "mail": "bjensen@example.com" }'
+ https://openam.example.com:8443/openam/json/users/?_action=create
+{
+    "username": "bjensen",
+    "realm": "/",
+    "uid": [
+        "bjensen"
+    ],
+    "mail": [
+        "bjensen@example.com"
+    ],
+    "sn": [
+        "bjensen"
+    ],
+    "userpassword": [
+        "{SSHA}0pXpKLPRKCGY7g3YqZygJmKMW6IC2BLJimmlwg=="
+    ],
+    "cn": [
+        "bjensen"
+    ],
+    "inetuserstatus": [
+        "Active"
+    ],
+    "dn": [
+        "uid=bjensen,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "objectclass": [
+        "person",
+        "sunIdentityServerLibertyPPService",
+        "sunFederationManagerDataStore",
+        "inetorgperson",
+        "iPlanetPreferences",
+        "iplanet-am-auth-configuration-service",
+        "organizationalperson",
+        "sunFMSAML2NameIdentifier",
+        "inetuser",
+        "iplanet-am-managed-person",
+        "sunAMAuthAccountLockout",
+        "iplanet-am-user-service",
+        "top"
+    ],
+    "universalid": [
+        "id=bjensen,ou=user,dc=openam,dc=forgerock,dc=org"
+    ]
+}</pre><p>Alternatively, administrators can create user profiles with specific
+    user IDs by doing an HTTP PUT of the JSON representation of the changes to
+    <code class="literal">/json/users/<em class="replaceable"><code>user-id</code></em></code>, as
+    shown in the following example.</p><pre class="screen">$ curl --request PUT --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ --header "Content-Type: application/json" --header "If-None-Match: *"
+ --data '{ "username": "janedoe" userpassword": "secret12", "mail": "janedoe@example.com" }'
+ https://openam.example.com:8443/openam/json/users/janedoe
+{
+    "username": "janedoe",
+    "realm": "/",
+    "uid": [
+        "janedoe"
+    ],
+    "mail": [
+        "janedoe@example.com"
+    ],
+    "sn": [
+        "janedoe"
+    ],
+    "userpassword": [
+        "{SSHA}e4DJoxvYVW/nsp62XJf29ZADE16YQgrxK+XuKA=="
+    ],
+    "cn": [
+        "janedoe"
+    ],
+    "inetuserstatus": [
+        "Active"
+    ],
+    "dn": [
+        "uid=janedoe,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "objectclass": [
+        "devicePrintProfilesContainer",
+        "person",
+        "sunIdentityServerLibertyPPService",
+        "inetorgperson",
+        "sunFederationManagerDataStore",
+        "iPlanetPreferences",
+        "iplanet-am-auth-configuration-service",
+        "organizationalperson",
+        "sunFMSAML2NameIdentifier",
+        "inetuser",
+        "forgerock-am-dashboard-service",
+        "iplanet-am-managed-person",
+        "iplanet-am-user-service",
+        "sunAMAuthAccountLockout",
+        "top"
+    ],
+    "universalid": [
+        "id=janedoe,ou=user,dc=openam,dc=forgerock,dc=org"
+    ]
+}</pre><p>As shown in the examples, OpenAM returns the JSON representation of
+   the profile on successful creation. On failure, OpenAM returns a JSON
+   representation of the error including the
+   <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p><p>The same HTTP POST and PUT mechanisms also work for other objects
+   such as policy agent profiles and groups.</p><pre class="screen">$ curl --request POST --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ --header "Content-Type: application/json"
+ --data '{"name":"myWebAgent","realm":"/",
+  "com.sun.identity.agents.config.fqdn.default":["www.example.com"],
+  "sunidentityserverdevicekeyvalue":["agentRootURL=http://www.example.com:80/"],
+  "com.sun.identity.agents.config.remote.logfile":["amAgent_www_example_com_80.log"],
+  "com.sun.identity.agents.config.repository.location":["centralized"],
+  "agenttype":["WebAgent"],
+  "com.sun.identity.agents.config.cdsso.cdcservlet.url":
+  ["[0]=https://openam.example.com:8443/openam/cdcservlet"],
+  "com.sun.identity.client.notification.url":
+  ["http://www.example.com:80/UpdateAgentCacheServlet?shortcircuit=false"],
+  "com.sun.identity.agents.config.agenturi.prefix":
+  ["http://www.example.com:80/amagent"],
+  "userpassword":["password"],
+  "com.sun.identity.agents.config.login.url":
+  ["[0]=https://openam.example.com:8443/openam/UI/Login"],
+  "com.sun.identity.agents.config.logout.url":
+  ["[0]=https://openam.example.com:8443/openam/UI/Logout"],
+  "sunidentityserverdevicestatus":["Active"]}'
+ https://openam.example.com:8443/openam/json/agents/?_action=create
+{
+    "name": "myWebAgent",
+    "realm": "/",
+    "com.sun.identity.agents.config.cdsso.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.cdsso.cookie.domain": [
+        "[0]="
+    ],
+    "com.sun.identity.agents.config.get.client.host.name": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.profile.attribute.fetch.mode": [
+        "NONE"
+    ],
+    "com.sun.identity.agents.config.notenforced.ip": [
+        "[0]="
+    ],
+    "com.sun.identity.agents.config.fqdn.check.enable": [
+        "true"
+    ],
+    "com.sun.identity.agents.config.cleanup.interval": [
+        "30"
+    ],
+    "com.sun.identity.agents.config.notenforced.url.attributes.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.ignore.preferred.naming.url": [
+        "true"
+    ],
+    "com.sun.identity.agents.config.client.ip.header": [],
+    "com.sun.identity.agents.config.session.attribute.mapping": [
+        "[]="
+    ],
+    "com.sun.identity.agents.config.audit.accesstype": [
+        "LOG_NONE"
+    ],
+    "com.sun.identity.agents.config.proxy.override.host.port": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.load.balancer.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.encode.url.special.chars.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.convert.mbyte.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.domino.check.name.database": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.iis.owa.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.override.port": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.policy.clock.skew": [
+        "0"
+    ],
+    "com.sun.identity.agents.config.sso.only": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.iis.owa.enable.session.timeout.url": [],
+    "com.sun.identity.agents.config.domino.ltpa.config.name": [
+        "LtpaToken"
+    ],
+    "com.sun.identity.agents.config.cookie.reset": [
+        "[0]="
+    ],
+    "com.sun.identity.agents.config.fqdn.default": [
+        "www.example.com"
+    ],
+    "sunIdentityServerDeviceKeyValue": [
+        "agentRootURL=http://www.example.com:80/"
+    ],
+    "com.sun.identity.agents.config.domino.ltpa.cookie.name": [
+        "LtpaToken"
+    ],
+    "com.sun.identity.agents.config.iis.password.header": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.response.attribute.mapping": [
+        "[]="
+    ],
+    "com.sun.identity.agents.config.userid.param.type": [
+        "session"
+    ],
+    "com.sun.identity.agents.config.url.comparison.case.ignore": [
+        "true"
+    ],
+    "com.sun.identity.agents.config.profile.attribute.cookie.maxage": [
+        "300"
+    ],
+    "com.sun.identity.agents.config.remote.logfile": [
+        "amAgent_www_example_com_80.log"
+    ],
+    "com.sun.identity.agents.config.domino.ltpa.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.notenforced.url": [
+        "[0]="
+    ],
+    "com.sun.identity.agents.config.notification.enable": [
+        "true"
+    ],
+    "com.sun.identity.agents.config.profile.attribute.cookie.prefix": [
+        "HTTP_"
+    ],
+    "com.sun.identity.agents.config.logout.cookie.reset": [
+        "[0]="
+    ],
+    "com.sun.identity.agents.config.polling.interval": [
+        "60"
+    ],
+    "com.sun.identity.agents.config.attribute.multi.value.separator": [
+        "|"
+    ],
+    "com.sun.identity.agents.config.debug.file.rotate": [
+        "true"
+    ],
+    "com.sun.identity.agents.config.debug.level": [
+        "Error"
+    ],
+    "com.sun.identity.agents.config.local.log.rotate": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.repository.location": [
+        "centralized"
+    ],
+    "com.sun.identity.agents.config.client.ip.validation.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.override.protocol": [
+        "false"
+    ],
+    "AgentType": [
+        "WebAgent"
+    ],
+    "com.sun.identity.agents.config.logout.redirect.url": [],
+    "com.sun.identity.agents.config.ignore.path.info": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.override.notification.url": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.session.attribute.fetch.mode": [
+        "NONE"
+    ],
+    "com.sun.identity.agents.config.policy.cache.polling.interval": [
+        "3"
+    ],
+    "com.sun.identity.agents.config.cdsso.cdcservlet.url": [
+        "[0]=https://openam.example.com:8443/openam/cdcservlet"
+    ],
+    "com.sun.identity.agents.config.cookie.name": [
+        "iPlanetDirectoryPro"
+    ],
+    "com.sun.identity.agents.config.profile.attribute.mapping": [
+        "[]="
+    ],
+    "com.sun.identity.agents.config.iis.filter.priority": [
+        "HIGH"
+    ],
+    "com.sun.identity.agents.config.iis.auth.type": [],
+    "com.sun.identity.client.notification.url": [
+        "http://www.example.com:80/UpdateAgentCacheServlet?shortcircuit=false"
+    ],
+    "com.sun.identity.agents.config.cookie.secure": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.ignore.path.info.for.not.enforced.list": [
+        "true"
+    ],
+    "com.sun.identity.agents.config.remote.log.interval": [
+        "5"
+    ],
+    "com.sun.identity.agents.config.notenforced.url.invert": [
+        "false"
+    ],
+    "universalid": [
+        "id=myWebAgent,ou=agent,dc=openam,dc=forgerock,dc=org"
+    ],
+    "com.sun.identity.agents.config.replaypasswd.key": [],
+    "com.sun.identity.agents.config.iis.owa.enable.change.protocol": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.userid.param": [
+        "UserToken"
+    ],
+    "userpassword": [
+        "{SHA-1}W6ph5Mm5Pz8GgiULbPgzG37mj9g="
+    ],
+    "com.sun.identity.agents.config.response.attribute.fetch.mode": [
+        "NONE"
+    ],
+    "com.sun.identity.agents.config.freeformproperties": [
+        "sunidentityserverdevicestatus=Active",
+        "sunidentityserverdevicekeyvalue=agentRootURL=http://www.example.com:80/",
+        "realm=/",
+        "name=myWebAgent"
+    ],
+    "com.sun.identity.agents.config.postdata.preserve.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.log.disposition": [
+        "REMOTE"
+    ],
+    "com.sun.identity.agents.config.agenturi.prefix": [
+        "http://www.example.com:80/amagent"
+    ],
+    "com.sun.identity.agents.config.override.host": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.cookie.reset.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.local.log.size": [
+        "52428800"
+    ],
+    "com.sun.identity.agents.config.access.denied.url": [],
+    "com.sun.identity.agents.config.debug.file.size": [
+        "10000000"
+    ],
+    "com.sun.identity.agents.config.change.notification.enable": [
+        "true"
+    ],
+    "com.sun.identity.agents.config.anonymous.user.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.domino.ltpa.org.name": [],
+    "com.sun.identity.agents.config.agent.logout.url": [
+        "[0]="
+    ],
+    "com.sun.identity.agents.config.poll.primary.server": [
+        "5"
+    ],
+    "com.sun.identity.agents.config.fqdn.mapping": [
+        "[]="
+    ],
+    "com.sun.identity.agents.config.auth.connection.timeout": [
+        "2"
+    ],
+    "com.sun.identity.agents.config.client.hostname.header": [],
+    "com.sun.identity.agents.config.iis.logonuser": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.ignore.server.check": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.fetch.from.root.resource": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.login.url": [
+        "[0]=https://openam.example.com:8443/openam/UI/Login"
+    ],
+    "com.sun.identity.agents.config.redirect.param": [
+        "goto"
+    ],
+    "com.sun.identity.agents.config.logout.url": [
+        "[0]=https://openam.example.com:8443/openam/UI/Logout"
+    ],
+    "sunIdentityServerDeviceStatus": [
+        "Active"
+    ],
+    "com.sun.identity.agents.config.sso.cache.polling.interval": [
+        "3"
+    ],
+    "com.sun.identity.agents.config.anonymous.user.id": [
+        "anonymous"
+    ],
+    "com.sun.identity.agents.config.encode.cookie.special.chars.enable": [
+        "false"
+    ],
+    "com.sun.identity.agents.config.locale": [
+        "en_US"
+    ],
+    "com.sun.identity.agents.config.postcache.entry.lifetime": [
+        "10"
+    ]
+}</pre><pre class="screen">$ curl --request POST --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ --header "Content-Type: application/json"
+ --data '{"name":"newGroup","realm":"/",
+    "uniquemember":["uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"]}'
+ "https://openam.example.com:8443/openam/json/groups?_action=create"
+{
+    "name": "newGroup",
+    "realm": "/",
+    "uniqueMember": [
+        "uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "cn": [
+        "newGroup"
+    ],
+    "objectclass": [
+        "groupofuniquenames",
+        "top"
+    ],
+    "universalid": [
+        "id=newGroup,ou=group,dc=openam,dc=forgerock,dc=org"
+    ]
+}
+
+$ curl --request PUT --header "If-None-Match: *"
+ --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ --header "Content-Type: application/json"
+ --data '{"name":"anotherGroup","realm":"/",
+    "uniquemember":["uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"]}'
+ https://openam.example.com:8443/openam/json/groups/anotherGroup
+{
+    "name": "anotherGroup",
+    "realm": "/",
+    "uniqueMember": [
+        "uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "cn": [
+        "anotherGroup"
+    ],
+    "objectclass": [
+        "groupofuniquenames",
+        "top"
+    ],
+    "universalid": [
+        "id=anotherGroup,ou=group,dc=openam,dc=forgerock,dc=org"
+    ]
+}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-read-identity"/>3.12.2. Reading Identities</h2></div></div></div><p>OpenAM lets users and administrators read profiles by requesting an HTTP
+   GET on <code class="literal">/json/<em class="replaceable"><code>subrealm</code></em>/users/<em class="replaceable"><code>user-id</code></em></code>.
+   This allows users and administrators to verify user data, status, and directory.
+   If users or administrators see missing or incorrect information, they can write 
+   down the correct information and add it using <a class="xref" href="ch03s12.html#rest-api-update-identity" title="3.12.3. Updating Identities">Section 3.12.3, “Updating Identities”</a>.
+   To read a profile on the Top Level Realm, you do not need to specify the realm.</p><p>Users can review the data associated with their accounts and administrators 
+   can read other user's profiles. The following example shows an administrator 
+   accessing user data. Users can view their information by changing
+   <code class="literal">username=amadmin</code> to <code class="literal"><em class="replaceable"><code>user-id</code></em></code>.</p><pre class="screen">$ curl --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/users/demo
+{
+    "username": "demo",
+    "realm": "/",
+    "uid": [
+        "demo"
+    ],
+    "sn": [
+        "demo"
+    ],
+    "userpassword": [
+        "{SSHA}S14oR2gusLWtiDkAS4twj63slXNNaMKpwrOWdw=="
+    ],
+    "cn": [
+        "demo"
+    ],
+    "inetuserstatus": [
+        "Active"
+    ],
+    "dn": [
+        "uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "objectclass": [
+        "person",
+        "sunIdentityServerLibertyPPService",
+        "sunFederationManagerDataStore",
+        "inetorgperson",
+        "iPlanetPreferences",
+        "iplanet-am-auth-configuration-service",
+        "organizationalperson",
+        "sunFMSAML2NameIdentifier",
+        "inetuser",
+        "iplanet-am-managed-person",
+        "sunAMAuthAccountLockout",
+        "iplanet-am-user-service",
+        "top"
+    ],
+    "universalid": [
+        "id=demo,ou=user,dc=openam,dc=forgerock,dc=org"
+    ]
+}</pre><p>Use the <code class="literal">_fields</code> query string parameter to restrict
+   the list of attributes returned. This parameter takes a comma-separated list
+   of JSON object fields to include in the result.</p><pre class="screen">$ curl --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/users/demo?_fields=name,uid
+{"name":"demo","uid":["demo"]}</pre><p>As shown in the examples, OpenAM returns the JSON representation of the
+   profile on success. On failure, OpenAM returns a JSON representation of the
+   error including the
+   <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p><p>Using HTTP GET to read also works for other objects such as agent
+   profiles and groups.</p><pre class="screen">$ curl --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/agents/myClientID
+{
+    "name": "myClientID",
+    "realm": "/",
+    "com.forgerock.openam.oauth2provider.accessToken": [],
+    "com.forgerock.openam.oauth2provider.clientSessionURI": [],
+    "com.forgerock.openam.oauth2provider.subjectType": [
+        "Pairwise"
+    ],
+    "com.forgerock.openam.oauth2provider.defaultScopes": [
+        "[1]=profile",
+        "[0]=openid"
+    ],
+    "com.forgerock.openam.oauth2provider.clientType": [
+        "Confidential"
+    ],
+    "universalid": [
+        "id=myClientID,ou=agent,dc=openam,dc=forgerock,dc=org"
+    ],
+    "userpassword": [
+        "{SHA-1}W6ph5Mm5Pz8GgiULbPgzG37mj9g="
+    ],
+    "com.forgerock.openam.oauth2provider.name": [
+        "[0]="
+    ],
+    "com.forgerock.openam.oauth2provider.redirectionURIs": [
+        "[1]=https://openam.example.com:8443/openid/cb-implicit.html",
+        "[0]=https://openam.example.com:8443/openid/cb-basic.html"
+    ],
+    "com.forgerock.openam.oauth2provider.scopes": [
+        "[1]=profile",
+        "[0]=openid"
+    ],
+    "com.forgerock.openam.oauth2provider.idTokenSignedResponseAlg": [
+        "HmacSHA256"
+    ],
+    "com.forgerock.openam.oauth2provider.postLogoutRedirectURI": [],
+    "sunIdentityServerDeviceStatus": [
+        "Active"
+    ],
+    "AgentType": [
+        "OAuth2Client"
+    ],
+    "com.forgerock.openam.oauth2provider.description": [
+        "[0]="
+    ]
+}</pre><p>The <code class="literal">_prettyPrint</code> query string parameter can make
+   the resulting JSON easier to read when you are viewing the resulting JSON
+   directly.</p><pre class="screen">$ curl --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ "https://openam.example.com:8443/openam/json/groups/myGroup?_prettyPrint=true"
+{
+  "name" : "myGroup",
+  "realm" : "/",
+  "uniquemember" : [ "uid=demo,ou=people,dc=openam,dc=forgerock,dc=org" ],
+  "cn" : [ "myGroup" ],
+  "objectclass" : [ "groupofuniquenames", "top" ],
+  "universalid" : [ "id=myGroup,ou=group,dc=openam,dc=forgerock,dc=org" ]
+}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-update-identity"/>3.12.3. Updating Identities</h2></div></div></div><p>OpenAM lets users update their own profiles, and lets administrators
+   update other users' profiles. To update an identity do an HTTP PUT of the JSON 
+   representation of the changes to <code class="literal">/json/<em class="replaceable"><code>subrealm</code></em>/users/<em class="replaceable"><code>user-id</code></em></code>.
+   To update a profile on the Top Level Realm, you do not need to specify the realm.</p><p>The following example shows how users can update their own
+    profiles.</p><pre class="screen">$ curl --request PUT --header "iplanetDirectoryPro: AQIC5...Y3MTAx*"
+ --header "Content-Type: application/json"
+ --data '{ "mail": "demo@example.com" }'
+ https://openam.example.com:8443/openam/json/users/demo
+{
+    "username": "demo",
+    "realm": "/",
+    "uid": [
+        "demo"
+    ],
+    "mail": [
+        "demo@example.com"
+    ],
+    "sn": [
+        "demo"
+    ],
+    "userpassword": [
+        "{SSHA}S14oR2gusLWtiDkAS4twj63slXNNaMKpwrOWdw=="
+    ],
+    "cn": [
+        "demo"
+    ],
+    "inetuserstatus": [
+        "Active"
+    ],
+    "dn": [
+        "uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "objectclass": [
+        "person",
+        "sunIdentityServerLibertyPPService",
+        "sunFederationManagerDataStore",
+        "inetorgperson",
+        "iPlanetPreferences",
+        "iplanet-am-auth-configuration-service",
+        "organizationalperson",
+        "sunFMSAML2NameIdentifier",
+        "inetuser",
+        "iplanet-am-managed-person",
+        "sunAMAuthAccountLockout",
+        "iplanet-am-user-service",
+        "top"
+    ],
+    "universalid": [
+        "id=demo,ou=user,dc=openam,dc=forgerock,dc=org"
+    ]
+}</pre><p>As shown in the example, OpenAM returns the JSON representation of the
+   profile on success. On failure, OpenAM returns a JSON representation of the
+   error including the
+   <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p><p>You can use HTTP PUT to update other objects as well, such as policy
+   agent profiles groups.</p><pre class="screen">$ curl --request PUT --header "iPlanetDirectoryPro: AQIC5...Y3MTAx*"
+ --header "Content-Type: application/json"
+ --data '{"name":"masterClient","realm":"/","accesstoken":[],
+    "clientsessionuri":[],"subjecttype":["Pairwise"],
+    "defaultscopes":["[0]=openid"],"clienttype":["Confidential"],
+    "universalid":["id=masterClient,ou=agent,dc=openam,dc=forgerock,dc=org"],
+    "userpassword":"changeit","name":["[0]="],"redirectionuris":["[0]="],
+    "idtokensignedresponsealg":["HmacSHA512"],"scopes":["[0]=openid"],
+    "postlogoutredirecturi":[],"sunidentityserverdevicestatus":["Active"],
+    "agenttype":["OAuth2Client"],"description":["[0]="]}'
+ https://openam.example.com:8443/openam/json/agents/masterClient
+{
+    "name": "masterClient",
+    "realm": "/",
+    "com.forgerock.openam.oauth2provider.accesstoken": [],
+    "com.forgerock.openam.oauth2provider.clientsessionuri": [],
+    "com.forgerock.openam.oauth2provider.subjecttype": [
+        "Pairwise"
+    ],
+    "com.forgerock.openam.oauth2provider.defaultscopes": [
+        "[0]="
+    ],
+    "com.forgerock.openam.oauth2provider.clienttype": [
+        "Confidential"
+    ],
+    "universalid": [
+        "id=masterClient,ou=agent,dc=openam,dc=forgerock,dc=org"
+    ],
+    "userpassword": [
+        "{SHA-1}W6ph5Mm5Pz8GgiULbPgzG37mj9g="
+    ],
+    "com.forgerock.openam.oauth2provider.name": [
+        "[0]="
+    ],
+    "com.forgerock.openam.oauth2provider.redirectionuris": [
+        "[0]="
+    ],
+    "com.forgerock.openam.oauth2provider.idtokensignedresponsealg": [
+        "HmacSHA256"
+    ],
+    "com.forgerock.openam.oauth2provider.scopes": [
+        "[0]="
+    ],
+    "com.forgerock.openam.oauth2provider.postlogoutredirecturi": [],
+    "sunidentityserverdevicestatus": [
+        "Active"
+    ],
+    "agenttype": [
+        "OAuth2Client"
+    ],
+    "com.forgerock.openam.oauth2provider.description": [
+        "[0]="
+    ]
+}</pre><p>Notice in the following example that updates <code class="literal">myGroup</code>
+   the object class value is not included in the JSON sent to OpenAM.</p><pre class="screen">$ curl --request PUT --header "iPlanetDirectoryPro: AQIC5...Y3MTAx*"
+ --header "Content-Type: application/json"
+ --data '{"name":"myGroup","realm":"/",
+    "uniquemember":["uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"],
+    "cn":["myGroup"],"description":["Updated the group"]}'
+    https://openam.example.com:8443/openam/json/groups/myGroup
+{
+    "name": "myGroup",
+    "realm": "/",
+    "uniqueMember": [
+        "uid=demo,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "cn": [
+        "myGroup"
+    ],
+    "dn": [
+        "cn=myGroup,ou=groups,dc=openam,dc=forgerock,dc=org"
+    ],
+    "objectclass": [
+        "groupofuniquenames",
+        "top"
+    ],
+    "universalid": [
+        "id=myGroup,ou=group,dc=openam,dc=forgerock,dc=org"
+    ]
+}
+</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-delete-identity"/>3.12.4. Deleting Identities</h2></div></div></div><p>OpenAM lets administrators delete a user profile by making an HTTP DELETE 
+   call to <code class="literal">/json/<em class="replaceable"><code>subrealm</code></em>/users/<em class="replaceable"><code>user-id</code></em></code>.
+   To delete a user from the Top Level Realm, you do not need to specify the realm.</p><p>The following example removes a user from the top level
+   realm. Only administrators should delete users. The user id is the only
+   field required to delete a user.</p><pre class="screen">$ curl --request DELETE --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/users/bjensen
+{"success":"true"}</pre><p>On success, OpenAM returns a JSON object indicating success. On
+   failure, OpenAM returns a JSON representation of the error including the
+   <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p><p>You can use this same logic for other resources such as performing an
+   HTTP DELETE of an agent profile or of a group.</p><pre class="screen">$ curl --request DELETE --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/agents/myOAuth2ClientAgent
+{"success":"true"}</pre><pre class="screen">$ curl --request DELETE --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/groups/myGroup
+{"success":"true"}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-query-identity"/>3.12.5. Listing Identities</h2></div></div></div><p>OpenAM lets administrators list identities by making an HTTP GET
+   call to <code class="literal">/json/<em class="replaceable"><code>subrealm</code></em>/users/?_queryId=*</code>. To query the Top Level Realm, you do not need
+   to specify the realm.</p><pre class="screen">$ curl --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ "https://openam.example.com:8443/openam/json/users?_queryID=*"
+{
+  "result" : [ "amAdmin", "demo", "anonymous" ],
+  "resultCount" : 3,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre><p>This also works for other types of objects, such as agent profiles and
+   groups.</p><pre class="screen">$ curl --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ "https://openam.example.com:8443/openam/json/agents?_queryID=*"
+{
+  "result" : [ "wsp", "wsc", "agentAuth", "SecurityTokenService" ],
+  "resultCount" : 4,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre><pre class="screen">$ curl --header "iPlanetDirectoryPro: AQIC5w...2NzEz*"
+ "https://openam.example.com:8443/openam/json/groups?_queryID=*"
+{
+  "result" : [ "myOtherGroup", "myGroup" ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre><p>As the result lists include all objects, this capability to list
+   identity names is mainly useful in testing.</p><p>As shown in the examples, OpenAM returns the JSON representation of
+   the resource list if successful. On failure, OpenAM returns a JSON
+   representation of the error including the
+   <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-create-legacy"/>3.12.6. Creating Identities (Legacy API)</h2></div></div></div><p>Interface Stability: <span class="olink">Deprecated</span></p><p>OpenAM lets you create user profiles, and also create web and J2EE
+   policy agent profiles. When you create an entry, you must provide the
+   following parameters.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">admin</span></dt><dd><p>Valid token for the user with permissions to add the identity</p></dd><dt><span class="term">identity_name</span></dt><dd><p>A unique name for the identity to create</p></dd><dt><span class="term">identity_attribute_names</span></dt><dd><p>LDAP attribute names for attributes to create</p></dd><dt><span class="term">identity_attribute_values_<em class="replaceable"><code>name</code></em></span></dt><dd><p>LDAP attribute values for the identity to create. For example,
+      <code class="literal">identity_attribute_names=sn&amp;identity_attribute_values_sn=Jensen</code>.</p></dd><dt><span class="term">identity_realm</span></dt><dd><p>The realm in which to create the identity</p></dd><dt><span class="term">identity_type</span></dt><dd><p>Either <code class="literal">user</code> or <code class="literal">AgentOnly</code></p></dd></dl></div><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/create?
+ admin=AQIC5wM2LY4SfcxSYA8eG-vrNHb_W7nG8XkfAGyRyuaebDY.*AAJTSQACMDE.*
+ &amp;identity_name=testuser
+ &amp;identity_attribute_names=cn
+ &amp;identity_attribute_values_cn=Test%20User
+ &amp;identity_attribute_names=sn
+ &amp;identity_attribute_values_sn=User
+ &amp;identity_attribute_names=userpassword
+ &amp;identity_attribute_values_userpassword=secret12
+ &amp;identity_realm=%2F
+ &amp;identity_type=user"</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-read-legacy"/>3.12.7. Reading &amp; Searching for Identities (Legacy API)</h2></div></div></div><p>Interface Stability: <span class="olink">Deprecated</span></p><p>Reading is similar to attribute retrieval, as described in
+   <a class="xref" href="ch03s05.html" title="3.5. Token Validation, Attribute Retrieval">Section 3.5, “Token Validation, Attribute Retrieval”</a>, but obtained using the token of
+   a user with permissions to perform the search, as shown in the following
+   example.</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/read?
+ admin=AQIC5wM2LY4SfcxSYA8eG-vrNHb_W7nG8XkfAGyRyuaebDY.*AAJTSQACMDE.*
+ &amp;name=testuser
+ &amp;attributes_names=realm
+ &amp;attributes_values_realm=%2F"
+identitydetails.name=testuser
+identitydetails.type=user
+identitydetails.realm=o=openam
+identitydetails.attribute=
+identitydetails.attribute.name=uid
+identitydetails.attribute.value=testuser
+identitydetails.attribute=
+identitydetails.attribute.name=sn
+identitydetails.attribute.value=User
+identitydetails.attribute=
+identitydetails.attribute.name=userpassword
+identitydetails.attribute.value={SSHA}AzpT+N1sjrQhL1wfX2ETWh/Aqbd+lH9LOlhDqg==
+identitydetails.attribute=
+identitydetails.attribute.name=cn
+identitydetails.attribute.value=Test User
+identitydetails.attribute=
+identitydetails.attribute.name=inetuserstatus
+identitydetails.attribute.value=Active
+identitydetails.attribute=
+identitydetails.attribute.name=dn
+identitydetails.attribute.value=uid=testuser,ou=people,dc=example,dc=com
+identitydetails.attribute=
+identitydetails.attribute.name=objectclass
+identitydetails.attribute.value=person
+identitydetails.attribute.value=sunIdentityServerLibertyPPService
+identitydetails.attribute.value=inetorgperson
+identitydetails.attribute.value=sunFederationManagerDataStore
+identitydetails.attribute.value=iPlanetPreferences
+identitydetails.attribute.value=iplanet-am-auth-configuration-service
+identitydetails.attribute.value=organizationalperson
+identitydetails.attribute.value=sunFMSAML2NameIdentifier
+identitydetails.attribute.value=inetuser
+identitydetails.attribute.value=iplanet-am-managed-person
+identitydetails.attribute.value=iplanet-am-user-service
+identitydetails.attribute.value=sunAMAuthAccountLockout
+identitydetails.attribute.value=top
+identitydetails.attribute=
+identitydetails.attribute.name=universalid
+identitydetails.attribute.value=id=testuser,ou=user,o=openam</pre><p>You can search for user IDs by providing the following
+   parameters.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">admin</span></dt><dd><p>Valid token for the user with access to perform the search</p></dd><dt><span class="term">attributes_names</span></dt><dd><p>LDAP attribute names for attributes to search</p></dd><dt><span class="term">attributes_values_<em class="replaceable"><code>name</code></em></span></dt><dd><p>LDAP attribute values for the identity to search. For example,
+      <code class="literal">attribute_names=sn&amp;attribute_values_sn=Jensen</code>.</p></dd><dt><span class="term">filter</span></dt><dd><p>Additional LDAP filter component to limit the search results
+      returned</p></dd></dl></div><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/search?
+ admin=AQIC5wM2LY4SfcxSYA8eG-vrNHb_W7nG8XkfAGyRyuaebDY.*AAJTSQACMDE.*
+ &amp;attributes_names=sn
+ &amp;attributes_values_sn=Jensen
+ &amp;attributes_names=mail
+ &amp;attributes_values_mail=bjensen*
+ &amp;attributes_names=realm
+ &amp;attributes_values_realm=%2F"
+string=bjensen</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-update-legacy"/>3.12.8. Updating Identities (Legacy API)</h2></div></div></div><p>Interface Stability: <span class="olink">Deprecated</span></p><p>You can update an identity with the same parameters used to create
+   identities, provided the token corresponds to a user with access to
+   update the identity.</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/update?
+ admin=AQIC5wM2LY4SfcxSYA8eG-vrNHb_W7nG8XkfAGyRyuaebDY.*AAJTSQACMDE.*
+ &amp;identity_name=testuser
+ &amp;identity_attribute_names=mail
+ &amp;identity_attribute_values_mail=testuser%40example.com
+ &amp;identity_realm=%2F
+ &amp;identity_type=user"</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-delete-legacy"/>3.12.9. Deleting Identities (Legacy API)</h2></div></div></div><p>Interface Stability: <span class="olink">Deprecated</span></p><p>You can also delete an identity.</p><pre class="screen">$ curl "https://openam.example.com:8443/openam/identity/delete?
+ admin=AQIC5wM2LY4SfcxSYA8eG-vrNHb_W7nG8XkfAGyRyuaebDY.*AAJTSQACMDE.*
+ &amp;identity_name=testuser
+ &amp;identity_realm=%2F
+ &amp;identity_type=user"</pre></div></div></body></html>

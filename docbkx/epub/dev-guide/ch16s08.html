@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>16.8. Configuring &amp; Testing the Sample Auth Module</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configuring-testing-sample-auth-module"/>16.8. Configuring &amp; Testing the Sample Auth Module</h1></div></div></div><p>Authentication modules are registered as services with OpenAM globally,
+  and then set up for use in a particular realm. In this example, you set up
+  the sample authentication module for use in the realm / (Top Level Realm).</p><p>Login to OpenAM Console as OpenAM administrator,
+  <code class="literal">amadmin</code>, and browse to Access Control
+  &gt; / (Top Level Realm) &gt; Authentication &gt; Module Instances.
+  Then click New, and create an instance of the Sample Authentication Module.
+  Name the module <code class="literal">Sample</code>.</p><div class="mediaobject" style="text-align: center"><a id="figure-register-sample-auth"/><img src="images/register-sample-auth.png" style="text-align: middle" height="360" alt="Sample authentication module registration"/></div><p>After creating the module, click the name in the Module Instances
+  list, and configure as appropriate.</p><div class="mediaobject" style="text-align: center"><a id="figure-sampleauth-conf"/><img src="images/sampleauth-conf.png" style="text-align: middle" height="360" alt="Sample authentication module configuration"/></div><p>Now that the module is configured, logout of OpenAM console.</p><p>Finally, try the module by specifying the <code class="literal">Sample</code>
+  module using a query string parameter. Browse to the login URL such as
+  <code class="literal">http://openam.example.com:8080/openam/UI/Login?module=Sample</code>,
+  and then authenticate with user name <code class="literal">demo</code> and password
+  <code class="literal">changeit</code>.</p><div class="mediaobject" style="text-align: center"><a id="figure-openam-auth-sample-login"/><img src="images/openam-auth-sample-login.png" style="text-align: middle" height="360" alt="Sample authentication module login page"/></div><p>After authentication you are redirected to the end user page for
+  the demo user. You can logout of OpenAM console, and then try the
+  authentication as users <code class="literal">test1</code> or <code class="literal">test2</code>
+  to see what the error handling looks like to the user.</p></div></body></html>

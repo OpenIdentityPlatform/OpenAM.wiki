@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.7. OAuth 2.0 Authorization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-oauth2"/>3.7. OAuth 2.0 Authorization</h1></div></div></div><a id="d0e967" class="indexterm"/><div class="itemizedlist"><p>OpenAM exposes the following REST endpoints for different OAuth 2.0
+   purposes.</p><ul class="itemizedlist"><li class="listitem"><p>Endpoints for <a class="link" href="ch03s07.html#rest-api-oauth2-client-endpoints" title="3.7.1. OAuth 2.0 Client &amp; Resource Server Endpoints">OAuth
+    2.0 clients and resource servers</a>, mostly defined in RFC 6749,
+    <a class="link" href="http://tools.ietf.org/html/rfc6749" target="_blank"><em class="citetitle">The OAuth 2.0 Authorization Framework</em></a>, with
+    an additional <code class="literal">tokeninfo</code> endpoint useful to resource
+    servers.</p></li><li class="listitem"><p>An endpoint for <a class="link" href="ch03s07.html#rest-api-oauth2-token-admin-endpoint" title="3.7.2. OAuth 2.0 Token Administration Endpoint">OAuth 2.0 token administration</a>. This is specific to OpenAM.</p></li><li class="listitem"><p>An endpoint for <a class="link" href="ch03s07.html#rest-api-oauth2-client-admin-endpoint" title="3.7.3. OAuth 2.0 Client Administration Endpoint">OAuth 2.0 client administration</a>. This is specific to OpenAM.</p></li></ul></div><p>When accessing the APIs, browser-based REST clients can rely on OpenAM
+  to handle the session as usual. First authenticate with OpenAM. Then perform
+  the operations in the browser session.</p><p>Clients not running in a browser can authenticate as described in
+  <a class="xref" href="ch03s03.html" title="3.3. Authentication &amp; Logout">Section 3.3, “Authentication &amp; Logout”</a>, whereby OpenAM returns a
+  <code class="literal">token.id</code> value. Clients pass the
+  <code class="literal">token.id</code> value in a header named after the
+  authentication cookie, by default <code class="literal">iplanetDirectoryPro</code>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-oauth2-client-endpoints"/>3.7.1. OAuth 2.0 Client &amp; Resource Server Endpoints</h2></div></div></div><p>As described in the <em class="citetitle">Administration Guide</em> chapter
+   on <span class="olink"><em class="citetitle">Managing OAuth
+   2.0 Authorization</em></span>, OpenAM exposes REST endpoints for
+   making calls to OpenAM acting as an authorization server.</p><div xml:lang="en" class="variablelist"><p>In addition to the standard authorization and token endpoints
+ described in RFC 6749, OpenAM also exposes a token information endpoint
+ for resource servers to get information about access tokens so they can
+ determine how to respond to requests for protected resources. OpenAM as
+ authorization server exposes the following endpoints for clients and
+ resource servers.</p><dl class="variablelist"><dt><span class="term"><code class="literal">/oauth2/authorize</code></span></dt><dd><p>Authorization endpoint defined in RFC 6749, used to obtain an
+   authorization grant from the resource owner</p><p>Example: <code class="literal">https://openam.example.com:8443/openam/oauth2/authorize</code></p></dd><dt><span class="term"><code class="literal">/oauth2/access_token</code></span></dt><dd><p>Token endpoint defined in RFC 6749, used to obtain an access token
+   from the authorization server</p><p>Example: <code class="literal">https://openam.example.com:8443/openam/oauth2/access_token</code></p></dd><dt><span class="term"><code class="literal">/oauth2/tokeninfo</code></span></dt><dd><p>Endpoint not defined in RFC 6749, used to validate tokens, and to
+   retrieve information such as scopes</p><p>Given an access token, a resource server can perform an HTTP GET on
+   <code class="literal">/oauth2/tokeninfo?access_token=<em class="replaceable"><code>token-id</code></em></code>
+   to retrieve a JSON object indicating <code class="literal">token_type</code>,
+   <code class="literal">expires_in</code>, <code class="literal">scope</code>, and the
+   <code class="literal">access_token</code> ID.</p><p>Example: <code class="literal">https://openam.example.com:8443/openam/oauth2/tokeninfo</code></p></dd></dl></div><p>The <code class="literal">/oauth2/authorize</code>, and
+   <code class="literal">/oauth2/access_token</code> endpoints function as described
+   in RFC 6749.</p><p>The <code class="literal">/oauth2/authorize</code> endpoint is protected by the
+   policy created during OAuth 2.0 authorization server configuration, which
+   grants all authenticated users access.</p><p>The <code class="literal">/oauth2/tokeninfo</code> endpoint takes an HTTP GET
+   on <code class="literal">/oauth2/tokeninfo?access_token=<em class="replaceable"><code>token-id</code></em></code>, and returns information about the
+   token.</p><p>Resource servers — or any party having the token ID — can
+   get token information through this endpoint without authenticating. This
+   means any application or user can validate the token without having to be
+   registered with OpenAM.</p><p>The following example shows OpenAM issuing an access token, and
+   then returning token information.</p><pre class="screen">$ curl
+ --request POST
+ --user "myClientID:password"
+ --data "grant_type=password&amp;username=demo&amp;password=changeit&amp;scope=cn%20mail"
+ https://openam.example.com:8443/openam/oauth2/access_token
+{
+    "expires_in": 599,
+    "token_type": "Bearer",
+    "refresh_token": "f6dcf133-f00b-4943-a8d4-ee939fc1bf29",
+    "access_token": "f9063e26-3a29-41ec-86de-1d0d68aa85e9"
+}
+$ curl https://openam.example.com:8443/openam/oauth2/tokeninfo
+ ?access_token=f9063e26-3a29-41ec-86de-1d0d68aa85e9
+{
+    "mail": "demo@example.com",
+    "scope": [
+        "mail",
+        "cn"
+    ],
+    "cn": "demo",
+    "realm": "/",
+    "token_type": "Bearer",
+    "expires_in": 577,
+    "access_token": "f9063e26-3a29-41ec-86de-1d0d68aa85e9"
+}</pre><p>The resource server making decisions about whether the token is valid
+   can thus use the <code class="literal">/oauth2/tokeninfo</code> endpoint to retrieve
+   expiration information about the token. Depending on the scopes
+   implementation, the JSON response about the token can also contain scope
+   information. As described in the <em class="citetitle">Administration Guide</em>,
+   the default scopes implementation in OpenAM considers scopes to be names of
+   attributes in the resource owner's user profile. Notice that the JSON
+   response contains the values for those attributes from the user's profile,
+   as in the preceding example, with scopes set to <code class="literal">mail</code> and
+   <code class="literal">cn</code>.</p><p>Both the <code class="literal">/oauth2/authorize</code> and
+   <code class="literal">/oauth2/access_token</code> endpoints can take additional
+   parameters. In particular you must specify the realm using the
+   <code class="literal">realm=<em class="replaceable"><code>realm-name</code></em></code> parameter if
+   the OpenAM OAuth 2.0 provider is configured for a subrealm rather than /
+   (Top-Level Realm). For example, if the OAuth 2.0 provider is configured
+   for the <code class="literal">/customers</code> realm, then use
+   <code class="literal">/oauth2/authorize?realm=/customers</code> and
+   <code class="literal">/oauth2/access_token?realm=/customers</code>.</p><p>The <code class="literal">/oauth2/authorize</code> endpoint can also take
+   <code class="literal">module</code> and <code class="literal">service</code> parameters. Use
+   either as described in <span class="olink"><em class="citetitle">Authenticating
+   To OpenAM</em></span>, where <code class="literal">module</code> specifies the
+   authentication module instance to use or <code class="literal">service</code>
+   specifies the authentication chain to use when authenticating the resource
+   owner.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-oauth2-token-admin-endpoint"/>3.7.2. OAuth 2.0 Token Administration Endpoint</h2></div></div></div><p>The OpenAM-specific OAuth 2.0 token administration endpoint lets
+   administrators read, list, and delete OAuth 2.0 tokens. OAuth 2.0 clients
+   can also manage their own tokens.</p><p>OpenAM exposes the token administration endpoint at
+   <code class="literal">/frrest/oauth2/token</code>, such as
+   <code class="literal">https://openam.example.com:8443/openam/frrest/oauth2/token</code>.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>This endpoint location is likely to change in the future.</p></div><p>To get a token, perform an HTTP GET on
+   <code class="literal">/frrest/oauth2/token/<em class="replaceable"><code>token-id</code></em></code>,
+   as in the following example.</p><pre class="screen">$ curl
+ --request POST
+ --user "myClientID:password"
+ --data "grant_type=password&amp;username=demo&amp;password=changeit&amp;scope=cn%20mail"
+ https://openam.example.com:8443/openam/oauth2/access_token
+{
+    "expires_in": 599,
+    "token_type": "Bearer",
+    "refresh_token": "f838e7d4-7e84-4743-af7c-9a9c42c2969e",
+    "access_token": "9c6a48fc-44b1-4a0c-b4f0-672fba468b0f"
+}
+$ curl
+ --header "iplanetDirectoryPro: AQIC5wM2LY4Sfcxs...EwNDU2NjE0*"
+ https://openam.example.com:8443/openam/frrest/oauth2/token/9c6a48fc...fba468b0f
+{
+    "scope": [
+        "mail",
+        "cn"
+    ],
+    "type": [
+        "access_token"
+    ],
+    "username": [
+        "demo"
+    ],
+    "realm": [
+        "/"
+    ],
+    "id": [
+        "9c6a48fc-44b1-4a0c-b4f0-672fba468b0f"
+    ],
+    "parent": [
+        "f838e7d4-7e84-4743-af7c-9a9c42c2969e"
+    ],
+    "expiry_time": [
+        "1355741494888"
+    ],
+    "client_id": [
+        "myClientID"
+    ]
+}</pre><p>To list tokens, perform an HTTP GET on
+   <code class="literal">/frrest/oauth2/token/?_query_id=<em class="replaceable"><code>conditions</code></em></code>,
+   where <em class="replaceable"><code>conditions</code></em> is a comma-separated list of
+   <code class="literal"><em class="replaceable"><code>field</code></em>=<em class="replaceable"><code>value</code></em></code>
+   conditions. The <em class="replaceable"><code>field</code></em>s are taken from the fields
+   returned in the token object through this endpoint.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">"expiry_time"</code></span></dt><dd><p>Token expiration time in milliseconds since 00:00:00 UTC, January 1,
+      1970.</p></dd><dt><span class="term"><code class="literal">"type"</code></span></dt><dd><p>Either <code class="literal">"access_token"</code> or
+      <code class="literal">"refresh_token"</code>.</p></dd><dt><span class="term"><code class="literal">"username"</code></span></dt><dd><p>OAuth 2.0 client to whom the token was issued.</p></dd><dt><span class="term"><code class="literal">"realm"</code></span></dt><dd><p>The realm for which the token was issued.</p></dd><dt><span class="term"><code class="literal">"id"</code></span></dt><dd><p>Unique ID of the token.</p></dd></dl></div><p>The following example shows a search for current access tokens that
+   were issued to <code class="literal">myClientID</code>.</p><pre class="screen">$ curl
+ --header "iplanetDirectoryPro: AQIC5wM2LY4Sfcxs...EwNDU2NjE0*"
+ https://openam.example.com:8443/openam/frrest/oauth2/token/?_queryID
+ =username%3DmyClientID%2Ctype%3Daccess_token
+{
+    "result": [
+        {
+            "scope": [
+                "mail",
+                "cn"
+            ],
+            "id": [
+                "1b836369-4fcf-4fb2-b819-ee4b1314d4f1"
+            ],
+            "type": [
+                "access_token"
+            ],
+            "username": [
+                "myClientID"
+            ],
+            "realm": [
+                "/"
+            ],
+            "expiry_time": [
+                "1355741986154"
+            ]
+        },
+        {
+            "scope": [
+                "mail",
+                "cn"
+            ],
+            "type": [
+                "access_token"
+            ],
+            "username": [
+                "myClientID"
+            ],
+            "realm": [
+                "/"
+            ],
+            "id": [
+                "5f1763fc-37ae-4698-9e84-d301d49e1f7e"
+            ],
+            "expiry_time": [
+                "1355741982091"
+            ]
+        }
+    ],
+    "pagedResultsCookie": null,
+    "remainingPagedResults": -1
+}</pre><p>To delete a token, perform an HTTP DELETE on
+   <code class="literal">/frrest/oauth2/token/<em class="replaceable"><code>token-id</code></em></code>,
+   as in the following example.</p><pre class="screen">$ curl
+ --request POST
+ --data "grant_type=client_credentials&amp;username=demo&amp;password=changeit
+ &amp;client_id=myClientID&amp;client_secret=password&amp;scope=cn%20mail"
+ https://openam.example.com:8443/openam/oauth2/access_token
+{
+    "expires_in": 599,
+    "token_type": "Bearer",
+    "access_token": "867aaab2-61d7-4b78-9b80-4f9098034540"
+}
+$ curl
+ --request DELETE
+ --header "iplanetDirectoryPro: AQIC5wM2LY4Sfcxs...EwNDU2NjE0*"
+ https://openam.example.com:8443/openam/frrest/oauth2/token/867aaab2..098034540
+{
+    "success": "true"
+}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-oauth2-client-admin-endpoint"/>3.7.3. OAuth 2.0 Client Administration Endpoint</h2></div></div></div><p>The OAuth 2.0 administration endpoint lets OpenAM administrators and
+   agent administrators create (that is, register) and delete OAuth 2.0
+   clients.</p><p>OpenAM exposes this endpoint at <code class="literal">/frrest/oauth2/client</code>,
+   such as
+   <code class="literal">https://openam.example.com:8443/openam/frrest/oauth2/client</code>.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>This endpoint location is likely to change in the future.</p></div><p>To create an OAuth 2.0 client, perform an HTTP POST to
+   <code class="literal">/frrest/oauth2/client/?_action=create</code>
+   with a JSON object fully specifying the client, as in the following
+   example.</p><pre class="screen">$ curl --request POST --header "iplanetDirectoryPro: AQIC5wM...3MTYxOA..*"
+ --header "Content-Type: application/json"
+ --data '{"client_id":["testClient"],
+          "realm":["/"]
+          "userpassword":["secret12"],
+          "com.forgerock.openam.oauth2provider.clientType":["Confidential"],
+          "com.forgerock.openam.oauth2provider.redirectionURIs":
+            ["www.client.com","www.example.com"],
+          "com.forgerock.openam.oauth2provider.scopes":["cn","sn"],
+          "com.forgerock.openam.oauth2provider.defaultScopes":["cn"],
+          "com.forgerock.openam.oauth2provider.name":["My Test Client"],
+          "com.forgerock.openam.oauth2provider.description":["OAuth 2.0 Client"]
+         }'
+ https://openam.example.com:8443/openam/frrest/oauth2/client/?_action=create
+ {"success":"true"}</pre><div class="variablelist"><p>When creating an OAuth 2.0 client, use the following fields in your
+    JSON object.</p><dl class="variablelist"><dt><span class="term"><code class="literal">"client_id"</code></span></dt><dd><p>(Required) This field takes an array containing the client
+      identifier as defined in RFC 6749.</p></dd><dt><span class="term"><code class="literal">"realm"</code></span></dt><dd><p>(Required) This field takes an array containing the OpenAM realm
+      in which to create the client as defined in RFC 6749.</p></dd><dt><span class="term"><code class="literal">"userpassword"</code></span></dt><dd><p>(Required) This field takes an array containing the client
+      secret as defined in RFC 6749.</p></dd><dt><span class="term"><code class="literal">"com.forgerock.openam.oauth2provider.clientType"</code></span></dt><dd><p>(Required) This field takes an array containing the client
+      type, either <code class="literal">"Confidential"</code> or
+      <code class="literal">"Public"</code> as defined in RFC 6749.</p></dd><dt><span class="term"><code class="literal">"com.forgerock.openam.oauth2provider.redirectionURIs"</code></span></dt><dd><p>(Optional for confidential clients) This field takes an array of
+      client redirection endpoints as defined in RFC 6749.</p></dd><dt><span class="term"><code class="literal">"com.forgerock.openam.oauth2provider.scopes"</code></span></dt><dd><p>(Optional) This field takes an array of scopes as defined in RFC
+      6749. The default scopes implementation takes scopes to be names of
+      attributes in the resource owner profile.</p><p>Specify localized scopes in <code class="literal"><em class="replaceable"><code>scope</code></em>|<em class="replaceable"><code>locale</code></em>|<em class="replaceable"><code>localized description</code></em></code> format.</p></dd><dt><span class="term"><code class="literal">"com.forgerock.openam.oauth2provider.defaultScopes"</code></span></dt><dd><p>(Optional) This field takes an array of default scopes set
+      automatically when tokens are issued.</p></dd><dt><span class="term"><code class="literal">"com.forgerock.openam.oauth2provider.name"</code></span></dt><dd><p>(Optional) This field takes an array containing the client name to
+      display to the resource owner when the resource owner must authorize
+      client access to protected resources.</p><p>Specify localized names in <code class="literal"><em class="replaceable"><code>locale</code></em>|<em class="replaceable"><code>localized name</code></em></code>
+      format.</p></dd><dt><span class="term"><code class="literal">"com.forgerock.openam.oauth2provider.description"</code></span></dt><dd><p>(Optional) This field takes an array containing the description to
+      display to the resource owner when the resource owner must authorize
+      client access to protected resources.</p><p>Specify localized descriptions in <code class="literal"><em class="replaceable"><code>locale</code></em>|<em class="replaceable"><code>localized description</code></em></code>
+      format.</p></dd></dl></div><p>To delete an OAuth 2.0 client, perform an HTTP DELETE on
+   <code class="literal">/frrest/oauth2/client/<em class="replaceable"><code>client-id</code></em></code>,
+   as in the following example.</p><pre class="screen">$ curl --request DELETE
+ --header "iplanetDirectoryPro: AQIC5wM...3MTYxOA..*"
+ https://openam.example.com:8443/openam/frrest/oauth2/client/testClient
+{"success":"true"}</pre></div></div></body></html>

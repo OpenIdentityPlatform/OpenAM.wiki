@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.3. Registering OAuth 2.0 Clients With the Authorization Service</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="register-oauth2-client"/>13.3. Registering OAuth 2.0 Clients With the Authorization Service</h1></div></div></div><p>You register an OAuth 2.0 client with the OpenAM OAuth 2.0 authorization
+  service by creating and configuring an OAuth 2.0 Client agent profile.</p><p>At minimum you must have the client identifier and client password
+  in order to register your OAuth 2.0 client.</p><div class="procedure"><a id="create-oauth2-client-profile"/><p class="title"><strong>Procedure 13.2. To Create an OAuth 2.0 Client Agent Profile</strong></p><ul class="procedure"><li class="step"><p>Use either of these two facilities.</p><ul class="stepalternatives">
+     <li class="step"><p>In the OpenAM console, access the client registration endpoint
+      at <code class="literal">/oauth2/registerClient.jsp</code>.</p><p>The full URL depends on where you deployed OpenAM. For example,
+      <code class="literal">https://openam.example.com:8443/openam/oauth2/registerClient.jsp</code>.</p><p>The Register a Client page lets you quickly create and configure
+      an OAuth 2.0 client in a simple web page without inline help.</p></li>
+     <li class="step"><p>In the OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm
+      Name</code></em> &gt; Agents &gt; OAuth 2.0 Client &gt; Agent, click
+      New, then provide the client identifier and client password, and
+      finally click Create to create the profile.</p><p>This page requires that you perform additional configuration
+      separately.</p></li>
+    </ul></li></ul></div><div class="procedure"><a id="configure-oauth2-client-profile"/><p class="title"><strong>Procedure 13.3. To Configure an OAuth 2.0 Client Agent Profile</strong></p><p>After initially registering or creating a client agent profile as
+   necessary.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; OAuth 2.0 Client
+    &gt; Agent &gt; <em class="replaceable"><code>Client Name</code></em> to open the Edit
+    <em class="replaceable"><code>Client Name</code></em> page.</p></li><li class="step"><p>Adjust the configuration as needed using the inline help for hints,
+    and also the documentation section <span class="olink"><em class="citetitle">Configuring
+    OAuth 2.0 &amp; OpenID Connect 1.0 Clients</em></span>.</p><p>Examine the client type option. An important decision to make at this
+    point is whether your client is a confidential client or a public client.
+    This depends on whether your client can keep its credentials confidential,
+    or whether its credentials can be exposed to the resource owner or other parties.
+    If your client is a web-based application running on a server, such as the OpenAM
+    OAuth 2.0 client, then you can keep its credentials confidential. If your client is
+    a user-agent based client, such as a JavaScript client running in a browser,
+    or a native application installed on a device used by the resource owner,
+    then yours is a public client.</p></li><li class="step"><p>When finished, Save your work.</p></li></ol></div></div></body></html>

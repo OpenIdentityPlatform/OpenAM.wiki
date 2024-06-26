@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;13.&nbsp;Managing OAuth 2.0 Authorization</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Administration Guide"><link rel="up" href="index.html" title="OpenAM Administration Guide"><link rel="prev" href="chap-federation.html" title="Chapter&nbsp;12.&nbsp;Managing SAML 2.0 Federation"><link rel="next" href="chap-openid-connect.html" title="Chapter&nbsp;14.&nbsp;Managing OpenID Connect 1.0 Authorization"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;13.&nbsp;Managing OAuth 2.0 Authorization</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-federation.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-openid-connect.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-oauth2"></a>Chapter&nbsp;13.&nbsp;Managing OAuth 2.0 Authorization</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-oauth2.html#about-oauth2-support">13.1. About OAuth 2.0 Support in OpenAM</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#configure-oauth2-authz">13.2. Configuring the OAuth 2.0 Authorization Service</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#register-oauth2-client">13.3. Registering OAuth 2.0 Clients With the Authorization Service</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#oauth2-manage-tokens">13.4. Managing OAuth 2.0 Tokens</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#oauth2-client-plus-authz">13.5. Configuring OpenAM as Authorization Server &amp; Client</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#oauth2-sp-and-authz">13.6. Configuring OpenAM as Both SAML 2.0 Service Provider &amp; OAuth 2.0
+  Authorization Server</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#oauth2-security-considerations">13.7. Security Considerations</a></span></dt></dl></div><a class="indexterm" name="d0e17220"></a><a class="indexterm" name="d0e17225"></a><p>This chapter covers OpenAM support for the OAuth 2.0 authorization
+ framework. The chapter begins by showing where OpenAM fits into the OAuth 2.0
+ authorization framework, and then shows how to configure the
+ functionality.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="about-oauth2-support"></a>13.1.&nbsp;About OAuth 2.0 Support in OpenAM</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-oauth2.html#openam-oauth2-authz-server">13.1.1. OpenAM as OAuth 2.0 Authorization Server</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#openam-oauth2-client">13.1.2. OpenAM as OAuth 2.0 Client &amp; Resource Server Solution</a></span></dt><dt><span class="section"><a href="chap-oauth2.html#oauth2-byo-client">13.1.3. Using Your Own Client &amp; Resource Server</a></span></dt></dl></div><p>RFC 6749, <a class="link" href="http://tools.ietf.org/html/rfc6749" target="_blank"><em class="citetitle">The OAuth 2.0 Authorization Framework</em></a>,
+  provides a standard way for <em class="firstterm">resource owners</em> to grant
+  <em class="firstterm">client</em> applications access to the owners' web-based
+  resources. The canonical example involves a user (resource owner) granting
+  access to a printing service (client) to print photos that the user has
+  stored on a photo-sharing server.</p><p>The section describes how OpenAM supports the OAuth 2.0 authorization
+  framework in terms of the roles that OpenAM plays.<a href="#ftn.d0e17247" class="footnote" name="d0e17247"><sup class="footnote">[8]</sup></a> The following sequence diagram indicates the primary roles
+  OpenAM can play in the OAuth 2.0 protocol flow.</p><div class="mediaobject" align="center"><a name="figure-oauth2-flow"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-flow.png" align="middle" height="360" alt="OpenAM in OAuth 2.0 protocol flow"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-flow.html" target="longdesc">D</a>]</span></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="openam-oauth2-authz-server"></a>13.1.1.&nbsp;OpenAM as OAuth 2.0 Authorization Server</h3></div></div></div><p>OpenAM can function as an OAuth 2.0 <em class="firstterm">authorization
+   server</em>. In this role, OpenAM authenticates resource owners and
+   obtains their authorization in order to return access tokens to
+   clients.</p><p>When using OpenAM as authorization server, you register clients with
+   OpenAM by using OAuth 2.0 policy agent profiles. OpenAM supports both
+   confidential and public clients.</p><p>OpenAM supports the four main grants for obtaining authorization
+   described in RFC 6749: the authorization code grant, the implicit grant,
+   the resource owner password credentials grant, and the client credentials
+   grant. See RFC 6749 for details on the authorization grant process, and
+   for details on how clients should make authorization requests and handle
+   authorization responses. OpenAM also supports the <a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-saml2-bearer" target="_blank"><em class="citetitle">SAML 2.0 Bearer Assertion Profiles for OAuth 2.0</em></a>,
+   described in the Internet-Draft.</p><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="oauth2-authz"></a>13.1.1.1.&nbsp;OAuth 2.0 Authorization Grant</h4></div></div></div><p>The authorization code grant starts with the client, such as a
+    web-based service, redirecting the resource owner's user-agent to the OpenAM
+    authorization service. After authenticating the resource owner and
+    obtaining the resource owner's authorization, OpenAM redirects the resource
+    owner's user-agent back to the client with an authorization code that the
+    client uses to request the access token. The following sequence diagram
+    outlines a successful process from initial client redirection through to the
+    client accessing the protected resource.</p><div class="mediaobject" align="center"><a name="figure-oauth2-authz"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-authz.png" align="middle" height="360" alt="OpenAM in OAuth 2.0 Authorization Code Grant process"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-authz.html" target="longdesc">D</a>]</span></div></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="oauth2-implicit"></a>13.1.1.2.&nbsp;OAuth 2.0 Implicit Grant</h4></div></div></div><p>The implicit grant is designed for clients implemented to run inside
+    the resource-owner user agent. Instead of providing an authorization code
+    that the client must use to retrieve an access token, OpenAM returns the
+    access token directly in the fragment portion of the redirect URI. The
+    following sequence diagram outlines the successful process.</p><div class="mediaobject" align="center"><a name="figure-oauth2-implicit"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-implicit.png" align="middle" height="360" alt="OpenAM in OAuth 2.0 Implicit Grant process"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-implicit.html" target="longdesc">D</a>]</span></div></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="oauth2-ropc"></a>13.1.1.3.&nbsp;OAuth 2.0 Resource Owner Password Credentials Grant</h4></div></div></div><p>The resource owner password credentials grant lets the client use the
+    resource owner's user name and password to get an access token directly.
+    Although this grant might seem to conflict with an original OAuth goal of
+    not having to share resource owner credentials with the client, it can
+    makes sense in a secure context where other authorization grant types are
+    not available, such as a client that is part of a device operating system
+    using the resource owner credentials once and thereafter using refresh tokens
+    to continue accessing resources. The following sequence diagram shows the
+    successful process.</p><div class="mediaobject" align="center"><a name="figure-oauth2-ropc"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-ropc.png" align="middle" height="360" alt="OpenAM in OAuth 2.0 Resource Owner Password Credentials Grant process"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-ropc.html" target="longdesc">D</a>]</span></div></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="oauth2-client-cred"></a>13.1.1.4.&nbsp;OAuth 2.0 Client Credentials Grant</h4></div></div></div><p>The client credentials grant uses client credentials as an
+    authorization grant. This grant makes sense when the client is also the
+    resource owner, for example. The following sequence diagram shows the
+    successful process.</p><div class="mediaobject" align="center"><a name="figure-oauth2-client-cred"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-client-cred.png" align="middle" height="360" alt="OpenAM in OAuth 2.0 Client Credentials Grant process"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-client-cred.html" target="longdesc">D</a>]</span></div></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="oauth2-saml2-bearer"></a>13.1.1.5.&nbsp;SAML 2.0 Bearer Assertion Profiles</h4></div></div></div><a class="indexterm" name="d0e17333"></a><p>The Internet-Draft, <a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-saml2-bearer" target="_blank"><em class="citetitle">SAML 2.0 Bearer Assertion Profiles for OAuth 2.0</em></a>,
+    describes a means to use SAML 2.0 assertions to request access tokens and
+    to authenticate OAuth 2.0 clients.</p><p>At present OpenAM implements the profile to request access
+    tokens.</p><p>In both profiles, the issuer must sign the assertion. The client
+    communicates the assertion over a channel protected with transport
+    layer security, by performing an HTTP POST to the OpenAM's access token
+    endpoint. OpenAM as OAuth 2.0 authorization server uses the issuer ID to
+    validate the signature on the assertion.</p><p>In the profile to request an access token, the OAuth 2.0 client
+    bears a SAML 2.0 assertion that was issued to the resource owner on
+    successful authentication. A valid assertion in this case is equivalent
+    to an authorization grant by the resource owner to the client. OAuth 2.0
+    clients must make it clear to the resource owner that by authenticating to
+    the identity provider who issues the assertion, they are granting the client
+    permission to access the protected resources.</p><div class="mediaobject" align="center"><a name="figure-oauth2-saml2-bearer"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-saml2-bearer.png" align="middle" height="360" alt="SAML 2.0 Bearer Assertion Authorization Grant"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-saml2-bearer.html" target="longdesc">D</a>]</span></div></div><p>The HTTP POST to OpenAM to request an access token looks something
+    like this:</p><pre class="brush: plain;">POST /openam/oauth2/access_token HTTP/1.1
+    Host: openam.example.com
+    Content-Type: application/x-www-form-urlencoded
+
+    grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Asaml2-bearer&amp;
+    assertion=PHNhbWxwOl...[base64url encoded assertion]...ZT4&amp;
+    client_id=[ID registered with OpenAM]</pre><p>If OpenAM is already a SAML 2.0 service provider, you can configure
+    OpenAM as OAuth 2.0 authorization server as well, and set an adapter class
+    name in the service provider configuration that lets OpenAM POST the
+    assertion from the service provider to the authorization server. See
+    <a class="xref" href="chap-oauth2.html#oauth2-sp-and-authz" title="13.6.&nbsp;Configuring OpenAM as Both SAML 2.0 Service Provider &amp; OAuth 2.0 Authorization Server">Section&nbsp;13.6, &#8220;Configuring OpenAM as Both SAML 2.0 Service Provider &amp; OAuth 2.0
+  Authorization Server&#8221;</a> for details.</p></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="oauth2-endpoints"></a>13.1.1.6.&nbsp;OpenAM OAuth 2.0 Endpoints</h4></div></div></div><div lang="en" class="variablelist"><p>In addition to the standard authorization and token endpoints
+ described in RFC 6749, OpenAM also exposes a token information endpoint
+ for resource servers to get information about access tokens so they can
+ determine how to respond to requests for protected resources. OpenAM as
+ authorization server exposes the following endpoints for clients and
+ resource servers.</p><dl class="variablelist"><dt><span class="term"><code class="literal">/oauth2/authorize</code></span></dt><dd><p>Authorization endpoint defined in RFC 6749, used to obtain an
+   authorization grant from the resource owner</p><p>Example: <code class="literal">https://openam.example.com:8443/openam/oauth2/authorize</code></p></dd><dt><span class="term"><code class="literal">/oauth2/access_token</code></span></dt><dd><p>Token endpoint defined in RFC 6749, used to obtain an access token
+   from the authorization server</p><p>Example: <code class="literal">https://openam.example.com:8443/openam/oauth2/access_token</code></p></dd><dt><span class="term"><code class="literal">/oauth2/tokeninfo</code></span></dt><dd><p>Endpoint not defined in RFC 6749, used to validate tokens, and to
+   retrieve information such as scopes</p><p>Given an access token, a resource server can perform an HTTP GET on
+   <code class="literal">/oauth2/tokeninfo?access_token=<em class="replaceable"><code>token-id</code></em></code>
+   to retrieve a JSON object indicating <code class="literal">token_type</code>,
+   <code class="literal">expires_in</code>, <code class="literal">scope</code>, and the
+   <code class="literal">access_token</code> ID.</p><p>Example: <code class="literal">https://openam.example.com:8443/openam/oauth2/tokeninfo</code></p></dd></dl></div><p>For examples, see the <em class="citetitle">Developer's Guide</em> section,
+    <a href="../../dev-guide/index/chap-rest.html#rest-api-oauth2" class="link"><em class="citetitle">OAuth 2.0
+    Authorization</em></a>.</p></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="openam-oauth2-client"></a>13.1.2.&nbsp;OpenAM as OAuth 2.0 Client &amp; Resource Server Solution</h3></div></div></div><p>OpenAM can function as an OAuth 2.0 client for installations where the
+   web resources are protected by OpenAM. To configure OpenAM as an OAuth 2.0
+   client, you set up an OpenAM OAuth 2.0 authentication module instance, and
+   then integrate the authentication module into your authentication chains as
+   necessary.</p><p>When OpenAM functions as an OAuth 2.0 client, OpenAM provides an
+   OpenAM SSO session after successfully authenticating the resource owner and
+   obtaining authorization. This means the client can then access resources
+   protected by policy agents. In this respect the OpenAM OAuth 2.0 client is
+   just like any other authentication module, one that relies on an&nbsp;OAuth 2.0
+   authorization server to authenticate the resource owner and&nbsp;obtain
+   authorization. The following sequence diagram shows how the client gains
+   access to protected resources in the scenario where OpenAM functions as both
+   authorization server and client for example.</p><div class="mediaobject" align="center"><a name="figure-oauth2-openam-client"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-openam-client.png" align="middle" height="360" alt="OpenAM as OAuth 2.0 client and authorization server"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-openam-client.html" target="longdesc">D</a>]</span></div></div><p>As the OAuth 2.0 client functionality is implemented as an OpenAM
+   authentication module, you do not need to deploy your own resource server
+   implementation when using OpenAM as an OAuth 2.0 client. Instead, use policy
+   agents or OpenIG to protect resources.</p><p>To configure OpenAM as an OAuth 2.0 client, see <a href="../../admin-guide/index/chap-auth-services.html#oauth2-module-conf-hints" class="link"><em class="citetitle">Hints For the
+   OAuth 2.0 Authentication Module</em></a>.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="oauth2-byo-client"></a>13.1.3.&nbsp;Using Your Own Client &amp; Resource Server</h3></div></div></div><p>OpenAM returns bearer tokens as described in RFC 6750, <a class="link" href="http://tools.ietf.org/html/rfc6750" target="_blank"><em class="citetitle">The OAuth 2.0 Authorization Framework: Bearer Token
+   Usage</em></a>. Notice in the following example JSON response to
+   an access token request that OpenAM returns a refresh token with the access
+   token. The client can use the refresh token to get a new access token as
+   described in RFC 6749.</p><pre class="brush: plain;">{
+    "expires_in": 599,
+    "token_type": "Bearer",
+    "refresh_token": "f6dcf133-f00b-4943-a8d4-ee939fc1bf29",
+    "access_token": "f9063e26-3a29-41ec-86de-1d0d68aa85e9"
+}</pre><p>In addition to implementing your client, the resource server must also
+   implement the logic for handling access tokens. The resource server can use
+   the <code class="literal">/oauth2/tokeninfo</code> endpoint to determine whether the
+   access token is still valid, and to retrieve the scopes associated with the
+   access token.</p><p>The default OpenAM implementation of OAuth 2.0 scopes assumes that the
+   space-separated (%20 when URL encoded) list of scopes in an access token
+   request correspond to names of attributes in the resource owner's
+   profile.</p><p>To take a concrete example, consider an access token request where
+   <code class="literal">scope=mail%20cn</code> and where the resource owner is the
+   default OpenAM demo user. (The demo user has no email address by default, but
+   you can add one, such as <code class="literal">demo@example.com</code> to the demo
+   user's profile.) When the resource server performs an HTTP GET on the token
+   information endpoint, <code class="literal">/oauth2/tokeninfo?access_token=<em class="replaceable"><code>token-id</code></em></code>, OpenAM populates the
+   <code class="literal">mail</code> and <code class="literal">cn</code> scopes with the email
+   address (<code class="literal">demo@example.com</code>) and common name
+   (<code class="literal">demo</code>) from the demo user's profile. The result is a
+   something like the following token information response.</p><pre class="brush: plain;">{
+    "mail": "demo@example.com",
+    "scope": [
+        "mail",
+        "cn"
+    ],
+    "cn": "demo",
+    "realm": "/",
+    "token_type": "Bearer",
+    "expires_in": 577,
+    "access_token": "f9063e26-3a29-41ec-86de-1d0d68aa85e9"
+}</pre><p>OpenAM is designed to allow you to plug in your own scopes
+   implementation if the default implementation does not do what your
+   deployment requires. See <a href="../../dev-guide/index/chap-oauth2-scopes.html" class="link"><em class="citetitle">Customizing
+   OAuth 2.0 Scope Handling</em></a> for an example.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-oauth2-authz"></a>13.2.&nbsp;Configuring the OAuth 2.0 Authorization Service</h2></div></div></div><p>You configure the OAuth 2.0 authorization service for a particular
+  realm, starting from the Common Tasks page of the OpenAM console. This
+  process also protects the authorization endpoint using a standard
+  policy.</p><div class="procedure"><a name="common-task-oauth2-authz"></a><div class="procedure-title">Procedure&nbsp;13.1.&nbsp;To Set Up the OAuth 2.0 Authorization Service</div><p>Follow these steps.</p><ol class="procedure" type="1"><li class="step"><p>In the OpenAM console, select Common Tasks &gt; Configure
+    OAuth2.</p></li><li class="step"><p>On the Configure OAuth2 page, enter the Realm for the authorization
+    service.</p></li><li class="step"><p>If necessary, adjust the lifetimes for authorization codes
+    (10 minutes is the recommended setting in RFC 6749), access tokens, and
+    refresh tokens.</p></li><li class="step"><p>Select Issue Refresh Tokens unless you do not want the authorization
+    service to supply a refresh token when returning an access token.</p></li><li class="step"><p>Select Issue Refresh Tokens on Refreshing Access Tokens unless you
+    do not want the authorization service to supply a refresh token when
+    refreshing an access token.</p></li><li class="step"><p>If you want to use the default scope implementation, whereby
+    scopes are taken to be resource owner profile attribute names, then
+    keep the default setting.</p><p>If you have a custom scope implementation, put it on the OpenAM
+    classpath, and provide the class name as Scope Implementation Class.</p></li><li class="step"><p>Click Create to complete the process.</p><p>In addition to setting up an OAuth 2.0 authorization server for the
+    realm, OpenAM sets up a policy to protect the authorization endpoint.
+    The policy appears in the list of policies for the realm. Its name is
+    <code class="literal">OAuth2ProviderPolicy</code>.</p></li><li class="step"><p>If your provider has plugins for custom response types, add the
+    custom response types and the corresponding plugin class names to the
+    list of Response Type Plugins.</p></li><li class="step"><p>If resource owners log in with a user name that is not their user ID,
+    but instead their mail address or some other profile attribute, then add the
+    profile attribute name to the list that can be used for authentication.</p><p>To make the change, browse to Access Control &gt; <em class="replaceable"><code>Realm
+    Name</code></em> &gt; Services &gt; OAuth2 Provider, add the profile
+    attributes to the list titled User Profile Attribute(s) the Resource Owner
+    is Authenticated On.</p></li><li class="step"><p>Set a multi-valued profile attribute where OpenAM can store a resource
+    owner's decisions to authorize clients without further interaction in the
+    Shared Consent Attribute Name field.</p><p>If no profile attribute is available for this purpose, you can add
+    an attribute as described in <a href="../../dev-guide/index/chap-custom-attr.html" class="link"><em class="citetitle">Customizing Profile Attributes</em></a> in the <em class="citetitle">Developer's Guide</em>.</p></li><li class="step"><p>Save your changes.</p></li></ol></div><p>You can further adjust the authorization server configuration after you
+  create it in the OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Services &gt; OAuth2 Provider.</p><p>You can adjust global defaults in the OpenAM console under Configuration
+  &gt; Global &gt; OAuth2 Provider.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="register-oauth2-client"></a>13.3.&nbsp;Registering OAuth 2.0 Clients With the Authorization Service</h2></div></div></div><p>You register an OAuth 2.0 client with the OpenAM OAuth 2.0 authorization
+  service by creating and configuring an OAuth 2.0 Client agent profile.</p><p>At minimum you must have the client identifier and client password
+  in order to register your OAuth 2.0 client.</p><div class="procedure"><a name="create-oauth2-client-profile"></a><div class="procedure-title">Procedure&nbsp;13.2.&nbsp;To Create an OAuth 2.0 Client Agent Profile</div><ul class="procedure"><li class="step"><p>Use either of these two facilities.</p><ul class="stepalternatives">
+     <li class="step"><p>In the OpenAM console, access the client registration endpoint
+      at <code class="literal">/oauth2/registerClient.jsp</code>.</p><p>The full URL depends on where you deployed OpenAM. For example,
+      <code class="literal">https://openam.example.com:8443/openam/oauth2/registerClient.jsp</code>.</p><p>The Register a Client page lets you quickly create and configure
+      an OAuth 2.0 client in a simple web page without inline help.</p></li>
+     <li class="step"><p>In the OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm
+      Name</code></em> &gt; Agents &gt; OAuth 2.0 Client &gt; Agent, click
+      New, then provide the client identifier and client password, and
+      finally click Create to create the profile.</p><p>This page requires that you perform additional configuration
+      separately.</p></li>
+    </ul></li></ul></div><div class="procedure"><a name="configure-oauth2-client-profile"></a><div class="procedure-title">Procedure&nbsp;13.3.&nbsp;To Configure an OAuth 2.0 Client Agent Profile</div><p>After initially registering or creating a client agent profile as
+   necessary.</p><ol class="procedure" type="1"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em> &gt; Agents &gt; OAuth 2.0 Client
+    &gt; Agent &gt; <em class="replaceable"><code>Client Name</code></em> to open the Edit
+    <em class="replaceable"><code>Client Name</code></em> page.</p></li><li class="step"><p>Adjust the configuration as needed using the inline help for hints,
+    and also the documentation section <a href="../../admin-guide/index/chap-agents.html#configure-oauth2-client" class="link"><em class="citetitle">Configuring
+    OAuth 2.0 &amp; OpenID Connect 1.0 Clients</em></a>.</p><p>Examine the client type option. An important decision to make at this
+    point is whether your client is a confidential client or a public client.
+    This depends on whether your client can keep its credentials confidential,
+    or whether its credentials can be exposed to the resource owner or other parties.
+    If your client is a web-based application running on a server, such as the OpenAM
+    OAuth 2.0 client, then you can keep its credentials confidential. If your client is
+    a user-agent based client, such as a JavaScript client running in a browser,
+    or a native application installed on a device used by the resource owner,
+    then yours is a public client.</p></li><li class="step"><p>When finished, Save your work.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="oauth2-manage-tokens"></a>13.4.&nbsp;Managing OAuth 2.0 Tokens</h2></div></div></div><p>OpenAM exposes a RESTful API that lets administrators read, list, and
+  delete OAuth 2.0 tokens. OAuth 2.0 clients can also manage their own tokens.
+  See the <em class="citetitle">Developer's Guide</em> section on the <a href="../../dev-guide/index/chap-rest.html#rest-api-oauth2-token-admin-endpoint" class="link"><em class="citetitle">OAuth 2.0 Token
+  Administration Endpoint</em></a> for details.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="oauth2-client-plus-authz"></a>13.5.&nbsp;Configuring OpenAM as Authorization Server &amp; Client</h2></div></div></div><p>This section takes a high-level look at how to set up OpenAM both as an
+  OAuth 2.0 authorization server and also as a client in order to protect
+  resources by using a policy agent. The high-level steps are as follows.</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p>Set up a policy agent or OpenIG to protect your web resources,
+    including the policy used to protect the resources.</p><p>Make sure you can access the resources using an authentication module
+    that you already know before working with OAuth 2.0.</p></li><li class="listitem"><p>Configure OpenAM's OAuth 2.0 authorization service as described
+    in <a class="xref" href="chap-oauth2.html#configure-oauth2-authz" title="13.2.&nbsp;Configuring the OAuth 2.0 Authorization Service">Section&nbsp;13.2, &#8220;Configuring the OAuth 2.0 Authorization Service&#8221;</a>.</p></li><li class="listitem"><p>Configure an OpenAM OAuth 2.0 authentication module instance using
+    the <a href="../../admin-guide/index/chap-auth-services.html#oauth2-module-conf-hints" class="link"><em class="citetitle">Hints For the
+    OAuth 2.0 Authentication Module</em></a> with the OpenAM
+    authorization service endpoints.</p></li><li class="listitem"><p>Register the OAuth 2.0 authentication module as an OAuth 2.0
+    confidential client as described in <a class="xref" href="chap-oauth2.html#register-oauth2-client" title="13.3.&nbsp;Registering OAuth 2.0 Clients With the Authorization Service">Section&nbsp;13.3, &#8220;Registering OAuth 2.0 Clients With the Authorization Service&#8221;</a>.</p></li><li class="listitem"><p>Logout and access the protected resources to see the process in
+    action.</p></li></ol></div><div class="example"><a name="protect-web-site-with-oauth2"></a><div class="example-title">Example&nbsp;13.1.&nbsp;Web Site Protected With OAuth 2.0</div><div class="example-contents"><p>This example pulls everything together (except security
+   considerations), using OpenAM as an OAuth 2.0 authorization server,
+   OAuth 2.0 client, and "resource server" by protecting web resources with
+   a policy agent.</p><p>This example uses two hosts, <code class="literal">oauth2.example.com</code>
+   where OpenAM is deployed at
+   <code class="literal">http://oauth2.example.com:8080/openam</code>, and
+   <code class="literal">www.example.com</code> where the resources to protect are
+   deployed in Apache Tomcat at
+   <code class="literal">http://www.example.com:8080/examples</code>.</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p>Set up an OpenAM policy agent and policy in the top-level realm,
+     <code class="literal">/</code>, to protect resources. So far this is standard
+     OpenAM, unrelated to OAuth 2.0.</p><p>See the <a href="../../web-install-guide/index/index.html" class="link"><em class="citetitle">OpenAM Web Policy
+     Agent  Installation Guide</em></a>
+     or <a href="../../jee-install-guide/index/index.html" class="link"><em class="citetitle">OpenAM Java EE Policy
+     Agent  Installation Guide</em></a>
+     for instructions on installing a policy agent. This example relies on the
+     Apache Tomcat Java EE policy agent, configured to protect resources in
+     Apache Tomcat at <code class="literal">http://www.example.com:8080/</code>.</p><p>The policies for this example protect the Apache Tomcat examples
+     under <code class="literal">http://www.example.com:8080/examples/</code>, allowing
+     GET and POST operations by all authenticated users. For more information
+     on creating policies, see <a href="../../admin-guide/index/chap-authz-policy.html#configure-authz-policy" class="link"><em class="citetitle">Configuring
+     Policies</em></a>.</p><p>After setting up the policy agent and the policy, you can make sure
+     everything is working by attempting to access a protected resource, in this
+     case <code class="literal">http://www.example.com:8080/examples/</code>. The policy
+     agent should redirect you to OpenAM to authenticate with the default
+     authentication module, where you can login as user <code class="literal">demo</code>
+     password <code class="literal">changeit</code>. After successful authentication,
+     OpenAM redirects your browser back to the protected resource and the
+     policy agent lets you get the protected resource, in this case the Tomcat
+     examples top page.</p><div class="mediaobject" align="center"><a name="figure-oauth2-examples"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-examples.png" align="middle" height="360" alt="Successfully accessing the Apache Tomcat examples"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-examples.html" target="longdesc">D</a>]</span></div></div></li><li class="listitem"><p>Configure OpenAM's OAuth 2.0 authorization service as described
+     in <a class="xref" href="chap-oauth2.html#configure-oauth2-authz" title="13.2.&nbsp;Configuring the OAuth 2.0 Authorization Service">Section&nbsp;13.2, &#8220;Configuring the OAuth 2.0 Authorization Service&#8221;</a>.</p><p>The authorization endpoint to protect in this example is at
+     <code class="literal">http://oauth2.example.com:8080/openam/oauth2/authorize</code>.</p></li><li class="listitem"><p>Configure an OpenAM OAuth 2.0 authentication module instance for
+     the top-level realm.</p><p>Under Access Control &gt; / (Top-Level Realm) &gt; Authentication
+     &gt; Module Instances, click New. Name the module
+     <code class="literal">OAuth2</code>, and select the OAuth 2.0 type, then click
+     OK to save your work.</p><p>Then click Authentication &gt; Module Instances &gt; OAuth2 to open
+     the OAuth 2.0 client configuration page. This page offers numerous options.
+     The key settings for this example are the following.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Client Id</span></dt><dd><p>This is the client identifier used to register your client with
+        OpenAM's authorization server, and then used when your client must
+        authenticate to OpenAM.</p><p>Set this to <code class="literal">myClientID</code> for this example.</p></dd><dt><span class="term">Client Secret</span></dt><dd><p>This is the client password used to register your client with
+        OpenAM's authorization server, and then used when your client must
+        authenticate to OpenAM.</p><p>Set this to <code class="literal">password</code> for this example. Make
+        sure you use strong passwords when you actually deploy OAuth 2.0.</p></dd><dt><span class="term">Authentication Endpoint URL</span></dt><dd><p>In this example,
+        <code class="literal">http://oauth2.example.com:8080/openam/oauth2/authorize</code>.</p><p>This OpenAM endpoint can take additional parameters. In
+        particular you must specify the realm if the OpenAM OAuth 2.0
+        provider is configured for a subrealm rather than / (Top-Level
+        Realm).</p><p>For example, if the OAuth 2.0 provider is configured for the
+        realm <code class="literal">/customers</code>, then use the following URL:
+        <code class="literal">https://openam.example.com:8443/openam/oauth2/authorize?realm=/customers</code></p><p>The <code class="literal">/oauth2/authorize</code> endpoint can also take
+        <code class="literal">module</code> and <code class="literal">service</code> parameters. Use
+        either as described in <a href="../../admin-guide/index/chap-auth-services.html#authn-from-browser" class="link"><em class="citetitle">Authenticating To OpenAM</em></a>, where
+        <code class="literal">module</code> specifies the authentication module instance
+        to use or <code class="literal">service</code> specifies the authentication chain
+        to use when authenticating the resource owner.</p></dd><dt><span class="term">Access Token Endpoint URL</span></dt><dd><p>In this example,
+        <code class="literal">http://oauth2.example.com:8080/openam/oauth2/access_token</code>.</p><p>This OpenAM endpoint can take additional parameters. In
+        particular you must specify the realm if the OpenAM OAuth 2.0
+        provider is configured for a subrealm rather than / (Top-Level
+        Realm).</p><p>For example, if the OAuth 2.0 provider is configured for the
+        realm <code class="literal">/customers</code>, then use the following URL:
+        <code class="literal">https://openam.example.com:8443/openam/oauth2/access_token?realm=/customers</code></p></dd><dt><span class="term">User Profile Service URL</span></dt><dd><p>In this example,
+        <code class="literal">http://oauth2.example.com:8080/openam/oauth2/tokeninfo</code>.</p></dd><dt><span class="term">Scope</span></dt><dd><p>In this example, <code class="literal">cn</code>.</p><p>The demo user has common name <code class="literal">demo</code> by default,
+        so by setting this to <code class="literal">cn|Read your user name</code>, OpenAM
+        can get the value of the attribute without the need to create
+        additional subjects, or to update existing subjects. The description,
+        <code class="literal">Read your user name</code>, is shown to the resource owner
+        in the consent page.</p></dd><dt><span class="term">OAuth2 Access Token Profile Service Parameter name</span></dt><dd><p>Identifies the parameter that contains the access token value, which
+              in this example is <code class="literal">access_token</code>.</p></dd><dt><span class="term">Proxy URL</span></dt><dd><p>The client redirect URL, which in this example is
+        <code class="literal">http://oauth2.example.com:8080/openam/oauth2c/OAuthProxy.jsp</code>.</p></dd><dt><span class="term">Attribute Mapper</span></dt><dd><p>In this example, 
+        <code class="literal">org.forgerock.openam.authentication.modules.oauth2.DefaultAccountMapper</code>.</p></dd><dt><span class="term">Account Mapper Configuration</span></dt><dd><p>In this example, <code class="literal">cn=cn</code>.</p></dd><dt><span class="term">Create account if it does not exist</span></dt><dd><p>In this example, disable this functionality.</p><p>OpenAM can create local accounts based on the account information
+        returned by the authorization server. For this example, map all users
+        to the anonymous account to keep it simple.</p></dd><dt><span class="term">Map to anonymous user</span></dt><dd><p>In this example, enable this functionality.</p></dd></dl></div></li><li class="listitem"><p>Register the OAuth 2.0 authentication module as an OAuth 2.0
+     confidential client as described in <a class="xref" href="chap-oauth2.html#register-oauth2-client" title="13.3.&nbsp;Registering OAuth 2.0 Clients With the Authorization Service">Section&nbsp;13.3, &#8220;Registering OAuth 2.0 Clients With the Authorization Service&#8221;</a>.</p><p>Under Access Control &gt; / (Top-Level Realm) &gt; Agents &gt;
+     OAuth 2.0 Client &gt; Agents &gt; <code class="literal">myClientID</code>, adjust
+     the following settings.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Client type</span></dt><dd><p>In this example, <code class="literal">confidential</code>. OpenAM protects
+        its credentials as an OAuth 2.0 client.</p></dd><dt><span class="term">Redirection URIs</span></dt><dd><p>In this example,
+        <code class="literal">http://oauth2.example.com:8080/openam/oauth2c/OAuthProxy.jsp</code>.</p></dd><dt><span class="term">Scopes</span></dt><dd><p>In this example, <code class="literal">cn</code>.</p></dd></dl></div></li><li class="listitem"><p>Before you try it out, you must make the following additional
+     change to the configuration.</p><p>Your OpenAM OAuth 2.0 client authentication module is not part
+     of the default chain, and therefore OpenAM does not call it unless
+     you specifically request the OAuth 2.0 client authentication
+     module.</p><p>To cause the policy agent to request your OAuth 2.0 client
+     authentication module explicitly, browse in OpenAM console to your
+     <span class="emphasis"><em>policy agent profile configuration</em></span>, in this case
+     Access Control &gt; / (Top-Level Realm) &gt; Agents &gt; J2EE &gt;
+     Agents &gt; <code class="literal">Tomcat</code> &gt; OpenAM Services &gt; OpenAM
+     Login URL, and add
+     <code class="literal">http://oauth2.example.com:8080/openam/UI/Login?module=OAuth2</code>,
+     moving it to the top of the list.</p><p>Save your work.</p><p>This ensures that the policy agent directs the resource owner
+     to OpenAM with the instruction to authenticate using the
+     <code class="literal">OAuth2</code> authentication module.</p></li><li class="listitem"><p>Try it out.</p><p>First make sure you are logged out of OpenAM, for example by
+     browsing to the logout URL, in this case
+     <code class="literal">http://oauth2.example.com:8080/openam/UI/Logout</code>.</p><p>Next attempt to access the protected resource, in this case
+     <code class="literal">http://www.example.com:8080/examples/</code>.</p><p>If everything is set up properly, the policy agent redirects your
+     browser to the login page of OpenAM with <code class="literal">module=OAuth2</code>
+     among other query string parameters. After you authenticate, for example
+     as user <code class="literal">demo</code>, password <code class="literal">changeit</code>,
+     OpenAM presents you with an authorization decision page.</p><div class="mediaobject" align="center"><a name="figure-oauth2-authz-page"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-authz-page.png" align="middle" height="360" alt="OpenAM presenting authorization decision page to resource owner"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-authz-page.html" target="longdesc">D</a>]</span></div></div><p>When you click Allow, the authorization service creates an SSO
+     session, and redirects the client back to the resource, thus allowing
+     the client to access the protected resource. If you configured an attribute
+     on which to store the saved consent decision, and you choose to save the
+     consent decision for this authorization, then OpenAM can use that saved
+     decision to avoid prompting you for authorization next time the client
+     accesses the resource, but only ensure that you have authenticated and
+     have a valid session.</p><div class="mediaobject" align="center"><a name="figure-oauth2-examples-again"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/oauth2-examples.png" align="middle" height="360" alt="Successfully accessing the Apache Tomcat examples"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-oauth2-examples-again.html" target="longdesc">D</a>]</span></div></div></li></ol></div></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="oauth2-sp-and-authz"></a>13.6.&nbsp;Configuring OpenAM as Both SAML 2.0 Service Provider &amp; OAuth 2.0
+  Authorization Server</h2></div></div></div><p>As described in <a class="xref" href="chap-oauth2.html#oauth2-saml2-bearer" title="13.1.1.5.&nbsp;SAML 2.0 Bearer Assertion Profiles">Section&nbsp;13.1.1.5, &#8220;SAML 2.0 Bearer Assertion Profiles&#8221;</a>, OpenAM as
+  OAuth 2.0 authorization server can handle the profile where a SAML 2.0
+  assertion borne by the client functions as an authorization grant to get
+  an access token. This lets a client get an access token when a resource owner
+  completes SAML 2.0 Web Single Sign-On.</p><p>You can configure OpenAM as both SAML 2.0 service provider and OAuth
+  2.0 authorization server, using an built-in adapter class to POST assertions
+  returned to the service provider to the access token endpoint of the
+  authorization server. This allows clients to send a resource owner to the
+  identity provider for SAML 2.0 web SSO, get an assertion at the service
+  provider, and retrieve an access token from the authorization server. In other
+  words, once this scenario is configured, the client must only direct the
+  resource owner to start web SSO as described in <a href="../../admin-guide/index/chap-federation.html#using-saml2-sso-slo" class="link"><em class="citetitle">Using SAML 2.0
+  Single Sign-On &amp; Single Logout</em></a>, and then retrieve the
+  access token on success or handle the error condition on failure.</p><div class="procedure"><a name="configure-oauth2-sp-and-authz"></a><div class="procedure-title">Procedure&nbsp;13.4.&nbsp;To Get an Access Token From SAML 2.0 Web SSO</div><div class="itemizedlist"><p>For this scenario to work, the following conditions must be met.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>The client must make the resource owner understand that by
+     authenticating to the SAML 2.0 identity provider the resource owner grants
+     the client access to the protected resources. OpenAM does not present the
+     resource owner with an authorization decision.</p></li><li class="listitem"><p>The SAML 2.0 identity provider issuing the assertion must sign the
+     assertion, and must correctly handle the name ID for the subject.</p></li><li class="listitem"><p>OpenAM as relying party must request that assertions are signed, must
+     verify the signatures on assertions, must correctly handle name IDs
+     from the issuer, and must use the built-in
+     <code class="literal">org.forgerock.restlet.ext.oauth2.flow.OAuth2Saml2GrantSPAdapter</code>
+     adapter class in the service provider configuration to POST assertions
+     to the OAuth 2.0 authorization service.</p></li><li class="listitem"><p>The OAuth 2.0 authorization service and SAML 2.0 service provider
+     must be configured together on the same OpenAM server.</p></li><li class="listitem"><p>An OAuth 2.0 client configuration on OpenAM with the same name as
+     the service provider entity ID must be set up on OpenAM.</p></li><li class="listitem"><p>The OAuth 2.0 client initiating the process must be able to consume
+     the access token and to handle errors if necessary.</p></li></ul></div><p>Follow these steps. The test configuration hints in this procedure let
+   you prepare configuration to test with the demo user created in OpenAM by
+   default.</p><ol class="procedure" type="1"><li class="step"><p>Make sure the SAML 2.0 identity provider signs assertions and that
+    name IDs are correctly configured to map resource owner accounts.</p><p>When configuring OpenAM as a hosted identity provider follow these
+    steps.</p><ol type="a" class="substeps"><li class="step"><p>Make sure the Signing Key is properly configured on setup.</p><p>For a test configuration, select the <code class="literal">test</code>
+      certificate shown in the Common Tasks &gt; Create Hosted Service Provider
+      wizard.</p></li><li class="step"><p>Make sure name IDs are properly configured.</p><p>For a test configuration, in the OpenAM console under Federation
+      &gt; Entity Providers &gt; <em class="replaceable"><code>IDP name</code></em> &gt;
+      NameID Value Map, add
+      <code class="literal">urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified=cn</code>
+      and then Save your work.</p></li></ol><p>For more detail on configuring OpenAM as a SAML 2.0 identity provider,
+    see <a href="../../admin-guide/index/chap-federation.html#configure-idp" class="link"><em class="citetitle">Configuring
+    Identity Providers</em></a>.</p></li><li class="step"><p>Configure OpenAM as service provider.</p><ol type="a" class="substeps"><li class="step"><p>Set up a hosted service provider in OpenAM console under
+      Common Tasks &gt; Create Hosted Service Provider, keeping track of
+      the name, such as <code class="literal">https://www.sp.example:8443/openam</code>,
+      and selecting Use default attribute mapping from Identity Provider.</p><p>For details on configuring OpenAM as a SAML 2.0 service provider,
+      see <a href="../../admin-guide/index/chap-federation.html#configure-sp" class="link"><em class="citetitle">Configuring
+      Service Providers</em></a>.</p></li><li class="step"><p>Under Federation &gt; Entity Providers &gt; <em class="replaceable"><code>SP
+      name</code></em> &gt; Assertion Content &gt; Request/Response Signing,
+      check Assertions Signed.</p></li><li class="step"><p>For a test configuration, in Federation &gt; Entity Providers &gt;
+      <em class="replaceable"><code>SP name</code></em> &gt; Assertion Content &gt; NameID
+      Format List, remove all but
+      <code class="literal">urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</code>,
+      and then Save your work.</p></li><li class="step"><p>In Federation &gt; Entity Providers &gt; <em class="replaceable"><code>SP
+      name</code></em> &gt; Assertion Processing &gt; Adapter, add
+      <code class="literal">org.forgerock.restlet.ext.oauth2.flow.OAuth2Saml2GrantSPAdapter</code>,
+      and then Save your work.</p><p>This is the adapter class that POSTs the SAML 2.0 assertion to
+      the OAuth 2.0 access token endpoint.</p></li><li class="step"><p>Use the wizard under Common Tasks &gt; Register Remote Identity
+      Provider to import the identity provider metadata.</p></li></ol></li><li class="step"><p>Make sure the identity provider imports the metadata for your
+    service provider.</p><p>If your service provider is at
+    <code class="literal">https://www.sp.example:8443/openam</code>, then the metadata
+    can be accessed at
+    <code class="literal">https://www.sp.example:8443/openam/saml2/jsp/exportmetadata.jsp</code>.</p></li><li class="step"><p>On the service provider OpenAM server, set up the OAuth 2.0
+    authorization server as described in
+    <a class="xref" href="chap-oauth2.html#configure-oauth2-authz" title="13.2.&nbsp;Configuring the OAuth 2.0 Authorization Service">Section&nbsp;13.2, &#8220;Configuring the OAuth 2.0 Authorization Service&#8221;</a>.</p><p>For a test configuration, set the realm to <code class="literal">/</code>, and
+    accept the defaults.</p></li><li class="step"><p>On the service provider and authorization server OpenAM server, set
+    up an OAuth 2.0 client profile with the same name as the service
+    provider under Access Control &gt; <em class="replaceable"><code>realm</code></em> &gt;
+    Agents &gt; OAuth 2.0 Client &gt; New...</p><p>For example, if the service provider name is
+    <code class="literal">https://www.sp.example:8443/openam</code>, then that is also
+    the name of the OAuth 2.0 client profile.</p><p>You can make additional changes to the client profile if necessary.
+    See <a class="xref" href="chap-oauth2.html#register-oauth2-client" title="13.3.&nbsp;Registering OAuth 2.0 Clients With the Authorization Service">Section&nbsp;13.3, &#8220;Registering OAuth 2.0 Clients With the Authorization Service&#8221;</a> for details.</p></li><li class="step"><p>Test your configuration.</p><ol type="a" class="substeps"><li class="step"><p>Logout of all OpenAM servers.</p></li><li class="step"><p>Initiate SAML 2.0 Web SSO.</p><p>For example, if your identity provider is at
+      <code class="literal">https://www.idp.example:8443/openam</code> with meta alias
+      <code class="literal">/idp</code> and your service provider is at
+      <code class="literal">https://www.sp.example:8443/openam</code>, then browse to the
+      following URL (without line breaks or spaces).</p><pre class="brush: plain;">http://www.idp.example:8443/openam/saml2/jsp/idpSSOInit.jsp
+ ?metaAlias=/idp&amp;spEntityID=http://www.sp.example:8443/openam</pre><p>For other configurations, see <a href="../../admin-guide/index/chap-federation.html#using-saml2-sso-slo" class="link"><em class="citetitle">Using SAML 2.0
+      Single Sign-On &amp; Single Logout</em></a>.</p></li><li class="step"><p>Login to the identity provider.</p><p>For OpenAM, login with user name <code class="literal">demo</code> and
+      password <code class="literal">changeit</code>.</p></li><li class="step"><p>Login to the service provider.</p><p>For OpenAM, login with user name <code class="literal">demo</code> and
+      password <code class="literal">changeit</code>.</p></li><li class="step"><p>See the resulting access token on successful login.</p><p>The result looks something like this, all on one line.</p><pre class="brush: plain;">{
+    "expires_in": 59,
+    "token_type": "Bearer",
+    "access_token": "f0f731e0-6013-47e3-9c07-da598157a85f"
+}</pre></li></ol></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="oauth2-security-considerations"></a>13.7.&nbsp;Security Considerations</h2></div></div></div><p>OAuth 2.0 messages involve credentials and access tokens that allow
+  the bearer to retrieve protected resources. Therefore, do not let an attacker
+  capture requests or responses. Protect the messages going across the
+  network.</p><p>RFC 6749 includes a number of <a class="link" href="http://tools.ietf.org/html/rfc6749#section-10" target="_blank">Security
+  Considerations</a>, and also requires Transport Layer Security (TLS)
+  to protect sensitive messages. Make sure you read the section covering
+  <em class="citetitle">Security Considerations</em>, and that you can implement
+  them in your deployment.</p><p>Also, especially when deploying a mix of other clients and resource
+  servers, take into account the points covered in the Internet-Draft, <a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-v2-threatmodel" target="_blank"><em class="citetitle">OAuth 2.0 Threat Model and Security
+  Considerations</em></a>, before putting your service into
+  production.</p></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e17247" class="footnote"><p><a href="#d0e17247" class="para"><sup class="para">[8] </sup></a>Read
+  <a class="link" href="http://tools.ietf.org/html/rfc6749" target="_blank">RFC 6749</a> to understand the authorization framework itself.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-federation.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-openid-connect.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;12.&nbsp;Managing SAML 2.0 Federation&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;14.&nbsp;Managing OpenID Connect 1.0 Authorization</td></tr></table></div>
+</html>

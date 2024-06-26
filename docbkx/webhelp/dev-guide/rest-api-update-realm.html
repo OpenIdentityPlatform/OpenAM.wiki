@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>3.13.4. Updating Realms -  - OpenAM Developer's Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Developer's Guide" />
+      <link rel="up" href="rest-api-crud-realm.html" title="3.13. Realm Management" />
+      <link rel="prev" href="rest-api-read-realm.html" title="3.13.3. Reading Realms" />
+      <link rel="next" href="rest-api-delete-realm.html" title="3.13.5. Deleting Realms" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="3.13.4. Updating Realms" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-6826";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Developer's Guide<br />3.13. Realm Management
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="rest-api-read-realm.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="rest-api-crud-realm.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="rest-api-delete-realm.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h3 class="title"><a id="rest-api-update-realm"></a>3.13.4. Updating Realms
+                     </h3>
+                  </div>
+               </div>
+            </div>
+            <p>OpenAM lets administrators update realms. To update a realm, do an HTTP PUT 
+                  of the JSON representation of the changes to
+                  <code class="literal">/json/realms/<em class="replaceable"><code>realm-id</code></em></code>.
+            </p>
+            <p>The following example shows how to update a realm.</p><pre class="screen">$ curl --request PUT --header "iplanetDirectoryPro: AQIC5...Y3MTAx*"
+ --header "Content-Type: application/json"
+ --data '{ "sunOrganizationStatus": "Active" }'
+ https://openam.example.com:8443/openam/json/realms/testRealm</pre><p>As shown in the example, OpenAM returns the JSON representation of the
+                   profile on success. On failure, OpenAM returns a JSON representation of the
+                   error including the
+                   <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.
+            </p>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-api-overview.html" tabindex="1">1. OpenAM APIs and Protocols</a></span><ul>
+                              <li><span class="file"><a href="openam-apis.html" tabindex="1">1.1. OpenAM APIs</a></span></li>
+                              <li><span class="file"><a href="openam-spis.html" tabindex="1">1.2. OpenAM SPIs</a></span></li>
+                              <li><span class="file"><a href="openam-ipv.html" tabindex="1">1.3. OpenAM, IPv4, and IPv6</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-client-dev.html" tabindex="1">2. Developing Client Applications</a></span></li>
+                        <li><span class="file"><a href="chap-rest.html" tabindex="1">3. Using RESTful Web Services</a></span><ul>
+                              <li><span class="file"><a href="about-openam-rest-api.html" tabindex="1">3.1. About the RESTful API</a></span></li>
+                              <li><span class="file"><a href="c66-encoding.html" tabindex="1">3.2. Token Encoding</a></span></li>
+                              <li><span class="file"><a href="rest-api-auth.html" tabindex="1">3.3. Authentication &amp; Logout</a></span><ul>
+                                    <li><span class="file"><a href="rest-api-auth-json.html" tabindex="1">3.3.1. Authentication &amp; Logout</a></span></li>
+                                    <li><span class="file"><a href="rest-api-auth-legacy.html" tabindex="1">3.3.2. Authentication &amp; Logout (Legacy API)</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="rest-api-cookie-info.html" tabindex="1">3.4. Cookie Information</a></span></li>
+                              <li><span class="file"><a href="rest-api-tokens.html" tabindex="1">3.5. Token Validation, Attribute Retrieval</a></span></li>
+                              <li><span class="file"><a href="rest-api-authz.html" tabindex="1">3.6. Authorization</a></span><ul>
+                                    <li><span class="file"><a href="rest-api-policy-decisions.html" tabindex="1">3.6.1. Requesting Policy Decisions</a></span></li>
+                                    <li><span class="file"><a href="rest-api-policy-management.html" tabindex="1">3.6.2. Managing Policies</a></span><ul>
+                                          <li><span class="file"><a href="rest-api-policy-management-create.html" tabindex="1">3.6.2.1. Creating Policies</a></span></li>
+                                          <li><span class="file"><a href="rest-api-policy-management-read.html" tabindex="1">3.6.2.2. Reading Policies</a></span></li>
+                                          <li><span class="file"><a href="rest-api-policy-management-update.html" tabindex="1">3.6.2.3. Updating Policies</a></span></li>
+                                          <li><span class="file"><a href="rest-api-policy-management-delete.html" tabindex="1">3.6.2.4. Deleting Policies</a></span></li>
+                                          <li><span class="file"><a href="rest-api-policy-management-query.html" tabindex="1">3.6.2.5. Querying Policies</a></span></li>
+                                       </ul>
+                                    </li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="rest-api-oauth2.html" tabindex="1">3.7. OAuth 2.0 Authorization</a></span><ul>
+                                    <li><span class="file"><a href="rest-api-oauth2-client-endpoints.html" tabindex="1">3.7.1. OAuth 2.0 Client &amp; Resource Server Endpoints</a></span></li>
+                                    <li><span class="file"><a href="rest-api-oauth2-token-admin-endpoint.html" tabindex="1">3.7.2. OAuth 2.0 Token Administration Endpoint</a></span></li>
+                                    <li><span class="file"><a href="rest-api-oauth2-client-admin-endpoint.html" tabindex="1">3.7.3. OAuth 2.0 Client Administration Endpoint</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="rest-api-openid-connect.html" tabindex="1">3.8. OpenID Connect 1.0</a></span><ul>
+                                    <li><span class="file"><a href="rest-api-openid-connect-discovery.html" tabindex="1">3.8.1. Discovering OpenID Connect 1.0 Configuration</a></span></li>
+                                    <li><span class="file"><a href="rest-api-openid-connect-dynamic-registration.html" tabindex="1">3.8.2. Registering OpenID Connect 1.0 Clients</a></span></li>
+                                    <li><span class="file"><a href="rest-api-openid-connect-authorization.html" tabindex="1">3.8.3. Performing OpenID Connect 1.0 Client Authorization</a></span></li>
+                                    <li><span class="file"><a href="rest-api-openid-connect-session.html" tabindex="1">3.8.4. Managing OpenID Connect 1.0 Sessions</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="rest-api-self-registration.html" tabindex="1">3.9. User Self-Registration</a></span></li>
+                              <li><span class="file"><a href="rest-api-password-reset.html" tabindex="1">3.10. Resetting Forgotten Passwords</a></span></li>
+                              <li><span class="file"><a href="rest-api-logging.html" tabindex="1">3.11. Logging</a></span></li>
+                              <li><span class="file"><a href="rest-api-crud-identity.html" tabindex="1">3.12. Identity Management</a></span><ul>
+                                    <li><span class="file"><a href="rest-api-create-identity.html" tabindex="1">3.12.1. Creating Identities</a></span></li>
+                                    <li><span class="file"><a href="rest-api-read-identity.html" tabindex="1">3.12.2. Reading Identities</a></span></li>
+                                    <li><span class="file"><a href="rest-api-update-identity.html" tabindex="1">3.12.3. Updating Identities</a></span></li>
+                                    <li><span class="file"><a href="rest-api-delete-identity.html" tabindex="1">3.12.4. Deleting Identities</a></span></li>
+                                    <li><span class="file"><a href="rest-api-query-identity.html" tabindex="1">3.12.5. Listing Identities</a></span></li>
+                                    <li><span class="file"><a href="rest-api-create-legacy.html" tabindex="1">3.12.6. Creating Identities (Legacy API)</a></span></li>
+                                    <li><span class="file"><a href="rest-api-read-legacy.html" tabindex="1">3.12.7. Reading &amp; Searching for Identities (Legacy API)</a></span></li>
+                                    <li><span class="file"><a href="rest-api-update-legacy.html" tabindex="1">3.12.8. Updating Identities (Legacy API)</a></span></li>
+                                    <li><span class="file"><a href="rest-api-delete-legacy.html" tabindex="1">3.12.9. Deleting Identities (Legacy API)</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="rest-api-crud-realm.html" tabindex="1">3.13. Realm Management</a></span><ul>
+                                    <li><span class="file"><a href="rest-api-parameters-realm.html" tabindex="1">3.13.1. Default Parameters for Realms</a></span></li>
+                                    <li><span class="file"><a href="rest-api-create-realm.html" tabindex="1">3.13.2. Creating Realms</a></span></li>
+                                    <li><span class="file"><a href="rest-api-read-realm.html" tabindex="1">3.13.3. Reading Realms</a></span></li>
+                                    <li id="webhelp-currentid"><span class="file"><a href="rest-api-update-realm.html" tabindex="1">3.13.4. Updating Realms</a></span></li>
+                                    <li><span class="file"><a href="rest-api-delete-realm.html" tabindex="1">3.13.5. Deleting Realms</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="rest-dashboard.html" tabindex="1">3.14. Displaying Dashboard Applications</a></span></li>
+                              <li><span class="file"><a href="rest-api-status-codes.html" tabindex="1">3.15. REST Status Codes</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-jdk.html" tabindex="1">4. Using the OpenAM Java SDK</a></span><ul>
+                              <li><span class="file"><a href="install-jdk-samples.html" tabindex="1">4.1. Installing OpenAM Client SDK Samples</a></span></li>
+                              <li><span class="file"><a href="about-jdk.html" tabindex="1">4.2. About the OpenAM Java SDK</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-authentication.html" tabindex="1">5. Authenticating Using OpenAM Java SDK</a></span></li>
+                        <li><span class="file"><a href="chap-session.html" tabindex="1">6. Handling Single Sign-On Using OpenAM Java SDK</a></span><ul>
+                              <li><span class="file"><a href="session-receiving-notifications.html" tabindex="1">6.1. Receiving Notifications</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-policy-decisions.html" tabindex="1">7. Requesting Policy Decisions Using OpenAM Java SDK</a></span></li>
+                        <li><span class="file"><a href="chap-xacml.html" tabindex="1">8. Requesting a XACML Policy Decision Using OpenAM Java SDK</a></span></li>
+                        <li><span class="file"><a href="chap-fedlet-java.html" tabindex="1">9. Using Fedlets in Java Web Applications</a></span><ul>
+                              <li><span class="file"><a href="create-install-java-fedlet.html" tabindex="1">9.1. Creating &amp; Installing a Java Fedlet</a></span></li>
+                              <li><span class="file"><a href="fedlet-signing-encryption.html" tabindex="1">9.2. Signing &amp; Encryption For a Fedlet</a></span></li>
+                              <li><span class="file"><a href="customize-java-fedlet.html" tabindex="1">9.3. Customizing a Java Fedlet</a></span><ul>
+                                    <li><span class="file"><a href="fedlet-perform-sso.html" tabindex="1">9.3.1. Performing Single Sign-On</a></span></li>
+                                    <li><span class="file"><a href="fedlet-perform-slo.html" tabindex="1">9.3.2. Performing Single Logout</a></span></li>
+                                    <li><span class="file"><a href="fedlet-perform-attr-query.html" tabindex="1">9.3.3. Performing Attribute Queries</a></span></li>
+                                    <li><span class="file"><a href="fedlet-perform-xacml-query.html" tabindex="1">9.3.4. Performing XACML Queries</a></span></li>
+                                 </ul>
+                              </li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-fedlet-dotnet.html" tabindex="1">10. Using Fedlets in .NET Applications</a></span></li>
+                        <li><span class="file"><a href="chap-sae.html" tabindex="1">11. Using Secure Attribute Exchange</a></span><ul>
+                              <li><span class="file"><a href="sae-install-prerequisites.html" tabindex="1">11.1. Installing the Samples</a></span></li>
+                              <li><span class="file"><a href="sae-security-prerequisites.html" tabindex="1">11.2. Preparing to Secure SAE Communications</a></span></li>
+                              <li><span class="file"><a href="sae-secure-idp.html" tabindex="1">11.3. Securing the Identity Provider Side</a></span></li>
+                              <li><span class="file"><a href="sae-secure-sp.html" tabindex="1">11.4. Securing the Service Provider Side</a></span></li>
+                              <li><span class="file"><a href="sae-trying-it-out.html" tabindex="1">11.5. Trying It Out</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-csdk.html" tabindex="1">12. Using the OpenAM C API</a></span></li>
+                        <li><span class="file"><a href="chap-extending.html" tabindex="1">13. Extending OpenAM</a></span></li>
+                        <li><span class="file"><a href="chap-custom-attr.html" tabindex="1">14. Customizing Profile Attributes</a></span></li>
+                        <li><span class="file"><a href="chap-oauth2-scopes.html" tabindex="1">15. Customizing OAuth 2.0 Scope Handling</a></span><ul>
+                              <li><span class="file"><a href="design-oauth2-scopes-plugin.html" tabindex="1">15.1. Designing an OAuth 2.0 Scopes Plugin</a></span></li>
+                              <li><span class="file"><a href="build-oauth2-scopes-plugin.html" tabindex="1">15.2. Building an OAuth 2.0 Scopes Plugin</a></span></li>
+                              <li><span class="file"><a href="configure-oauth2-scopes-plugin.html" tabindex="1">15.3. Configuring OpenAM to Use the Plugin</a></span></li>
+                              <li><span class="file"><a href="try-oauth2-scopes-plugin.html" tabindex="1">15.4. Trying the Example Plugin</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-auth-spi.html" tabindex="1">16. Customizing Authentication Modules</a></span><ul>
+                              <li><span class="file"><a href="about-custom-auth-module.html" tabindex="1">16.1. About the Sample Authentication Module</a></span></li>
+                              <li><span class="file"><a href="properties-sample-auth-module.html" tabindex="1">16.2. Sample Auth Properties</a></span></li>
+                              <li><span class="file"><a href="callbacks-file-sample-auth-module.html" tabindex="1">16.3. Sample Auth Callbacks</a></span></li>
+                              <li><span class="file"><a href="authentication-logic-sample-auth-module.html" tabindex="1">16.4. The Sample Authentication Logic</a></span></li>
+                              <li><span class="file"><a href="principal-sample-auth-module.html" tabindex="1">16.5. The Sample Auth Principal</a></span></li>
+                              <li><span class="file"><a href="service-conf-sample-auth-module.html" tabindex="1">16.6. The Sample Auth Service Configuration</a></span></li>
+                              <li><span class="file"><a href="build-config-sample-auth-module.html" tabindex="1">16.7. Building &amp; Installing the Sample Auth Module</a></span><ul>
+                                    <li><span class="file"><a href="building-sample-auth-module.html" tabindex="1">16.7.1. Building the Module</a></span></li>
+                                    <li><span class="file"><a href="installing-sample-auth-module.html" tabindex="1">16.7.2. Installing the Module</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="configuring-testing-sample-auth-module.html" tabindex="1">16.8. Configuring &amp; Testing the Sample Auth Module</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-custom-quota-exhaustion-action.html" tabindex="1">17. Customizing Session Quota Exhaustion Actions</a></span><ul>
+                              <li><span class="file"><a href="create-custom-quota-exhaustion-action.html" tabindex="1">17.1. Creating &amp; Installing a Custom Session Quota Exhaustion Action</a></span></li>
+                              <li><span class="file"><a href="list-custom-quota-exhaustion-actions.html" tabindex="1">17.2. Listing Session Quota Exhaustion Actions</a></span></li>
+                              <li><span class="file"><a href="remove-custom-quota-exhaustion-actions.html" tabindex="1">17.3. Removing a Session Quota Exhaustion Action</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-post-auth.html" tabindex="1">18. Creating a Post Authentication Plugin</a></span><ul>
+                              <li><span class="file"><a href="design-post-authentication-plugin.html" tabindex="1">18.1. Designing Your Post Authentication Plugin</a></span></li>
+                              <li><span class="file"><a href="build-post-authentication-plugin.html" tabindex="1">18.2. Building Your Sample Post Authentication Plugin</a></span></li>
+                              <li><span class="file"><a href="configure-post-authentication-plugin.html" tabindex="1">18.3. Configuring Your Post Authentication Plugin</a></span></li>
+                              <li><span class="file"><a href="test-post-authentication-plugin.html" tabindex="1">18.4. Testing Your Post Authentication Plugin</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-policy-spi.html" tabindex="1">19. Customizing Policy Evaluation</a></span><ul>
+                              <li><span class="file"><a href="about-sample-policy-plugins.html" tabindex="1">19.1. About the Sample Plugins</a></span></li>
+                              <li><span class="file"><a href="configure-sample-policy-plugin.html" tabindex="1">19.2. Configuring A Sample Policy Plugin</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-identity-repo-spi.html" tabindex="1">20. Customizing Identity Data Storage</a></span><ul>
+                              <li><span class="file"><a href="about-idrepo-plugin.html" tabindex="1">20.1. About the Identity Repository Plugin</a></span><ul>
+                                    <li><span class="file"><a href="idrepo-plugin-inheritance.html" tabindex="1">20.1.1. IdRepo Inheritance</a></span></li>
+                                    <li><span class="file"><a href="idrepo-plugin-lifecycle.html" tabindex="1">20.1.2. IdRepo Lifecycle</a></span></li>
+                                    <li><span class="file"><a href="idrepo-plugin-capabilties.html" tabindex="1">20.1.3. IdRepo Plugin Capabilities</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="idrepo-plugin-implementation.html" tabindex="1">20.2. Identity Repository Plugin Implementation</a></span></li>
+                              <li><span class="file"><a href="idrepo-plugin-deployment.html" tabindex="1">20.3. Identity Repository Plugin Deployment</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>5.3. Configuring the XUI -  - OpenAM Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Installation Guide" />
+      <link rel="up" href="chap-custom-ui.html" title="Chapter 5. Customizing the OpenAM End User Pages" />
+      <link rel="prev" href="lookup-for-ui-files.html" title="5.2. How OpenAM Looks Up UI Files" />
+      <link rel="next" href="chap-cts.html" title="Chapter 6. Configuring the Core Token Service (CTS)" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="5.3. Configuring the XUI" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-3990";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Installation Guide<br />Chapter 5. Customizing the OpenAM End User Pages
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="lookup-for-ui-files.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-custom-ui.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-cts.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="basic-xui-configuration"></a>5.3. Configuring the XUI
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <p>XUI is a new, still evolving UI for OpenAM, based on the Backbone.js
+                    JavaScript Model-View-Controller (MVC) framework, Handlebars.js for
+                    templating the "View" in the MVC framework, Underscore.js for the
+                    JavaScript-related utility functions, and a programmable LESS CSS, working
+                    with the OpenAM REST API.
+            </p>
+            <p>Interface Stability: <a href="../admin-guide/interface-stability.html" class="link">Internal</a> (not supported)
+            </p>
+            <p>XUI is not supported for production use.</p>
+            <p>The main XUI configuration file is based on LESS CSS; for more
+                    information, see <a class="link" href="http://lesscss.org/" target="_blank"><em class="citetitle">LESS, the Dynamic Stylesheet Language</em></a>.
+                    If desired, you can incorporate additional LESS CSS features in the XUI,
+                    above and beyond what is shown in the <code class="filename">themeConfig.json</code>
+                    file described in this section.
+            </p>
+            <p>If you want to test the XUI, the first step is to enable it on the login screen. To do so, login
+                    to the OpenAM console as the administrator, and browse to Configuration &gt; Authentication &gt;
+                    Core &gt; XUI Interface &gt; Enabled. The next time you start OpenAM, you will see the following screen:
+            </p>
+            <div class="mediaobject" align="center"><a id="figure-xui-login"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%">
+                  <tr>
+                     <td align="center"><img src="images/xui-login.png" align="middle" height="360" alt="The XUI Login Screen" /></td>
+                  </tr>
+               </table>
+               <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-xui-login.html" target="longdesc">D</a>]</span></div>
+            </div>
+            <p>The look and feel of this login screen and user profile page are defined by the main XUI configuration
+                    file, <code class="filename">themeConfig.json</code>. You can find this file in the
+                    <code class="filename">/path/to/openam/webapps/XUI</code> directory.
+            </p>
+            <p>You can customize the settings in the <code class="filename">themeConfig.json</code> file. For
+                    more information on each parameter in this file, see the Reference Guide chapter on <a href="../reference/chap-xui-parameters.html" class="link">
+                       <em class="citetitle">XUI Configuration Parameters</em></a>.
+            </p>
+            <p>If desired, you can create themes for different realms. This assumes that you have already
+                    configured a realm named <code class="literal">realm1</code>. For more information, see <a href="../admin-guide/chap-realms.html" class="link">
+                       <em class="citetitle">Configuring Realms</em></a> in the OpenAM Administration Guide.
+            </p>
+            <p>Now to create a theme for the second realm, open the
+                    <code class="filename">themeConfig.json</code> file in a text editor. Make a copy of all lines between the
+                    left curly bracket <code class="literal">{</code> after the <code class="literal">themes</code> parameter, and the corresponding
+                    right curly bracket <code class="literal">}</code> towards the end of the file.
+            </p><pre class="screen">{
+     "themes": [
+        {
+            "name": "default",
+            "path": "",
+            "realms": [".*"],
+            "regex": true,
+
+        . . .
+
+                "footer": {
+                    "mailto": "info@forgerock.com",
+                    "phone": "+47 2150108"
+                }
+            }
+        }
+     ]
+}</pre><p>For a new realm named <code class="literal">realm1</code>, the revised <code class="filename">themeConfig.json</code> file
+                    should look similar to:
+            </p><pre class="screen">{
+     "themes": [
+         {
+            "name": "default",
+            "path": "",
+            "realms": [".*"],
+            "regex"" true,
+
+         . . .
+
+                 "footer": {
+                    "mailto": "info@forgerock.com",
+                    "phone": "+47 2150108"
+                 }
+             }
+         },
+         {
+            "name": "realm1",
+            "path": "path/to/realm1/",
+            "realms": ["realm1.*"],
+            "regex": true,
+
+         . . .
+
+                "footer": {
+                    "mailto": "info@example.com",
+                    "phone": "+1 555 555 5555"
+                }
+            }
+         }
+     ]
+}</pre><p>Be careful with the syntax. Do not forget the comma between realms. If in doubt about your JSON syntax,
+                    refer to a validation tool such as <a class="link" href="http://jsonlint.com" target="_blank"><em class="citetitle">The
+                          JSON Validator</em></a>.
+            </p>
+            <p>If you want to keep a parameter used in the default realm, just delete it from the later realm. Except
+                    for the following parameters, realm parameters inherit values from the default: <code class="literal">name</code>,
+                    <code class="literal">path</code>, <code class="literal">realms</code>, and <code class="literal">regex</code>.
+            </p>
+            <p>When configuring new or revised parameters, keep the following tips in mind:</p>
+            <div class="itemizedlist">
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p>The <code class="literal">path</code> to the directory with custom realm settings require a
+                                     trailing forward slash <code class="literal">/</code>.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>Logos may require custom height and width parameters.</p>
+                  </li>
+                  <li class="listitem">
+                     <p>Each of the <code class="literal">lessVars</code> parameters are based on variables defined in files
+                                     in the <code class="filename">/path/to/webapps/openam/XUI/css/user</code> directory.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p>After making changes, use available tools to make sure the file uses correct JSON syntax.</p>
+                  </li>
+                  <li class="listitem">
+                     <p>Each realm after the default requires at least the <code class="literal">name</code>,
+                                     <code class="literal">path</code>, <code class="literal">realms</code>, and <code class="literal">regex</code>
+                                     parameters.
+                     </p>
+                  </li>
+               </ul>
+            </div>
+            <p>When testing different options, make sure to clear the browser cache on a regular basis. Otherwise, changes
+                    that you have made may not be shown in your browser.
+            </p>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-prepare-install.html" tabindex="1">1. Preparing For Installation</a></span><ul>
+                              <li><span class="file"><a href="prepare-networking.html" tabindex="1">1.1. Preparing a Fully-Qualified Domain Name</a></span></li>
+                              <li><span class="file"><a href="prepare-java.html" tabindex="1">1.2. Preparing a Java Environment</a></span><ul>
+                                    <li><span class="file"><a href="prepare-java-sun.html" tabindex="1">1.2.1. Settings For Sun/Oracle Java Environments</a></span></li>
+                                    <li><span class="file"><a href="prepare-java-ibm.html" tabindex="1">1.2.2. Settings For IBM Java Environments</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="prerequisites-file-descriptors.html" tabindex="1">1.3. Setting Maximum File Descriptors</a></span></li>
+                              <li><span class="file"><a href="prepare-configuration-store.html" tabindex="1">1.4. Preparing a Configuration Data Store</a></span></li>
+                              <li><span class="file"><a href="prepare-identity-repository.html" tabindex="1">1.5. Preparing an Identity Repository</a></span></li>
+                              <li><span class="file"><a href="download-openam-software.html" tabindex="1">1.6. Obtaining OpenAM Software</a></span></li>
+                              <li><span class="file"><a href="prepare-apache-tomcat.html" tabindex="1">1.7. Preparing Apache Tomcat</a></span></li>
+                              <li><span class="file"><a href="prepare-glassfish.html" tabindex="1">1.8. Preparing GlassFish</a></span><ul>
+                                    <li><span class="file"><a href="prepare-glassfish-v2.html" tabindex="1">1.8.1. Preparing GlassFish v2</a></span></li>
+                                    <li><span class="file"><a href="prepare-glassfish-v3.html" tabindex="1">1.8.2. Preparing GlassFish v3</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="prepare-jboss-5.html" tabindex="1">1.9. Preparing OpenAM &amp; JBoss 4 or 5</a></span></li>
+                              <li><span class="file"><a href="prepare-jboss-7.html" tabindex="1">1.10. Preparing OpenAM &amp; JBoss AS 7 / EAP 6</a></span></li>
+                              <li><span class="file"><a href="prepare-jetty.html" tabindex="1">1.11. Preparing Jetty</a></span></li>
+                              <li><span class="file"><a href="prepare-oracle-weblogic.html" tabindex="1">1.12. Preparing Oracle WebLogic</a></span></li>
+                              <li><span class="file"><a href="prepare-ibm-websphere.html" tabindex="1">1.13. Preparing IBM WebSphere</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-install-core.html" tabindex="1">2. Installing OpenAM Core Services</a></span></li>
+                        <li><span class="file"><a href="chap-install-tools.html" tabindex="1">3. Installing OpenAM Tools</a></span></li>
+                        <li><span class="file"><a href="chap-install-das.html" tabindex="1">4. Installing OpenAM Distributed Authentication</a></span></li>
+                        <li><span class="file"><a href="chap-custom-ui.html" tabindex="1">5. Customizing the OpenAM End User Pages</a></span><ul>
+                              <li><span class="file"><a href="update-classic-ui.html" tabindex="1">5.1. Updating the Classic UI</a></span></li>
+                              <li><span class="file"><a href="lookup-for-ui-files.html" tabindex="1">5.2. How OpenAM Looks Up UI Files</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="basic-xui-configuration.html" tabindex="1">5.3. Configuring the XUI</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-cts.html" tabindex="1">6. Configuring the Core Token Service (CTS)</a></span><ul>
+                              <li><span class="file"><a href="cts-config.html" tabindex="1">6.1. CTS Configuration Parameters</a></span></li>
+                              <li><span class="file"><a href="cts-schema.html" tabindex="1">6.2. Preparing an OpenDJ Directory Service for CTS</a></span></li>
+                              <li><span class="file"><a href="cts-acis.html" tabindex="1">6.3. CTS Access Control Instructions</a></span></li>
+                              <li><span class="file"><a href="cts-replication.html" tabindex="1">6.4. CTS and OpenDJ Replication</a></span></li>
+                              <li><span class="file"><a href="cts-deployment.html" tabindex="1">6.5. CTS Deployment Scenario</a></span></li>
+                              <li><span class="file"><a href="cts-token-size.html" tabindex="1">6.6. Managing CTS Tokens</a></span></li>
+                              <li><span class="file"><a href="cts-general-recommend.html" tabindex="1">6.7. General Recommendations for CTS Configuration</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-session-failover.html" tabindex="1">7. Setting Up OpenAM Session Failover</a></span></li>
+                        <li><span class="file"><a href="chap-uninstall.html" tabindex="1">8. Removing OpenAM Software</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

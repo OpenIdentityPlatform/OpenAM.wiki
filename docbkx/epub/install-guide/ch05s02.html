@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.2. How OpenAM Looks Up UI Files</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="lookup-for-ui-files"/>5.2. How OpenAM Looks Up UI Files</h1></div></div></div><p>This section provides a more complete description of how OpenAM looks
+  up UI files.</p><div class="variablelist"><p>OpenAM uses the following information to look up the UI files.</p><dl class="variablelist"><dt><span class="term">Configuration suffix RDN</span></dt><dd><p>When you set up the OpenAM to store its configuration in a directory
+     server, you provide the distinguished name of the configuration suffix,
+     by default <code class="literal"/>, therefore, the
+     relative distinguished name attribute value is <code class="literal">openam</code>.</p></dd><dt><span class="term">Client (browser) locale language</span></dt><dd><p>The client can specify a locale, which can consist of both a
+     language and a territory, such as <code class="literal">en_GB</code> for British
+     English. The language in this case is <code class="literal">en</code>.</p></dd><dt><span class="term">Client (browser) locale territory</span></dt><dd><p>If the client local is <code class="literal">en_GB</code>, then the territory
+     in this case is <code class="literal">GB</code>.</p></dd><dt><span class="term">Platform locale language</span></dt><dd><p>The platform locale, defined for the platform where OpenAM runs,
+     can also consist of both a language and a territory, such as
+     <code class="literal">hu_HU</code>. In this example the platform locale language is
+     <code class="literal">hu</code> for Hungarian.</p></dd><dt><span class="term">Platform locale territory</span></dt><dd><p>If the platform locale is <code class="literal">hu_HU</code>, the platform
+     locale territory is <code class="literal">HU</code> for Hungary.</p></dd><dt><span class="term">Realm</span></dt><dd><p>Realms can be nested. OpenAM uses the nesting as necessary to look
+     for files specific to a sub-realm before looking in the parent
+     realm.</p><p>For all realms below the top level realm, OpenAM adds a 
+     <code class="filename">services</code> directory before the realm to the search
+     path.</p></dd><dt><span class="term">Client name</span></dt><dd><p>Client names identify the type of client. The default,
+     <code class="literal">html</code>, is the only client name used unless client
+     detection mode is enabled. When client detection mode is enabled, the
+     client name can be different for mobile clients, for example.</p></dd><dt><span class="term">File name</span></dt><dd><p>File names are not themselves localized. Thus
+     <code class="filename">Login.jsp</code> has the same name for all locales, for
+     example.</p></dd></dl></div><p>OpenAM tries first to find the most specific file for the realm and
+  local requested, gradually falling back on less specific alternatives, then
+  on other locales. The first and most specific location as follows.</p><div class="literallayout"><p><em class="replaceable"><code>suffix</code></em>_<em class="replaceable"><code>client-locale-language</code></em>_<em class="replaceable"><code>client-locale-territory</code></em>/services/<em class="replaceable"><code>realm</code></em>/<em class="replaceable"><code>client-name</code></em>/<em class="replaceable"><code>file-name</code></em></p></div><div class="example"><a id="example-ui-file-lookup"/><p class="title"><strong>Example 5.1. UI File Lookup</strong></p><div class="example-contents"><p>OpenAM looks up <code class="filename">Login.jsp</code> in the following order
+   for a realm named <code class="literal">realm</code>, with the browser requesting
+   <code class="literal">en_GB</code> locale, the platform locale being
+   <code class="literal">hu_HU</code>, and the configuration suffix named
+   <code class="literal">o=openam</code>. The client name used in this example is the
+   generic client name <code class="literal">html</code>.</p><pre class="programlisting">openam_en_GB/services/realm/html/Login.jsp
+openam_en_GB/services/realm/Login.jsp
+openam_en_GB/services/html/Login.jsp
+openam_en_GB/services/Login.jsp
+openam_en_GB/html/Login.jsp
+openam_en_GB/Login.jsp
+openam_en/services/realm/html/Login.jsp
+openam_en/services/realm/Login.jsp
+openam_en/services/html/Login.jsp
+openam_en/services/Login.jsp
+openam_en/html/Login.jsp
+openam_en/Login.jsp
+openam_hu_HU/services/realm/html/Login.jsp
+openam_hu_HU/services/realm/Login.jsp
+openam_hu_HU/services/html/Login.jsp
+openam_hu_HU/services/Login.jsp
+openam_hu_HU/html/Login.jsp
+openam_hu_HU/Login.jsp
+openam_hu/services/realm/html/Login.jsp
+openam_hu/services/realm/Login.jsp
+openam_hu/services/html/Login.jsp
+openam_hu/services/Login.jsp
+openam_hu/html/Login.jsp
+openam_hu/Login.jsp
+openam/services/realm/html/Login.jsp
+openam/services/realm/Login.jsp
+openam/services/html/Login.jsp
+openam/services/Login.jsp
+openam/html/Login.jsp
+openam/Login.jsp
+default_en_GB/services/realm/html/Login.jsp
+default_en_GB/services/realm/Login.jsp
+default_en_GB/services/html/Login.jsp
+default_en_GB/services/Login.jsp
+default_en_GB/html/Login.jsp
+default_en_GB/Login.jsp
+default_en/services/realm/html/Login.jsp
+default_en/services/realm/Login.jsp
+default_en/services/html/Login.jsp
+default_en/services/Login.jsp
+default_en/html/Login.jsp
+default_en/Login.jsp
+default_hu_HU/services/realm/html/Login.jsp
+default_hu_HU/services/realm/Login.jsp
+default_hu_HU/services/html/Login.jsp
+default_hu_HU/services/Login.jsp
+default_hu_HU/html/Login.jsp
+default_hu_HU/Login.jsp
+default_hu/services/realm/html/Login.jsp
+default_hu/services/realm/Login.jsp
+default_hu/services/html/Login.jsp
+default_hu/services/Login.jsp
+default_hu/html/Login.jsp
+default_hu/Login.jsp
+default/services/realm/html/Login.jsp
+default/services/realm/Login.jsp
+default/services/html/Login.jsp
+default/services/Login.jsp
+default/html/Login.jsp
+default/Login.jsp</pre></div></div></div></body></html>

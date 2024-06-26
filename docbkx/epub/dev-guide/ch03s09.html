@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.9. User Self-Registration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-self-registration"/>3.9. User Self-Registration</h1></div></div></div><a id="d0e1530" class="indexterm"/><p>The OpenAM REST API for users provides an action for
+  self-registration.</p><p>The feature works by sending an email to the user in response to RESTful
+  HTTP POST requesting registration with an email address. When the user clicks
+  the link received by mail, an application intercepts the HTTP GET,
+  transforms the query string values into an HTTP POST to confirm the operation.
+  OpenAM responds to the application with a JSON object that the application
+  can further use to request creation of the user account to complete the
+  transaction.</p><div class="orderedlist"><p>An example follows, showing the steps in more detail.</p><ol class="orderedlist"><li class="listitem"><p>Configure the Email Service and REST Security.</p><p>In particular, you must configure the Email Service to send mail
+    to users who self-register, and you must enable self-registration in the
+    REST Security service.</p><p>You can configure these globally in OpenAM Console at Configuration &gt;
+    Global &gt; Email Service for notifications and Configuration &gt; Global &gt;
+    REST Security to allow self-registration.</p><p>Alternatively, you can configure them for an individual realm under
+    Access Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Services.</p></li><li class="listitem"><p>Perform an HTTP POST on <code class="literal">/json/users?_action=register</code>
+    with the new user's mail.</p><p>Notice that authentication is not required.</p><pre class="screen">$ curl
+ --request POST --header "Content-Type: application/json"
+ --data '{"email":"newuser@example.com"}'
+ https://openam.example.com:8443/openam/json/users?_action=register
+{}</pre><p>On success, the response is an empty JSON object <code class="literal">{}</code>
+    as shown in the example.</p></li><li class="listitem"><p>The user receives an email message that includes a URL as in the
+    following example.</p><pre class="literallayout">https://openam.example.com:8443/openam/json/confirmation/register?confirmationId=P23PK5kyAgNdqeNJpAvq1ebcpcg=&amp;email=newuser@example.com&amp;tokenId=+8rWf5O8KG0rfz3Pa+WwDLkH9Ac=</pre></li><li class="listitem"><p>Intercept the HTTP GET request to this URL when the user clicks the
+    link.</p><p>Your application must use the confirmation link to construct an HTTP
+    POST to <code class="literal">/json/users?_action=confirm</code> from the query string
+    parameters as shown in the following example.</p><pre class="screen">$ curl --request POST --header "Content-Type: application/json"
+ --data '{"email":"newuser@example.com",
+     "tokenId":"+8rWf5O8KG0rfz3Pa+WwDLkH9Ac=",
+     "confirmationId":"P23PK5kyAgNdqeNJpAvq1ebcpcg="}'
+ https://openam.example.com:8443/openam/json/users?_action=confirm
+{
+    "email": "newuser@example.com",
+    "tokenId": "+8rWf5O8KG0rfz3Pa+WwDLkH9Ac=",
+    "confirmationId": "P23PK5kyAgNdqeNJpAvq1ebcpcg="
+}</pre><p>The response is a further confirmation that the account can be
+    created.</p></li><li class="listitem"><p>Using the confirmation, your application must make an authenticated
+    HTTP POST to <code class="literal">/json/users?_action=anonymousCreate</code> to
+    create the user as shown in the following example.</p><pre class="screen">$ curl --request POST --header "iPlanetDirectoryPro: AQIC5wM...3MTYxOA..*"
+ --header "Content-Type: application/json"
+ --data '{"email":"newuser@example.com",
+     "tokenId":"+8rWf5O8KG0rfz3Pa+WwDLkH9Ac=",
+     "confirmationId":"P23PK5kyAgNdqeNJpAvq1ebcpcg=",
+     "name":"newuser","userpassword":"password"}'
+ https://openam.example.com:8443/openam/json/users?_action=anonymousCreate
+{
+    "username": "mark",
+    "realm": "/",
+    "uid": [
+        "newuser"
+    ],
+    "mail": [
+        "newuser@example.com"
+    ],
+    "sn": [
+        "newuser"
+    ],
+    "userPassword": [
+        "{SSHA}dAiONYMxqFiNilXeLXUQoDpHlePYtiJcjYw8Dw=="
+    ],
+    "cn": [
+        "newuser"
+    ],
+    "inetUserStatus": [
+        "Active"
+    ],
+    "dn": [
+        "uid=newuser,ou=people,dc=openam,dc=forgerock,dc=org"
+    ],
+    "objectClass": [
+        "devicePrintProfilesContainer",
+        "person",
+        "sunIdentityServerLibertyPPService",
+        "inetorgperson",
+        "sunFederationManagerDataStore",
+        "iPlanetPreferences",
+        "iplanet-am-auth-configuration-service",
+        "organizationalperson",
+        "sunFMSAML2NameIdentifier",
+        "inetuser",
+        "forgerock-am-dashboard-service",
+        "iplanet-am-managed-person",
+        "iplanet-am-user-service",
+        "sunAMAuthAccountLockout",
+        "top"
+    ],
+    "universalid": [
+        "id=newuser,ou=user,dc=openam,dc=forgerock,dc=org"
+    ]
+}</pre></li></ol></div><p>At this point the user is registered, active, and can authenticate
+  with OpenAM.</p></div></body></html>

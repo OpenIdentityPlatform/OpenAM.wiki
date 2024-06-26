@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.5. Servers and Sites Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="servers-and-sites-configuration"/>1.5. Servers and Sites Configuration</h1></div></div></div><a id="d0e15016" class="indexterm"/><p>Under Configuration &gt; Servers and Sites you can manage server
+  defaults, configuration for OpenAM server instances, and site configurations
+  when using multiple OpenAM server instances.</p><p>To change inherited settings that appear read only for a server,
+  click Default Server Settings on the Servers and Sites tab page to access
+  and adjust the defaults, or change the Inheritance Settings for a specific
+  server.</p><p>After changing server configurations, restart OpenAM or the web
+  application container where OpenAM runs for the changes to take
+  effect.</p><div class="variablelist"><a id="servers-general-configuration"/><p class="title"><strong>Servers &gt; General</strong></p><p>The General tab lets you access the settings to inherit, set the
+   site for the server, and also set system, debug, and mail server
+   attributes.</p><dl class="variablelist"><dt><span class="term">Parent Site</span></dt><dd><p>Select the site from the list. You must first create at least one
+     site.</p></dd><dt><span class="term">Base installation directory</span></dt><dd><p>OpenAM writes the configuration data and logs here.</p><p>property:
+     <code class="literal">com.iplanet.services.configpath</code></p></dd><dt><span class="term">Default Locale</span></dt><dd><p>The locale used when none is requested.</p><p>property:
+     <code class="literal">com.iplanet.am.locale</code></p></dd><dt><span class="term">Notification URL</span></dt><dd><p>The notification service endpoint.</p><p>property:
+     <code class="literal">com.sun.identity.client.notification.url</code></p></dd><dt><span class="term">XML Validation</span></dt><dd><p>If on, then OpenAM validates XML documents that it parses.</p><p>property:
+     <code class="literal">com.iplanet.am.util.xml.validating</code></p></dd><dt><span class="term">Debug Level</span></dt><dd><p>Set the log level shared across components for debug logging.</p><p>property:
+     <code class="literal">com.iplanet.services.debug.level</code></p></dd><dt><span class="term">Merge Debug Files</span></dt><dd><p>If on, then OpenAM writes all debug log messages to a single file,
+     <code class="filename">debug.out</code>. By default, OpenAM writes a debug log
+     per component.</p><p>property:
+     <code class="literal">com.iplanet.services.debug.mergeall</code></p></dd><dt><span class="term">Debug Directory</span></dt><dd><p>File system directory where OpenAM writes debug logs.</p><p>property:
+     <code class="literal">com.iplanet.services.debug.directory</code></p></dd><dt><span class="term">Mail Server Host Name</span></dt><dd><p>SMTP host name for email sent by OpenAM.</p><p>property:
+     <code class="literal">com.iplanet.am.smtphost</code></p></dd><dt><span class="term">Mail Server Port Number</span></dt><dd><p>SMTP port number for email sent by OpenAM.</p><p>property:
+     <code class="literal">com.iplanet.am.smtpport</code></p></dd></dl></div><div class="variablelist"><a id="servers-security-configuration"/><p class="title"><strong>Servers &gt; Security</strong></p><p>Most security settings are inherited by default.</p><dl class="variablelist"><dt><span class="term">Password Encryption Key</span></dt><dd><p>Encryption key for decrypting stored passwords</p><p>Example: <code class="literal">TF1Aue9c63bWTTY4mmZJeFYubJbNiSE3</code></p><p>property:
+     <code class="literal">am.encryption.password</code></p></dd><dt><span class="term">Authentication Service Shared Secret</span></dt><dd><p>Shared secret for application authentication</p><p>Example: <code class="literal">AQICQ7QMKN5TSt1fpyFZBMZ8hRwkYkkrUaFk</code></p><p>property:
+     <code class="literal">com.iplanet.am.service.secret</code></p></dd><dt><span class="term">Encryption class</span></dt><dd><p>Default class used to handle encryption</p><p>Default: <code class="literal">com.iplanet.services.util.JCEEncryption</code></p><p>property:
+     <code class="literal">com.iplanet.security.encryptor</code></p></dd><dt><span class="term">Secure Random Factory Class</span></dt><dd><p>The default implementation uses pure Java, rather than JSS.</p><p>Default: <code class="literal">com.iplanet.am.util.SecureRandomFactoryImpl</code></p><p>property:
+     <code class="literal">com.iplanet.security.SecureRandomFactorImpl</code></p></dd><dt><span class="term">Platform Low Level Comm. Max. Content Length</span></dt><dd><p>Maximum content length for an HTTP request</p><p>Default: 16384</p><p>property:
+     <code class="literal">com.iplanet.services.comm.server.pllrequest.maxContentLength</code></p></dd><dt><span class="term">Client IP Address Check</span></dt><dd><p>If yes, then OpenAM checks client IP addresses when creating and
+     validating SSO tokens.</p><p>Default: No</p><p>property:
+     <code class="literal">com.iplanet.am.clientIPCheckEnabled</code></p></dd><dt><span class="term">Cookie Name</span></dt><dd><p>Cookie name OpenAM uses to set a session handler ID during
+     authentication.</p><p>Default: <code class="literal">iPlanetDirectoryPro</code></p><p>property:
+     <code class="literal">com.iplanet.am.cookie.name</code></p></dd><dt><span class="term">Secure Cookie</span></dt><dd><p>If yes, then OpenAM sets the cookie in secure mode such that the
+     browser only returns the cookie if a secure protocol such as HTTPS is
+     used.</p><p>Default: No</p><p>property:
+     <code class="literal">com.iplanet.am.cookie.secure</code></p></dd><dt><span class="term">Encode Cookie Value</span></dt><dd><p>If yes, then OpenAM URL encodes cookie values.</p><p>Default: No</p><p>property:
+     <code class="literal">com.iplanet.am.cookie.encode</code></p></dd><dt><span class="term">Keystore File</span></dt><dd><p>Path to OpenAM key store file</p><p>Default: Path to <code class="filename">keystore.jks</code>, located in the
+     directory that holds the OpenAM configuration.</p><p>Example: <code class="filename">~/openam/openam/keystore.jks</code></p><p>property:
+     <code class="literal">com.sun.identity.saml.xmlsig.keystore</code></p></dd><dt><span class="term">Keystore Password File</span></dt><dd><p>Path to password file for key store</p><p>Default: Path to <code class="filename">.storepass</code>, located in the
+     directory that holds the OpenAM configuration.</p><p>Example: <code class="filename">~/openam/openam/.storepass</code></p><p>property:
+     <code class="literal">com.sun.identity.saml.xmlsig.storepass</code></p></dd><dt><span class="term">Private Key Password File</span></dt><dd><p>Path to password file for OpenAM private key</p><p>Default: Path to <code class="filename">.keypass</code>, located in the
+     directory that holds the OpenAM configuration.</p><p>Example: <code class="filename">~/openam/openam/.keypass</code></p><p>property:
+     <code class="literal">com.sun.identity.saml.xmlsig.keypass</code></p></dd><dt><span class="term">Certificate Alias</span></dt><dd><p>Alias for OpenAM certificate stored in key store</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.saml.xmlsig.certalias</code></p></dd><dt><span class="term">CRL: LDAP server host name</span></dt><dd><p>Directory server host name where the certificate revocation list
+     (CRL) is cached</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.crl.cache.directory.host</code></p></dd><dt><span class="term">CRL: LDAP server port number</span></dt><dd><p>Directory server port number where the certificate revocation list
+     is cached</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.crl.cache.directory.port</code></p></dd><dt><span class="term">CRL: SSL/TLS Enabled</span></dt><dd><p>If yes, then connect securely when accessing the CRL cache
+     directory server</p><p>Default: No</p><p>property:
+     <code class="literal">com.sun.identity.crl.cache.directory.ssl</code></p></dd><dt><span class="term">CRL: LDAP server bind user name</span></dt><dd><p>Bind DN to access CRL cache directory server</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.crl.cache.directory.user</code></p></dd><dt><span class="term">CRL: LDAP server bind password</span></dt><dd><p>Bind password to access CRL cache directory server</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.crl.cache.directory.password</code></p></dd><dt><span class="term">CRL: LDAP search base DN</span></dt><dd><p>Base DN under which to search for CRL</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.crl.cache.directory.searchlocs</code></p></dd><dt><span class="term">CRL: Search Attributes</span></dt><dd><p>DN component of issuer's subject DN used to retrieve the CRL</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.crl.cache.directory.searchattr</code></p></dd><dt><span class="term">OCSP: Check Enabled</span></dt><dd><p>If yes, then OpenAM runs Online Certificate Status Protocol (OCSP)
+     checks.</p><p>Default: Yes</p><p>property:
+     <code class="literal">com.sun.identity.authentication.ocspCheck</code></p></dd><dt><span class="term">Responder URL</span></dt><dd><p>URL for OCSP responder</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.authentication.ocsp.responder.url</code></p></dd><dt><span class="term">Certificate Nickname</span></dt><dd><p>Nickname for OCSP responder certificate</p><p>Not set by default</p><p>property:
+     <code class="literal">com.sun.identity.authentication.ocsp.responder.nickname</code></p></dd><dt><span class="term">FIPS Mode</span></dt><dd><p>If yes, then OpenAM runs in Federal Information Processing Standards
+     mode.</p><p>Default: No</p><p>property:
+     <code class="literal">com.sun.identity.security.fipsmode</code></p></dd></dl></div><div class="variablelist"><a id="servers-session-configuration"/><p class="title"><strong>Servers &gt; Session</strong></p><p>Session settings are inherited by default.</p><dl class="variablelist"><dt><span class="term">Maximum Sessions</span></dt><dd><p>Maximum concurrent sessions OpenAM permits</p><p>property:
+     <code class="literal">com.iplanet.am.session.maxSessions</code></p></dd><dt><span class="term">Invalidate Session Max Time</span></dt><dd><p>Minutes after which invalid sessions are removed from the session
+     table</p><p>property:
+     <code class="literal">com.iplanet.am.session.invalidsessionmaxtime</code></p></dd><dt><span class="term">Sessions Purge Delay</span></dt><dd><p>Minutes OpenAM delays session purging</p><p>property:
+     <code class="literal">com.iplanet.am.session.purgedelay</code></p></dd><dt><span class="term">Logging Interval</span></dt><dd><p>Seconds OpenAM delays between logging sessions statistics</p><p>property:
+     <code class="literal">com.iplanet.am.stats.interval</code></p></dd><dt><span class="term">State</span></dt><dd><p>Whether to write statistics to a <code class="literal">file</code>, to the
+     <code class="literal">console</code>, or to turn recording
+     <code class="literal">off</code></p><p>property:
+     <code class="literal">com.iplanet.services.stats.state</code></p></dd><dt><span class="term">Directory</span></dt><dd><p>Path to statistics logs directory</p><p>property:
+     <code class="literal">com.iplanet.services.stats.directory</code></p></dd><dt><span class="term">Enable Host Lookup</span></dt><dd><p>If yes, then OpenAM performs host lookup during session
+     logging.</p><p>property:
+     <code class="literal">com.sun.am.session.enableHostLookUp</code></p></dd><dt><span class="term">Notification Pool Size</span></dt><dd><p>Number of threads in the notification pool</p><p>property:
+     <code class="literal">com.iplanet.am.notification.threadpool.size</code></p></dd><dt><span class="term">Notification Thread Pool Threshold</span></dt><dd><p>Maximum number of tasks in the queue for serving notification
+     threads</p><p>property:
+     <code class="literal">com.iplanet.am.notification.threadpool.threshold</code></p></dd><dt><span class="term">Case Insensitive client DN comparison</span></dt><dd><p>If yes, then OpenAM distinguished name comparison is case
+     insensitive.</p><p>property:
+     <code class="literal">com.sun.am.session.caseInsensitiveDN</code></p></dd></dl></div><div class="variablelist"><a id="servers-sdk-configuration"/><p class="title"><strong>Servers &gt; SDK</strong></p><p>Most SDK settings are inherited.</p><dl class="variablelist"><dt><span class="term">Enable Datastore Notification</span></dt><dd><p>If yes, then OpenAM uses datastore notification. Otherwise, OpenAM
+     uses in-memory notification.</p><p>property:
+     <code class="literal">com.sun.identity.sm.enableDataStoreNotification</code></p></dd><dt><span class="term">Enable Directory Proxy</span></dt><dd><p>If yes, then OpenAM accounts for the use of a directory proxy to
+     access the directory server.</p><p>property:
+     <code class="literal">com.sun.identity.sm.ldap.enableProxy</code></p></dd><dt><span class="term">Notification Pool Size</span></dt><dd><p>Service management notification thread pool size</p><p>property:
+     <code class="literal">com.sun.identity.sm.notification.threadpool.size</code></p></dd><dt><span class="term">Number of retries for Event Service connections</span></dt><dd><p>Maximum number of attempts to reestablish Event Service
+     connections</p><p>property:
+     <code class="literal">com.iplanet.am.event.connection.num.retries</code></p></dd><dt><span class="term">Delay between Event Service connection retries</span></dt><dd><p>Milliseconds between attempts to reestablish Entry Service
+     connections</p><p>property:
+     <code class="literal">com.iplanet.am.event.connection.delay.between.retries</code></p></dd><dt><span class="term">Error codes for Event Service connection retries</span></dt><dd><p>LDAP error codes for which OpenAM retries rather than returning
+     failure</p><p>property:
+     <code class="literal">com.iplanet.am.event.connection.ldap.error.codes.retries</code></p></dd><dt><span class="term">Idle Time Out</span></dt><dd><p>Minutes after which OpenAM reestablishes idle persistent search
+     connections</p><p>property:
+     <code class="literal">com.sun.am.event.connection.idle.timeout</code></p></dd><dt><span class="term">Disabled Event Service Connection</span></dt><dd><p>Persistent search connections OpenAM can disable</p><p>property:
+     <code class="literal">com.sun.am.event.connection.disable.list</code></p></dd><dt><span class="term">Number of retries for LDAP Connection</span></dt><dd><p>Maximum number of attempts to reestablish LDAP connections</p><p>property:
+     <code class="literal">com.iplanet.am.ldap.connection.num.retries</code></p></dd><dt><span class="term">Delay between LDAP connection retries</span></dt><dd><p>Milliseconds between attempts to reestablish LDAP connections</p><p>property:
+     <code class="literal">com.iplanet.am.ldap.connection.delay.between.retries</code></p></dd><dt><span class="term">Error Codes for LDAP connection retries</span></dt><dd><p>LDAP error codes for which OpenAM retries rather than returning
+     failure</p><p>property:
+     <code class="literal">com.iplanet.am.ldap.connection.ldap.error.codes.retries</code></p></dd><dt><span class="term">SDK Caching Max. Size</span></dt><dd><p>Cache size used if SDK caching is enabled</p><p>property:
+     <code class="literal">com.iplanet.am.sdk.cache.maxSize</code></p></dd><dt><span class="term">SDK Replica Retries</span></dt><dd><p>Maximum number of attempts to retrieve entries returned as not
+     found</p><p>property:
+     <code class="literal">com.iplanet.am.replica.num.retries</code></p></dd><dt><span class="term">Delay between SDK Replica Retries</span></dt><dd><p>Milliseconds between attempts to retrieve entries through the
+     SDK</p><p>property:
+     <code class="literal">com.iplanet.am.replica.delay.between.retries</code></p></dd><dt><span class="term">Cache Entry Expiration Enabled</span></dt><dd><p>If no, then cache entries expire based on User Entry Expiration
+     Time</p><p>property:
+     <code class="literal">com.iplanet.am.sdk.cache.entry.expire.enabled</code></p></dd><dt><span class="term">User Entry Expiration Time</span></dt><dd><p>Minutes user entries remain valid after modification. When OpenAM
+     accesses a user entry that has expired, it rereads the entry from the
+     directory server.</p><p>property:
+     <code class="literal">com.iplanet.am.sdk.cache.entry.user.expire.time</code></p></dd><dt><span class="term">Default Entry Expiration Time</span></dt><dd><p>Minutes non-user entries remain valid after modification</p><p>property:
+     <code class="literal">com.iplanet.am.sdk.cache.entry.default.expire.time</code></p></dd></dl></div><div class="variablelist"><a id="servers-directory-configuration"/><p class="title"><strong>Servers &gt; Directory Configuration</strong></p><p>Use this tab to change connection settings and add additional
+   LDAP configuration directory server instances.</p><dl class="variablelist"><dt><span class="term">Minimum Connection Pool</span></dt><dd><p>Set the minimum number of connections in the pool.</p></dd><dt><span class="term">Maximum Connection Pool</span></dt><dd><p>Set the maximum number of connections in the pool.</p></dd><dt><span class="term">Bind DN</span></dt><dd><p>Set the bind DN to connect to the configuration directory
+     servers.</p></dd><dt><span class="term">Bind Password</span></dt><dd><p>Set the bind password to connect to the configuration directory
+     servers.</p></dd></dl></div><div class="variablelist"><a id="servers-cts"/><p class="title"><strong>Servers &gt; CTS</strong></p><p>The Core Token Service (CTS) does not need to be configured in the same LDAP storage as the
+    external or embedded user store. The CTS can instead be configured on its own external directory server.
+    There are some specific requirements for indexing and replication which need to be accounted for.
+    In particular, WAN replication is an important consideration which needs to be handled carefully for
+    optimum performance.</p><p>You may also choose to set advanced properties related to token size, including
+    <code class="literal">com.sun.identity.session.repository.enableEncryption</code>,
+    <code class="literal">com.sun.identity.session.repository.enableCompression</code>, and
+    <code class="literal">com.sun.identity.session.repository.enableAttributeCompression</code>. For more information,
+    identify these variables in the following section: <a class="xref" href="ch01s05.html#servers-advanced-configuration" title="Servers &gt; Advanced">Servers &gt; Advanced</a>.</p><dl class="variablelist"><dt><span class="term">Default Token Store</span></dt><dd><p>If selected, CTS tokens are stored in the same external or embedded datastore as is
+            used on an OpenAM configuration store. If you use the default token store, you can only
+            configure the <code class="literal">Root Suffix</code>. Associated with the <code class="literal">Directory Configuration</code>
+            tab associated with individual servers.</p></dd><dt><span class="term">External Token Store</span></dt><dd><p>If you use OpenDJ, you can separate the CTS from the configuration on different external servers.
+            On the external CTS server, you can also configure token schema and indexes.</p></dd><dt><span class="term">Root Suffix</span></dt><dd><p>For either the default or external token stores, enter the base DN for CTS storage information in
+            LDAP format, such as <code class="literal">dc=cts,dc=forgerock,dc=com</code>. The <code class="literal">Root Suffix</code>
+            would be a database that can be maintained and replicated separately from tha standard user datastore.</p></dd><dt><span class="term">SSL/TLS Enabled</span></dt><dd><p>Access the directory service using StartTLS or LDAPS.</p></dd><dt><span class="term">Directory Name</span></dt><dd><p>The hostname of the external server.</p></dd><dt><span class="term">Port</span></dt><dd><p>Specifies the TCP/IP port number used for communication to to external datastore,
+            such as 389 for LDAP.</p></dd><dt><span class="term">Login Id</span></dt><dd><p>Specifies the user, in DN format, needed to authenticate. The user needs sufficient
+                privileges to read and write to the root suffix of the external datastore.</p></dd><dt><span class="term">Password</span></dt><dd><p>Specifies the password associated with the Login Id.</p></dd><dt><span class="term">Max Connections</span></dt><dd><p>Notes the maximum number of remote connections to the external datastore.</p></dd><dt><span class="term">Heartbeat</span></dt><dd><p>Specifies how often OpenAM should send a heartbeat request to the directory server
+            to ensure that the connection does not remain idle, in seconds. Default: 10.</p></dd></dl></div><div class="variablelist"><a id="servers-advanced-configuration"/><p class="title"><strong>Servers &gt; Advanced</strong></p><p>Use this page to set advanced properties directly. A partial list of
+   advanced properties follows.</p><p>For a list of inherited advanced properties, see the table under the
+   Advanced tab for Default Server Settings.</p><dl class="variablelist"><dt><span class="term"><code class="literal">com.iplanet.am.cookie.c66Encode</code></span></dt><dd><p>Properly URL encode session tokens.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.cookie.timeToLive</code></span></dt><dd><p><code class="literal">iplanetDirectoryPro</code> cookie lifetime if
+     persistent, in hours</p><p>Default: 24</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.daemons</code></span></dt><dd><p>Modules for which to open daemons at OpenAM startup.</p><p>Default: <code class="literal">securid</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.directory.ssl.enabled</code></span></dt><dd><p>Whether to connect to the configuration directory server over
+     LDAPS.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.installdir</code></span></dt><dd><p>OpenAM Configuration and log file location.</p><p>Default: <code class="literal">~/openam/<em class="replaceable"><code>server-uri</code></em></code>,
+     such as <code class="literal">~/openam/openam</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.jssproxy.checkSubjectAltName</code></span></dt><dd><p>When using JSS, check whether the name values in the
+     <code class="literal">SubjectAltName</code> certificate match the server FQDN.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.jssproxy.resolveIPAddress</code></span></dt><dd><p>When using JSS, check that the IP address of the server resolves
+     to the host name.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.jssproxy.SSLTrustHostList</code></span></dt><dd><p>When using JSS, comma-separated list of server FQDNs to trust if
+     they match the certificate CN, even if the domain name is not
+     correct.</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.jssproxy.trustAllServerCerts</code></span></dt><dd><p>When using JSS, set to <code class="literal">true</code> to trust whatever
+     certificate is presented without checking.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.lbcookie.name</code></span></dt><dd><p>Used with sticky load balancers that can inspect the cookie
+     value.</p><p>Default: <code class="literal">amlbcookie</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.lbcookie.value</code></span></dt><dd><p>Used with sticky load balancers that can inspect the cookie value.
+     Set this property to a unique value if your load balancer requires it.
+     Restart OpenAM for the change to take effect.</p><p>Default: 01</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.pcookie.name</code></span></dt><dd><p>Persistent cookie name.</p><p>Default: <code class="literal">DProPCookie</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.profile.host</code></span></dt><dd><p>Not used</p><p>Default: <em class="replaceable"><code>server-host</code></em>, such as
+     <code class="literal">openam.example.com</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.am.profile.port</code></span></dt><dd><p>Not used</p><p>Default: <em class="replaceable"><code>server-port</code></em>, such as 8080 or
+     8443</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.session.agentSessionIdleTime</code></span></dt><dd><p>Time in minutes after which a policy agent session expires.</p><p>Default: 0, meaning never time out. Range is 0-30 (minutes).</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.session.client.polling.enable</code></span></dt><dd><p>Whether client applications such as policy agents poll for
+     configuration changes. If <code class="literal">false</code>, then OpenAM notifies
+     clients about changes.</p><p>Default: false</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.session.client.polling.period</code></span></dt><dd><p>If client applications poll for changes, number of seconds between
+     polls.</p><p>Default: 180</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.session.failover.cluster.stateCheck.period</code></span></dt><dd><p>Time in milliseconds between health checks of other servers in the
+     same site.</p><p>Default: 1000</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.session.failover.cluster.stateCheck.timeout</code></span></dt><dd><p>Socket timeout in milliseconds for health checks of other servers in
+     the same site.</p><p>Default: 1000</p></dd><dt><span class="term"><code class="literal">com.iplanet.am.session.httpSession.enabled</code></span></dt><dd><p>Create an <code class="literal">HttpSession</code> for users on successful
+     authentication.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">com.iplanet.security.SSLSocketFactoryImpl</code></span></dt><dd><p>SSL socket factory implementation used by OpenAM.</p><p>Default: <code class="literal">com.sun.identity.shared.ldap.factory.JSSESocketFactory</code>,
+     uses a pure Java provider</p></dd><dt><span class="term"><code class="literal">com.iplanet.services.cdc.invalidGotoStrings</code>;</span></dt><dd><p>Strings that OpenAM rejects as values in <code class="literal">goto</code>
+     query string parameters.</p><p>Default: <code class="literal">&lt;,&gt;javascript:,javascript%3a,%3c,%3e</code></p></dd><dt><span class="term"><code class="literal">com.sun.embedded.replicationport</code></span></dt><dd><p>Replication port for embedded OpenDJ directory server.</p><p>Default: 8989</p></dd><dt><span class="term"><code class="literal">com.sun.embedded.sync.servers</code></span></dt><dd><p>Whether to replicate data between embedded directory servers.</p><p>Default: <code class="literal">on</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.am.cookie.check</code></span></dt><dd><p>Whether to check for cookie support in the user agent, and if not to
+     return an error.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.appendSessionCookieInURL</code></span></dt><dd><p>Whether to append the session cookie to URL for a zero page
+     session.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.auth.cookieName</code></span></dt><dd><p>Cookie used by the OpenAM authentication service to handle the
+     authentication process.</p><p>Default: <code class="literal">AMAuthCookie</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.authentication.client.ipAddressHeader</code></span></dt><dd><p>Set the name of the HTTP header that OpenAM can examine to learn the
+     client IP address when requests go through a proxy or load balancer. (When
+     requests go through an HTTP proxy or load balancer, checking the IP address
+     on the request alone returns the address of the proxy or load balancer
+     rather than that of the client.) OpenAM must be able to trust the proxy or
+     load balancer to set the client IP address correctly in the header
+     specified.</p><p>Example: <code class="literal">com.sun.identity.authentication.client.ipAddressHeader=X-Forwarded-For</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.authentication.multiple.tabs.used</code></span></dt><dd><p>Whether to allow users to open many browser tabs to the login page
+     at the same time without encountering an error.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.authentication.setCookieToAllDomains</code></span></dt><dd><p>Whether to allow multiple cookie domains.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.authentication.special.users</code></span></dt><dd><p>List of special users always authenticated against the local
+     directory server.</p><p>Default: <code class="literal">cn=dsameuser,ou=DSAME Users,|cn=amService-UrlAccessAgent,ou=DSAME Users,</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.authentication.super.user</code></span></dt><dd><p>OpenAM privileged administrator user.</p><p>Default: <code class="literal">uid=amAdmin,ou=People,</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.authentication.uniqueCookieName</code></span></dt><dd><p>When cookie hijacking protection is configured, name of the cookie
+     holding the URL to the OpenAM server that authenticated the user.</p><p>Default: <code class="literal">sunIdentityServerAuthNServer</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.client.notification.url</code></span></dt><dd><p>Notification service endpoint for clients such as policy agents.</p><p>Default: <code class="literal"><em class="replaceable"><code>server-protocol</code></em>://<em class="replaceable"><code>server-host</code></em>:<em class="replaceable"><code>server-port</code></em>/<em class="replaceable"><code>server-uri</code></em>/notificationservice</code>, such as <code class="literal">https://openam.example.com:8443/openam/notificationservice</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.common.systemtimerpool.size</code></span></dt><dd><p>Number of threads in the shared system timer pool used to schedule
+     operations such as session timeout.</p><p>Default: 3</p></dd><dt><span class="term"><code class="literal">com.sun.identity.cookie.httponly</code></span></dt><dd><p>When set to <code class="literal">true</code>, mark cookies as HTTPOnly to
+     prevent scripts and third-party programs from accessing the cookies.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.enableUniqueSSOTokenCookie</code></span></dt><dd><p>If <code class="literal">true</code>, then OpenAM is using protection against
+     cookie hijacking.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.jss.donotInstallAtHighestPriority</code></span></dt><dd><p>Whether JSS should take priority over other providers.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.monitoring</code></span></dt><dd><p>Whether monitoring is active for OpenAM.</p><p>Default: <code class="literal">off</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.monitoring.local.conn.server.url</code></span></dt><dd><p>URL for local connection to the monitoring service.</p><p>Default: <code class="literal">service:jmx:rmi://</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.password.deploymentDescriptor</code></span></dt><dd><p>Internal property used by OpenAM.</p><p>Default: <em class="replaceable"><code>server-uri</code></em>, such as
+     <code class="literal">openam</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.policy.Policy.policy_evaluation_weights</code></span></dt><dd><p>Weights of the cost of evaluating policy subjects, rules, and
+     conditions. Evaluation is in order of heaviest weight to lightest weight.</p><p>Default: <code class="literal">10:10:10</code>, meaning evaluation of rules,
+     then conditions, then subjects</p></dd><dt><span class="term"><code class="literal">com.sun.identity.policy.resultsCacheMaxSize</code></span></dt><dd><p>Maximum number of policy decisions OpenAM caches.</p><p>Default: 10000</p></dd><dt><span class="term"><code class="literal">com.sun.identity.server.fqdnMap</code></span></dt><dd><p>Enables virtual hosts, partial hostname and IP address. Maps invalid
+     or virtual name keys to valid FQDN values for proper redirection.</p><p>To map <code class="literal">myserver</code> to
+     <code class="literal">myserver.example.com</code>, set
+     <code class="literal">com.sun.identity.server.fqdnMap[myserver]=myserver.example.com</code>.</p></dd><dt><span class="term"><code class="literal">com.sun.identity.session.repository.enableEncryption</code></span></dt><dd><p>Enables tokens to be encrypted when stored.</p><p>Multi-instance deployments require consistent use of this property, which should
+     be done under the Servers and Sites &gt; Default Server Settings &gt; Advanced.</p><p>The <code class="literal">am.encryption.pwd</code> property must also be the same for
+     all deployed instances. The <code class="literal">am.encryption.pwd</code> is under
+     Servers and Sites &gt; Server &gt; Security &gt; Password Encryption Key. You will need to
+     verify that all servers have the same setting for this property as the default
+     server.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.urlchecker.dorequest</code></span></dt><dd><p>Whether to perform an HTTP GET on
+     <code class="literal">com.sun.identity.urlchecker.targeturl</code> as a health
+     check against another server in the same site. If
+     <code class="literal">false</code>, then OpenAM only checks the Socket connection,
+     and does not perform an HTTP GET.</p><p>If each OpenAM server runs behind a reverse proxy, then setting
+     this property to <code class="literal">true</code> means the health check actually
+     runs against the OpenAM instance, rather than checking only the Socket
+     to the reverse proxy.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.urlchecker.targeturl</code></span></dt><dd><p>URL to monitor when
+     <code class="literal">com.sun.identity.urlchecker.dorequest</code> is set to
+     <code class="literal">true</code>.</p><p>Default: URL to the <code class="literal">/openam/namingservice</code> endpoint
+     on the remote server</p></dd><dt><span class="term"><code class="literal">com.sun.identity.security.checkcaller</code></span></dt><dd><p>Whether to perform a Java security permissions check for OpenAM.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.session.repository.enableEncryption</code></span></dt><dd><p>For CTS token encryption, if desired.</p><p>Default: false</p></dd><dt><span class="term"><code class="literal">com.sun.identity.session.repository.enableCompression</code></span></dt><dd><p>For GZip-based compression of CTS tokens, if desired.</p><p>Default: false</p></dd><dt><span class="term"><code class="literal">com.sun.identity.session.repository.enableAttributeCompression</code></span></dt><dd><p>For additional compression of CTS token JSON binaries, beyond GZip, if desired.</p><p>Default: false</p></dd><dt><span class="term"><code class="literal">com.sun.identity.sm.cache.ttl</code></span></dt><dd><p>When service configuration caching time-to-live is enabled, this
+     sets the time to live in minutes.</p><p>Default: 30</p></dd><dt><span class="term"><code class="literal">com.sun.identity.sm.cache.ttl.enable</code></span></dt><dd><p>If service configuration caching is enabled, whether to enable a
+     time-to-live for cached configuration.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.sm.flatfile.root_dir</code></span></dt><dd><p>File system directory to hold file-based representation of OpenAM
+     configuration.</p><p>Default: <code class="literal">~/openam/<em class="replaceable"><code>server-uri</code></em>/sms</code> such as <code class="literal">~/openam/openam/sms</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.sm.sms_object_class_name</code></span></dt><dd><p>Class used to read and write OpenAM service configuration entries
+     in the directory.</p><p>Default: <code class="literal">com.sun.identity.sm.ldap.SMSEmbeddedLdapObject</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.url.readTimeout</code></span></dt><dd><p>Used to set the read timeout in milliseconds for HTTP and HTTPS
+     connections to other servers.</p><p>Default: 30000</p></dd><dt><span class="term"><code class="literal">com.sun.identity.urlchecker.dorequest</code></span></dt><dd><p>Allows the OpenAM ClusterStateService to work with HTTPS
+     endpoints.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.urlconnection.useCache</code></span></dt><dd><p>Whether to cache documents for HTTP and HTTPS connections to other
+     servers.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">com.sun.identity.webcontainer</code></span></dt><dd><p>Name of the web container to correctly set character encoding, if
+     necessary.</p><p>Default: <code class="literal">WEB_CONTAINER</code></p></dd><dt><span class="term"><code class="literal">console.privileged.users</code></span></dt><dd><p>Used to assigned privileged console access to particular users. Set
+     to a <code class="literal">|</code> separated list of users' Universal IDs, such as
+     <code class="literal">console.privileged.users=uid=demo,ou=user,|uid=demo2,ou=user,</code>.</p></dd><dt><span class="term"><code class="literal">openam.auth.destroy_session_after_upgrade</code></span></dt><dd><p>Where to destroy the old session after a session is successfully
+     upgraded.</p><p>Default: <code class="literal">true</code></p></dd><dt><span class="term"><code class="literal">openam.auth.distAuthCookieName</code></span></dt><dd><p>Cookie used by the OpenAM distributed authentication service to
+     handle the authentication process.</p><p>Default: <code class="literal">AMDistAuthCookie</code></p></dd><dt><span class="term"><code class="literal">openam.auth.session_property_upgrader</code></span></dt><dd><p>Class that controls which session properties are copied during
+     session upgrade, where default is to copy all properties to the upgraded
+     session.</p><p>Default: <code class="literal">org.forgerock.openam.authentication.service.DefaultSessionPropertyUpgrader</code></p></dd><dt><span class="term"><code class="literal">openam.auth.version.header.enabled</code></span></dt><dd><p>The X-DSAMEVersion http header provides detailed information about the version
+     of OpenAM currently running on the system, including the build and date/time of
+     the build. OpenAM will need to be restarted once this property is enabled.</p><p>Default: false</p></dd><dt><span class="term"><code class="literal">openam.authentication.ignore_goto_during_logout</code></span></dt><dd><p>Whether to ignore the <code class="literal">goto</code> query string parameter
+     on logout, instead displaying the logout page.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">openam.cdm.default.charset</code></span></dt><dd><p>Character set used for globalization.</p><p>Default: <code class="literal">UTF-8</code></p></dd><dt><span class="term"><code class="literal">openam.forbidden.to.copy.headers</code></span></dt><dd><p>Comma-separated list of HTTP headers not to copy when the distributed
+     authentication server forwards a request to another distributed
+     authentication server.</p><p>Default: <code class="literal">connection</code></p></dd><dt><span class="term"><code class="literal">openam.forbidden.to.copy.request.headers</code></span></dt><dd><p>Comma-separated list of HTTP headers not to copy when the distributed
+     authentication server forwards a request to another distributed
+     authentication server.</p><p>Default: <code class="literal">connection</code></p></dd><dt><span class="term"><code class="literal">openam.retained.http.headers</code></span></dt><dd><p>Comma-separated list of HTTP headers to copy to the forwarded
+     response when the server forwards a request to another server.</p><p>Requests are forwarded when the server receiving the request is
+     not the server that originally initiated authentication. The server that
+     originally initiated authentication is identified by a cookie.</p><p>When the distributed authentication service (DAS) is in use, then
+     the cookie is the <code class="literal">AMDistAuthCookie</code> that identifies the
+     DAS server by its URL.</p><p>When authentication is done directly on OpenAM, then the cookie is
+     the <code class="literal">AMAuthCookie</code> that holds a session ID that identifies
+     the OpenAM server.</p><p>On subsequent requests the server receiving the request checks the
+     cookie. If the cookie identifies another server, the current server
+     forwards the request to that server.</p><p>If a header such as <code class="literal">Cache-Control</code> has been
+     included in the list of values for the property
+     <code class="literal">openam.retained.http.request.headers</code>
+     and the header must also be copied to the response, then add it to the
+     list of values for this property.</p><p>Example: <code class="literal">openam.retained.http.headers=X-DSAMEVersion,Cache-Control</code></p><p>Default: <code class="literal">X-DSAMEVersion</code></p></dd><dt><a id="openam-retained-http-request-headers"/><span class="term"><code class="literal">openam.retained.http.request.headers</code></span></dt><dd><p>Comma-separated list of HTTP headers to copy to the forwarded request
+     when the server forwards a request to another server.</p><p>Requests are forwarded when the server receiving the request is
+     not the server that originally initiated authentication. The server that
+     originally initiated authentication is identified by a cookie.</p><p>When the distributed authentication service (DAS) is in use, then
+     the cookie is the <code class="literal">AMDistAuthCookie</code> that identifies the
+     DAS server by its URL.</p><p>When authentication is done directly on OpenAM, then the cookie is
+     the <code class="literal">AMAuthCookie</code> that holds a session ID that identifies
+     the OpenAM server.</p><p>On subsequent requests the server receiving the request checks the
+     cookie. If the cookie identifies another server, the current server
+     forwards the request to that server.</p><p>When configuring the distributed authentication service, or when a
+     reverse proxy is set up to provide the client IP address in the
+     <code class="literal">X-Forwarded-For</code> header, if your deployment includes
+     multiple OpenAM servers, then this property must be set to include the
+     header.</p><p>Example: <code class="literal">openam.retained.http.request.headers=X-DSAMEVersion,X-Forwarded-For</code></p><p>OpenAM copies the header when forwarding a request to the
+     authoritative server where the client originally began the authentication
+     process, so that the authoritative OpenAM server receiving the forwarded
+     request can determine the real client IP address.</p><p>In order to retain headers to return in the response to the OpenAM
+     server that forwarded the request, use the property
+     <code class="literal">openam.retained.http.headers</code>.</p><p>Default: <code class="literal">X-DSAMEVersion</code></p></dd><dt><span class="term"><code class="literal">openam.session.allow_persist_am_cookie</code></span></dt><dd><p>If <code class="literal">true</code> users can extend the lifetime of the
+     <code class="literal">iplanetDirectoryPro</code> cookie to
+     <code class="literal">com.iplanet.am.cookie.timeToLive</code> on a per-session
+     basis, by using the query string parameter
+     <code class="literal">openam.session.persist_am_cookie=Yes</code>.</p></dd><dt><span class="term"><code class="literal">openam.session.case.sensitive.uuid</code></span></dt><dd><p>Whether universal user IDs are considered case sensitive when
+     matching them.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">openam.session.persist_am_cookie</code></span></dt><dd><p>If <code class="literal">true</code> extend the lifetime of the
+     <code class="literal">iplanetDirectoryPro</code> cookie to
+     <code class="literal">com.iplanet.am.cookie.timeToLive</code>.</p><p>Default: false</p></dd><dt><span class="term"><code class="literal">openam.session.useLocalSessionsInMultiServerMode</code></span></dt><dd><p>This property is for use in multi-server deployments where session
+     failover is not available. If <code class="literal">true</code>, calculate session
+     quotas per server. In other words, if the session quota is 5 sessions and
+     users can access up to 4 servers, they can have a maximum of 20 (5 * 4)
+     sessions.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">opensso.protocol.handler.pkgs</code></span></dt><dd><p>If the web application containers sets 
+     <code class="literal">java.protocol.handler.pkgs</code>, then set this property to
+     <code class="literal">com.sun.identity.protocol</code>.</p></dd><dt><span class="term"><code class="literal">org.forgerock.embedded.dsadminport</code></span></dt><dd><p>Administration port for embedded OpenDJ directory server.</p><p>Default: 4444</p></dd><dt><span class="term"><code class="literal">org.forgerock.openam.authentication.accountExpire.days</code></span></dt><dd><p>Days until account expiration set after successful authentication
+     by the account expiration post authentication plugin.</p><p>Default: 30</p></dd><dt><span class="term"><code class="literal">securidHelper.ports</code></span></dt><dd><p>Port on which SecurID daemon listens.</p><p>Default: 58943</p></dd><dt><span class="term"><code class="literal">ssoadm.disabled</code></span></dt><dd><p>Set to <code class="literal">false</code> to enable
+     <code class="filename">ssoadm.jsp</code>.</p><p>Default: <code class="literal">true</code></p></dd></dl></div><div class="variablelist"><a id="sites-configuration"/><p class="title"><strong>Sites</strong></p><p>Sites involve multiple OpenAM servers working together to provide
+   services. You can use sites with load balancers and session failover to
+   configure pools of servers capable of responding to client requests in
+   highly available fashion.</p><dl class="variablelist"><dt><span class="term">Primary URL</span></dt><dd><p>Set the primary entry point to the site, such as the URL to the
+     load balancer for the site configuration.</p></dd><dt><span class="term">Secondary URLs</span></dt><dd><p>Set alternate entry points to the site. Used when session failover
+     is configured.</p></dd><dt><span class="term">Assigned Servers</span></dt><dd><p>Shows the list of OpenAM servers in the site.</p></dd></dl></div></div></body></html>

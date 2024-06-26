@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Web Policy Agents ${agentsDocTargetVersion}</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-web-agents"/>Chapter 1. Web Policy Agents ${agentsDocTargetVersion}</h1></div></div></div><div class="important" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Important</h3><p>
+   OpenAM Web Policy Agents ${agentsDocTargetVersion} is a maintenance release
+   that resolves a number of issues, including security issues.
+  </p><p>
+   It is strongly recommended that you update to this release
+   to make your deployment more secure,
+   and to take advantage of important functional fixes.
+  </p><p>
+   ForgeRock customers can contact support for help and further information.
+  </p></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="what-new-web-agents"/>1.1. New in Web Policy Agents ${agentsDocTargetVersion}</h1></div></div></div><p>
+   The following new settings have been added to this release:
+  </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><span class="bold"><strong>OPENAM-4265</strong></span>.
+     Improved IIS site support.
+     If the agent module is enabled for a site that does not have a corresponding
+     <code class="literal">Instance_{siteid}</code> directory, the request will not be interrupted
+     by the agent and will continue to other IIS modules, including <code class="literal">.net</code>.
+     For more information, see
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4265" target="_blank">OPENAM-4265</a>.
+    </p></li><li class="listitem"><p><span class="bold"><strong>OPENAM-4888</strong></span>.
+     Introduces one new setting in
+     the bootstrap file: <code class="literal">com.forgerock.agents.nss.shutdown = on | off</code>.
+     Default is <code class="literal">on</code> (not set) and indicates that the agent tries
+     to close NSS connections.
+     For more information, see
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-4888" target="_blank">OPENAM-4888</a>.
+    </p></li></ul></div></div></div></body></html>

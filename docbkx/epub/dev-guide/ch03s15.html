@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.15. REST Status Codes</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-status-codes"/>3.15. REST Status Codes</h1></div></div></div><p>OpenAM REST APIs respond to successful requests with HTTP status codes
+   in the 2xx range. OpenAM REST APIs respond to error conditions with HTTP
+   status codes in the 4xx and 5xx range. Status codes used are described in the
+   following list.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">200 OK</span></dt><dd><p>The request was successful and a resource returned, depending on the
+      request. For example, a successful HTTP GET on
+      <code class="literal">/users/myUser</code> returns a user profile and status code
+      200, whereas a successful HTTP DELETE returns
+      <code class="literal">{"success","true"}</code> and status code 200.</p></dd><dt><span class="term">201 Created</span></dt><dd><p>The request succeeded and the resource was created.</p></dd><dt><span class="term">400 Bad Request</span></dt><dd><p>The request was malformed as in the following example, which is
+      sending bad data in the payload for the action.</p><pre class="screen">$ curl --request POST --header "Content-Type: application/json"
+ --data '{"bad":"data"}'
+ https://openam.example.com:8443/openam/json/users?_action=forgotPassword
+
+{"code":400,"reason":"Bad Request","message":"Username not provided"}</pre></dd><dt><span class="term">401 Unauthorized</span></dt><dd><p>The request requires user authentication as in the following
+      example, which is missing an SSO Token value.</p><pre class="screen">$ curl --request POST
+ https://openam.example.com:8443/openam/json/sessions?_action=logout
+
+{ "code": 401, "reason": "Unauthorized", "message": "Access denied" }</pre></dd><dt><span class="term">403 Forbidden</span></dt><dd><p>Access was forbidden during an operation on a resource as in the
+      following example, which has a regular user trying to read the OpenAM
+      administrator profile.</p><pre class="screen">$ curl --request POST
+ --header "X-OpenAM-Username: demo" --header "X-OpenAM-Password: changeit"
+ https://openam.example.com:8443/openam/json/authenticate
+
+{ "tokenId": "AQIC5w...YyMA..*" }
+
+$ curl --header "iplanetDirectoryPro: AQIC5w...YyMA..*"
+ https://openam.example.com:8443/openam/json/users/amadmin
+{
+    "code": 403,
+    "reason": "Forbidden",
+    "message": "Permission to perform the read operation denied to
+                id=demo,ou=user,dc=openam,dc=forgerock,dc=org"
+}</pre></dd><dt><span class="term">404 Not Found</span></dt><dd><p>The specified resource could not be found as in the following
+      example, which is attempting to read a nonexistent user's profile.</p><pre class="screen">$ curl --header "iplanetDirectoryPro: AQIC5w...NTcy*"
+ https://openam.example.com:8443/openam/json/users/missing
+
+  {"code":404,"reason":"Not Found","message":"Resource cannot be found."}</pre></dd><dt><span class="term">405 Method Not Allowed</span></dt><dd><p>The HTTP method is not allowed for the requested resource.</p></dd><dt><span class="term">409 Conflict</span></dt><dd><p>The request would have resulted in a conflict with the current
+      state of the resource.</p></dd><dt><span class="term">415 Unsupported Media Type</span></dt><dd><p>The request is in a format not supported by the requested resource
+      for the requested method as in the following example, which is attempting
+      to pass basic authentication credentials as form-encoded data rather than
+      query string parameters.</p><pre class="screen">$ curl --request POST --data "username=demo&amp;password=changeit"
+ https://openam.example.com:8443/openam/json/authenticate
+...
+HTTP Status 415
+...
+The server refused this request because the request entity is in a
+ format not supported by the requested resource for the requested method
+...</pre></dd><dt><span class="term">500 Internal Server Error</span></dt><dd><p>The server encountered an unexpected condition which prevented it
+      from fulfilling the request.</p></dd><dt><span class="term">501 Not Implemented</span></dt><dd><p>The resource does not support the functionality required to fulfill
+      the request as in the following example, which is attempting to delete
+      an entry as a delete action instead of using an HTTP DELETE request.</p><pre class="screen">curl --request POST --header "iplanetDirectoryPro: AQIC5w...NTcy*"
+ https://openam.example.com:8443/openam/json/users/demo?_action=delete
+
+{
+    "code": 501,
+    "reason": "Not Implemented",
+    "message": "Actions are not supported for resource instances"
+}</pre></dd><dt><span class="term">503 Service Unavailable</span></dt><dd><p>The requested resource was temporarily unavailable.</p></dd></dl></div></div></body></html>

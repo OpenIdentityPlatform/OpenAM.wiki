@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 15. Backing Up and Restoring OpenAM Configurations</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-backup-restore"/>Chapter 15. Backing Up and Restoring OpenAM Configurations</h1></div></div></div><p>This chapter shows how to backup and restore OpenAM configuration
+ data. This chapter <span class="emphasis"><em>does not cover backup and restore of user
+ data</em></span>, which in a critical production system should be stored
+ separately.</p><div class="procedure"><a id="backup-config-to-xml"/><p class="title"><strong>Procedure 15.1. To Back Up OpenAM Configuration</strong></p><a id="d0e18676" class="indexterm"/><p>OpenAM stores service configuration data in a directory. During normal
+  production operations, you rely on directory replication to maintain multiple,
+  current copies of OpenAM service configuration. For disaster recovery,
+  however, you backup to and restore the service configuration from XML, using
+  the <span class="command"><strong>ssoadm</strong></span> command.</p><ol class="procedure"><li class="step"><p>Backup OpenAM service configuration using the
+   <span class="command"><strong>ssoadm</strong></span> command.</p><pre class="screen">$ ssoadm export-svc-cfg -u amadmin -e fZatIu68OiqccJMXosSRyVjMsWJIx+SA
+ -f /tmp/pwd.txt -o ~/backup-`date -u +%F-%m-%S`.xml
+
+Service Configuration was exported.</pre><p>In this example, the secret key for encrypting the password in
+   <code class="option">-e fZatIu68OiqccJMXosSRyVjMsWJIx+SA</code> was taken from the
+   Password Encryption Key field in the OpenAM console under Configuration &gt;
+   Servers and Sites &gt; <em class="replaceable"><code>Server Name</code></em> &gt;
+   Security.</p></li><li class="step"><p>Stop OpenAM.</p></li><li class="step"><p>Back up the instance file that points to the configuration
+   directory.</p><p>This file is named after the instance location, such as
+   <code class="filename">$HOME/.openamcfg/AMConfig_path_to_tomcat_webapps_openam_</code>,
+   where $HOME is the home directory of the user running the web container where OpenAM
+   is deployed.</p></li><li class="step"><p>Back up the files in the configuration directory.</p><p>The content of the file you backed up in the previous step is the
+   path to the configuration directory, such as
+   <code class="filename">$HOME/openam</code>.</p></li><li class="step"><p>Start OpenAM.</p></li></ol></div><div class="procedure"><a id="restore-config-from-xml"/><p class="title"><strong>Procedure 15.2. To Restore OpenAM Configuration</strong></p><a id="d0e18726" class="indexterm"/><p>The following steps restore OpenAM configuration data from
+  backup as described in <a class="xref" href="ch15.html#backup-config-to-xml" title="Procedure 15.1. To Back Up OpenAM Configuration">Procedure 15.1, “To Back Up OpenAM Configuration”</a>.</p><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Tip</h3><p>If using the default OpenAM configuration data store, run
+   <span class="command"><strong>ssoadm embedded-status</strong></span> to check the data store status
+   to determine whether you must restore the configuration files including
+   the embedded data store, or only the service configuration.</p></div><ol class="procedure"><li class="step"><p>Deploy the OpenAM web application as you did for installation, but
+   do not start OpenAM or configure it.</p><p>In a site configuration, perform this step on all servers.</p></li><li class="step"><p>Restore files in the configuration directory as necessary.</p><p>In a site configuration, perform this step on all servers.</p></li><li class="step"><p>Restore the bootstrap files as necessary.</p><p>In a site configuration, perform this step on all servers.</p></li><li class="step"><p>Start OpenAM.</p><p>In a site configuration, perform this step on all servers before
+   proceeding.</p></li><li class="step"><p>Restore OpenAM service configuration using the
+   <span class="command"><strong>ssoadm</strong></span> command.</p><pre class="screen">$ ssoadm import-svc-cfg -u amadmin -e fZatIu68OiqccJMXosSRyVjMsWJIx+SA
+ -f /tmp/pwd.txt -X ~/backup-2011-09-13-09-00.xml 
+
+Directory Service contains existing data. Do you want to delete it? [y|N] y
+Please wait while we import the service configuration...
+Service Configuration was imported.</pre><p>In a site configuration, you perform this step only once.</p><p>If the password for <code class="literal">amadmin</code> has been changed
+   through the OpenAM console, then use the bind password for the root DN of
+   the configuration store.</p></li><li class="step"><p>Restart OpenAM.</p><p>In a site configuration, perform this step on all servers.</p></li></ol></div></div></body></html>

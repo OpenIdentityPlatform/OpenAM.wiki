@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 12. Using the OpenAM C API</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-csdk"/>Chapter 12. Using the OpenAM C API</h1></div></div></div><a id="d0e5257" class="indexterm"/><p>This chapter introduces OpenAM C SDK. OpenAM C SDK is available for
+ selected platforms on the OpenAM <a class="link" href="http://forgerock.org/openam.html" target="_blank">nightly builds page</a>.
+ Contact <a class="link" href="mailto:info@forgerock.com">info@forgerock.com</a>
+ if you need OpenAM C SDK support.</p><p>To prepare to install OpenAM C SDK, first download the version for your
+ platform and unpack the archive as in the following example.</p><pre class="screen"># mkdir -p /path/to/openam-client
+# cd /path/to/openam-client
+$ unzip ~/Downloads/common_3_0_Linux_64bit.zip</pre><p>All C SDK deliveries are .zip files, and the filenames are self-explanatory.
+ The <code class="filename">SunOS</code> in some of the .zip files refer to the Solaris
+ OS.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="filename">common_3_0_Linux.zip</code></p></li><li class="listitem"><p><code class="filename">common_3_0_Linux_64bit.zip</code></p></li><li class="listitem"><p><code class="filename">common_3_0_windows.zip</code></p></li><li class="listitem"><p><code class="filename">common_3_0_windows_64bit.zip</code></p></li><li class="listitem"><p><code class="filename">common_3_0_SunOS_x86.zip</code></p></li><li class="listitem"><p><code class="filename">common_3_0_SunOS_64bit.zip</code></p></li><li class="listitem"><p><code class="filename">common_3_0_SunOS_sparc.zip</code></p></li><li class="listitem"><p><code class="filename">common_3_0_SunOS_sparc_64bit.zip</code></p></li></ul></div><div class="variablelist"><p>Once unpacked, you have several directories that include
+  the SDK, and also sample client applications.</p><dl class="variablelist"><dt><span class="term"><code class="filename">bin/</code></span></dt><dd><p>The <span class="command"><strong>crypt_util</strong></span> or <span class="command"><strong>cryptit.exe</strong></span>
+    command for encrypting passwords</p></dd><dt><span class="term"><code class="filename">config/</code></span></dt><dd><p>Configuration data for the SDK</p></dd><dt><span class="term"><code class="filename">include/</code></span></dt><dd><p>Header files for the SDK</p></dd><dt><span class="term"><code class="filename">lib/</code></span></dt><dd><p>SDK and other required libraries</p></dd><dt><span class="term"><code class="filename">samples/</code></span></dt><dd><p>Sample code</p></dd></dl></div><div class="procedure"><a id="build-openam-csdk-client"/><p class="title"><strong>Procedure 12.1. To Build OpenAM C SDK Samples</strong></p><ol class="procedure"><li class="step"><p>Review the <code class="filename">samples/README.TXT</code> file to complete
+   any specific instructions required for your platform. The two commands
+   shown here confirm that the specified system is a 64-bit Linux OS. Make
+   sure it matches the C SDK package that you have downloaded.</p><pre class="screen">$ uname -s
+Linux
+$ uname -m
+x86_64</pre></li><li class="step"><p>Set up <code class="filename">OpenSSOAgentBootstrap.properties</code>
+   and <code class="filename">OpenSSOAgentConfiguration.properties</code> as appropriate
+   for your environment.</p><p>Base your work on the template files in the
+   <code class="filename">config/</code> directory. You can find the Password Encryption
+   Key in the OpenAM console under Configuration &gt; Servers and Sites &gt;
+   <em class="replaceable"><code>Server Name</code></em> &gt; Security.</p></li><li class="step"><p>Try one of the samples you built to test your build.</p><pre class="screen">$ LD_LIBRARY_PATH=../lib
+ ./am_auth_test
+ -f ../config/
+ -u demo
+ -p changeit
+ -o /
+   Login  1 Succeeded!
+      SSOToken = AQIC5wM2LY4SfcxZfk4EzC9Y46P9cXG9ogwf2ixnYOeZ0K0.*AAJTSQACMDE.*
+      Organization = /
+      Module Instance Name [0] = SAE
+      Module Instance Name [1] = LDAP
+      Module Instance Name [2] = WSSAuthModule
+      Module Instance Name [3] = Federation
+      Module Instance Name [4] = HOTP
+      Module Instance Name [5] = DataStore
+   Logout 1 Succeeded!</pre></li></ol></div></div></body></html>

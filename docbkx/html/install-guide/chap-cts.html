@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;6.&nbsp;Configuring the Core Token Service (CTS)</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenAM Installation Guide"><link rel="up" href="index.html" title="OpenAM Installation Guide"><link rel="prev" href="chap-custom-ui.html" title="Chapter&nbsp;5.&nbsp;Customizing the OpenAM End User Pages"><link rel="next" href="chap-session-failover.html" title="Chapter&nbsp;7.&nbsp;Setting Up OpenAM Session Failover"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;6.&nbsp;Configuring the Core Token Service (CTS)</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-custom-ui.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-session-failover.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-cts"></a>Chapter&nbsp;6.&nbsp;Configuring the Core Token Service (CTS)</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-cts.html#cts-config">6.1. CTS Configuration Parameters</a></span></dt><dt><span class="section"><a href="chap-cts.html#cts-schema">6.2. Preparing an OpenDJ Directory Service for CTS</a></span></dt><dt><span class="section"><a href="chap-cts.html#cts-acis">6.3. CTS Access Control Instructions</a></span></dt><dt><span class="section"><a href="chap-cts.html#cts-replication">6.4. CTS and OpenDJ Replication</a></span></dt><dt><span class="section"><a href="chap-cts.html#cts-deployment">6.5. CTS Deployment Scenario</a></span></dt><dt><span class="section"><a href="chap-cts.html#cts-token-size">6.6. Managing CTS Tokens</a></span></dt><dt><span class="section"><a href="chap-cts.html#cts-general-recommend">6.7. General Recommendations for CTS Configuration</a></span></dt></dl></div><a class="indexterm" name="d0e3189"></a><p>The Core Token Service (CTS) provides persistent and highly available token storage for a several
+  components within OpenAM, including sessions, as well as OAuth 2.0 and SAML 2.0 tokens. The CTS is set up in
+  a generalized token storage format. That format is always used for OAuth 2.0 tokens. If so configured,
+  it is also used to ensure persistence of session and SAML 2.0 tokens.</p><p>The CTS relies on OpenDJ to store and replicate tokens. No other directory service
+  is supported for CTS. By default, the CTS uses the same embedded or external directory service as is
+  configured for OpenAM's configuration data store.</p><p>CTS tokens may change frequently. Other data stored in an OpenDJ server is considerably more static.
+  The relative performance tuning requirements are quite different. If your deployment is large, that may justify
+  going beyond the default configuration. Nevertheless, it is easier to configure CTS if you can stick with
+  the OpenDJ server embedded in an OpenAM installation.</p><p>
+   If you use the OpenDJ service embedded within OpenAM, CTS schema is automatically included.
+   You can choose, however, to manage CTS data in an external instance of OpenDJ.
+  </p><p>If you choose to set up CTS in an external instance of OpenDJ, you will have to install OpenDJ
+  separately. For more information, see the <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/install-guide/" target="_blank"><em class="citetitle">OpenDJ Installation Guide</em></a>.</p><p>Once you have installed OpenDJ on an external server, you can set up schema definitions,
+  specify tokens in a valid LDAP format, configure indexes to allow OpenAM to retrieve tokens,
+  and quite possibly Access Control Instructions (ACIs) to give an appropriate user Create, Read,
+  Update, and Delete (CRUD) privileges. But first, you should configure basic parameters for the CTS token
+  data store in the OpenAM console.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cts-config"></a>6.1.&nbsp;CTS Configuration Parameters</h2></div></div></div><p>If you want to reconfigure an existing implementation of CTS, be prepared. Any reconfiguration
+    will orphan any tokens that are currently stored. To keep this from happening, disable client access
+    to OpenAM before making any changes. Any changes require a server restart to put them into
+    effect.</p><p>To access the main CTS configuration page from the console, select Configuration &gt; Servers and Sites &gt;
+    Default Server Settings &gt; CTS. The options that appear in the screenshot that follows are detailed in the
+    <a href="../../reference/index/chap-config-ref.html#servers-cts" class="link">
+    <em class="citetitle">Reference</em></a> document. You can set a root suffix for CTS tokens in either the
+    configuration store or an external token store.</p><p>If you select <code class="literal">Default Token Store</code>, OpenAM will use the embedded configuration
+    store for CTS tokens.</p><div class="note"><h3 class="title">Note</h3><p>If desired, you could make these changes from the command line with variations on the
+    <a href="../../reference/index/ssoadm-1.html#ssoadm-update-server-cfg" class="link"><span class="command"><strong>ssoadm update-server-cfg</strong></span></a>
+    command, as described in the OpenAM Reference document.</p></div><div class="mediaobject" align="center"><a name="cts-default-store"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/cts-default-store.png" align="middle" height="360" alt="Configuring Default Server CTS Options"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="cts-default-store.html" target="longdesc">D</a>]</span></div></div><p>Possible options have been entered in the figure. If the <code class="literal">External Token Store</code>
+    is selected, entries are required in all text boxes. The options shown in the figure are:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">Root Suffix</code></p><p><code class="literal">ou=ctsData,dc=openam,dc=example,dc=com</code></p><p>
+         When you configure a new OpenDJ suffix for the CTS,
+         also consider creating a dedicated OpenDJ backend for the suffix.
+
+         This allows you to manage CTS data separately from less volatile data.
+        </p></li><li class="listitem"><p><code class="literal">SSL/TLS Enabled</code></p><p>disabled</p></li><li class="listitem"><p><code class="literal">Directory Name</code></p><p><code class="literal">opendj-cts.example.org</code></p></li><li class="listitem"><p><code class="literal">Port</code></p><p><code class="literal">389</code></p></li><li class="listitem"><p><code class="literal">Login Id</code></p><p><code class="literal">uid=openam,ou=admins,dc=example,dc=com</code></p><p>
+         This is the DN of a user with administrative access to CTS data.
+
+         The value here corresponds to the DN used in the examples in
+         <a class="xref" href="chap-cts.html#cts-acis" title="6.3.&nbsp;CTS Access Control Instructions">Section&nbsp;6.3, &#8220;CTS Access Control Instructions&#8221;</a>.
+
+         You can bypass access control by binding with a root DN such as
+         <code class="literal">cn=Directory Manager</code>.
+        </p></li><li class="listitem"><p><code class="literal">Password</code></p></li><li class="listitem"><p><code class="literal">Max Connections</code></p><p><code class="literal">20</code> (arbitrary number)</p></li><li class="listitem"><p><code class="literal">Heartbeat</code></p><p><code class="literal">10</code> (default, in seconds)</p></li></ul></div><p>Navigate to Configuration &gt; Servers and Sites &gt; Default Server Settings &gt; CTS. Any options that
+    you change under this tab are inherited as defaults by individual servers. To confirm, make a change, and then
+    navigate to Configuration &gt; Servers and Sites &gt; [Server Name] &gt; CTS.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cts-schema"></a>6.2.&nbsp;Preparing an OpenDJ Directory Service for CTS</h2></div></div></div><p>OpenAM stores volatile CTS token data in an instance of OpenDJ. To make that possible, OpenDJ needs
+    the associated configuration store indexes, which allow OpenAM to search CTS token data in an efficient
+    manner.</p><p>Different schema files are available in the OpenAM
+    <code class="filename">WEB-INF/template/ldif/sfha</code> directory. If you install OpenAM
+    with the embedded version of OpenDJ, the schema from the <code class="filename">cts-add-schema.ldif</code>,
+    <code class="filename">cts-container.ldif</code>, and <code class="filename">cts-indicies.ldif</code> files are installed.
+    If you upgrade to OpenAM  from a previous version with embedded OpenDJ,
+    the schema from the <code class="filename">99-cts-add-schema-backport.ldif</code> file is incorporated in your
+    upgrade.</p><p>
+     However, if you are configuring an external OpenDJ CTS server,
+     you must add schema manually.
+
+     You must also configure the indexes in the table shown below.
+
+     To do so, you can use the <span class="command"><strong>dsconfig</strong></span>
+     command depicted in the <em class="citetitle">OpenDJ Administration Guide</em>
+     chapter on <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/#configure-indexes" target="_blank"><em class="citetitle">Configuring a Standard Index</em></a>.
+    </p><p>
+     After creating indexes for the external OpenDJ CTS server,
+     rebuild the indexes with the <span class="command"><strong>rebuild-index</strong></span> command
+     described in the <em class="citetitle">OpenDJ Administration Guide</em>
+     chapter on <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/#rebuild-index" target="_blank"><em class="citetitle">Rebuilding Indexes</em></a>.
+    </p><div class="table"><a name="cts-configuration-store-indexes"></a><div class="table-title">Table&nbsp;6.1.&nbsp;CTS Data Store Indexes</div><div class="table-contents"><table class="table" summary="CTS Data Store Indexes" border="0"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Attribute</th><th>Indexes Required</th></tr></thead><tbody><tr><td><code class="literal">coreTokenDate01</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate02</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate03</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate04</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenDate05</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenExpirationDate</code></td><td>ordering</td></tr><tr><td><code class="literal">coreTokenInteger01</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger02</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger03</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger04</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger05</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger06</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger07</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger08</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger09</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenInteger10</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString01</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString02</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString03</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString04</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString05</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString06</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString07</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString08</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString09</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString10</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString11</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString12</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString13</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString14</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenString15</code></td><td>equality</td></tr><tr><td><code class="literal">coreTokenUserId</code></td><td>equality</td></tr></tbody></table></div></div><br class="table-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cts-acis"></a>6.3.&nbsp;CTS Access Control Instructions</h2></div></div></div><p>
+     If you bind to the OpenDJ CTS server as a root DN user,
+     such <code class="literal">cn=Directory Manager</code>, you can skip this section.
+    </p><p>
+     If you bind as a regular administrative user,
+     you must give the user appropriate access to the CTS data.
+
+     Give the regular administrative user access to
+     add, delete, modify, read, and search CTS data,
+     by setting access control instructions on the Root Suffix entry for CTS data.
+
+     The user in examples shown here has DN
+     <code class="literal">uid=openam,ou=admins,dc=example,dc=com</code>.
+    </p><pre class="brush: plain;">aci: (version 3.0;acl "Add config entry"; allow (add)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetattr="*")(version 3.0;acl "Allow entry search"; allow (
+ search, read)(userdn = "ldap:///uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetattr="*")(version 3.0;acl "Modify entries"; allow (write)(
+ userdn = "ldap:///uid=openam,ou=admins,dc=example,dc=com");)
+aci: (version 3.0;acl "Delete entries"; allow (delete)(userdn = "ldap:///
+ uid=openam,ou=admins,dc=example,dc=com");)
+aci: (targetcontrol="2.16.840.1.113730.3.4.3")(version 3.0;acl "Allow
+  persistent search"; allow (search, read)(userdn = "ldap:///uid=openam,
+ ou=admins,dc=example,dc=com");)</pre><p>For detailed information on ACIs, with examples showing how you can use the <span class="command"><strong>dsconfig</strong></span>,
+    as well as various <span class="command"><strong>ldap*</strong></span> commands to configure them, see the OpenDJ chapter on
+    <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/#chap-privileges-acis" target="_blank"><em class="citetitle">Configuring Privileges &amp; Access Control</em></a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cts-replication"></a>6.4.&nbsp;CTS and OpenDJ Replication</h2></div></div></div><p>Replication in this context is the process of copying updates between directory servers to help all servers
+    converge to identical copies of directory, token, and session / SAML 2.0 / OAuth 2.0 data. OpenDJ uses advanced
+    data replication methods to ensure that directory services remain available in the event of a server crash or
+    network interruption.</p><p>The historical information needed to resolve the latest changes is periodically purged to avoid
+    growing to unmanageable sizes. The age at which the information is purged is known as the
+    <code class="literal">replication-purge-delay</code>.</p><p>With CTS, the default <code class="literal">replication-purge-delay</code> for OpenDJ is 3 days. Unless you have
+    configured a separate OpenDJ server for CTS data, you may have to balance the needs for backups, the requirements
+    for replication, disk space, and different useful lifetimes for CTS tokens and other OpenDJ data. So adjustments
+    may be required. One way to set a new period for <code class="literal">replication-purge-delay</code> of
+    <em class="replaceable"><code>n</code></em> hours is with the following command:</p><div class="screen"><pre>$ dsconfig
+set-replication-server-prop
+--port 4444
+--hostname opendj-cts.example.org
+--bindDN "cn=Directory Manager"
+--bindPassword password
+--provider-name "Multimaster Synchronization"
+--set replication-purge-delay:<em><strong>n</strong></em>h
+--no-prompt
+--trustStorePath /path/to/truststore</pre></div><p>At this point, you need to understand whether CTS data backups are important in your deployment.
+     Session, SAML 2.0, and OAuth 2.0 token data is often short-lived. In some deployments, the "worst-case"
+     scenario is that users have to log in again.</p><p>If CTS data backups are important in your deployment, be warned. OpenDJ backups that are older
+     than the <code class="literal">replication-purge-delay</code> are useless and must be discarded. You can use the
+     OpenDJ <span class="command"><strong>backup</strong></span> to schedule backups. For example, the following command uses
+     <code class="literal">crontab</code> format to configure daily backups
+     for a hypothetical Base DN of <code class="literal">ctsData</code> at x minutes after every hour:</p><div class="screen"><pre> $ backup
+--port 4444
+--bindDN "cn="Directory Manager"
+--bindPassword password
+--backendID ctsData
+--backupDirectory /path/to/opendj/backup
+--recurringTask "x * * * *"
+--completionNotify backupadmin@example.com
+--errorNotify backupadmin@example.com</pre></div><p>While you may choose to adjust the time periods associated with
+    <code class="literal">replication-purge-delay</code> and backups, be sure that backups are performed more frequently.
+    Otherwise, change log records that are required to restore data may be lost.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cts-deployment"></a>6.5.&nbsp;CTS Deployment Scenario</h2></div></div></div><p>When properly configured, CTS can help your deployment avoid single points of failure (SPOF). Session
+    and SAML 2.0 tokens which are normally stored only in the memory of a single server are also written to the
+    CTS as a secondary token store. If the OpenAM instance that owns the session or SAML 2.0 token fails, a second
+    instance of OpenAM can allow access to the session or token. To reduce the impact of any given failure,
+    consider the following options:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Start your implementation, if possible, with the CTS options available with the
+            OpenDJ instance embedded in OpenAM. You can still set up a different backend on the embedded
+            OpenDJ server. If the embedded OpenDJ server can handle your requirements, it
+            will simplify implementation of CTS.</p></li><li class="listitem"><p>Isolate the user, configuration, and session stores from OpenAM in separate
+            external OpenDJ servers.</p></li><li class="listitem"><p>Configure multiple directory stores for CTS, set up with load balancer(s).</p></li><li class="listitem"><p>Add separate servers for data store replication. For more information on how this is done
+            with OpenDJ, see the OpenDJ documentation on <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/#repl-dedicated-servers" target="_blank">
+            <em class="citetitle">Stand-alone Replication Servers</em></a>.</p></li><li class="listitem"><p>Set up redundancy in the load balancer connections between OpenAM and the external
+            data store.</p></li></ul></div><p>Deployment is easier if your requirements can be handled by the embedded instance of OpenDJ. But that
+    may not be a viable for all situations. A relatively simplified method for configuring a more complex
+    CTS deployment is depicted here:</p><div class="mediaobject" align="center"><a name="cts-deploy"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/cts-deploy.png" align="middle" height="360" alt="A Simplified CTS Deployment"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="cts-deploy.html" target="longdesc">D</a>]</span></div></div><p>For clarity, the diagram does not include options that may be appropriate for a production deployment
+    such as firewalls and OpenAM agents. It also does not include options required for multiple data centers.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cts-token-size"></a>6.6.&nbsp;Managing CTS Tokens</h2></div></div></div><p>There are five properties associated with token encryption, compression, and token
+   cleanup frequency. The three that are associated with encryption and compression are disabled by default.
+   The properties are as follows:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.enableEncryption</code></p><p>Supports encryption of CTS tokens.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.enableCompression</code></p><p>Enables GZip-based compression of CTS tokens.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.enableAttributeCompression</code></p><p>Supports compression over and above the GZip-based compression of CTS tokens.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.cleanupRunPeriod</code></p><p>Specifies a minimum CTS token lifetime. If there is no activity in the specified
+           time period, the token is erased. Default: 300 seconds.</p></li><li class="listitem"><p><code class="literal">com.sun.identity.session.repository.healthCheckRunPeriod</code></p><p>Sets a period of time when requests are sent to make sure the current instance of
+           OpenAM is running. Default: 60 seconds.</p></li></ul></div><p>To enable the encryption / compression options, navigate to Configuration &gt; Servers and Sites &gt;
+   Default Server Settings &gt; Advanced. In the Advanced Properties window, you should see these entries
+   in the <code class="literal">Property Name</code> column with the
+   corresponding value in the <code class="literal">Property Value</code> column. To enable them, change <code class="literal">false</code>
+   to <code class="literal">true</code> in the Property Value column associated with the desired property, and click Save.</p><div class="note"><h3 class="title">Note</h3><p>If you are using SFO, or if you are using an external CTS directory, be consistent with these options.
+   If you want to enable compression or encryption, you should enable all three on every instance of OpenAM
+   within a deployment or replication group: <code class="literal">com.sun.identity.session.repository.enableEncryption</code>,
+   <code class="literal">com.sun.identity.session.repository.enableCompression</code>, and
+   <code class="literal">com.sun.identity.session.repository.enableAttributeCompression</code>.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cts-general-recommend"></a>6.7.&nbsp;General Recommendations for CTS Configuration</h2></div></div></div><p>When configuring CTS, start with the OpenDJ server embedded with an installation of OpenAM. As
+        it already has required CTS indexes included, that simplifies your tasks.</p><p>If you are deploying on a single site, and want CTS replication limited to that site, the
+        default configuration store may be sufficient for your particular needs. If your needs go beyond a
+        higher-level performance threshold, you may want to move the CTS token storage to one or more dedicated
+        systems. Alternatively, if you need global replication of session, SAML 2.0, and OAuth 2.0 tokens,
+        that would also justify a move to dedicated systems as it can help to have
+        that extra level of control over how much replication is taking place.</p><p>CTS generally cause much more replication traffic than less volatile configuration data.
+        Therefore, in high volume deployments you can move CTS data to dedicated, properly sized
+        directory servers to improve performance. In addition, token compression as discussed in
+        <a class="xref" href="chap-cts.html#cts-token-size" title="6.6.&nbsp;Managing CTS Tokens">Section&nbsp;6.6, &#8220;Managing CTS Tokens&#8221;</a>, is disabled by default. When enabled, token compression can reduce
+        load requirements on the network connection between data stores.</p><p>While not recommended for high volume deployments, it is possible to use CTS in production within
+        the default internal OpenDJ configuration store. That assumes a small scale deployment with a relatively
+        simple topology.</p><p>The CTS is configured to work with a single OpenDJ directory server. That is a potential SPOF.
+        To address that issue, set up a load balancer between OpenAM and the OpenDJ directory service used for
+        the CTS. Redundant load balancers are preferred. If one instance of OpenDJ fails, the load balancer would
+        redirect CTS requests to another instance of OpenDJ with a copy of the CTS tokens.</p><p>Once configured, the OpenDJ directory service replicates CTS data transmitted from OpenAM servers
+        to connected OpenDJ servers. The amount of replication traffic can be significant, especially if
+        replication proceeds over a WAN. You can limit this replication traffic by separating OpenDJ instances
+        into directory and replication servers.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-custom-ui.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-session-failover.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;5.&nbsp;Customizing the OpenAM End User Pages&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;7.&nbsp;Setting Up OpenAM Session Failover</td></tr></table></div>
+</html>

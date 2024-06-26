@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.3. Creating Agent Profiles</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="create-agent-profiles"/>6.3. Creating Agent Profiles</h1></div></div></div><a id="d0e7162" class="indexterm"/><p>This section concerns creating agent profiles, and creating groups
+  that let agents inherit settings when you have many agents with nearly
+  the same profile settings.</p><div class="procedure"><a id="create-agent-profile"/><p class="title"><strong>Procedure 6.1. To Create an Agent Profile</strong></p><p>To create a new web or J2EE policy agent profile, you need a name and
+   password for the agent, and the URLs to OpenAM and the application to
+   protect.</p><ol class="procedure"><li class="step"><p>On the Access Control tab page of the OpenAM console, click the link
+    for the realm in which you manage agents.</p></li><li class="step"><p>Click the Agents tab, click the tab page for the kind of agent you
+    want to create, and then click the New... button in the Agent table.</p></li><li class="step"><p>Provide a name for the agent, and also the URLs to OpenAM and to
+    the application to protect, then click Create.</p><div class="mediaobject" style="text-align: center"><a id="figure-create-agent"/><img src="images/create-agent.png" style="text-align: middle" height="360" alt="Creating a new web agent profile"/></div></li><li class="step"><p>After creating the agent profile, you can click the link to the
+    new profile to adjust and export the configuration.</p></li></ol></div><div class="procedure"><a id="create-agent-group"/><p class="title"><strong>Procedure 6.2. To Create an Agent Profile Group &amp; Inherit Settings</strong></p><a id="d0e7197" class="indexterm"/><p>Agent profile groups let you set up multiple agents to inherit
+   settings from the group. To create a new web or J2EE agent profile group,
+   you need a name and the URL to the OpenAM server in which you store the
+   profile.</p><ol class="procedure"><li class="step"><p>On the Access Control tab page of the OpenAM console, click the link
+    for the realm in which you manage agents.</p></li><li class="step"><p>Click the Agents tab, click the tab page for the kind of agent you
+    want to create, and then click the New... button in the Group table.</p><p>After creating the group profile, you can click the link to the new
+    group profile to fine-tune or export the configuration.</p></li><li class="step"><p>Inherit group settings by selecting your agent profile, and then
+    selecting the group name in the Group drop-down list near the top of
+    the profile page.</p><p>You can then adjust inheritance by clicking Inheritance Settings
+    on the agent profile page.</p></li></ol></div><div class="procedure"><a id="create-agent-profile-cli"/><p class="title"><strong>Procedure 6.3. To Create an Agent Profile Using the Command Line</strong></p><p>You can create a policy agent profile in OpenAM using the
+   <span class="command"><strong>ssoadm</strong></span> command-line tool. You do so by specifying
+   the agent properties either as a list of attributes, or by using an
+   agent properties file as shown below. Export an existing policy
+   agent configuration before you start to see what properties you
+   want to set when creating the agent profile.</p><p>The following procedure demonstrates creating a web policy agent
+   profile using the <span class="command"><strong>ssoadm</strong></span> command.</p><ol class="procedure"><li class="step"><p>Make sure the <span class="command"><strong>ssoadm</strong></span> command is installed as
+    described in the <em class="citetitle">Installation Guide</em> procedure,
+    <span class="olink"><em class="citetitle">To Set Up
+    Administration Tools</em></span>.</p></li><li class="step"><p>Determine the list of properties to set in the agent profile.</p><p>The following properties file shows a minimal configuration for a
+    web policy agent profile.</p><div class="informalexample"><pre class="screen">$ cat myWebAgent.properties
+com.sun.identity.agents.config.agenturi.prefix=http://www.example.com:80/amagent
+com.sun.identity.agents.config.cdsso.cdcservlet.url[0]=https://openam.example.com:8443/openam/cdcservlet
+com.sun.identity.agents.config.fqdn.default=www.example.com
+com.sun.identity.agents.config.login.url[0]=http://openam.example.com:8443/openam/UI/Login
+com.sun.identity.agents.config.logout.url[0]=http://openam.example.com:8443/openam/UI/Logout
+com.sun.identity.agents.config.remote.logfile=amAgent_www_example_com_80.log
+com.sun.identity.agents.config.repository.location=centralized
+com.sun.identity.client.notification.url=http://www.example.com:80/UpdateAgentCacheServlet?shortcircuit=false
+com.sun.identity.client.notification.url=http://www.example.com:80/UpdateAgentCacheServlet?shortcircuit=false
+sunIdentityServerDeviceKeyValue[0]=agentRootURL=http://www.example.com:80/
+sunIdentityServerDeviceStatus=Active
+userpassword=password
+
+</pre></div></li><li class="step"><p>Set up a password file used when authenticating to OpenAM.</p><pre class="screen">$ echo password &gt; /tmp/pwd.txt
+$ chmod 400 /tmp/pwd.txt</pre></li><li class="step"><p>Create the profile in OpenAM.</p><pre class="screen">$ ssoadm create-agent --realm /
+ --agentname myWebAgent --agenttype WebAgent --adminid amadmin
+ --password-file /tmp/pwd.txt --datafile myWebAgent.properties
+
+Agent configuration was created.</pre><p>At this point you can view the profile in OpenAM Console under
+    Access Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Agents to make
+    sure the configuration is what you expect.</p></li></ol></div></div></body></html>

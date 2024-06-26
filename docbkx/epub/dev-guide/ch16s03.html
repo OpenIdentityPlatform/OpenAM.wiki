@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>16.3. Sample Auth Callbacks</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="callbacks-file-sample-auth-module"/>16.3. Sample Auth Callbacks</h1></div></div></div><p>OpenAM callbacks XML files are used to build the classic UI to prompt
+  the user for identity information needed to process the authentication.
+  The document type for a callback XML file is described in
+  <code class="filename">WEB-INF/Auth_Module_Properties.dtd</code> where OpenAM is
+  deployed.</p><div class="example"><a id="full-callbacks-file"/><p class="title"><strong>Example 16.1. Sample Auth Callbacks File</strong></p><div class="example-contents"><p>The following is the <code class="filename">SampleAuth.xml</code> callbacks
+   file.</p><pre class="programlisting">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE ModuleProperties PUBLIC
+ "=//iPlanet//Authentication Module Properties XML Interface 1.0 DTD//EN"
+        "jar://com/sun/identity/authentication/Auth_Module_Properties.dtd"&gt;
+
+&lt;ModuleProperties moduleName="SampleAuth" version="1.0" &gt;
+    &lt;Callbacks length="0" order="1" timeout="600" header="#NOT SHOWN#" /&gt;
+    &lt;Callbacks length="2" order="2" timeout="600" header="#TO BE SUBSTITUTED#"&gt;
+        &lt;NameCallback isRequired="true"&gt;
+            &lt;Prompt&gt;#USERNAME#&lt;/Prompt&gt;
+        &lt;/NameCallback&gt;
+        &lt;PasswordCallback echoPassword="false" &gt;
+            &lt;Prompt&gt;#PASSWORD#&lt;/Prompt&gt;
+        &lt;/PasswordCallback&gt;
+    &lt;/Callbacks&gt;
+    &lt;Callbacks length="1" order="3" timeout="600" header="#TO BE SUBSTITUTED#"
+        error="true" &gt;
+        &lt;NameCallback&gt;
+            &lt;Prompt&gt;#THE DUMMY WILL NEVER BE SHOWN#&lt;/Prompt&gt;
+        &lt;/NameCallback&gt;
+    &lt;/Callbacks&gt;
+&lt;/ModuleProperties&gt;</pre><div class="orderedlist"><p>This file specifies three states.</p><ol class="orderedlist"><li class="listitem"><p>The initial state (order="1") is used dynamically to replace the
+     dummy strings shown between hashes (for example,
+     <code class="literal">#USERNAME#</code>) by the
+     <code class="literal">substituteUIStrings()</code> method in
+     <code class="filename">SampleAuth.java</code>.</p></li><li class="listitem"><p>The next state (order="2") handles prompting the user for
+     authentication information.</p></li><li class="listitem"><p>The last state (order="3") has the attribute
+     <code class="literal">error="true"</code>. If the authentication module state
+     machine reaches this order then the authentication has failed. The
+     <code class="literal">NameCallback</code> is not used and not displayed to user.
+     OpenAM requires that the callbacks array have at least one element.
+     Otherwise OpenAM does not permit header substitution.</p></li></ol></div></div></div></div></body></html>

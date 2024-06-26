@@ -1,0 +1,80 @@
+'\" t
+.\"     Title: amverifyarchive
+.\"    Author: 
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: 06/26/2024
+.\"    Manual: OpenAM Command Line Tools
+.\"    Source: OpenAM
+.\"  Language: English
+.\"
+.TH "AMVERIFYARCHIVE" "1" "06/26/2024" "OpenAM" "OpenAM Command Line Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+amverifyarchive \- check OpenAM log archives for tampering
+.SH "SYNOPSIS"
+.HP \w'\fBamverifyarchive\fR\ 'u
+\fBamverifyarchive\fR {options}
+.SH "DESCRIPTION"
+.PP
+This command checks log archive integrity\&.
+.SH "OPTIONS"
+.PP
+The following options are required\&.
+.PP
+\fB\-l \fR\fB\fIlogName\fR\fR
+.RS 4
+Verify log files of the specified type\&. To specify an individual log rather than a type, provide the entire log file name\&.
+.RE
+.PP
+\fB\-p \fR\fB\fIpath\fR\fR
+.RS 4
+Path to log files to verify\&.
+.RE
+.PP
+\fB\-u \fR\fB\fIuserName\fR\fR
+.RS 4
+User who can read log files\&.
+.RE
+.PP
+\fB\-w \fR\fB\fIpassword\fR\fR
+.RS 4
+Password of the user who can read log files\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following example checks the
+amConsole
+logs\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ amverifyarchive \-l amConsole \-p $HOME/openam/openam/log
+ \-u amadmin \-w password
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2012 ForgeRock AS
+.br

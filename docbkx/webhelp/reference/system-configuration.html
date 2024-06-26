@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>1.3. System Configuration -  - OpenAM Reference</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenAM Reference" />
+      <link rel="up" href="chap-config-ref.html" title="Chapter 1. Configuration Reference" />
+      <link rel="prev" href="console-configuration.html" title="1.2. Console Configuration" />
+      <link rel="next" href="global-configuration.html" title="1.4. Global Configuration" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="1.3. System Configuration" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-46509";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenAM  Reference<br />Chapter 1. Configuration Reference
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="console-configuration.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-config-ref.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="global-configuration.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="system-configuration"></a>1.3. System Configuration
+                     </h2>
+                  </div>
+               </div>
+            </div><a id="d0e11890" class="indexterm"></a><p>Under Configuration &gt; System, you can change OpenAM settings for
+                 server logging, monitoring, service URL naming, locale, cookie domain, and
+                 how OpenAM detects specific clients.
+            </p>
+            <div class="variablelist"><a id="system-client-detection"></a><p class="title"><strong>Client Detection</strong></p>
+               <p>OpenAM can detect client user agents by their HTTP requests.</p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMClientDetection</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Default Client Type</span></dt>
+                  <dd>
+                     <p>If no specific match is found for the client type, then this
+                             type is used. The default is <code class="literal">genericHTML</code>, suitable
+                             for supported browsers.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-client-detection-default-client-type</code></p>
+                  </dd>
+                  <dt><span class="term">Client Detection Class</span></dt>
+                  <dd>
+                     <p>The client detection plugin must implement the
+                             <code class="literal">com.iplanet.services.cdm.ClientDetectionInterface</code>.
+                             Client type is a name that uniquely identifies the client to OpenAM.
+                             The plugin scans HTTP requests to determine the client type.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-client-detection-class</code></p>
+                  </dd>
+                  <dt><span class="term">Enable Client Detection</span></dt>
+                  <dd>
+                     <p>If this is enabled, then OpenAM needs an appropriate client
+                             detection class implementation, and the authentication user interface
+                             must be appropriate for the clients detected.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-client-detection-enabled</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="system-logging"></a><p class="title"><strong>Logging</strong></p>
+               <p>You configure global OpenAM logging settings on this page.</p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMLoggingService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Maximum Log Size</span></dt>
+                  <dd>
+                     <p>Sets the maximum log file size in bytes.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-max-file-size</code></p>
+                  </dd>
+                  <dt><span class="term">Number of History Files</span></dt>
+                  <dd>
+                     <p>Sets the number of history files for each log that OpenAM keeps, 
+                             including time-based histories. The previously live file is moved to
+                             be included in the history count, and a new log is created to serve as
+                             the live log file. Any log file in the history count that goes over 
+                             the number specified here will be deleted. For time-based logs, a new
+                             set of logs will be created when OpenAM is started because of the time-based
+                             file names that are used.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-num-hist-file</code></p>
+                  </dd>
+                  <dt><span class="term">Logfile Rotation Prefix</span></dt>
+                  <dd>
+                     <p>Set this if you want to add a prefix to log files governed by
+                             time-based log rotation.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">openam-logging-file-prefix</code></p>
+                  </dd>
+                  <dt><span class="term">Logfile Rotation Suffix</span></dt>
+                  <dd>
+                     <p>Changing this if you want to change the suffix for log files
+                             governed by time-based log rotation. You can use
+                             <code class="literal">SimpleDateFormat</code> patterns. The default is
+                             <code class="literal">-MM.dd.yy-kk.mm</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">openam-logging-file-suffix</code></p>
+                  </dd>
+                  <dt><span class="term">Log File Location</span></dt>
+                  <dd>
+                     <p>This property is interpreted to determine the location of log
+                             files, taking either a file system location or a JDBC URL. The default is
+                             <code class="literal">%BASE_DIR%/%SERVER_URI%/log/</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-location</code></p>
+                  </dd>
+                  <dt><span class="term">Log Status</span></dt>
+                  <dd>
+                     <p>Set this to <code class="literal">INACTIVE</code> to disable the logging
+                             system.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">logstatus</code></p>
+                  </dd>
+                  <dt><span class="term">Log Record Resolve Host Name</span></dt>
+                  <dd>
+                     <p>Enable this to have OpenAM perform a DNS host lookup to populate the
+                             host name field for log records. OpenAM requires DNS on the host where it
+                             runs. Enabling this feature increases the load on the logging
+                             system.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">resolveHostName</code></p>
+                  </dd>
+                  <dt><span class="term">Logging Type</span></dt>
+                  <dd>
+                     <p>Set this to <code class="literal">DB</code> to log to a database. Default:
+                             <code class="literal">File</code>. If you choose <code class="literal">DB</code> then be
+                             sure to set the connection attributes correctly, including the JDBC
+                             driver to use.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-type</code></p>
+                  </dd>
+                  <dt><span class="term">Database User Name</span></dt>
+                  <dd>
+                     <p>When logging to a database, set this to the user name used to
+                             connect to the database. If this attribute is incorrectly set, OpenAM
+                             performance suffers.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-db-user</code></p>
+                  </dd>
+                  <dt><span class="term">Database User Password</span></dt>
+                  <dd>
+                     <p>When logging to a database, set this to the password used to connect
+                             to the database. If this attribute is incorrectly set, OpenAM performance
+                             suffers.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-db-password</code></p>
+                  </dd>
+                  <dt><span class="term">Database Driver Name</span></dt>
+                  <dd>
+                     <p>When logging to a database, set this to the class name of the JDBC
+                             driver used to connect to the database. The default is for Oracle. OpenAM
+                             also works with the MySQL database driver.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-db-driver</code></p>
+                  </dd>
+                  <dt><span class="term">Configurable Log Fields</span></dt>
+                  <dd>
+                     <p>Select the fields OpenAM includes in log messages using this
+                             attribute. By default all fields are included in log messages.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-logfields</code></p>
+                  </dd>
+                  <dt><span class="term">Log Verification Frequency</span></dt>
+                  <dd>
+                     <p>When secure logging is enabled, set this to how often OpenAM
+                             verifies log file content (in seconds).
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-verify-period-in-seconds</code></p>
+                  </dd>
+                  <dt><span class="term">Log Signature Time</span></dt>
+                  <dd>
+                     <p>When secure logging is enabled, set this to how often OpenAM signs
+                             log file content (in seconds).
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-signature-period-in-seconds</code></p>
+                  </dd>
+                  <dt><span class="term">Secure Logging</span></dt>
+                  <dd>
+                     <p>Set this to <code class="literal">ON</code> to enable the secure logging
+                             system whereby OpenAM digitally signs and verifies log files. You must
+                             also set up the Logging Certificate Store for this feature to
+                             function.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-security-status</code></p>
+                  </dd>
+                  <dt><span class="term">Secure Logging Signing Algorithm</span></dt>
+                  <dd>
+                     <p>Set this to the algorithm used for digitally signing log
+                             records.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-secure-signing-algorithm</code></p>
+                  </dd>
+                  <dt><span class="term">Logging Certificate Store Location</span></dt>
+                  <dd>
+                     <p>The secure logging system uses the certificate with alias
+                             <code class="literal">Logger</code> that it finds in the key store specified by
+                             this path. The default is
+                             <code class="literal">%BASE_DIR%/%SERVER_URI%/Logger.jks</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-secure-certificate-store</code></p>
+                  </dd>
+                  <dt><span class="term">Maximum Number of Records</span></dt>
+                  <dd>
+                     <p>Set this to the maximum number of records read from the logs
+                             through the Logging API.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-max-records</code></p>
+                  </dd>
+                  <dt><span class="term">Number of Files per Archive</span></dt>
+                  <dd>
+                     <p>Set this to the number of files to be archived by the secure logging
+                             system.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-files-per-keystore</code></p>
+                  </dd>
+                  <dt><span class="term">Buffer Size</span></dt>
+                  <dd>
+                     <p>The number of log messages buffered in memory before OpenAM flushes
+                             them to the log file or the database.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-buffer-size</code></p>
+                  </dd>
+                  <dt><span class="term">DB Failure Memory Buffer Size</span></dt>
+                  <dd>
+                     <p>Set this to the maximum number of log records to hold in memory
+                             if the database to which records are logged is unavailable. If the value
+                             is less than Buffer Size, that value takes precedence.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-am-logging-db-max-in-mem</code></p>
+                  </dd>
+                  <dt><span class="term">Buffer Time</span></dt>
+                  <dd>
+                     <p>Set the time in seconds that OpenAM buffers log messages in memory
+                             before flushing the buffer when Time Buffering is ON. The default is 60
+                             seconds.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-buffer-time-in-seconds</code></p>
+                  </dd>
+                  <dt><span class="term">Time Buffering</span></dt>
+                  <dd>
+                     <p>Set this to OFF to cause OpenAM to write each log message separately
+                             rather than the default of holding messages in a memory buffer that OpenAM
+                             flushes periodically, as specified using the Buffer Time attribute.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-logging-time-buffering-status</code></p>
+                  </dd>
+                  <dt><span class="term">Logging Level</span></dt>
+                  <dd>
+                     <p>Set the log level for OpenAM. <code class="literal">OFF</code> is equivalent
+                             to setting the status to <code class="literal">INACTIVE</code>.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-am-log-level</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="system-monitoring"></a><p class="title"><strong>Monitoring</strong></p>
+               <p>You enable OpenAM monitoring by using these attributes.</p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMMonitoringService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Monitoring Status</span></dt>
+                  <dd>
+                     <p>Enable monitoring using this attribute.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-enabled</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring HTTP Port</span></dt>
+                  <dd>
+                     <p>Set the port number for the HTML monitoring interface.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-http-port</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring HTTP interface status</span></dt>
+                  <dd>
+                     <p>Enable the HTML monitoring interface using this attribute.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-http-enabled</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring HTTP interface authentication file path</span></dt>
+                  <dd>
+                     <p>Set this to path to indicate the file indicating the user name
+                             and password used to protect access to monitoring information. The
+                             default user name password combination is <code class="literal">demo</code> and
+                             <code class="literal">changeit</code>. You can encode a new password using the
+                             <a href="../reference/ampassword-1.html" class="link"><span class="command"><strong>ampassword</strong></span></a>command.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-authfile-path</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring RMI Port</span></dt>
+                  <dd>
+                     <p>Set the port number for the JMX monitoring interface.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-rmi-port</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring RMI interface status</span></dt>
+                  <dd>
+                     <p>Enable the JMX monitoring interface using this attribute.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-rmi-enabled</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring SNMP Port</span></dt>
+                  <dd>
+                     <p>Set the port number for the SNMP monitoring interface.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-snmp-port</code></p>
+                  </dd>
+                  <dt><span class="term">Monitoring SNMP interface status</span></dt>
+                  <dd>
+                     <p>Enable the SNMP monitoring interface using this attribute.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-monitoring-snmp-enabled</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="system-platform"></a><p class="title"><strong>Naming</strong></p>
+               <p>You can configure URLs for service endpoints.</p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMNamingService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Profile Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the profile service.</p>
+                     <p>This attribute is deprecated.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-profile-url</code></p>
+                  </dd>
+                  <dt><span class="term">Session Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the session service.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-session-url</code></p>
+                  </dd>
+                  <dt><span class="term">Logging Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the logging service.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-logging-url</code></p>
+                  </dd>
+                  <dt><span class="term">Policy Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the policy service.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-policy-url</code></p>
+                  </dd>
+                  <dt><span class="term">Authentication Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the authentication service.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-auth-url</code></p>
+                  </dd>
+                  <dt><span class="term">SAML Web Profile/Artifact Service URL</span></dt>
+                  <dd>
+                     <p>Set the SAML v1 endpoint.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-samlawareservlet-url</code></p>
+                  </dd>
+                  <dt><span class="term">SAML SOAP Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the SAML v1 SOAP service.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-samlsoapreceiver-url</code></p>
+                  </dd>
+                  <dt><span class="term">SAML Web Profile/POST Service URL</span></dt>
+                  <dd>
+                     <p>Set the SAML v1 Web Profile endpoint.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-samlpostservlet-url</code></p>
+                  </dd>
+                  <dt><span class="term">SAML Assertion Manager Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the SAML v1 assertion service.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-samlassertionmanager-url</code></p>
+                  </dd>
+                  <dt><span class="term">Federation Assertion Manager Service URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used by the ID-FF assertion manager service.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-fsassertionmanager-url</code></p>
+                  </dd>
+                  <dt><span class="term">Security Token Manager URL</span></dt>
+                  <dd>
+                     <p>Set the STS endpoint.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-securitytokenmanager-url</code></p>
+                  </dd>
+                  <dt><span class="term">JAXRPC Endpoint URL</span></dt>
+                  <dd>
+                     <p>Set the JAXRPC endpoint used by remote IDM/SMS APIs.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-naming-jaxrpc-url</code></p>
+                  </dd>
+                  <dt><span class="term">Identity Web Services Endpoint URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint for Identity WSDL services.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-naming-idsvcs-jaxws-url</code></p>
+                  </dd>
+                  <dt><span class="term">Identity REST Services Endpoint URL</span></dt>
+                  <dd>
+                     <p>Set the endpoint used for Identity REST services.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-naming-idsvcs-rest-url</code></p>
+                  </dd>
+                  <dt><span class="term">Security Token Service Endpoint URL</span></dt>
+                  <dd>
+                     <p>Set the STS endpoint.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-naming-sts-url</code></p>
+                  </dd>
+                  <dt><span class="term">Security Token Service MEX Endpoint URL</span></dt>
+                  <dd>
+                     <p>Set the STS MEX endpoint.</p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">sun-naming-sts-mex-url</code></p>
+                  </dd>
+               </dl>
+            </div>
+            <div class="variablelist"><a id="system-platform-attrs"></a><p class="title"><strong>Platform</strong></p>
+               <p>You can configure the default locale and list of cookie domains.</p>
+               <p><span class="command"><strong>ssoadm</strong></span> service name:
+                     <code class="literal">iPlanetAMPlatformService</code></p>
+               <dl class="variablelist">
+                  <dt><span class="term">Platform Locale</span></dt>
+                  <dd>
+                     <p>Set the fallback locale used when the user locale cannot be
+                             determined.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-platform-locale</code></p>
+                  </dd>
+                  <dt><span class="term">Cookie Domains</span></dt>
+                  <dd>
+                     <p>Set the list of domains into which OpenAM writes cookies. If you
+                             set multiple cookie domains, OpenAM still only sets the cookie in the
+                             domain the client uses to access OpenAM. You can also configure cross
+                             domain single sign on (CDSSO) to allow single sign on across multiple
+                             domains managed by your organization. See the <em class="citetitle">Administration
+                                Guide</em> chapter on <a href="../admin-guide/chap-cdsso.html" class="link"><em class="citetitle">Configuring
+                                   Cross-Domain Single Sign On</em></a> for details.
+                     </p>
+                     <p><span class="command"><strong>ssoadm</strong></span> attribute:
+                             <code class="literal">iplanet-am-platform-cookie-domains</code></p>
+                  </dd>
+               </dl>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Use this Reference</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="rn01.html" tabindex="1">OpenAM Command Line Tools</a></span><ul>
+                              <li><span class="file"><a href="agentadmin-1.html" tabindex="1">agentadmin</a></span></li>
+                              <li><span class="file"><a href="agentadmin-varnish.html" tabindex="1">agentadmin</a></span></li>
+                              <li><span class="file"><a href="ampassword-1.html" tabindex="1">ampassword</a></span></li>
+                              <li><span class="file"><a href="amverifyarchive-1.html" tabindex="1">amverifyarchive</a></span></li>
+                              <li><span class="file"><a href="man-configurator-jar-1.html" tabindex="1">configurator.jar</a></span></li>
+                              <li><span class="file"><a href="ssoadm-1.html" tabindex="1">ssoadm</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-config-ref.html" tabindex="1">1. Configuration Reference</a></span><ul>
+                              <li><span class="file"><a href="authentication-configuration.html" tabindex="1">1.1. Authentication Configuration</a></span></li>
+                              <li><span class="file"><a href="console-configuration.html" tabindex="1">1.2. Console Configuration</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="system-configuration.html" tabindex="1">1.3. System Configuration</a></span></li>
+                              <li><span class="file"><a href="global-configuration.html" tabindex="1">1.4. Global Configuration</a></span></li>
+                              <li><span class="file"><a href="servers-and-sites-configuration.html" tabindex="1">1.5. Servers and Sites Configuration</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-log-messages.html" tabindex="1">2. Log Files and Messages</a></span><ul>
+                              <li><span class="file"><a href="log-files.html" tabindex="1">2.1. Log Files</a></span><ul>
+                                    <li><span class="file"><a href="log-audit-files.html" tabindex="1">2.1.1. Audit Log Files</a></span></li>
+                                    <li><span class="file"><a href="log-debug-files.html" tabindex="1">2.1.2. Debug Log Files</a></span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="file"><a href="log-messages.html" tabindex="1">2.2. Log Messages</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-error-messages.html" tabindex="1">3. Error Messages</a></span></li>
+                        <li><span class="file"><a href="chap-ports-used.html" tabindex="1">4. Ports Used</a></span></li>
+                        <li><span class="file"><a href="chap-l10n.html" tabindex="1">5. Localization</a></span></li>
+                        <li><span class="file"><a href="chap-standards.html" tabindex="1">6. Supported Standards</a></span></li>
+                        <li><span class="file"><a href="chap-endpoints.html" tabindex="1">7. Service Endpoints</a></span><ul>
+                              <li><span class="file"><a href="jsp-endpoints.html" tabindex="1">7.1. JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="maindirectory-jsp-endpoints.html" tabindex="1">7.2. Main Directory JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="ui-jsp-endpoints.html" tabindex="1">7.3. User Interface JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="default-authentication-configuration-jsp-endpoints.html" tabindex="1">7.4. Default Authentication JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="default-federation-jsp-endpoints.html" tabindex="1">7.5. Default Federation JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-agent-configuration-jsp-endpoints.html" tabindex="1">7.6. Console Agent Configuration JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-ajax-jsp-endpoints.html" tabindex="1">7.7. Console Ajax JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-authentication-jsp-endpoints.html" tabindex="1">7.8. Console Authentication JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-base-jsp-endpoints.html" tabindex="1">7.9. Base Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-delegation-jsp-endpoints.html" tabindex="1">7.10. Delegation Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-federation-jsp-endpoints.html" tabindex="1">7.11. Federation Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-policy-jsp-endpoints.html" tabindex="1">7.12. Policy Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-idm-jsp-endpoints.html" tabindex="1">7.13. IDM Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-realm-jsp-endpoints.html" tabindex="1">7.14. Console Realm JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-service-jsp-endpoints.html" tabindex="1">7.15. Service Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-session-jsp-endpoints.html" tabindex="1">7.16. Session Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-task-jsp-endpoints.html" tabindex="1">7.17. Task Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-user-jsp-endpoints.html" tabindex="1">7.18. User Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="console-web-services-jsp-endpoints.html" tabindex="1">7.19. Web Services Console JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="oauth-jsp-endpoints.html" tabindex="1">7.20. OAuth JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="password-jsp-endpoints.html" tabindex="1">7.21. Password JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="saml2-jsp-endpoints.html" tabindex="1">7.22. SAML2 JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="wsfederation-jsp-endpoints.html" tabindex="1">7.23. WS Federation JSP Endpoints</a></span></li>
+                              <li><span class="file"><a href="web-inf-endpoints.html" tabindex="1">7.24. WEB-INF Endpoints</a></span></li>
+                              <li><span class="file"><a href="json-rest-endponts.html" tabindex="1">7.25. JSON REST Endpoints</a></span></li>
+                              <li><span class="file"><a href="well-known-endpoints.html" tabindex="1">7.26. Well-Known Endpoints</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-xui-parameters.html" tabindex="1">8. XUI Configuration Parameters</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

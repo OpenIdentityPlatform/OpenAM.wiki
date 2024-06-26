@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. Best Practices for Upgrades</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="upgrade-best-practices"/>1.2. Best Practices for Upgrades</h1></div></div></div><p>Be prepared before you begin an upgrade, even if the upgrade is for a
+   maintenance release.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="plan-upgrade-downtime"/>1.2.1. Route Around Servers During Downtime</h2></div></div></div><p>Upgrading servers takes at least one of your OpenAM sites down while
+    the server configurations are being brought up to date with the newer
+    version. Plan for this site to be down, routing client applications to
+    another site until the upgrade process is complete and you have validated
+    the result. Make sure client application owners are well aware of the
+    change, and let them know what to expect.</p><p>If you only have a single OpenAM site, make sure the downtime happens
+    in a low usage window, and make sure you let client application owners plan
+    accordingly.</p><p>During an upgrade you must restrict access to OpenAM Console: The
+    Upgrade Wizard page does not require authorization; any user with access
+    to OpenAM Console immediately after you deploy the new .war can therefore
+    initiate the upgrade process.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="pre-upgrade-backup"/>1.2.2. Back Up the Deployment</h2></div></div></div><p>Always back up your deployment before you upgrade, as you must be
+    able to roll back should something go wrong during the upgrade
+    process.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Backing up your configuration as described in <span class="olink"><em class="citetitle">Backing Up
+      and Restoring OpenAM Configurations</em></span> is good for
+      production environments.</p></li><li class="listitem"><p>In preparation for upgrading OpenAM servers and their
+      configurations, also take LDIF backups of the configuration store data
+      in the directory servers. If possible, stop servers before upgrading
+      and take a file system backup of the deployed servers and also of their
+      configuration directories as well. This can make it easier to roll back
+      from a failed upgrade.</p><p>For example, if you deploy OpenAM server in Apache Tomcat under
+      <code class="literal">/openam</code>, you might take a file system backup of the
+      following directories for each OpenAM server.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="filename">/path/to/tomcat/webapps/openam/</code></p></li><li class="listitem"><p><code class="filename">~/openam/</code></p></li><li class="listitem"><p><code class="filename">~/.openamcfg/</code></p></li></ul></div></li><li class="listitem"><p>When upgrading web policy agents, take a file system backup of the
+      policy agent installation and configuration directories.</p><p>When upgrading Java EE policy agents, it can be easier to uninstall
+      the new version and reinstall the old version than to restore from file
+      system backup.</p></li><li class="listitem"><p>When upgrading tools, keep copies of any tools scripts that you
+      have edited for your deployment. Also back up any trust stores used to
+      connect securely.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="pre-upgrade-customization"/>1.2.3. Apply Customization Before Upgrading</h2></div></div></div><p>Before you upgrade OpenAM servers, prepare a .war file that contains
+    any customizations you require.</p><div class="itemizedlist"><p>Customizations include any changes you have made to the OpenAM
+     server installation, such as the following.</p><ul class="itemizedlist"><li class="listitem"><p>Plugin and extensions such as custom authentication modules,
+      response providers, post authentication plugins, SAML 2.0 attribute
+      mappers, and OAuth 2.0 scope implementations</p><p>These are described in the <span class="olink"><em class="citetitle">Developer's
+      Guide</em></span>.</p></li><li class="listitem"><p>Customized JSPs, redesigned login or service pages, additional CSS
+      and visual content, and modified authentication module callback
+      files</p><p>These are described in the <span class="olink"><em class="citetitle">Installation
+      Guide</em></span>.</p></li><li class="listitem"><p>Any changes to OpenAM classes</p></li><li class="listitem"><p>Any changes or additional Java class libraries (such as .jar files
+      in <code class="filename">WEB-INF/lib</code></p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="post-upgrade-rollback"/>1.2.4. Plan for Rollback</h2></div></div></div><p>Sometimes even a well-planned upgrade operation fails to go smoothly.
+    In such cases, you need a plan to roll back smoothly to the pre-upgrade
+    version.</p><p>For OpenAM servers, you can roll back by restoring from file system
+    backup. If you use an external configuration directory service, restore the
+    old configuration from LDIF before restarting the old servers.</p><p>For web policy agents, you can roll back by restoring from file system
+    backup. If you used configuration only available to newer agents, restore
+    the pre-upgrade configuration before restarting the old agents.</p><p>For Java EE policy agents, uninstall the newer agents and reinstall
+    the older agents, including the old configurations.</p></div></div></body></html>

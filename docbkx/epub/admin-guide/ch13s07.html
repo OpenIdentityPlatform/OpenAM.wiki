@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.7. Security Considerations</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="oauth2-security-considerations"/>13.7. Security Considerations</h1></div></div></div><p>OAuth 2.0 messages involve credentials and access tokens that allow
+  the bearer to retrieve protected resources. Therefore, do not let an attacker
+  capture requests or responses. Protect the messages going across the
+  network.</p><p>RFC 6749 includes a number of <a class="link" href="http://tools.ietf.org/html/rfc6749#section-10" target="_blank">Security
+  Considerations</a>, and also requires Transport Layer Security (TLS)
+  to protect sensitive messages. Make sure you read the section covering
+  <em class="citetitle">Security Considerations</em>, and that you can implement
+  them in your deployment.</p><p>Also, especially when deploying a mix of other clients and resource
+  servers, take into account the points covered in the Internet-Draft, <a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-v2-threatmodel" target="_blank"><em class="citetitle">OAuth 2.0 Threat Model and Security
+  Considerations</em></a>, before putting your service into
+  production.</p></div></body></html>

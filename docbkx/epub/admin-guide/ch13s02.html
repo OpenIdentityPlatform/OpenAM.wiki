@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.2. Configuring the OAuth 2.0 Authorization Service</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-oauth2-authz"/>13.2. Configuring the OAuth 2.0 Authorization Service</h1></div></div></div><p>You configure the OAuth 2.0 authorization service for a particular
+  realm, starting from the Common Tasks page of the OpenAM console. This
+  process also protects the authorization endpoint using a standard
+  policy.</p><div class="procedure"><a id="common-task-oauth2-authz"/><p class="title"><strong>Procedure 13.1. To Set Up the OAuth 2.0 Authorization Service</strong></p><p>Follow these steps.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, select Common Tasks &gt; Configure
+    OAuth2.</p></li><li class="step"><p>On the Configure OAuth2 page, enter the Realm for the authorization
+    service.</p></li><li class="step"><p>If necessary, adjust the lifetimes for authorization codes
+    (10 minutes is the recommended setting in RFC 6749), access tokens, and
+    refresh tokens.</p></li><li class="step"><p>Select Issue Refresh Tokens unless you do not want the authorization
+    service to supply a refresh token when returning an access token.</p></li><li class="step"><p>Select Issue Refresh Tokens on Refreshing Access Tokens unless you
+    do not want the authorization service to supply a refresh token when
+    refreshing an access token.</p></li><li class="step"><p>If you want to use the default scope implementation, whereby
+    scopes are taken to be resource owner profile attribute names, then
+    keep the default setting.</p><p>If you have a custom scope implementation, put it on the OpenAM
+    classpath, and provide the class name as Scope Implementation Class.</p></li><li class="step"><p>Click Create to complete the process.</p><p>In addition to setting up an OAuth 2.0 authorization server for the
+    realm, OpenAM sets up a policy to protect the authorization endpoint.
+    The policy appears in the list of policies for the realm. Its name is
+    <code class="literal">OAuth2ProviderPolicy</code>.</p></li><li class="step"><p>If your provider has plugins for custom response types, add the
+    custom response types and the corresponding plugin class names to the
+    list of Response Type Plugins.</p></li><li class="step"><p>If resource owners log in with a user name that is not their user ID,
+    but instead their mail address or some other profile attribute, then add the
+    profile attribute name to the list that can be used for authentication.</p><p>To make the change, browse to Access Control &gt; <em class="replaceable"><code>Realm
+    Name</code></em> &gt; Services &gt; OAuth2 Provider, add the profile
+    attributes to the list titled User Profile Attribute(s) the Resource Owner
+    is Authenticated On.</p></li><li class="step"><p>Set a multi-valued profile attribute where OpenAM can store a resource
+    owner's decisions to authorize clients without further interaction in the
+    Shared Consent Attribute Name field.</p><p>If no profile attribute is available for this purpose, you can add
+    an attribute as described in <span class="olink"><em class="citetitle">Customizing Profile Attributes</em></span> in the <em class="citetitle">Developer's Guide</em>.</p></li><li class="step"><p>Save your changes.</p></li></ol></div><p>You can further adjust the authorization server configuration after you
+  create it in the OpenAM console under Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Services &gt; OAuth2 Provider.</p><p>You can adjust global defaults in the OpenAM console under Configuration
+  &gt; Global &gt; OAuth2 Provider.</p></div></body></html>

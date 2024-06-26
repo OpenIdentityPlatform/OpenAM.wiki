@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.3. User Interface JSP Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="ui-jsp-endpoints"/>7.3. User Interface JSP Endpoints</h1></div></div></div><a id="d0e42180" class="indexterm"/><p>The endpoints in this section can be found in several com_sun_web_ui/jsp/ subdirectories. These endpoints
+            appear to
+        relate to JavaHelp; per OPENAM-806, this functionality was removed from OpenAM, starting with version 9.5.3.
+            Thus, the endpoints in this section, with one possible exception (Masthead.jsp in the
+            com_sun_web_ui/jsp/version  subdirectory) may no longer serve any purpose.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">DateTimeWindow.jsp</code></span></dt><dd><p>The only endopint in the com_sun_web_ui/jsp/datetime subdirectory. May be a legacy endpoint;
+                        it calls a DateTimeWindowViewBean class; the corresponding .java file does not
+                        exist in the current trunk.</p></dd><dt><span class="term"><code class="literal">Help.jsp</code></span></dt><dd><p>One of two endpoints in the com_sun_web_ui/jsp/help subdirectory. May be a legacy endpoint;
+                        it calls a HelpViewBean class; the corresponding .java file does not exist in the current trunk.
+                    </p></dd><dt><span class="term"><code class="literal">Masthead.jsp</code></span></dt><dd><p>One of two endpoints in the com_sun_web_ui/jsp/help subdirectory. Also exists in a slightly
+                        different format in the com_sun_web_ui/jsp/help2 subdirectory, as well as the com_sun_web_ui/
+                        jsp/version subdirectory. May be a legacy endpoint;
+                        it calls a MastheadViewBean class; the Masthead.jsp file and the corresponding
+                        MastheadViewBean.java were last changed in 2004. (However, the Masthead.jsp file in the
+                    com_sun_web_ui/jsp/version subdirectory includes a VersionViewBean.java file that is used by the
+                    Version.jsp endpoint used in the console/base subdirectory.</p></dd><dt><span class="term"><code class="literal">ButtonNav.jsp</code></span></dt><dd><p>Specifies an endpoint in the com_sun_web_ui/jsp/help2 directory. Points to a
+                        ButtonNavViewBean class; the associated .java file no longer exists in the trunk.
+                    </p></dd><dt><span class="term"><code class="literal">Help2Ie.jsp</code></span></dt><dd><p>Specifies an endpoint in the com_sun_web_ui/jsp/help2 directory. Points to a
+                        Help2ViewBean class; the associated .java file no longer exists in the trunk.</p></dd><dt><span class="term"><code class="literal">Help2Nav4.jsp</code></span></dt><dd><p>Specifies an endpoint in the com_sun_web_ui/jsp/help2 directory. Points to a
+                        Help2ViewBean class; the associated .java file no longer exists in the trunk.</p></dd><dt><span class="term"><code class="literal">Help2Nav6up.jsp</code></span></dt><dd><p>Specifies an endpoint in the com_sun_web_ui/jsp/help2 directory. Points to a
+                        Help2ViewBean class; the associated .java file no longer exists in the trunk.</p></dd><dt><span class="term"><code class="literal">Navigator.jsp</code></span></dt><dd><p>Specifies an endpoint in the com_sun_web_ui/jsp/help2 directory. Points to a
+                        NavigatorViewBean class; the associated .java file no longer exists in the trunk.</p></dd><dt><span class="term"><code class="literal">AdvancedSort.jsp</code></span></dt><dd><p>Specifies an endpoint in the com_sun_web_ui/jsp/table directory.</p></dd><dt><span class="term"><code class="literal">Table.jsp</code></span></dt><dd><p>Specifies an endpoint in the com_sun_web_ui/jsp/table directory. Points to a
+                        TableViewBean class; the associated .java file no longer exists in the trunk..</p></dd><dt><span class="term"><code class="literal">WizardWindow.jsp</code></span></dt><dd><p>Points to an endpoint in the com_sun_web_ui/jsp/wizard subdirectory. Points to a
+                        WizardWindowViewBean class, which appears to be unused by any other .jsp file.</p></dd></dl></div></div></body></html>

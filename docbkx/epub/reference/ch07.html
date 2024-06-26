@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 7. Service Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-endpoints"/>Chapter 7. Service Endpoints</h1></div></div></div><a id="d0e41936" class="indexterm"/><p>A service endpoint is a URL which serves as the access port for a web service. It may be a standard HTML-based
+        web page, or it may be a *.jsp page.</p><p>As every service endpoint is a potential security issue, it may be appropriate to
+        restrict access to some of those endpoints that you do not use. But be careful.
+        Some endpoints, such as <code class="literal">isAlive.jsp</code> in the main /path/to/tomcat/webapps/openam directory, are
+        essential and should not be blocked or changed.</p><p>Given the large number
+        of available endpoints, this chapter has been organized primarily by subdirectory.
+        Most of the directories were created when the OpenAM war archive was copied to the appropriate web application
+        container, such as the webapps/ subdirectory. </p><p>OpenAM may expose several hundred service endpoints, listed in this chapter.
+ Each endpoint shown is listed relative to the deployment URL.
+ For example, if you have deployed OpenAM at <code class="literal">https://openam.example.com:8443/openam/</code>,
+ the full URL to the <code class="literal">isAlive.jsp</code> endpoint is
+ <code class="literal">https://openam.example.com:8443/openam/isAlive.jsp</code>.</p><p>OpenAM includes two types of endpoints. One is based on URL patterns, shown with the <code class="literal">url-pattern</code>
+     tag. You can find these patterns in the web.xml file, in the /path/to/tomcat/webapps/openam/WEB-INF directory.
+     The other type is based on *.jsp pages, starting in the main /path/to/tomcat/webapps/openam directory, and also
+     in many associated subdirectories. If you copied or created a WAR archive to a name other than <code class="literal">openam.war</code>,
+     as described in the installation guide, substitute for the second <code class="literal">openam</code> accordingly.</p><p>Some of these endpoints can be applied directly to a URL when you've connected to the OpenAM server;
+        for example, if you've configured OpenAM on <code class="literal">http://idp.example.com:8080/openam</code>, you
+    can log in and review debug options by navigating to <code class="literal">http://idp.example.com:8080/openam/Debug.jsp
+        </code></p><p>Other endpoints can only be used when called by some option in the OpenAM console. For example, while the
+    AgentAdd.jsp endpoint exists in the console/agentconfig subdirectory, you would get an error by navigating directly
+    to a URL such as <code class="literal">http://sp.example.com:8080/openam/console/agentconfig/AgentAdd.jsp</code>. For that
+    particular endpoint, you'll have click through the options required to add an agent. (Access Control &gt;
+    <em class="replaceable"><code>realm name</code></em> &gt; Agents &gt; Agent &gt; New)</p><p>In general, this chapter does not include dynamic endpoints, such as those that may include security
+        tokens. The endpoints described in this chapter are based on files included in the installation of an OpenAM
+        server.</p><p>There have been two security advisories related to OpenAM endpoints: <a class="link" href="http://www.forgerock.org/security_advisory1.html" target="_blank">OpenAM Security Advisory #201203</a> and
+        <a class="link" href="http://www.forgerock.org/security_advisory2.html" target="_blank">OpenAM Security Advisory #201204</a>
+ </p><div class="itemizedlist"><p>Several options are available for endpoints at risk. Recommendations from the noted security advisories
+        include the following:</p><ul class="itemizedlist"><li class="listitem"><p>Filter requests to prevent or restrict access to vulnerable endpoints with a reverse proxy or
+            equivalent hardware device. Such options can be configured to limit access by IP address or
+            fully-qualified domain name.</p></li><li class="listitem"><p>Use a patch. If available, download links should be listed in the security advisory. The patch
+         may be limited to one or more endpoint files.</p></li><li class="listitem"><p>Remove access from the configuration. If a problematic endpoint is configured in the web.xml file of
+             the aforementioned WEB-INF subdirectory, you can remove the section that points to that endpoint.</p></li><li class="listitem"><p>Remove the endpoint file from the configuration. Some endpoint files, such as proxy.jsp or ssoadm.jsp,
+             are not essential to the basic operation of OpenAM.</p></li></ul></div><p>Of course, you can take additional steps to help secure your OpenAM deployment. For more information, see the
+      the chapter on <span class="olink">
+         <em class="citetitle">Securing OpenAM in the Administration Guide</em></span>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="jsp-endpoints"/>7.1. JSP Endpoints</h1></div></div></div><a id="d0e42025" class="indexterm"/><p>The OpenAM WAR archive includes *.jsp files in a number of different categories. Many are associated with the
+ applicable subdirectory, such as console/realm. The following sections will examine each *.jsp file, divided by
+ subdirectories.</p><p>In some highlighted cases, the noted *.jsp file appears in the code for one or more .java files. If you remove
+ the noted *.jsp file from the container, there is a risk that will break some functionality within OpenAM. In other
+ cases, such as any files related to the GUI installation wizard, the applicable *.jsp file can be safely removed
+ from a production system.</p></div></div></body></html>

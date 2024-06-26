@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.3. Simplifying Access with REST APIs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="mobile-rest"/>7.3. Simplifying Access with REST APIs</h1></div></div></div><p>Representational State Transfer (REST) is a architectural style
+  designed in parallel with HTTP. REST simplifies integration and
+  deployment while enabling layered, web-scale services. REST APIs in OpenAM
+  implement REST in a way that reuses common HTTP verbs and decouples APIs
+  from the programming languages that developers use to interact with them.
+  OpenAM exposes REST APIs for many capabilities such as those in the following
+  list.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Authentication (including a callback mechanism so applications can
+    work with all OpenAM authentication modules)</p></li><li class="listitem"><p>Logout</p></li><li class="listitem"><p>Managing groups</p></li><li class="listitem"><p>Managing policy agent profiles</p></li><li class="listitem"><p>Managing realms</p></li><li class="listitem"><p>Managing user profiles</p></li><li class="listitem"><p>OAuth 2.0 authorization</p></li><li class="listitem"><p>OpenAM native authorization</p></li><li class="listitem"><p>OpenID Connect 1.0 authorization</p></li><li class="listitem"><p>Resetting forgotten passwords</p></li><li class="listitem"><p>Token validation</p></li><li class="listitem"><p>User self-registration</p></li></ul></div><div class="mediaobject" style="text-align: center"><a id="figure-openam-single"/><img src="images/openam-single.png" style="text-align: middle" height="360" alt="OpenAM capabilities in a single image"/></div><p>As <span class="olink">OpenAM REST APIs</span>
+  provide language-independent access, they make it easier to build cross-device
+  applications. Developers can use the same APIs to access OpenAM both from
+  web applications and also from native mobile applications.</p><p>Furthermore OpenAM REST APIs are built on an underlying common
+  REST framework, designed to provide common access to resource providers.
+  The common REST framework standardizes both how resource providers serve
+  standard requests (create, read, update, delete, query, patch), and also
+  how resource providers offer extended operations in a managed way (using
+  actions). Applications built to interact with OpenAM REST APIs
+  increasingly can interoperate with other products in the Open Identity Platform stack
+  such as <a class="link" href="https://github.com/OpenIdentityPlatform/OpenIDM" target="_blank">OpenIDM for identity management</a> and <a class="link" href="https://github.com/OpenIdentityPlatform/OpenDJ" target="_blank">OpenDJ for highly available data</a>.</p></div></body></html>

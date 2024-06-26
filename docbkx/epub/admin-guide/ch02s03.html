@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.3. Configuring Authentication Chains</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-authn-chains"/>2.3. Configuring Authentication Chains</h1></div></div></div><a id="d0e5535" class="indexterm"/><p>Once you have configured authentication modules, and added the modules
+  to the list of module instances, you can configure authentication chains.
+  Authentication chains let you handle situations where alternative modules
+  are needed, or where a single set of credentials is not sufficient.</p><div class="procedure"><a id="create-authn-chain"/><p class="title"><strong>Procedure 2.1. To Create an Authentication Chain</strong></p><ol class="procedure"><li class="step"><p>On the Access Control tab page of the OpenAM console, click the
+    realm for which to create the authentication chain.</p></li><li class="step"><p>On the Authentication tab page for the realm, scroll to the bottom
+    of the page, and click the New button in the Authentication Chaining
+    table.</p></li><li class="step"><p>Give the new authentication chain a name, and add instances of the
+    modules to use in the chain.</p></li><li class="step"><p>Assign appropriate criteria (optional, required, requisite, sufficient)
+    as described above in <a class="xref" href="ch02.html#what-is-authn" title="2.1. About Authentication in OpenAM">Section 2.1, “About Authentication in OpenAM”</a>. You can also
+    configure where OpenAM redirects the user upon successful and failed
+    authentication, and plug in your post-authentication processing classes
+    as necessary.</p></li><li class="step"><p>If you need modules in the chain to share user credentials, then set
+    options for the module.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">iplanet-am-auth-shared-state-enabled</code></span></dt><dd><p>Set <code class="literal">iplanet-am-auth-shared-state-enabled=true</code>
+       to allow subsequent modules in the authentication chain to use
+       the credentials, such as user name and password, captured by this
+       module. (Default: <code class="literal">true</code>)</p></dd><dt><span class="term"><code class="option">iplanet-am-auth-store-shared-state-enabled</code></span></dt><dd><p>Set <code class="literal">iplanet-am-auth-store-shared-state-enabled=true</code>
+       to store the captured credentials. Shared state is cleared when the
+       user successfully authenticates, quits the chain, or logs out.
+       (Default: <code class="literal">false</code>)</p></dd><dt><span class="term"><code class="option">iplanet-am-auth-shared-state-behavior-pattern</code></span></dt><dd><p>Set <code class="literal">iplanet-am-auth-shared-state-behavior-pattern=tryFirstPass</code>
+       (the default) to try authenticating with the captured password. If
+       authentication fails, then OpenAM prompts the user for the credentials
+       again.</p><p>Set <code class="literal">iplanet-am-auth-shared-state-behavior-pattern=useFirstPass</code>
+       to authenticate with the captured password. If authentication fails,
+       then the module fails.</p></dd></dl></div><p>For example, consider a chain with two modules sharing credentials
+    according to the default settings. The first module in the chain has the
+    option <code class="literal">iplanet-am-auth-shared-state-enabled=true</code>, and
+    criteria <code class="literal">REQUIRED</code>. The second module in the chain has
+    options <code class="literal">iplanet-am-auth-shared-state-enabled=true</code>,
+    <code class="literal">iplanet-am-auth-shared-state-behavior-pattern=tryFirstPass</code>,
+    and criteria <code class="literal">REQUIRED</code>. A successful authentication
+    sequence happens as follows. The user enters her credentials for the first
+    module, successfully authenticating. The first module shares the
+    credentials with the second module, successfully authenticating the user
+    without prompting again for her credentials, unless the credentials for
+    the first module do not successfully authenticate here to the second
+    module. Just be sure to separate the options with a space and not a comma.</p></li><li class="step"><p>Save your work.</p></li></ol></div><div class="procedure"><a id="set-default-authn-chain"/><p class="title"><strong>Procedure 2.2. To Select the Default Chain</strong></p><p>Before you select the default chain for users, and especially for
+   administrators, test the authentication chain first. For example,
+   <code class="literal">http://openam.example.com:8080/openam/UI/Login?service=NewChain</code>.
+   If you cannot log in, then go back and fix the authentication chain's
+   configuration before making it the default.</p><ol class="procedure"><li class="step"><p>On the Access Control tab page of the OpenAM console, click the
+    realm for which to set the default authentication chain.</p></li><li class="step"><p>If necessary, on the Authentication tab page for the realm, adjust
+    the drop-down lists for Organization Authentication Configuration and
+    Administrator Authentication Configuration to the appropriate
+    authentication chains.</p><p>The Organization Authentication Configuration serves when users
+    access <code class="literal">/openam/UI/Login</code>.</p><p>The Administrator Authentication Configuration serves when users
+    access <code class="literal">/openam/console</code>.</p><p>You can set these independently to separate administrative login
+    from user login. For example, you can change the default user chain, but
+    leave the default administrator chain as is to avoid locking yourself
+    out as administrator. By default, <code class="literal">amadmin</code> can login at
+    <code class="literal">/openam/UI/Login</code>. You can change that for your
+    deployment.</p></li><li class="step"><p>Save your work.</p></li></ol></div></div></body></html>

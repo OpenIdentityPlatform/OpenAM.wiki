@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. Console Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="console-configuration"/>1.2. Console Configuration</h1></div></div></div><a id="d0e11746" class="indexterm"/><p>Under Configuration &gt; Console you can customize how the OpenAM
+  console appears, and what character sets are used.</p><div class="variablelist"><a id="console-administration"/><p class="title"><strong>Administration</strong></p><p>Administration includes both global and realm attributes.</p><p><span class="command"><strong>ssoadm</strong></span> service name:
+   <code class="literal">iPlanetAMAdminConsoleService</code></p><dl class="variablelist"><dt><span class="term">Federation Management</span></dt><dd><p>Clear Enabled to disable federation functionality in OpenAM.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-admin-console-liberty-enabled</code></p></dd><dt><span class="term">Maximum Results Returned from Search</span></dt><dd><p>Use this attribute to restrict the maximum number of results found
+     in a search, such as a search for user profiles. Increasing the value can
+     negatively impact performance. On the other hand, the default maximum of
+     100 can explain why administrators unaware of this setting can be
+     surprised not to see all the users they expect in search results.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-admin-console-search-limit</code></p></dd><dt><span class="term">Timeout for Search</span></dt><dd><p>Timeout in seconds for a console search. OpenAM returns an error
+     if the search is not completed by the timeout.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-admin-console-search-timeout</code></p></dd><dt><span class="term">Search Return Attribute</span></dt><dd><p>List of LDAP attribute types to return in search results. OpenAM
+     sorts users by the first attribute you specify. Use attributes that are
+     actually present in user profiles.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-admin-console-user-return-attribute</code></p></dd><dt><span class="term">Maximum Items Displayed per Page</span></dt><dd><p>OpenAM shows a maximum of this many items in a console page before
+     separating the page into multiple screens.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-admin-console-paging-size</code></p></dd><dt><span class="term">Prompt user for old password</span></dt><dd><p>If enabled, when the user edits her password in the user view, then
+     OpenAM prompts her for the old password.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">iplanet-am-admin-console-password-reset-enabled</code></p></dd></dl></div><div class="variablelist"><a id="console-g11n"/><p class="title"><strong>Globalization Settings</strong></p><p>Globalization settings affect character sets and common name
+   formats. See <span class="olink"><em class="citetitle">Localization</em></span> for a list of supported locales.</p><p><span class="command"><strong>ssoadm</strong></span> service name:
+   <code class="literal">iPlanetG11NSettings</code></p><dl class="variablelist"><dt><span class="term">Charsets Supported by Each Locale</span></dt><dd><p>This table lets you configure the order of supported character
+     sets used for each supported locale. Change the settings only if the
+     defaults are not appropriate.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-identity-g11n-settings-locale-charset-mapping</code></p></dd><dt><span class="term">Charsets Aliases</span></dt><dd><p>Use this list to map between different character set names used in
+     Java and in MIME.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-identity-g11n-settings-charset-alias-mapping</code></p></dd><dt><span class="term">Auto Generated Common Name Format</span></dt><dd><p>Use this list to configure how OpenAM formats names shown in the
+     console banner.</p><p><span class="command"><strong>ssoadm</strong></span> attribute:
+     <code class="literal">sun-identity-g11n-settings-common-name-format</code></p></dd></dl></div></div></body></html>

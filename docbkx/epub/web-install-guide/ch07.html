@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 7. Installing the Varnish Policy Agent</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-varnish"/>Chapter 7. Installing the Varnish Policy Agent</h1></div></div></div><a id="d0e2305" class="indexterm"/><p>This chapter covers installation of the policy agent for Varnish
+ HTTP Accelerator 3.0.3.</p><p>Varnish is unlike the other policy agents supported for OpenAM. It does
+ not require the Java environment necessary for the other policy agents, and it has
+ a unique set of instructions for the agentadmin command. Varnish uses a directory
+ called vmods. This is the location where you will need to handle any required
+ installation or Varnish updates, and it requires the user to have administrative 
+ rights to update this directory for changes to take effect. You can also configure
+ your Varnish instance using the Varnish Configuration Language (VCL) file.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="before-varnish-agent-install"/>7.1. Before You Install</h1></div></div></div><p>You need to setup your container and OpenAM before installing 
+    the web agent.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Install the server.</p></li><li class="listitem"><p>Create and delegating an agent profile.</p></li><li class="listitem"><p>Download and prepare the policy agent for installation.</p></li></ul></div><div class="procedure"><a id="varnish-server"/><p class="title"><strong>Procedure 7.1. Installing the server</strong></p><ol class="procedure"><li class="step"><p>Make sure OpenAM is installed and running.</p></li><li class="step"><p>Contact OpenAM from the system running the policy agent.</p></li><li class="step"><p>Install the Varnish HTTP Accelerator.</p></li></ol></div><div class="procedure"><a id="create-varnish-agent-profile1f"/><p class="title"><strong>Procedure 7.2. Creating a Policy Agent Profile</strong></p><a id="d0e2342" class="indexterm"/><p>To create a new web agent profile, you need a name and password, and the 
+     URLs to OpenAM and the application to protect. The agent requires a profile 
+     so that it can connect to and communicate with OpenAM.</p><ol class="procedure"><li class="step"><p>In the OpenAM console, browse to Access Control &gt;
+       <em class="replaceable"><code>Realm Name</code></em>&gt; Agents &gt; Web,
+       and then click the New... button in the Agent table.</p></li><li class="step"><p>Complete the web form.</p><div class="mediaobject" style="text-align: center"><a id="figure-new-web-agent"/><img src="images/new-web-agent.png" style="text-align: middle" height="360" alt="Diagram of web policy agent use"/></div><p>Use the following information to help you with the form.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Name</span></dt><dd><p>The name for the agent profile used when you install the
+         agent</p></dd><dt><span class="term">Password</span></dt><dd><p>Password the agent uses to authenticate to OpenAM</p></dd><dt><span class="term">Configuration</span></dt><dd><p>Centralized configurations are stored in the OpenAM configuration
+         store. You can manage the centralized configuration through the OpenAM
+         console. Local configurations are stored in a file alongside the
+         agent.</p></dd><dt><span class="term">Server URL</span></dt><dd><p>The full URL to an OpenAM instance, or if OpenAM is deployed in
+         a site configuration (behind a load balancer) then the site URL</p><p>In centralized configuration mode, the Server URL is used to
+         populate the agent profile for services such as Login, Logout, Naming,
+         and Cross Domain SSO.</p></dd><dt><span class="term">Agent URL</span></dt><dd><p>The web server URL that the agent protects</p><p>In centralized configuration mode, the Agent URL is used to
+         populate the Agent Profile for services such as notifications.</p></dd></dl></div></li><li class="step"><p>After creating the agent profile, you can click the link to the
+       new profile to adjust and export the configuration.</p></li></ol></div><div class="procedure"><a id="create-varnish-agent-pwdfile"/><p class="title"><strong>Procedure 7.3. To Create the Password File for Customized Installations</strong></p><ol class="procedure"><li class="step"><p>Create a text file containing only the password.</p><pre class="screen">$ echo password &gt; /tmp/pwd.txt</pre></li><li class="step"><p>Protect the password file you create as appropriate for your
+      operating system.</p><pre class="screen">$ chmod 400 /tmp/pwd.txt</pre></li></ol></div><div class="procedure"><a id="prepare-web-policy-agent"/><p class="title"><strong>Procedure 7.4. Preparing the Agent for Installation</strong></p><ol class="procedure"><li class="step"><p>Go to <span class="olink"><em class="citetitle">Obtaining OpenAM Software</em></span>
+      to determine which version of the agent to download and download the agent.</p></li><li class="step"><p>Verify the checksum of the file you download against the checksum
+      posted on the download page.</p></li><li class="step"><p>Unzip the file in the directory where you plan to install the 
+      policy agent. The agent you install stores its configuration and logs
+      under this directory.</p></li></ol></div></div></div></body></html>

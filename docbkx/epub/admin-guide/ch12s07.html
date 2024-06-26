@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.7. Configuring Salesforce CRM as a Remote Service Provider</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="salesforce-as-sp"/>12.7. Configuring Salesforce CRM as a Remote Service Provider</h1></div></div></div><a id="d0e15705" class="indexterm"/><a id="d0e15708" class="indexterm"/><p>OpenAM can serve as the identity provider when you use <a class="link" href="http://www.salesforce.com/" target="_blank">Salesforce CRM</a>
+  as a service provider, allowing users to have single sign-on with their
+  Salesforce CRM account.</p><p>In order to use this service, you must have Salesforce CRM accounts
+  for your organization.</p><div class="procedure"><a id="integrate-salesforce"/><p class="title"><strong>Procedure 12.11. To Integrate With Salesforce CRM</strong></p><ol class="procedure"><li class="step"><p>If you have not yet done so, set up OpenAM as described in
+    <a class="xref" href="ch12s02.html#create-hosted-idp" title="Procedure 12.1. To Create a Hosted Identity Provider">Procedure 12.1, “To Create a Hosted Identity Provider”</a>, using a signing certificate
+    that is needed by Salesforce CRM.</p><p>See the procedure <span class="olink"><em class="citetitle">To Change the
+    Signing Key for Federation</em></span> for details regarding the
+    signing certificate.</p></li><li class="step"><p>On the OpenAM console Common Tasks page, click Configure Salesforce
+    CRM.</p></li><li class="step"><p>Enter the EntityID for your Salesforce service provider.</p><p>This ID is used as the persistent EntityDescriptor metadata
+              element so that users can have multiple service provider instances.
+              This field is used for the EntityDescriptor on the next page.</p></li><li class="step"><p>On the first Salesforce CRM Single Sign-On Configuration page,
+    configure attribute mapping to associate the appropriate attribute
+    from Salesforce CRM with the user profile attribute on your IDP.</p><p>For example, add a mapping for <code class="literal">IDPEmail</code> to
+    <code class="literal">mail</code>, and then click Create. Make sure the attribute mapper 
+    is sending the correct attribute to be used for the federated identity.</p></li><li class="step"><p>On the second Salesforce CRM Single Sign-On Configuration page, follow
+    the instructions below before clicking Finish.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>In a new browser tab or window, login to <a class="link" href="https://login.salesforce.com/" target="_blank">Salesforce CRM</a> with
+      your administrator credentials.</p><p>Create an administrator account if none exists, yet.</p></li><li class="step"><p>If your users go directly to Salesforce to access services, then
+      their single sign-on is SP-initiated from the Salesforce side. Salesforce
+      provides a "My Domain" feature to facilitate SP-initiated single sign-on
+      for desktop and device users.</p><p>When you have completed configuring Salesforce as a service
+      provider, users can then browse to your domain at Salesforce, such as
+      <code class="literal">https://openam.my.salesforce.com</code>, and be redirected to
+      OpenAM to authenticate before being redirected to Salesforce.</p><ol style="list-style-type: lower-roman"><li class="step"><p>Select Administration Setup &gt; Company Profile &gt; My
+        Domain.</p></li><li class="step"><p>Choose the domain name, and then register the domain.</p></li><li class="step"><p>Wait until the domain is ready for testing to proceed.</p></li></ol></li><li class="step"><p>In Salesforce CRM, browse to Setup &gt; Administration Setup &gt;
+      Security Controls &gt; Single Sign-On Settings, and then click Edit for
+      Single Sign-On Settings.</p></li><li class="step"><p>Select SAML Enabled.</p></li><li class="step"><p>Set the SAML Version to 2.0.</p></li><li class="step"><p>Copy the issuer name from the OpenAM page to the Issuer field on the
+      Salesforce CRM page.</p></li><li class="step"><p>Copy or download the OpenAM verification certificate to a text file, such 
+      as <code class="filename">OpenAMCert.pem</code> or <code class="filename">OpenAMCert.txt</code>.</p></li><li class="step"><p>Upload the certificate file as Identity Provider Certificate on the
+      Salesforce CRM page.</p></li><li class="step"><p>For SAML Identity Type in Salesforce CRM, choose Assertion contains
+      the Federation ID from the User object.</p></li><li class="step"><p>For SAML Identity Location in Salesforce CRM, choose Identity is in an
+      Attribute element.</p></li><li class="step"><p>If you require specific login or logout pages, enter them in the next
+      two fields.</p></li><li class="step"><p>Enter the URL of your page specific error page if you have a page where
+      you would like users redirected to when they encounter an error.</p></li><li class="step"><p>Copy the attribute name such as <code class="literal">IDPEmail</code> from
+      the OpenAM page to the Attribute Name field on the Salesforce CRM
+      page.</p></li><li class="step"><p>Leave the NameID Format field empty.</p></li><li class="step"><p>Select the Entity ID corresponding to the "My Domain" that you set
+      up.</p></li><li class="step"><p>Save your work in Salesforce CRM.</p></li><li class="step"><p>Salesforce CRM displays a Salesforce Login URL.</p><p>Copy the Salesforce Login URL to the field provided on the OpenAM
+      page.</p></li><li class="step"><p>Salesforce CRM returns to the Single Sign-On Settings form.</p></li><li class="step"><p>Click Download Metadata to download the Salesforce CRM SP
+      metadata.</p><p>After you complete the configuration, you must import the
+      SP metadata you download in this step.</p></li><li class="step"><p>In Salesforce CRM, browse to Administration Setup &gt; Manage Users,
+      and then click Users.</p></li><li class="step"><p>Add users as necessary, making sure the attribute chosen as the
+      Federation ID matches the local attribute you mapped to the remote
+      attribute in the previous page in OpenAM.</p></li><li class="step"><p>Click Finish to complete the process.</p></li></ol></li><li class="step"><p>After you finish, import the metadata for Salesforce CRM as SP.</p><ol style="list-style-type: lower-alpha"><li class="step"><p>Browse in OpenAM console to the Federation tab.</p></li><li class="step"><p>If the remote SP entity for Salesforce CRM is already in the Entity
+      Providers list, delete the existing configuration.</p></li><li class="step"><p>Click Import Entity..., and then use the Import Entity Provider
+      page to import the Salesforce CRM metadata.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Update the <code class="literal">Realm Name</code> to the appropriate realm.</p></li><li class="listitem"><p>Select the location where the metadata file is.</p></li><li class="listitem"><p>Enter the path for the metadata file.</p></li><li class="listitem"><p>If you have an extended data file, select the location where the file
+        is.</p></li><li class="listitem"><p>If you have an extended data file, enter the path for the metadata 
+        file.</p></li></ul></div></li></ol><p>At this point, when a user browses to the Salesforce domain you set
+    up, they should be redirected to OpenAM for authentication. Upon successful
+    authentication, they should be logged in to Salesforce.</p></li></ol></div></div></body></html>

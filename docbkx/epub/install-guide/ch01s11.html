@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.11. Preparing Jetty</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="prepare-jetty"/>1.11. Preparing Jetty</h1></div></div></div><p>When you deploy OpenAM, make sure you start Jetty with enough
+  memory.</p><pre class="screen">$ cd /path/to/jetty
+$ java -server -Xmx1024m -XX:MaxPermSize=256m -jar start.jar</pre><p>If you are using the embedded version of OpenDJ, the required
+  JVM memory may be higher. For details on the JVM options to use, see
+  <a class="xref" href="ch01s02.html" title="1.2. Preparing a Java Environment">Section 1.2, “Preparing a Java Environment”</a>.</p></div></body></html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2. Where To Go From Here</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-where-to-go-from-here"/>Chapter 2. Where To Go From Here</h1></div></div></div><p>OpenAM can do much more than protect web pages. In addition to being
+ the right foundation for building highly available, Internet-scale access
+ management services, OpenAM has a rich set of features that make it the right
+ choice for a variety of different deployments. This chapter describes some of
+ the features of OpenAM and indicates where in the documentation you can find
+ out more about them.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="user-self-service-features"/>2.1. User Self-Service Features</h1></div></div></div><p>The easier it is for users to handle their own registration, to reset
+  forgotten passwords, and to access the applications they need without a call
+  to your help desk, the more you save when supporting them for these
+  tasks.</p><p>OpenAM has access to the identity repositories where user profiles are
+  stored. OpenAM is therefore well placed to help you manage self-service
+  features that involve user profiles.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>OpenAM provides user self-registration as an authentication module
+    and also as a feature of OpenAM's REST APIs. New users can safely sign up
+    in OpenAM without your administrators or help desk having to get
+    involved.</p><p>For information on configuring self-registration as an authentication
+    module, see the <em class="citetitle">Administration Guide</em> section,
+    <span class="olink"><em class="citetitle">Hints For the
+    Membership Authentication Module</em></span>. You then specify
+    the module in the link to your "sign up" page.</p><p>For details on building your own self-registration application using
+    the REST API, see the <em class="citetitle">Developer's Guide</em> section,
+    <span class="olink"><em class="citetitle">User
+    Self-Registration</em></span>.</p></li><li class="listitem"><p>OpenAM can help users reset their passwords on their own. OpenAM
+    handles both the case where a user knows their password and wants to change
+    it, and also the case where the user has forgotten their password and needs
+    to reset it, possibly after answering security questions.</p><p>For details on setting up password reset capabilities, see the
+    <em class="citetitle">Administration Guide</em> chapter, <span class="olink"><em class="citetitle">Configuring
+    Password Reset</em></span>.</p><p>For details on building your own application to handle password reset
+    using the REST API, see the <em class="citetitle">Developer's Guide</em> section,
+    <span class="olink"><em class="citetitle">Resetting
+    Forgotten Passwords</em></span>.</p></li><li class="listitem"><p>Users often have a number of applications assigned to them, especially
+    if your organization has standardized on software as a service, for example
+    for email, document sharing, support ticketing, customer relationship
+    management, web conferencing, and so forth. It can be handy to present these
+    applications on a user's web-based dashboard with the user's profile, and
+    to assign applications to the user's dashboard automatically based on the
+    user's profile.</p><p>The OpenAM cloud dashboard service makes this relatively easy to
+    set up. For basic information on using the service, see the
+    <em class="citetitle">Administration Guide</em> chapter, <span class="olink"><em class="citetitle">Configuring the
+    Dashboard Service</em></span>.</p></li></ul></div><p>OpenAM's user-facing pages are fully customizable and easy to skin
+  for your organization. The <span class="olink"><em class="citetitle">Installation
+  Guide</em></span> has details on how to customize user-facing
+  pages.</p></div></div></body></html>

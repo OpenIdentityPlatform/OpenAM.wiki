@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 6. Supported Standards</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-standards"/>Chapter 6. Supported Standards</h1></div></div></div><p>OpenAM implements the following RFCs, Internet-Drafts, and standards.</p><div class="variablelist"><dl class="variablelist"><dt><a id="oauth-2"/><span class="term"><a class="link" href="http://oauth.net/2/">OAuth 2.0</a></span></dt><dd><a id="d0e41779" class="indexterm"/><p><a class="link" href="http://tools.ietf.org/html/rfc6749" target="_blank">The OAuth 2.0 Authorization Framework</a>, in which OpenAM can play the
+    roles of authorization server and of client.</p><p><a class="link" href="http://tools.ietf.org/html/rfc6750" target="_blank">The OAuth 2.0 Authorization Framework: Bearer Token Usage</a>, in which
+    OpenAM plays the role of authorization server.</p><p><a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-assertions" target="_blank">Assertion Framework for OAuth 2.0</a>, which is an Internet-Draft.</p><p><a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-saml2-bearer" target="_blank">SAML 2.0 Bearer Assertion Profiles for OAuth 2.0</a>, which is an
+    Internet-Draft.</p><p><a class="link" href="http://tools.ietf.org/html/draft-ietf-oauth-jwt-bearer" target="_blank">JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and
+    Authorization Grants</a>, which is an Internet-Draft.</p></dd><dt><a id="openid-connect-1"/><span class="term"><a class="link" href="http://openid.net/connect/">OpenID Connect 1.0</a></span></dt><dd><a id="d0e41809" class="indexterm"/><p>OpenAM plays the role of OpenID provider. The OpenID Connect
+    specifications also depend on OAuth 2.0, JSON Web Token, and Simple Web
+    Discovery and related specifications. The following descriptions are from
+    the OpenID Connect 1.0 web site.</p><p><a class="link" href="http://openid.net/specs/openid-connect-basic-1_0.html" target="_blank">Basic Client Profile</a>. Lightweight simple self-contained
+    specification for a web-based Relying Party using the OAuth code flow.</p><p><a class="link" href="http://openid.net/specs/openid-connect-implicit-1_0.html" target="_blank">Implicit Client Profile</a>. Lightweight simple self-contained
+    specification for a web-based Relying Party using the OAuth implicit flow.</p><p><a class="link" href="http://openid.net/specs/openid-connect-discovery-1_0.html" target="_blank">Discovery</a>. Defines how user and provider endpoints are dynamically
+    discovered.</p><p><a class="link" href="http://openid.net/specs/openid-connect-registration-1_0.html" target="_blank">Dynamic Registration</a>. Defines how clients dynamically register with
+    OpenID Providers.</p><p><a class="link" href="http://openid.net/specs/openid-connect-standard-1_0.html" target="_blank">Standard</a>. Full HTTP binding specification, for both clients and
+    OpenID Providers; references Messages.</p><p><a class="link" href="http://openid.net/specs/openid-connect-messages-1_0.html" target="_blank">Messages</a>. Lists all the messages that are used in OpenID Connect.
+    You can use this to create additional bindings for Connect, such as an
+    OpenID Connect binding for XMPP.</p><p><a class="link" href="http://openid.net/specs/openid-connect-session-1_0.html" target="_blank">Session Management</a>. Defines how to manage OpenID Connect sessions.</p><p><a class="link" href="http://openid.net/specs/oauth-v2-multiple-response-types-1_0.html" target="_blank">OAuth 2.0 Multiple Response Types</a>. Registration document for several
+    specific new response types, in accordance with the stipulations of the
+    OAuth Parameters Registry.</p></dd><dt><a id="rest"/><span class="term"><a class="link" href="http://en.wikipedia.org/wiki/Representational_state_transfer">Representational State Transfer (REST)</a></span></dt><dd><a id="d0e41853" class="indexterm"/><p>Style of software architecture for web-based, distributed
+    systems.</p></dd><dt><a id="saml-2"/><span class="term"><a class="link" href="http://saml.xml.org/">Security Assertion Markup
+   Language (SAML)</a></span></dt><dd><a id="d0e41865" class="indexterm"/><p>Standard, XML-based framework for creating and exchanging security
+    information between online partners. OpenAM supports multiple versions
+    of SAML including 2.0.</p></dd><dt><a id="liberty-id-ff"/><span class="term"><a class="link" href="http://projectliberty.org/resource_center/specifications/liberty_alliance_id_ff_1_2_specifications/?f=resource_center/specifications/liberty_alliance_id_ff_1_2_specifications">Liberty Alliance Project Identity Federation Framework (Liberty
+   ID-FF)</a></span></dt><dd><a id="d0e41877" class="indexterm"/><p>Federation standard, whose concepts and capabilities contributed to
+    SAML 2.0.</p></dd><dt><a id="soap"/><span class="term"><a class="link" href="http://www.w3.org/TR/soap/">Simple Object Access
+   Protocol</a></span></dt><dd><a id="d0e41889" class="indexterm"/><p>Lightweight protocol intended for exchanging structured information
+    in a decentralized, distributed environment.</p></dd><dt><a id="wsdl"/><span class="term"><a class="link" href="http://www.w3.org/TR/wsdl">Web Services Description
+   Language (WSDL)</a></span></dt><dd><a id="d0e41901" class="indexterm"/><p>XML format for describing network services as a set of endpoints
+    operating on messages containing either document-oriented or
+    procedure-oriented information.</p></dd><dt><a id="ws-federation"/><span class="term"><a class="link" href="http://en.wikipedia.org/wiki/WS-Federation" target="_blank">Web Services Federation Language (WS-Federation)</a></span></dt><dd><a id="d0e41913" class="indexterm"/><p>Identity federation standard, part of the Web Services Security
+    framework.</p></dd><dt><a id="xacml"/><span class="term"><a class="link" href="http://wiki.oasis-open.org/xacml/">eXtensible Access
+   Control Markup Language (XACML)</a></span></dt><dd><a id="d0e41925" class="indexterm"/><p>Declarative access control policy language implemented in XML, and
+    also a processing model, describing how to interpret policies.</p></dd></dl></div></div></body></html>

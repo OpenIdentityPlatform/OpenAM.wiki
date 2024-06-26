@@ -1,0 +1,8519 @@
+'\" t
+.\"     Title: ssoadm
+.\"    Author: 
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: 06/26/2024
+.\"    Manual: OpenAM Command Line Tools
+.\"    Source: OpenAM
+.\"  Language: English
+.\"
+.TH "SSOADM" "1" "06/26/2024" "OpenAM" "OpenAM Command Line Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+ssoadm \- configure OpenAM core services
+.SH "SYNOPSIS"
+.HP \w'\fBssoadm\fR\ 'u
+\fBssoadm\fR [\fIsubcommand\fR] [options]
+.SH "DESCRIPTION"
+.PP
+The
+\fBssoadm\fR
+command provides a rich command\-line interface for configuring OpenAM core services\&.
+.PP
+Also see the
+Installation Guide
+procedure,
+\m[blue]\fBTo Set Up Administration Tools\fR\m[]\&\s-2\u[1]\d\s+2
+for instructions on setting up the
+\fBssoadm\fR
+command\&.
+.SH "GLOBAL OPTIONS"
+.PP
+The following global options are supported\&.
+.PP
+\fB\-\-debug, \-d\fR
+.RS 4
+Run in debug mode\&. Results sent to the debug file\&.
+.RE
+.PP
+\fB\-\-help, \-?\fR
+.RS 4
+Print usage\&.
+.sp
+This command can also be used with subcommands as in
+\fBssoadm \fR\fB\fIsubcommand\fR\fR\fB \-\-help\fR\&.
+.RE
+.PP
+\fB\-\-information, \-O\fR
+.RS 4
+Print basic information about the tool\&.
+.RE
+.PP
+\fB\-\-locale, \-l\fR
+.RS 4
+Name of the locale to display the results\&.
+.RE
+.PP
+\fB\-\-verbose, \-v\fR
+.RS 4
+Run in verbose mode\&. Results sent to standard output\&.
+.RE
+.PP
+\fB\-\-version, \-V\fR
+.RS 4
+Print the version of this tool\&.
+.RE
+.SH "JVM PROPERTIES FOR SSOADM"
+.PP
+You can specifically set the authentication module or chain for administrator logins using two JVM settings\&. These settings provide more control to select the exact authentication mechanisms to be used when
+\fBssoadm\fR
+authenticates administrators in the top\-level realm\&.
+.PP
+To set these properties, manually edit the following two JVM settings in the
+\fBssoadm\fR
+or
+\fBssoadm\&.bat\fR
+script\&.
+.PP
+org\&.forgerock\&.openam\&.ssoadm\&.auth\&.indexType
+.RS 4
+Specifies the module or chain\-based authentication in the top level realm\&. If the property is set, OpenAM uses only
+\fIthat\fR
+authentication mechanism\&.
+.RE
+.PP
+org\&.forgerock\&.openam\&.ssoadm\&.auth\&.indexName
+.RS 4
+Specifies the actual name of the authentication module/chain as controlled by the
+indexType
+setting\&. For example, if the
+indexType
+is set to
+module_instance
+and
+indexName
+is set to
+LDAP, then
+\fBssoadm\fR
+authenticates using only the LDAP authentication module\&.
+.RE
+.SH "SUBCOMMANDS: BY CATEGORY"
+.PP
+This section lists subcommands by category\&. The subsequent section lists subcommands in alphabetical order with a short description\&.
+.PP
+See
+\fBssoadm \fR\fB\fIsubcommand\fR\fR\fB \-\-help\fR
+for detailed options\&.
+.SS "Agent Configuration"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-agent\-to\-grp\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBagent\-remove\-props\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-agent\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-agent\-grp\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-agent\-grps\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-agents\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-agent\-grp\-members\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-agent\-grps\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-agents\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-agent\-from\-grp\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-agent\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-agent\-grp\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-agent\-membership\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-agent\-types\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-agent\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-agent\-grp\fR
+.RE
+.SS "Authentication Service Management"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-auth\-cfg\-entr\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-auth\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-auth\-instance\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-auth\-cfgs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-auth\-instances\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-auth\-cfg\-entr\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-auth\-instance\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-auth\-cfgs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-auth\-instances\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBregister\-auth\-module\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBunregister\-auth\-module\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-auth\-cfg\-entr\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-auth\-cfg\-props\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-auth\-instance\fR
+.RE
+.SS "Data Store Management"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-amsdk\-idrepo\-plugin\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-datastore\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-datastores\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-datastore\-types\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-datastores\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-datastore\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-datastore\fR
+.RE
+.SS "Entitlements"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-app\-priv\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-appl\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-appl\-type\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-appl\-types\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-appls\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-appl\-types\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-appls\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-appl\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-entitlement\-conf\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-app\-priv\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-appl\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-entitlement\-conf\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-app\-priv\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-app\-priv\-resources\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-app\-priv\-subjects\fR
+.RE
+.SS "Federation Management"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-cot\-member\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-cot\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-metadata\-templ\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-cot\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-entity\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdo\-bulk\-federation\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBexport\-entity\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBimport\-bulk\-fed\-data\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBimport\-entity\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-cot\-members\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-cots\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-entities\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-cot\-member\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-entity\-keyinfo\fR
+.RE
+.SS "Identity Management"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-member\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-privileges\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-svc\-identity\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-identity\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-identities\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-identity\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-identity\-svcs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-identities\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-identity\-assignable\-svcs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-member\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-privileges\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-svc\-identity\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-identity\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-identity\-svc\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-identity\-ops\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-identity\-svc\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-identity\-types\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-members\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-memberships\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-privileges\fR
+.RE
+.SS "Policy Management"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-xacml\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-xacml\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-xacml\fR
+.RE
+.SS "Realm Management"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-svc\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-svc\-realm\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-realm\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-realm\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-realm\-attr\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-realm\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-realm\-svc\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-realm\-assignable\-svcs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-realms\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-svc\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-svc\-realm\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-realm\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-svc\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-realm\-svc\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-auth\-modules\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-data\-types\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-realm\-svcs\fR
+.RE
+.SS "Server Configuration"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-site\-members\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-site\-sec\-urls\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBclone\-server\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-server\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-site\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-server\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-site\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBexport\-server\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-svrcfg\-xml\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBimport\-server\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-server\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-servers\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-sites\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-server\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-site\-members\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-site\-sec\-urls\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-site\-pri\-url\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-site\-sec\-urls\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-svrcfg\-xml\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-site\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBshow\-site\-members\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-server\-cfg\fR
+.RE
+.SS "Service Management"
+.PP
+To translate settings applied in OpenAM console to service attributes for use with
+\fBssoadm\fR, login to the OpenAM console as as
+amadmin
+and access the services page, such as
+http://openam\&.example\&.com:8080/openam/services\&.jsp\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-attr\-defs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-attrs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-plugin\-interface\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-sub\-schema\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-sub\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-svc\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-svrcfg\-xml\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-attr\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-sub\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-svc\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBexport\-svc\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-attr\-defs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-revision\-number\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-sub\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBimport\-svc\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-attr\-choicevals\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-attr\-defs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-sub\-schema\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-any\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-bool\-values\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-choicevals\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-defs\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-end\-range\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-i18n\-key\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-start\-range\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-syntax\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-type\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-ui\-type\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-validator\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-attr\-view\-bean\-url\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-inheritance\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-plugin\-viewbean\-url\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-revision\-number\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-sub\-cfg\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-svc\-i18n\-key\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-svc\-view\-bean\-url\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBupdate\-svc\fR
+.RE
+.SS "Other"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBadd\-res\-bundle\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdo\-batch\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdo\-migration70\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-res\-bundle\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-sessions\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBremove\-res\-bundle\fR
+.RE
+.SH "SUBCOMMANDS: ALPHABETICAL ORDER"
+.PP
+The following subcommands are supported\&.
+.PP
+See also
+\fBssoadm \fR\fB\fIsubcommand\fR\fR\fB \-\-help\fR\&.
+.SS "ssoadm add\-agent\-to\-grp"
+.PP
+Add agents to a agent group\&.
+.PP
+Usage:
+ssoadm add\-agent\-to\-grp \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentgroupname, \-b\fR
+.RS 4
+Name of agent group\&.
+.RE
+.PP
+\fB\-\-agentnames, \-s\fR
+.RS 4
+Names of agents\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm add\-amsdk\-idrepo\-plugin"
+.PP
+Create AMSDK IdRepo Plug\-in
+.PP
+Usage:
+ssoadm add\-amsdk\-idrepo\-plugin \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-basedn, \-b\fR
+.RS 4
+Directory Server base distinguished name\&.
+.RE
+.PP
+\fB\-\-bind\-password\-file, \-m\fR
+.RS 4
+File that contains password of bind password\&.
+.RE
+.PP
+\fB\-\-binddn, \-e\fR
+.RS 4
+Directory Server bind distinguished name\&.
+.RE
+.PP
+\fB\-\-directory\-servers, \-s\fR
+.RS 4
+directory servers <protocol>://<hostname>:<port>\&. Can have multiple entries\&.
+.RE
+.PP
+\fB\-\-dsame\-password\-file, \-x\fR
+.RS 4
+File that contains password of the dsameuser
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-puser\-password\-file, \-p\fR
+.RS 4
+File that contains password of the puser
+.RE
+.PP
+\fB[\-\-org, \-o]\fR
+.RS 4
+Organization objects naming attribute (defaults to \*(Aqo\*(Aq)
+.RE
+.PP
+\fB[\-\-user, \-a]\fR
+.RS 4
+User objects naming attribute (defaults to \*(Aquid\*(Aq)
+.RE
+.SS "ssoadm add\-app\-priv"
+.PP
+Add a policy set privilege to delegate resources of a given policy set\&.
+.PP
+Usage:
+ssoadm add\-app\-priv \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-actions, \-a\fR
+.RS 4
+Possible values are READ, MODIFY, DELEGATE, ALL
+.RE
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-application, \-t\fR
+.RS 4
+Policy set name
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name for the this delegation
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB\-\-subjects, \-s\fR
+.RS 4
+Subject name
+.RE
+.PP
+\fB\-\-subjecttype, \-b\fR
+.RS 4
+Possible values are User or Group
+.RE
+.PP
+\fB[\-\-description, \-p]\fR
+.RS 4
+Description for the this delegation\&.
+.RE
+.PP
+\fB[\-\-resources, \-r]\fR
+.RS 4
+Resources to delegate, All resources in the policy set will be delegated if this option is absent\&.
+.RE
+.SS "ssoadm add\-attr\-defs"
+.PP
+Add default attribute values in schema\&.
+.PP
+Usage:
+ssoadm add\-attr\-defs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm add\-attrs"
+.PP
+Add attribute schema to an existing service\&.
+.PP
+Usage:
+ssoadm add\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschemafile, \-F\fR
+.RS 4
+XML file containing attribute schema definition\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Schema Type\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Service Name\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm add\-auth\-cfg\-entr"
+.PP
+Add authentication configuration entry
+.PP
+Usage:
+ssoadm add\-auth\-cfg\-entr \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-criteria, \-c\fR
+.RS 4
+Criteria for this entry\&. Possible values are REQUIRED, OPTIONAL, SUFFICIENT, REQUISITE
+.RE
+.PP
+\fB\-\-modulename, \-o\fR
+.RS 4
+Module Name\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication configuration\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-options, \-t]\fR
+.RS 4
+Options for this entry\&.
+.RE
+.PP
+\fB[\-\-position, \-p]\fR
+.RS 4
+Position where the new entry is to be added\&. This is option is not set, entry shall be added to the end of the list\&. If value of this option is 0, it will be inserted to the front of the list\&. If value is greater of the length of the list, entry shall be added to the end of the list\&.
+.RE
+.SS "ssoadm add\-cot\-member"
+.PP
+Add a member to a circle of trust\&.
+.PP
+Usage:
+ssoadm add\-cot\-member \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-cot, \-t\fR
+.RS 4
+Circle of Trust
+.RE
+.PP
+\fB\-\-entityid, \-y\fR
+.RS 4
+Entity ID
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where circle of trust resides
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm add\-member"
+.PP
+Add an identity as member of another identity
+.PP
+Usage:
+ssoadm add\-member \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity
+.RE
+.PP
+\fB\-\-memberidname, \-m\fR
+.RS 4
+Name of identity that is member\&.
+.RE
+.PP
+\fB\-\-memberidtype, \-y\fR
+.RS 4
+Type of Identity of member such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm add\-plugin\-interface"
+.PP
+Add Plug\-in interface to service\&.
+.PP
+Usage:
+ssoadm add\-plugin\-interface \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-i18nkey, \-k\fR
+.RS 4
+Plug\-in I18n Key\&.
+.RE
+.PP
+\fB\-\-interfacename, \-i\fR
+.RS 4
+Name of interface\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-pluginname, \-g\fR
+.RS 4
+Name of Plug\-in\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm add\-plugin\-schema"
+.PP
+Add Plug\-in schema to service\&.
+.PP
+Usage:
+ssoadm add\-plugin\-schema \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-classname, \-c\fR
+.RS 4
+Name of the Plugin Schema class implementation
+.RE
+.PP
+\fB\-\-i18nkey, \-k\fR
+.RS 4
+Plug\-in I18n Key\&.
+.RE
+.PP
+\fB\-\-i18nname, \-n\fR
+.RS 4
+Plug\-in I18n Name\&.
+.RE
+.PP
+\fB\-\-interfacename, \-i\fR
+.RS 4
+Name of interface\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-pluginname, \-g\fR
+.RS 4
+Name of Plug\-in\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm add\-privileges"
+.PP
+Add privileges to an identity\&. To add a privilege to all authenticated users, use the "All Authenticated Users" idname with "role" idtype\&.
+.PP
+Usage:
+ssoadm add\-privileges \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-privileges, \-g\fR
+.RS 4
+Name of privileges to be added\&. Privilege names are AgentAdmin, ApplicationModifyAccess, ApplicationReadAccess, ApplicationTypesReadAccess, ConditionTypesReadAccess, DecisionCombinersReadAccess, EntitlementRestAccess, FederationAdmin, LogAdmin, LogRead, LogWrite, PolicyAdmin, PrivilegeRestAccess, PrivilegeRestReadAccess, RealmAdmin, RealmReadAccess, ResourceTypeModifyAccess, ResourceTypeReadAccess, SubjectAttributesReadAccess, and SubjectTypesReadAccess\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm add\-res\-bundle"
+.PP
+Add resource bundle to data store\&.
+.PP
+Usage:
+ssoadm add\-res\-bundle \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-bundlefilename, \-B\fR
+.RS 4
+Resource bundle physical file name\&.
+.RE
+.PP
+\fB\-\-bundlename, \-b\fR
+.RS 4
+Resource Bundle Name\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-bundlelocale, \-o]\fR
+.RS 4
+Locale of the resource bundle\&.
+.RE
+.SS "ssoadm add\-site\-members"
+.PP
+Add members to a site\&.
+.PP
+Usage:
+ssoadm add\-site\-members \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servernames, \-e\fR
+.RS 4
+Server names, e\&.g\&. http://www\&.example\&.com:8080/fam
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm add\-site\-sec\-urls"
+.PP
+Add Site Secondary URLs\&.
+.PP
+Usage:
+ssoadm add\-site\-sec\-urls \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-secondaryurls, \-a\fR
+.RS 4
+Secondary URLs
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm add\-sub\-schema"
+.PP
+Add sub schema\&.
+.PP
+Usage:
+ssoadm add\-sub\-schema \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-filename, \-F\fR
+.RS 4
+Name of file that contains the schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm add\-svc\-attrs"
+.PP
+Add service attribute values in a realm\&. Long content for an attribute can be supplied in a file by appending \*(Aq\-file\*(Aq to the attribute name, and giving the filename as the value\&.
+.PP
+Usage:
+ssoadm add\-svc\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values to be added e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values to be added\&.
+.RE
+.SS "ssoadm add\-svc\-identity"
+.PP
+Add Service to an identity
+.PP
+Usage:
+ssoadm add\-svc\-identity \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm add\-svc\-realm"
+.PP
+Add service to a realm\&. Long content for an attribute can be supplied in a file by appending \*(Aq\-file\*(Aq to the attribute name, and giving the filename as the value\&.
+.PP
+Usage:
+ssoadm add\-svc\-realm \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Service Name\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm agent\-remove\-props"
+.PP
+Remove agent\*(Aqs properties\&.
+.PP
+Usage:
+ssoadm agent\-remove\-props \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentname, \-b\fR
+.RS 4
+Name of agent\&.
+.RE
+.PP
+\fB\-\-attributenames, \-a\fR
+.RS 4
+properties name(s)\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm clone\-server"
+.PP
+Clone a server instance\&.
+.PP
+Usage:
+ssoadm clone\-server \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-cloneservername, \-o\fR
+.RS 4
+Clone server name
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name
+.RE
+.SS "ssoadm create\-agent"
+.PP
+Create a new agent configuration\&.
+.PP
+Usage:
+ssoadm create\-agent \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentname, \-b\fR
+.RS 4
+Name of agent\&.
+.RE
+.PP
+\fB\-\-agenttype, \-t\fR
+.RS 4
+Type of agent\&. Possible values: J2EEAgent, WebAgent, WSCAgent, WSPAgent, STSAgent, DiscoveryAgent, 2\&.2_Agent, SharedAgent, OAuth2Client
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-agenturl, \-g]\fR
+.RS 4
+Agent URL\&. e\&.g\&. http://www\&.agent\&.example:8080/agent\&. WebAgent does not take URL with path\&. e\&.g\&. http://www\&.agent\&.example:8080\&. This option is valid only for J2EEAgent and WebAgent agent types, and is required when the agent type is J2EEAgent or WebAgent\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Properties e\&.g\&. sunIdentityServerDeviceKeyValue=https://agent\&.example\&.com:443/
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains properties\&.
+.RE
+.PP
+\fB[\-\-serverurl, \-s]\fR
+.RS 4
+Server URL\&. e\&.g\&. http://www\&.example\&.com:58080/openam\&. This option is valid only for J2EEAgent and WebAgent agent types, and is required when the agent type is J2EEAgent or WebAgent\&.
+.RE
+.SS "ssoadm create\-agent\-grp"
+.PP
+Create a new agent group\&.
+.PP
+Usage:
+ssoadm create\-agent\-grp \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentgroupname, \-b\fR
+.RS 4
+Name of agent group\&.
+.RE
+.PP
+\fB\-\-agenttype, \-t\fR
+.RS 4
+Type of agent group\&. e\&.g\&. J2EEAgent, WebAgent
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Properties e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains properties\&.
+.RE
+.PP
+\fB[\-\-serverurl, \-s]\fR
+.RS 4
+Server URL\&. e\&.g\&. http://www\&.example\&.com:58080/openam\&. This option is valid for J2EEAgent and WebAgent\&.
+.RE
+.SS "ssoadm create\-appl"
+.PP
+Create policy set\&.
+.PP
+Usage:
+ssoadm create\-appl \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-applicationtype, \-t\fR
+.RS 4
+Application type name
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Policy set name
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. applicationType=iPlanetAMWebAgentService\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&. Mandatory attributes are resources, subjects, conditions and entitlementCombiner\&. Optional ones are actions, searchIndexImpl, saveIndexImpl, resourceComparator, subjectAttributeNames\&.
+.RE
+.SS "ssoadm create\-appl\-type"
+.PP
+Create application type\&.
+.PP
+Usage:
+ssoadm create\-appl\-type \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Application Type name
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Application Type attribute values e\&.g\&. actions=enabled=true\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute type values data\&. Mandatory attributes are actions, searchIndexImpl and saveIndexImpl\&. Optional are resourceComparator\&.
+.RE
+.SS "ssoadm create\-auth\-cfg"
+.PP
+Create authentication configuration
+.PP
+Usage:
+ssoadm create\-auth\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication configuration\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm create\-auth\-instance"
+.PP
+Create authentication module instance
+.PP
+Usage:
+ssoadm create\-auth\-instance \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-authtype, \-t\fR
+.RS 4
+Type of authentication module instance\&. Possible values include AD, Adaptive, Anonymous, Cert, DataStore, DeviceIdMatch, DeviceIdSave, Federation, HOTP, HTTPBasic, JDBC, LDAP, Membership, MSISDN, OATH, OAuth, OpenIdConnect, PersistentCookie, RADIUS, SAE, Scripted, WindowsDesktopSSO, NT, and WSSAuthModule\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication module instance\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm create\-cot"
+.PP
+Create circle of trust\&.
+.PP
+Usage:
+ssoadm create\-cot \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-cot, \-t\fR
+.RS 4
+Circle of Trust
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-prefix, \-p]\fR
+.RS 4
+Prefix URL for idp discovery reader and writer URL\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where circle of trust resides
+.RE
+.PP
+\fB[\-\-trustedproviders, \-k]\fR
+.RS 4
+Trusted Providers
+.RE
+.SS "ssoadm create\-datastore"
+.PP
+Create data store under a realm
+.PP
+Usage:
+ssoadm create\-datastore \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-datatype, \-t\fR
+.RS 4
+Type of datastore\&. Use the list\-datastore\-types subcommand to get a list of supported datastore types\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of datastore\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. sunIdRepoClass=com\&.sun\&.identity\&.idm\&.plugins\&.files\&.FilesRepo\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm create\-identity"
+.PP
+Create identity in a realm
+.PP
+Usage:
+ssoadm create\-identity \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. sunIdentityServerDeviceStatus=Active\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm create\-metadata\-templ"
+.PP
+Create new metadata template\&.
+.PP
+Usage:
+ssoadm create\-metadata\-templ \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-entityid, \-y\fR
+.RS 4
+Entity ID
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-affiecertalias, \-K]\fR
+.RS 4
+Affiliation encryption certificate alias
+.RE
+.PP
+\fB[\-\-affiliation, \-F]\fR
+.RS 4
+Specify metaAlias for hosted affiliation\&. to be created\&. The format must be <realm name>/<identifier>
+.RE
+.PP
+\fB[\-\-affimembers, \-M]\fR
+.RS 4
+Affiliation members
+.RE
+.PP
+\fB[\-\-affiownerid, \-N]\fR
+.RS 4
+Affiliation Owner ID
+.RE
+.PP
+\fB[\-\-affiscertalias, \-J]\fR
+.RS 4
+Affiliation signing certificate alias
+.RE
+.PP
+\fB[\-\-attraecertalias, \-G]\fR
+.RS 4
+Attribute authority encryption certificate alias\&.
+.RE
+.PP
+\fB[\-\-attrascertalias, \-B]\fR
+.RS 4
+Attribute authority signing certificate alias
+.RE
+.PP
+\fB[\-\-attrauthority, \-I]\fR
+.RS 4
+Specify metaAlias for hosted attribute authority to be created\&. The format must be <realm name>/<identifier>\&.
+.RE
+.PP
+\fB[\-\-attrqecertalias, \-R]\fR
+.RS 4
+Attribute query provider encryption certificate alias
+.RE
+.PP
+\fB[\-\-attrqscertalias, \-A]\fR
+.RS 4
+Attribute query provider signing certificate alias
+.RE
+.PP
+\fB[\-\-attrqueryprovider, \-S]\fR
+.RS 4
+Specify metaAlias for hosted attribute query provider to be created\&. The format must be <realm name>/<identifier>\&.
+.RE
+.PP
+\fB[\-\-authnaecertalias, \-E]\fR
+.RS 4
+Authentication authority encryption certificate alias\&.
+.RE
+.PP
+\fB[\-\-authnascertalias, \-D]\fR
+.RS 4
+Authentication authority signing certificate alias
+.RE
+.PP
+\fB[\-\-authnauthority, \-C]\fR
+.RS 4
+Specify metaAlias for hosted authentication authority to be created\&. The format must be <realm name>/<identifier>\&.
+.RE
+.PP
+\fB[\-\-extended\-data\-file, \-x]\fR
+.RS 4
+Specify file name for the extended metadata to be created\&. XML will be displayed on terminal if this file name is not provided\&.
+.RE
+.PP
+\fB[\-\-identityprovider, \-i]\fR
+.RS 4
+Specify metaAlias for hosted identity provider to be created\&. The format must be <realm name>/<identifier>\&.
+.RE
+.PP
+\fB[\-\-idpecertalias, \-g]\fR
+.RS 4
+Identity provider encryption certificate alias\&.
+.RE
+.PP
+\fB[\-\-idpscertalias, \-b]\fR
+.RS 4
+Identity provider signing certificate alias
+.RE
+.PP
+\fB[\-\-meta\-data\-file, \-m]\fR
+.RS 4
+Specify file name for the standard metadata to be created\&. XML will be displayed on terminal if this file name is not provided\&.
+.RE
+.PP
+\fB[\-\-serviceprovider, \-s]\fR
+.RS 4
+Specify metaAlias for hosted service provider to be created\&. The format must be <realm name>/<identifier>\&.
+.RE
+.PP
+\fB[\-\-specertalias, \-r]\fR
+.RS 4
+Service provider encryption certificate alias
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.PP
+\fB[\-\-spscertalias, \-a]\fR
+.RS 4
+Service provider signing certificate alias
+.RE
+.PP
+\fB[\-\-xacmlpdpecertalias, \-j]\fR
+.RS 4
+Policy decision point encryption certificate alias
+.RE
+.PP
+\fB[\-\-xacmlpdpscertalias, \-t]\fR
+.RS 4
+Policy decision point signing certificate alias
+.RE
+.PP
+\fB[\-\-xacmlpdp, \-p]\fR
+.RS 4
+Specify metaAlias for policy decision point to be created\&. The format must be <realm name>/<identifier>\&.
+.RE
+.PP
+\fB[\-\-xacmlpepecertalias, \-z]\fR
+.RS 4
+Policy enforcement point encryption certificate alias
+.RE
+.PP
+\fB[\-\-xacmlpepscertalias, \-k]\fR
+.RS 4
+Policy enforcement point signing certificate alias
+.RE
+.PP
+\fB[\-\-xacmlpep, \-e]\fR
+.RS 4
+Specify metaAlias for policy enforcement point to be created\&. The format must be <realm name>/<identifier>\&.
+.RE
+.SS "ssoadm create\-realm"
+.PP
+Create realm\&.
+.PP
+Usage:
+ssoadm create\-realm \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm to be created\&.
+.RE
+.SS "ssoadm create\-server"
+.PP
+Create a server instance\&.
+.PP
+Usage:
+ssoadm create\-server \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-serverconfigxml, \-X\fR
+.RS 4
+Server Configuration XML file name\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://www\&.example\&.com:8080/fam
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm create\-site"
+.PP
+Create a site\&.
+.PP
+Usage:
+ssoadm create\-site \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.PP
+\fB\-\-siteurl, \-i\fR
+.RS 4
+Site\*(Aqs primary URL, e\&.g\&. http://www\&.example\&.com:8080
+.RE
+.PP
+\fB[\-\-secondaryurls, \-a]\fR
+.RS 4
+Secondary URLs
+.RE
+.SS "ssoadm create\-sub\-cfg"
+.PP
+Create a new sub configuration\&. Long content for an attribute can be supplied in a file by appending \*(Aq\-file\*(Aq to the attribute name, and giving the filename as the value\&.
+.PP
+Usage:
+ssoadm create\-sub\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-subconfigname, \-g\fR
+.RS 4
+Sub\-schema name of (or path to) the type of sub\-configuration being added\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.PP
+\fB[\-\-priority, \-p]\fR
+.RS 4
+Priority of the sub configuration\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Name of realm (Sub Configuration shall be added to global configuration if this option is not provided)\&.
+.RE
+.PP
+\fB[\-\-subconfigid, \-b]\fR
+.RS 4
+User\-specfieid ID of (or path to) the sub\-configuration\&.
+.RE
+.SS "ssoadm create\-svc"
+.PP
+Create a new service in server\&.
+.PP
+Usage:
+ssoadm create\-svc \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-xmlfile, \-X\fR
+.RS 4
+XML file(s) that contains schema\&.
+.RE
+.PP
+\fB[\-\-continue, \-c]\fR
+.RS 4
+Continue adding service if one or more previous service cannot be added\&.
+.RE
+.SS "ssoadm create\-svrcfg\-xml"
+.PP
+Create serverconfig\&.xml file\&. No options are required for flat file configuration data store\&.
+.PP
+Usage:
+ssoadm create\-svrcfg\-xml \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-basedn, \-b]\fR
+.RS 4
+Directory Server base distinguished name\&.
+.RE
+.PP
+\fB[\-\-dsadmin, \-a]\fR
+.RS 4
+Directory Server administrator distinguished name
+.RE
+.PP
+\fB[\-\-dshost, \-t]\fR
+.RS 4
+Directory Server host name
+.RE
+.PP
+\fB[\-\-dspassword\-file, \-x]\fR
+.RS 4
+File that contains Directory Server administrator password
+.RE
+.PP
+\fB[\-\-dsport, \-p]\fR
+.RS 4
+Directory Server port number
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+File name where serverconfig XML is written\&.
+.RE
+.SS "ssoadm create\-xacml"
+.PP
+Create policies in a realm with XACML input\&.
+.PP
+Usage:
+ssoadm create\-xacml \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-xmlfile, \-X\fR
+.RS 4
+File that contains the policy XACML definition\&. In the console, paste the XML into the text field instead\&.
+.RE
+.PP
+\fB[\-\-dryrun, \-n]\fR
+.RS 4
+Provide a summary of the policies which would be updated, and those which would be added, as a result of the create\-xacml command without the \*(Aqdryrun\*(Aq option specified\&. Nothing will be updated or added when using this option\&.
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+Filename where the output of a \*(Aqdryrun\*(Aq command will be sent to\&. If no \*(Aqdryrun\*(Aq command is specified, the outfile will not be used for anything\&.
+.RE
+.SS "ssoadm delete\-agent\-grps"
+.PP
+Delete agent groups\&.
+.PP
+Usage:
+ssoadm delete\-agent\-grps \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-agentgroupnames, \-s]\fR
+.RS 4
+Separate multiple agent group names with spaces\&.
+.RE
+.PP
+\fB[\-\-file, \-D]\fR
+.RS 4
+File containing agent group names, with multiple group names separated by spaces\&.
+.RE
+.SS "ssoadm delete\-agents"
+.PP
+Delete agent configurations\&.
+.PP
+Usage:
+ssoadm delete\-agents \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-agentnames, \-s]\fR
+.RS 4
+Separate multiple agent names with spaces\&.
+.RE
+.PP
+\fB[\-\-file, \-D]\fR
+.RS 4
+File containing agent names, with multiple agent names separated by spaces\&.
+.RE
+.SS "ssoadm delete\-appl\-types"
+.PP
+Delete application types\&.
+.PP
+Usage:
+ssoadm delete\-appl\-types \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-names, \-m\fR
+.RS 4
+Application Type names
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm delete\-appls"
+.PP
+Delete policy sets\&.
+.PP
+Usage:
+ssoadm delete\-appls \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-names, \-m\fR
+.RS 4
+Policy set names
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.SS "ssoadm delete\-attr"
+.PP
+Delete attribute schemas from a service
+.PP
+Usage:
+ssoadm delete\-attr \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema to be removed\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm delete\-attr\-def\-values"
+.PP
+Delete attribute schema default values\&.
+.PP
+Usage:
+ssoadm delete\-attr\-def\-values \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-defaultvalues, \-e\fR
+.RS 4
+Default value(s) to be deleted
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm delete\-auth\-cfgs"
+.PP
+Delete authentication configurations
+.PP
+Usage:
+ssoadm delete\-auth\-cfgs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-names, \-m\fR
+.RS 4
+Name of authentication configurations\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm delete\-auth\-instances"
+.PP
+Delete authentication instances
+.PP
+Usage:
+ssoadm delete\-auth\-instances \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-names, \-m\fR
+.RS 4
+Name of authentication instances\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm delete\-cot"
+.PP
+Delete circle of trust\&.
+.PP
+Usage:
+ssoadm delete\-cot \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-cot, \-t\fR
+.RS 4
+Circle of Trust
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where circle of trust resides
+.RE
+.SS "ssoadm delete\-datastores"
+.PP
+Delete data stores under a realm
+.PP
+Usage:
+ssoadm delete\-datastores \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-names, \-m\fR
+.RS 4
+Names of datastore\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm delete\-entity"
+.PP
+Delete entity\&.
+.PP
+Usage:
+ssoadm delete\-entity \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-entityid, \-y\fR
+.RS 4
+Entity ID
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-extendedonly, \-x]\fR
+.RS 4
+Set to flag to delete only extended data\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where data resides
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm delete\-identities"
+.PP
+Delete identities in a realm
+.PP
+Usage:
+ssoadm delete\-identities \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-file, \-D]\fR
+.RS 4
+Name of file that contains the identity names to be deleted\&.
+.RE
+.PP
+\fB[\-\-idnames, \-i]\fR
+.RS 4
+Names of identites\&.
+.RE
+.SS "ssoadm delete\-realm"
+.PP
+Delete realm\&.
+.PP
+Usage:
+ssoadm delete\-realm \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm to be deleted\&.
+.RE
+.PP
+\fB[\-\-recursive, \-r]\fR
+.RS 4
+Delete descendent realms recursively\&.
+.RE
+.SS "ssoadm delete\-realm\-attr"
+.PP
+Delete attribute from a realm\&.
+.PP
+Usage:
+ssoadm delete\-realm\-attr \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributename, \-a\fR
+.RS 4
+Name of attribute to be removed\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm delete\-server"
+.PP
+Delete a server instance\&.
+.PP
+Usage:
+ssoadm delete\-server \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://www\&.example\&.com:8080/fam
+.RE
+.SS "ssoadm delete\-site"
+.PP
+Delete a site\&.
+.PP
+Usage:
+ssoadm delete\-site \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm delete\-sub\-cfg"
+.PP
+Remove Sub Configuration\&.
+.PP
+Usage:
+ssoadm delete\-sub\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-subconfigname, \-g\fR
+.RS 4
+Name of sub configuration\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Name of realm (Sub Configuration shall be deleted from the global configuration if this option is not provided)\&.
+.RE
+.SS "ssoadm delete\-svc"
+.PP
+Delete service from the server\&.
+.PP
+Usage:
+ssoadm delete\-svc \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Service Name(s)\&.
+.RE
+.PP
+\fB[\-\-continue, \-c]\fR
+.RS 4
+Continue deleting service if one or more previous services cannot be deleted\&.
+.RE
+.PP
+\fB[\-\-deletepolicyrule, \-r]\fR
+.RS 4
+Delete policy rule\&.
+.RE
+.SS "ssoadm delete\-xacml"
+.PP
+Delete XACML policies from a realm\&.
+.PP
+Usage:
+ssoadm delete\-xacml \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-file, \-D]\fR
+.RS 4
+Name of file that contains the policy names to be deleted\&.
+.RE
+.PP
+\fB[\-\-policynames, \-p]\fR
+.RS 4
+Names of policy to be deleted\&.
+.RE
+.SS "ssoadm do\-batch"
+.PP
+Do multiple requests in one command\&.
+.PP
+Usage:
+ssoadm do\-batch \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-batchfile, \-Z\fR
+.RS 4
+Name of file that contains commands and options\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-batchstatus, \-b]\fR
+.RS 4
+Name of status file\&.
+.RE
+.PP
+\fB[\-\-continue, \-c]\fR
+.RS 4
+Continue processing the rest of the request when preceeding request was erroneous\&.
+.RE
+.SS "ssoadm do\-bulk\-federation"
+.PP
+Perform bulk federation\&.
+.PP
+Usage:
+ssoadm do\-bulk\-federation \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-metaalias, \-m\fR
+.RS 4
+Specify metaAlias for local provider\&.
+.RE
+.PP
+\fB\-\-nameidmapping, \-e\fR
+.RS 4
+Name of file that will be created by this sub command\&. It contains remote user Id to name identifier\&. It shall be used by remote provider to update user profile\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-remoteentityid, \-r\fR
+.RS 4
+Remote entity Id
+.RE
+.PP
+\fB\-\-useridmapping, \-g\fR
+.RS 4
+File name of local to remote user Id mapping\&. Format <local\-user\-id>|<remote\-user\-id>
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm do\-migration70"
+.PP
+Migrate organization to realm\&.
+.PP
+Usage:
+ssoadm do\-migration70 \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-entrydn, \-e\fR
+.RS 4
+Distinguished name of organization to be migrated\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm embedded\-status"
+.PP
+Status of embedded store\&.
+.PP
+Usage:
+ssoadm embedded\-status \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-port, \-p\fR
+.RS 4
+Embedded store port
+.RE
+.PP
+\fB[\-\-password, \-w]\fR
+.RS 4
+Embedded store password
+.RE
+.SS "ssoadm export\-entity"
+.PP
+Export entity\&.
+.PP
+Usage:
+ssoadm export\-entity \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-entityid, \-y\fR
+.RS 4
+Entity ID
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-extended\-data\-file, \-x]\fR
+.RS 4
+Extended data
+.RE
+.PP
+\fB[\-\-meta\-data\-file, \-m]\fR
+.RS 4
+Metadata
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where data resides
+.RE
+.PP
+\fB[\-\-sign, \-g]\fR
+.RS 4
+Set this flag to sign the metadata
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm export\-server"
+.PP
+Export a server instance\&.
+.PP
+Usage:
+ssoadm export\-server \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+Filename where configuration was written\&.
+.RE
+.SS "ssoadm export\-svc\-cfg"
+.PP
+Export service configuration\&. In production environments, you should back up the service configuration using file system utilities or the export\-ldif command\&. Note that export\-ldif/import\-ldif commands must be on the same deployment where the encryption keys are located\&.
+.PP
+Usage:
+ssoadm export\-svc\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-encryptsecret, \-e\fR
+.RS 4
+Secret key for encrypting password\&. Any arbitrary value can be specified\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+Filename where configuration was written\&.
+.RE
+.SS "ssoadm get\-attr\-choicevals"
+.PP
+Get choice values of attribute schema\&.
+.PP
+Usage:
+ssoadm get\-attr\-choicevals \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributename, \-a\fR
+.RS 4
+Name of attribute\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm get\-attr\-defs"
+.PP
+Get default attribute values in schema\&.
+.PP
+Usage:
+ssoadm get\-attr\-defs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&. One of dynamic, global, or organization (meaning realm)\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributenames, \-a]\fR
+.RS 4
+Attribute name(s)\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm get\-auth\-cfg\-entr"
+.PP
+Get authentication configuration entries
+.PP
+Usage:
+ssoadm get\-auth\-cfg\-entr \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication configuration\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm get\-auth\-instance"
+.PP
+Get authentication instance values
+.PP
+Usage:
+ssoadm get\-auth\-instance \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication instance\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm get\-identity"
+.PP
+Get identity property values
+.PP
+Usage:
+ssoadm get\-identity \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributenames, \-a]\fR
+.RS 4
+Attribute name(s)\&. All attribute values shall be returned if the option is not provided\&.
+.RE
+.SS "ssoadm get\-identity\-svcs"
+.PP
+Get the service in an identity
+.PP
+Usage:
+ssoadm get\-identity\-svcs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm get\-realm"
+.PP
+Get realm property values\&.
+.PP
+Usage:
+ssoadm get\-realm \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm get\-realm\-svc\-attrs"
+.PP
+Get realm\*(Aqs service attribute values\&.
+.PP
+Usage:
+ssoadm get\-realm\-svc\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm get\-recording\-status"
+.PP
+Get the status of recording operations\&.
+.PP
+Usage:
+ssoadm get\-recording\-status \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://openam\&.example\&.com:8080/openam
+.RE
+.SS "ssoadm get\-revision\-number"
+.PP
+Get service schema revision number\&.
+.PP
+Usage:
+ssoadm get\-revision\-number \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm get\-sub\-cfg"
+.PP
+Get sub configuration\&.
+.PP
+Usage:
+ssoadm get\-sub\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-subconfigname, \-g\fR
+.RS 4
+Name of sub configuration\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Name of realm (Sub Configuration shall be retrieved from the global configuration if this option is not provided)\&.
+.RE
+.SS "ssoadm get\-svrcfg\-xml"
+.PP
+Get server configuration XML from centralized data store
+.PP
+Usage:
+ssoadm get\-svrcfg\-xml \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://www\&.example\&.com:8080/fam
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+File name where serverconfig XML is written\&.
+.RE
+.SS "ssoadm import\-bulk\-fed\-data"
+.PP
+Import bulk federation data which is generated by \*(Aqdo\-bulk\-federation\*(Aq sub command\&.
+.PP
+Usage:
+ssoadm import\-bulk\-fed\-data \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-bulk\-data\-file, \-g\fR
+.RS 4
+File name of bulk federation data which is generated by \*(Aqdo\-bulk\-federation\*(Aq sub command\&.
+.RE
+.PP
+\fB\-\-metaalias, \-m\fR
+.RS 4
+Specify metaAlias for local provider\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm import\-entity"
+.PP
+Import entity\&.
+.PP
+Usage:
+ssoadm import\-entity \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-cot, \-t]\fR
+.RS 4
+Specify name of the Circle of Trust this entity belongs\&.
+.RE
+.PP
+\fB[\-\-extended\-data\-file, \-x]\fR
+.RS 4
+Specify file name for the extended entity configuration to be imported\&.<web>Extended entity configuration to be imported\&.
+.RE
+.PP
+\fB[\-\-meta\-data\-file, \-m]\fR
+.RS 4
+Specify file name for the standard metadata to be imported\&.<web>Standard metadata to be imported\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where entity resides\&.
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm import\-server"
+.PP
+Import a server instance\&.
+.PP
+Usage:
+ssoadm import\-server \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name
+.RE
+.PP
+\fB\-\-xmlfile, \-X\fR
+.RS 4
+XML file that contains configuration\&.
+.RE
+.SS "ssoadm import\-svc\-cfg"
+.PP
+Import service configuration\&. In production environments, you should restore the service configuration using file system utilities or the import\-ldif command\&. Note that import\-ldif/export\-ldif commands must be on the same deployment where the encryption keys are located\&.
+.PP
+Usage:
+ssoadm import\-svc\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-encryptsecret, \-e\fR
+.RS 4
+Secret key for decrypting password\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-xmlfile, \-X\fR
+.RS 4
+XML file that contains configuration data\&.
+.RE
+.SS "ssoadm list\-agent\-grp\-members"
+.PP
+List agents in agent group\&.
+.PP
+Usage:
+ssoadm list\-agent\-grp\-members \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentgroupname, \-b\fR
+.RS 4
+Name of agent group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-filter, \-x]\fR
+.RS 4
+Filter (Pattern)\&.
+.RE
+.SS "ssoadm list\-agent\-grps"
+.PP
+List agent groups\&.
+.PP
+Usage:
+ssoadm list\-agent\-grps \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-agenttype, \-t]\fR
+.RS 4
+Type of agent\&. e\&.g\&. J2EEAgent, WebAgent
+.RE
+.PP
+\fB[\-\-filter, \-x]\fR
+.RS 4
+Filter (Pattern)\&.
+.RE
+.SS "ssoadm list\-agents"
+.PP
+List agent configurations\&.
+.PP
+Usage:
+ssoadm list\-agents \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-agenttype, \-t]\fR
+.RS 4
+Type of agent\&. e\&.g\&. J2EEAgent, WebAgent
+.RE
+.PP
+\fB[\-\-filter, \-x]\fR
+.RS 4
+Filter (Pattern)\&.
+.RE
+.SS "ssoadm list\-app\-privs"
+.PP
+List policy set privileges in a realm\&.
+.PP
+Usage:
+ssoadm list\-app\-privs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.SS "ssoadm list\-appl\-types"
+.PP
+List application types\&.
+.PP
+Usage:
+ssoadm list\-appl\-types \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm list\-appls"
+.PP
+List policy set in a realm\&.
+.PP
+Usage:
+ssoadm list\-appls \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.SS "ssoadm list\-auth\-cfgs"
+.PP
+List authentication configurations
+.PP
+Usage:
+ssoadm list\-auth\-cfgs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm list\-auth\-instances"
+.PP
+List authentication instances
+.PP
+Usage:
+ssoadm list\-auth\-instances \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm list\-cot\-members"
+.PP
+List the members in a circle of trust\&.
+.PP
+Usage:
+ssoadm list\-cot\-members \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-cot, \-t\fR
+.RS 4
+Circle of Trust
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where circle of trust resides
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm list\-cots"
+.PP
+List circles of trust\&.
+.PP
+Usage:
+ssoadm list\-cots \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where circle of trusts reside
+.RE
+.SS "ssoadm list\-datastore\-types"
+.PP
+List the supported data store types
+.PP
+Usage:
+ssoadm list\-datastore\-types \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm list\-datastores"
+.PP
+List data stores under a realm
+.PP
+Usage:
+ssoadm list\-datastores \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm list\-entities"
+.PP
+List entities under a realm\&.
+.PP
+Usage:
+ssoadm list\-entities \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where entities reside\&.
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm list\-identities"
+.PP
+List identities in a realm
+.PP
+Usage:
+ssoadm list\-identities \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-filter, \-x\fR
+.RS 4
+Filter (Pattern)\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm list\-identity\-assignable\-svcs"
+.PP
+List the assignable service to an identity
+.PP
+Usage:
+ssoadm list\-identity\-assignable\-svcs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm list\-realm\-assignable\-svcs"
+.PP
+List the assignable services to a realm\&.
+.PP
+Usage:
+ssoadm list\-realm\-assignable\-svcs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm list\-realms"
+.PP
+List realms by name\&.
+.PP
+Usage:
+ssoadm list\-realms \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm where search begins\&.
+.RE
+.PP
+\fB[\-\-filter, \-x]\fR
+.RS 4
+Filter (Pattern)\&.
+.RE
+.PP
+\fB[\-\-recursive, \-r]\fR
+.RS 4
+Search recursively
+.RE
+.SS "ssoadm list\-res\-bundle"
+.PP
+List resource bundle in data store\&.
+.PP
+Usage:
+ssoadm list\-res\-bundle \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-bundlename, \-b\fR
+.RS 4
+Resource Bundle Name\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-bundlelocale, \-o]\fR
+.RS 4
+Locale of the resource bundle\&.
+.RE
+.SS "ssoadm list\-server\-cfg"
+.PP
+List server configuration\&.
+.PP
+Usage:
+ssoadm list\-server\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://www\&.example\&.com:8080/fam or enter default to list default server configuration\&.
+.RE
+.PP
+\fB[\-\-withdefaults, \-w]\fR
+.RS 4
+Set this flag to get default configuration\&.
+.RE
+.SS "ssoadm list\-servers"
+.PP
+List all server instances\&.
+.PP
+Usage:
+ssoadm list\-servers \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm list\-sessions"
+.PP
+List stateful sessions\&.
+.PP
+Usage:
+ssoadm list\-sessions \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-host, \-t\fR
+.RS 4
+Host Name\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-filter, \-x]\fR
+.RS 4
+Filter (Pattern)\&.
+.RE
+.PP
+\fB[\-\-quiet, \-q]\fR
+.RS 4
+Do not prompt for session invalidation\&.
+.RE
+.SS "ssoadm list\-sites"
+.PP
+List all sites\&.
+.PP
+Usage:
+ssoadm list\-sites \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm list\-xacml"
+.PP
+Export policies in realm as XACML\&.
+.PP
+Usage:
+ssoadm list\-xacml \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-namesonly, \-n]\fR
+.RS 4
+Returns only names of matching policies\&. Policies are not returned\&.
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+Filename where policy definition will be printed to\&. Definition will be printed in standard output if this option is not provided\&.
+.RE
+.PP
+\fB[\-\-policynames, \-p]\fR
+.RS 4
+Names of policy\&. This can be a wildcard\&. All policy definition in the realm will be returned if this option is not provided\&.
+.RE
+.SS "ssoadm policy\-export"
+.PP
+Export policy configuration for a given realm
+.PP
+Usage:
+ssoadm policy\-export \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-jsonfile, \-J\fR
+.RS 4
+JSON file for which to write the policy model to\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://openam\&.example\&.com:8080/openam
+.RE
+.SS "ssoadm policy\-import"
+.PP
+Import policy model into a given realm
+.PP
+Usage:
+ssoadm policy\-import \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-jsonfile, \-J\fR
+.RS 4
+JSON file containing the policy model to be imported\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://openam\&.example\&.com:8080/openam
+.RE
+.SS "ssoadm register\-auth\-module"
+.PP
+Registers authentication module\&.
+.PP
+Usage:
+ssoadm register\-auth\-module \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-authmodule, \-a\fR
+.RS 4
+Java class name of authentication module\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm remove\-agent\-from\-grp"
+.PP
+Remove agents from a agent group\&.
+.PP
+Usage:
+ssoadm remove\-agent\-from\-grp \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentgroupname, \-b\fR
+.RS 4
+Name of agent group\&.
+.RE
+.PP
+\fB\-\-agentnames, \-s\fR
+.RS 4
+Names of agents\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm remove\-app\-priv\-resources"
+.PP
+Remove policy set privilege resources\&.
+.PP
+Usage:
+ssoadm remove\-app\-priv\-resources \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-application, \-t\fR
+.RS 4
+Policy set name
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name for the this delegation
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB[\-\-resources, \-r]\fR
+.RS 4
+Resources to removed, All resources in the policy set will be removed if this option is absent\&.
+.RE
+.SS "ssoadm remove\-app\-priv\-subjects"
+.PP
+Remove policy set privilege subjects\&.
+.PP
+Usage:
+ssoadm remove\-app\-priv\-subjects \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name for the this delegation
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB\-\-subjects, \-s\fR
+.RS 4
+Subject name
+.RE
+.PP
+\fB\-\-subjecttype, \-b\fR
+.RS 4
+Possible values are User or Group
+.RE
+.SS "ssoadm remove\-app\-privs"
+.PP
+Remove policy set privileges\&.
+.PP
+Usage:
+ssoadm remove\-app\-privs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-names, \-m\fR
+.RS 4
+Names of policy set privileges to be removed
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.SS "ssoadm remove\-attr\-choicevals"
+.PP
+Remove choice values from attribute schema\&.
+.PP
+Usage:
+ssoadm remove\-attr\-choicevals \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributename, \-a\fR
+.RS 4
+Name of attribute\&.
+.RE
+.PP
+\fB\-\-choicevalues, \-k\fR
+.RS 4
+Choice values e\&.g\&. Inactive
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm remove\-attr\-defs"
+.PP
+Remove default attribute values in schema\&.
+.PP
+Usage:
+ssoadm remove\-attr\-defs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributenames, \-a\fR
+.RS 4
+Attribute name(s)\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm remove\-cot\-member"
+.PP
+Remove a member from a circle of trust\&.
+.PP
+Usage:
+ssoadm remove\-cot\-member \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-cot, \-t\fR
+.RS 4
+Circle of Trust
+.RE
+.PP
+\fB\-\-entityid, \-y\fR
+.RS 4
+Entity ID
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where circle of trust resides
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.SS "ssoadm remove\-member"
+.PP
+Remove membership of identity from another identity
+.PP
+Usage:
+ssoadm remove\-member \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity
+.RE
+.PP
+\fB\-\-memberidname, \-m\fR
+.RS 4
+Name of identity that is member\&.
+.RE
+.PP
+\fB\-\-memberidtype, \-y\fR
+.RS 4
+Type of Identity of member such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm remove\-plugin\-schema"
+.PP
+Add Plug\-in interface to service\&.
+.PP
+Usage:
+ssoadm remove\-plugin\-schema \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-interfacename, \-i\fR
+.RS 4
+Name of interface\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-pluginname, \-g\fR
+.RS 4
+Name of Plug\-in\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm remove\-privileges"
+.PP
+Remove privileges from an identity
+.PP
+Usage:
+ssoadm remove\-privileges \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-privileges, \-g\fR
+.RS 4
+Name of privileges to be removed\&. Privilege names are AgentAdmin, ApplicationModifyAccess, ApplicationReadAccess, ApplicationTypesReadAccess, ConditionTypesReadAccess, DecisionCombinersReadAccess, EntitlementRestAccess, FederationAdmin, LogAdmin, LogRead, LogWrite, PolicyAdmin, PrivilegeRestAccess, PrivilegeRestReadAccess, RealmAdmin, RealmReadAccess, ResourceTypeModifyAccess, ResourceTypeReadAccess, SubjectAttributesReadAccess, and SubjectTypesReadAccess\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm remove\-res\-bundle"
+.PP
+Remove resource bundle from data store\&.
+.PP
+Usage:
+ssoadm remove\-res\-bundle \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-bundlename, \-b\fR
+.RS 4
+Resource Bundle Name\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-bundlelocale, \-o]\fR
+.RS 4
+Locale of the resource bundle\&.
+.RE
+.SS "ssoadm remove\-server\-cfg"
+.PP
+Remove server configuration\&.
+.PP
+Usage:
+ssoadm remove\-server\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-propertynames, \-a\fR
+.RS 4
+Name of properties to be removed\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://www\&.example\&.com:8080/fam or enter default to remove default server configuration\&.
+.RE
+.SS "ssoadm remove\-site\-members"
+.PP
+Remove members from a site\&.
+.PP
+Usage:
+ssoadm remove\-site\-members \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servernames, \-e\fR
+.RS 4
+Server names, e\&.g\&. http://www\&.example\&.com:8080/fam
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm remove\-site\-sec\-urls"
+.PP
+Remove Site Secondary URLs\&.
+.PP
+Usage:
+ssoadm remove\-site\-sec\-urls \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-secondaryurls, \-a\fR
+.RS 4
+Secondary URLs
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm remove\-sub\-schema"
+.PP
+Remove sub schema\&.
+.PP
+Usage:
+ssoadm remove\-sub\-schema \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-subschemanames, \-a\fR
+.RS 4
+Name(s) of sub schema to be removed\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of parent sub schema\&.
+.RE
+.SS "ssoadm remove\-svc\-attrs"
+.PP
+Remove service attribute values in a realm\&.
+.PP
+Usage:
+ssoadm remove\-svc\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values to be removed e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values to be removed\&.
+.RE
+.SS "ssoadm remove\-svc\-identity"
+.PP
+Remove Service from an identity
+.PP
+Usage:
+ssoadm remove\-svc\-identity \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm remove\-svc\-realm"
+.PP
+Remove service from a realm\&.
+.PP
+Usage:
+ssoadm remove\-svc\-realm \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service to be removed\&.
+.RE
+.SS "ssoadm set\-appl"
+.PP
+Set policy set attributes\&.
+.PP
+Usage:
+ssoadm set\-appl \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Policy set name
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. applicationType=iPlanetAMWebAgentService\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&. Possible attributes are resources, subjects, conditions, actions, searchIndexImpl, saveIndexImpl, resourceComparator, subjectAttributeNames and entitlementCombiner\&.
+.RE
+.SS "ssoadm set\-attr\-any"
+.PP
+Set any member of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-any \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-any, \-y\fR
+.RS 4
+Attribute Schema Any value
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-bool\-values"
+.PP
+Set boolean values of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-bool\-values \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributename, \-a\fR
+.RS 4
+Name of attribute\&.
+.RE
+.PP
+\fB\-\-falsei18nkey, \-j\fR
+.RS 4
+Internationalization key for false value\&.
+.RE
+.PP
+\fB\-\-falsevalue, \-z\fR
+.RS 4
+Value for false\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-truei18nkey, \-k\fR
+.RS 4
+Internationalization key for true value\&.
+.RE
+.PP
+\fB\-\-truevalue, \-e\fR
+.RS 4
+Value for true\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-choicevals"
+.PP
+Set choice values of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-choicevals \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributename, \-a\fR
+.RS 4
+Name of attribute\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-add, \-p]\fR
+.RS 4
+Set this flag to append the choice values to existing ones\&.
+.RE
+.PP
+\fB[\-\-choicevalues, \-k]\fR
+.RS 4
+Choice value e\&.g\&. o102=Inactive\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-defs"
+.PP
+Set default attribute values in schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-defs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-end\-range"
+.PP
+Set attribute schema end range\&.
+.PP
+Usage:
+ssoadm set\-attr\-end\-range \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-range, \-r\fR
+.RS 4
+End range
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-i18n\-key"
+.PP
+Set i18nKey member of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-i18n\-key \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-i18nkey, \-k\fR
+.RS 4
+Attribute Schema I18n Key
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-start\-range"
+.PP
+Set attribute schema start range\&.
+.PP
+Usage:
+ssoadm set\-attr\-start\-range \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-range, \-r\fR
+.RS 4
+Start range
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-syntax"
+.PP
+Set syntax member of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-syntax \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-syntax, \-x\fR
+.RS 4
+Attribute Schema Syntax
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-type"
+.PP
+Set type member of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-type \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-type, \-p\fR
+.RS 4
+Attribute Schema Type
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-ui\-type"
+.PP
+Set UI type member of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-ui\-type \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-uitype, \-p\fR
+.RS 4
+Attribute Schema UI Type
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-validator"
+.PP
+Set attribute schema validator\&.
+.PP
+Usage:
+ssoadm set\-attr\-validator \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-validator, \-r\fR
+.RS 4
+validator class name
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-attr\-view\-bean\-url"
+.PP
+Set properties view bean URL member of attribute schema\&.
+.PP
+Usage:
+ssoadm set\-attr\-view\-bean\-url \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-attributeschema, \-a\fR
+.RS 4
+Name of attribute schema
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-url, \-r\fR
+.RS 4
+Attribute Schema Properties View Bean URL
+.RE
+.PP
+\fB[\-\-subschemaname, \-c]\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-entitlement\-conf"
+.PP
+Set entitlements service configuration
+.PP
+Usage:
+ssoadm set\-entitlement\-conf \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. evalThreadSize=4\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&. Possible attributes are evalThreadSize, searchThreadSize, policyCacheSize and indexCacheSize\&.
+.RE
+.SS "ssoadm set\-identity\-attrs"
+.PP
+Set attribute values of an identity
+.PP
+Usage:
+ssoadm set\-identity\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm set\-identity\-svc\-attrs"
+.PP
+Set service attribute values of an identity
+.PP
+Usage:
+ssoadm set\-identity\-svc\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm set\-inheritance"
+.PP
+Set Inheritance value of Sub Schema\&.
+.PP
+Usage:
+ssoadm set\-inheritance \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-inheritance, \-r\fR
+.RS 4
+Value of Inheritance\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-schematype, \-t\fR
+.RS 4
+Type of schema\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-subschemaname, \-c\fR
+.RS 4
+Name of sub schema\&.
+.RE
+.SS "ssoadm set\-plugin\-viewbean\-url"
+.PP
+Set properties view bean URL of plug\-in schema\&.
+.PP
+Usage:
+ssoadm set\-plugin\-viewbean\-url \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-interfacename, \-i\fR
+.RS 4
+Name of interface\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-pluginname, \-g\fR
+.RS 4
+Name of Plug\-in\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-url, \-r\fR
+.RS 4
+Properties view bean URL\&.
+.RE
+.SS "ssoadm set\-realm\-attrs"
+.PP
+Set attribute values of a realm\&.
+.PP
+Usage:
+ssoadm set\-realm\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-append, \-p]\fR
+.RS 4
+Set this flag to append the values to existing ones\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm set\-realm\-svc\-attrs"
+.PP
+Set attribute values of a service that is assigned to a realm\&. Long content for an attribute can be supplied in a file by appending \*(Aq\-file\*(Aq to the attribute name, and giving the filename as the value\&.
+.PP
+Usage:
+ssoadm set\-realm\-svc\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-append, \-p]\fR
+.RS 4
+Set this flag to append the values to existing ones\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm set\-revision\-number"
+.PP
+Set service schema revision number\&.
+.PP
+Usage:
+ssoadm set\-revision\-number \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-revisionnumber, \-r\fR
+.RS 4
+Revision Number
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm set\-site\-id"
+.PP
+Set the ID of a site\&.
+.PP
+Usage:
+ssoadm set\-site\-id \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-siteid, \-i\fR
+.RS 4
+Site\*(Aqs ID, e\&.g\&. 10
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm set\-site\-pri\-url"
+.PP
+Set the primary URL of a site\&.
+.PP
+Usage:
+ssoadm set\-site\-pri\-url \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.PP
+\fB\-\-siteurl, \-i\fR
+.RS 4
+Site\*(Aqs primary URL, e\&.g\&. http://site\&.www\&.example\&.com:8080
+.RE
+.SS "ssoadm set\-site\-sec\-urls"
+.PP
+Set Site Secondary URLs\&.
+.PP
+Usage:
+ssoadm set\-site\-sec\-urls \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-secondaryurls, \-a\fR
+.RS 4
+Secondary URLs
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm set\-sub\-cfg"
+.PP
+Set sub configuration\&. Long content for an attribute can be supplied in a file by appending \*(Aq\-file\*(Aq to the attribute name, and giving the filename as the value\&.
+.PP
+Usage:
+ssoadm set\-sub\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-operation, \-o\fR
+.RS 4
+Operation (either add/set/delete) to be performed on the sub configuration\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-subconfigname, \-g\fR
+.RS 4
+Name of sub configuration\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Name of realm (Sub Configuration shall be set to global configuration if this option is not provided)\&.
+.RE
+.SS "ssoadm set\-svc\-attrs"
+.PP
+Set service attribute values in a realm\&. Long content for an attribute can be supplied in a file by appending \*(Aq\-file\*(Aq to the attribute name, and giving the filename as the value\&.
+.PP
+Usage:
+ssoadm set\-svc\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm set\-svc\-i18n\-key"
+.PP
+Set service schema i18n key\&.
+.PP
+Usage:
+ssoadm set\-svc\-i18n\-key \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-i18nkey, \-k\fR
+.RS 4
+I18n Key\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm set\-svc\-view\-bean\-url"
+.PP
+Set service schema properties view bean URL\&.
+.PP
+Usage:
+ssoadm set\-svc\-view\-bean\-url \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.PP
+\fB\-\-url, \-r\fR
+.RS 4
+Service Schema Properties View Bean URL
+.RE
+.SS "ssoadm set\-svrcfg\-xml"
+.PP
+Set server configuration XML to centralized data store
+.PP
+Usage:
+ssoadm set\-svrcfg\-xml \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://www\&.example\&.com:8080/fam
+.RE
+.PP
+\fB\-\-xmlfile, \-X\fR
+.RS 4
+XML file that contains configuration\&.
+.RE
+.SS "ssoadm show\-agent"
+.PP
+Show agent profile\&.
+.PP
+Usage:
+ssoadm show\-agent \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentname, \-b\fR
+.RS 4
+Name of agent\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-includepassword, \-p]\fR
+.RS 4
+Include the hashed password in the export\&.
+.RE
+.PP
+\fB[\-\-inherit, \-i]\fR
+.RS 4
+Set this to inherit properties from parent group\&.
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+Filename where configuration is written to\&.
+.RE
+.SS "ssoadm show\-agent\-grp"
+.PP
+Show agent group profile\&.
+.PP
+Usage:
+ssoadm show\-agent\-grp \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentgroupname, \-b\fR
+.RS 4
+Name of agent group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-outfile, \-o]\fR
+.RS 4
+Filename where configuration is written to\&.
+.RE
+.SS "ssoadm show\-agent\-membership"
+.PP
+List agent\*(Aqs membership\&.
+.PP
+Usage:
+ssoadm show\-agent\-membership \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentname, \-b\fR
+.RS 4
+Name of agent\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm show\-agent\-types"
+.PP
+Show agent types\&.
+.PP
+Usage:
+ssoadm show\-agent\-types \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm show\-app\-priv"
+.PP
+Show policy set privilege\&.
+.PP
+Usage:
+ssoadm show\-app\-priv \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of policy set privilege
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.SS "ssoadm show\-appl"
+.PP
+Show policy set attributes\&.
+.PP
+Usage:
+ssoadm show\-appl \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Policy set name
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.SS "ssoadm show\-appl\-type"
+.PP
+Show application type details\&.
+.PP
+Usage:
+ssoadm show\-appl\-type \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Application Type name
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm show\-auth\-modules"
+.PP
+Show the supported authentication modules in the system\&.
+.PP
+Usage:
+ssoadm show\-auth\-modules \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm show\-data\-types"
+.PP
+Show the supported data type in the system\&.
+.PP
+Usage:
+ssoadm show\-data\-types \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm show\-datastore"
+.PP
+Show data store profile\&.
+.PP
+Usage:
+ssoadm show\-datastore \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of datastore\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm show\-entitlement\-conf"
+.PP
+Display entitlements service configuration
+.PP
+Usage:
+ssoadm show\-entitlement\-conf \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm show\-identity\-ops"
+.PP
+Show the allowed operations of an identity a realm
+.PP
+Usage:
+ssoadm show\-identity\-ops \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm show\-identity\-svc\-attrs"
+.PP
+Show the service attribute values of an identity
+.PP
+Usage:
+ssoadm show\-identity\-svc\-attrs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB\-\-servicename, \-s\fR
+.RS 4
+Name of service\&.
+.RE
+.SS "ssoadm show\-identity\-types"
+.PP
+Show the supported identity type in a realm
+.PP
+Usage:
+ssoadm show\-identity\-types \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm show\-members"
+.PP
+Show the members of an identity\&. For example show the members of a role
+.PP
+Usage:
+ssoadm show\-members \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-membershipidtype, \-m\fR
+.RS 4
+Membership identity type\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm show\-memberships"
+.PP
+Show the memberships of an identity\&. For sample show the memberships of an user\&.
+.PP
+Usage:
+ssoadm show\-memberships \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such as User, Role and Group\&.
+.RE
+.PP
+\fB\-\-membershipidtype, \-m\fR
+.RS 4
+Membership identity type\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm show\-privileges"
+.PP
+Show privileges assigned to an identity
+.PP
+Usage:
+ssoadm show\-privileges \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-idname, \-i\fR
+.RS 4
+Name of identity\&.
+.RE
+.PP
+\fB\-\-idtype, \-t\fR
+.RS 4
+Type of Identity such Role and Group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.SS "ssoadm show\-realm\-svcs"
+.PP
+Show services in a realm\&.
+.PP
+Usage:
+ssoadm show\-realm\-svcs \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-mandatory, \-y]\fR
+.RS 4
+Include Mandatory services\&.
+.RE
+.SS "ssoadm show\-site"
+.PP
+Show site profile\&.
+.PP
+Usage:
+ssoadm show\-site \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm show\-site\-members"
+.PP
+Display members of a site\&.
+.PP
+Usage:
+ssoadm show\-site\-members \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-sitename, \-s\fR
+.RS 4
+Site name, e\&.g\&. mysite
+.RE
+.SS "ssoadm start\-recording"
+.PP
+Start recording a bundle that contains troubleshooting information, including debug logs, thread dumps, and environment information\&.
+.PP
+Usage:
+ssoadm start\-recording \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-jsonfile, \-J\fR
+.RS 4
+JSON control file for a recording operation\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://openam\&.example\&.com:8080/openam
+.RE
+.SS "ssoadm stop\-recording"
+.PP
+Stop an active recording operation\&.
+.PP
+Usage:
+ssoadm stop\-recording \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://openam\&.example\&.com:8080/openam
+.RE
+.SS "ssoadm unregister\-auth\-module"
+.PP
+Unregisters authentication module\&.
+.PP
+Usage:
+ssoadm unregister\-auth\-module \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-authmodule, \-a\fR
+.RS 4
+Java class name of authentication module\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.SS "ssoadm update\-agent"
+.PP
+Update agent configuration\&.
+.PP
+Usage:
+ssoadm update\-agent \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentname, \-b\fR
+.RS 4
+Name of agent\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Properties e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains properties\&.
+.RE
+.PP
+\fB[\-\-set, \-s]\fR
+.RS 4
+Set this flag to overwrite properties values\&.
+.RE
+.SS "ssoadm update\-agent\-grp"
+.PP
+Update agent group configuration\&.
+.PP
+Usage:
+ssoadm update\-agent\-grp \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-agentgroupname, \-b\fR
+.RS 4
+Name of agent group\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Properties e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains properties\&.
+.RE
+.PP
+\fB[\-\-set, \-s]\fR
+.RS 4
+Set this flag to overwrite properties values\&.
+.RE
+.SS "ssoadm update\-app\-priv"
+.PP
+Update a policy set privilege\&.
+.PP
+Usage:
+ssoadm update\-app\-priv \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name for the this delegation
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB[\-\-actions, \-a]\fR
+.RS 4
+Possible values are READ, MODIFY, DELEGATE, ALL
+.RE
+.PP
+\fB[\-\-description, \-p]\fR
+.RS 4
+Description for the this delegation\&.
+.RE
+.SS "ssoadm update\-app\-priv\-resources"
+.PP
+Set policy set privilege resources\&.
+.PP
+Usage:
+ssoadm update\-app\-priv\-resources \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-application, \-t\fR
+.RS 4
+Policy set name
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name for the this delegation
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB[\-\-add, \-p]\fR
+.RS 4
+Resources are added to this policy set if this option is set\&. Otherwise, resources in the current policy set privilege will be overwritten\&.
+.RE
+.PP
+\fB[\-\-resources, \-r]\fR
+.RS 4
+Resources to delegate, All resources in the policy set will be delegated if this option is absent\&.
+.RE
+.SS "ssoadm update\-app\-priv\-subjects"
+.PP
+Set policy set privilege subjects\&.
+.PP
+Usage:
+ssoadm update\-app\-priv\-subjects \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name for the this delegation
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Realm name
+.RE
+.PP
+\fB\-\-subjects, \-s\fR
+.RS 4
+Subject name
+.RE
+.PP
+\fB\-\-subjecttype, \-b\fR
+.RS 4
+Possible values are User or Group
+.RE
+.PP
+\fB[\-\-add, \-p]\fR
+.RS 4
+Subjects are added to this policy set if this option is set\&. Otherwise, subjects in the current policy set privilege will be overwritten\&.
+.RE
+.SS "ssoadm update\-auth\-cfg\-entr"
+.PP
+Set authentication configuration entries
+.PP
+Usage:
+ssoadm update\-auth\-cfg\-entr \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication configuration\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains formatted authentication configuration entries in this format name|flag|options\&. option can be REQUIRED, OPTIONAL, SUFFICIENT, REQUISITE\&. e\&.g\&. myauthmodule|REQUIRED|my options\&.
+.RE
+.PP
+\fB[\-\-entries, \-a]\fR
+.RS 4
+formatted authentication configuration entries in this format name|flag|options\&. option can be REQUIRED, OPTIONAL, SUFFICIENT, REQUISITE\&. e\&.g\&. myauthmodule|REQUIRED|my options\&.
+.RE
+.SS "ssoadm update\-auth\-cfg\-props"
+.PP
+Set authentication configuration properties
+.PP
+Usage:
+ssoadm update\-auth\-cfg\-props \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication configuration\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+authentication configuration properties, valid configuration keys are: iplanet\-am\-auth\-login\-failure\-url, iplanet\-am\-auth\-login\-success\-url and iplanet\-am\-auth\-post\-login\-process\-class\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains authentication configuration properties\&.
+.RE
+.SS "ssoadm update\-auth\-instance"
+.PP
+Update authentication instance values
+.PP
+Usage:
+ssoadm update\-auth\-instance \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of authentication instance\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm update\-datastore"
+.PP
+Update data store profile\&.
+.PP
+Usage:
+ssoadm update\-datastore \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-name, \-m\fR
+.RS 4
+Name of datastore\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-realm, \-e\fR
+.RS 4
+Name of realm\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. sunIdRepoClass=com\&.sun\&.identity\&.idm\&.plugins\&.files\&.FilesRepo\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm update\-entity\-keyinfo"
+.PP
+Update XML signing and encryption key information in hosted entity metadata\&.
+.PP
+Usage:
+ssoadm update\-entity\-keyinfo \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-entityid, \-y\fR
+.RS 4
+Entity ID
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB[\-\-idpecertalias, \-g]\fR
+.RS 4
+Identity provider encryption certificate aliases\&.
+.RE
+.PP
+\fB[\-\-idpscertalias, \-b]\fR
+.RS 4
+Identity provider signing certificate aliases
+.RE
+.PP
+\fB[\-\-realm, \-e]\fR
+.RS 4
+Realm where entity resides\&.
+.RE
+.PP
+\fB[\-\-specertalias, \-r]\fR
+.RS 4
+Service provider encryption certificate aliases
+.RE
+.PP
+\fB[\-\-spec, \-c]\fR
+.RS 4
+Specify metadata specification, either wsfed, idff or saml2, defaults to saml2
+.RE
+.PP
+\fB[\-\-spscertalias, \-a]\fR
+.RS 4
+Service provider signing certificate aliases
+.RE
+.SS "ssoadm update\-server\-cfg"
+.PP
+Update server configuration\&.
+.PP
+Usage:
+ssoadm update\-server\-cfg \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-servername, \-s\fR
+.RS 4
+Server name, e\&.g\&. http://www\&.example\&.com:8080/fam or enter default to update default server configuration\&.
+.RE
+.PP
+\fB[\-\-attributevalues, \-a]\fR
+.RS 4
+Attribute values e\&.g\&. homeaddress=here\&.
+.RE
+.PP
+\fB[\-\-datafile, \-D]\fR
+.RS 4
+Name of file that contains attribute values data\&.
+.RE
+.SS "ssoadm update\-svc"
+.PP
+Update service\&.
+.PP
+Usage:
+ssoadm update\-svc \-\-options [\-\-global\-options]
+.PP
+\fBOptions\fR
+.PP
+\fB\-\-adminid, \-u\fR
+.RS 4
+Administrator ID of running the command\&.
+.RE
+.PP
+\fB\-\-password\-file, \-f\fR
+.RS 4
+File name that contains password of administrator\&.
+.RE
+.PP
+\fB\-\-xmlfile, \-X\fR
+.RS 4
+XML file(s) that contains schema\&.
+.RE
+.PP
+\fB[\-\-continue, \-c]\fR
+.RS 4
+Continue updating service if one or more previous services cannot be updated\&.
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2012 ForgeRock AS
+.br
+.SH "NOTES"
+.IP " 1." 4
+To Set Up Administration Tools
+.RS 4
+\%[set $man.base.url.for.relative.links]/install-guide#install-openam-admin-tools
+.RE

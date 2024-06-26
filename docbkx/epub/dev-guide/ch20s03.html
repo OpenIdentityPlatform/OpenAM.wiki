@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>20.3. Identity Repository Plugin Deployment</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="idrepo-plugin-deployment"/>20.3. Identity Repository Plugin Deployment</h1></div></div></div><p>Your IdRepo plugin must link to <code class="filename"/>,
+  which when you deploy OpenAM is
+  <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/lib/</code>.</p><p>You can either package your plugin as a .jar, and then add it to
+  <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/lib/</code>,
+  or add the classes under
+  <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/classes/</code>.</p><p>To register your plugin with OpenAM, you add a
+  <code class="literal">SubSchema</code> to the
+  <code class="literal">sunIdentityRepositoryService</code> using the
+  <span class="command"><strong>ssoadm</strong></span> command. First, you create the
+  <code class="literal">SubSchema</code> document having the following structure.</p><pre class="programlisting">&lt;SubSchema i18nKey="x4000" inheritance="multiple" maintainPriority="no"
+           name="CustomRepo" supportsApplicableOrganization="no" validate="yes"&gt;
+ &lt;AttributeSchema cosQualifier="default" isSearchable="no"
+                  name="RequiredValueValidator" syntax="string"
+                  type="validator" &gt;
+  &lt;DefaultValues&gt;
+   &lt;Value&gt;com.sun.identity.sm.RequiredValueValidator&lt;/Value&gt;
+  &lt;/DefaultValues&gt;
+ &lt;/AttributeSchema&gt;
+ &lt;AttributeSchema any="required" cosQualifier="default"
+                  i18nKey="x4001" isSearchable="no"
+                  name="sunIdRepoClass" syntax="string"
+                  type="single" validator="RequiredValueValidator" &gt;
+  &lt;DefaultValues&gt;
+   &lt;Value&gt;org.test.CustomRepo&lt;/Value&gt;
+  &lt;/DefaultValues&gt;
+ &lt;/AttributeSchema&gt;
+ &lt;AttributeSchema cosQualifier="default" i18nKey="x4002" isSearchable="no"
+                  name="sunIdRepoAttributeMapping" syntax="string" type="list"&gt;
+  &lt;DefaultValues&gt;
+    &lt;Value&gt;&lt;/Value&gt;
+  &lt;/DefaultValues&gt;
+ &lt;/AttributeSchema&gt;
+&lt;/SubSchema&gt;</pre><p>Also include the <code class="literal">AttributeSchema</code> required to
+  configure your IdRepo plugin.</p><p>Notice the <code class="literal">i18nKey</code> attributes on
+  <code class="literal">SubSchema</code> elements. The <code class="literal">i18nKey</code>
+  attribute values correspond to properties in the
+  <code class="filename">amIdRepoService.properties</code> file, stored under
+  <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/classes/</code>.
+  OpenAM console displays the label for the configuration user interface that
+  it retrieves from the value of the <code class="literal">i18nKey</code> property in the
+  <code class="filename">amIdRepoService.properties</code> file.</p><p>Register your plugin using the <span class="command"><strong>ssoadm</strong></span> command after
+  copy the files into place.</p><pre class="screen">$ ssoadm
+ add-sub-schema
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename sunIdentityRepositoryService
+ --schematype Organization
+ --filename customIdRepo.xml
+ --subschemaname CustomRepo</pre><p>Login to OpenAM console as administrator, then then Browse to Access
+  Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Data Stores. In the
+  Data Stores table, click New... to create a Data Store corresponding to your
+  custom IdRepo plugin. In the first screen of the wizard, name the Data Store
+  and select the type corresponding to your plugin. In the second screen of the
+  wizard, add the configuration for your plugin.</p><p>After creating the Data Store, create a new subject in the realm to
+  check that your plugin works as expected. You can do this under Access
+  Control &gt; <em class="replaceable"><code>Realm Name</code></em> &gt; Subjects.</p><p>If your plugin supports authentication, then users should now be able
+  to authenticate using the <code class="literal">DataStore</code> module for the
+  realm.</p><pre class="literallayout">http://openam.example.com:8080/openam/UI/Login?realm=test&amp;module=DataStore</pre></div></body></html>

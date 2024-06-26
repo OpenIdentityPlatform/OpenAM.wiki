@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.25. JSON REST Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="json-rest-endponts"/>7.25. JSON REST Endpoints</h1></div></div></div><a id="d0e46097" class="indexterm"/><p>The endpoints in this section document the REST-based JSON interfaces used for authentication
+        and authorization.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">/json/agents</span></dt><dd><p>Authorization: Supports the PassThroughAuthorizationFilter. No authorization logic is
+                        performed in the filter. Information is logged. The authorization logic is performed by the
+                        underlying identity services.</p></dd><dt><span class="term">/json/authenticate</span></dt><dd><p>Authentication: Supports HTTP GET and POST methods. Can handle Integrated Windows
+                    Authentication.</p><p>Authorization: No filter.</p></dd><dt><span class="term">/json/dashboard</span></dt><dd><p>Authorization: Supports the PassThroughAuthorizationFilter. No authorization logic is
+                        performed in the filter. Information is logged.</p></dd><dt><span class="term">/json/groups</span></dt><dd><p>Authorization: Supports the PassThroughAuthorizationFilter. No authorization logic is
+                        performed in the filter. Information is logged. The authorization logic is performed by the
+                        underlying identity services.</p></dd><dt><span class="term">/json/serverinfo</span></dt><dd><p>Authorization: Supports the PassThroughAuthorizationFilter. No authorization logic is
+                        performed in the filter. Information is logged. One sub-endpoint,
+                    <code class="literal">/json/serverinfo/cookieDomains</code>, supports HTTP GET.</p></dd><dt><span class="term">/json/sessions</span></dt><dd><p>Authorization: Supports the SessionResourceAuthZFilter. Allows POST _action=logout for all
+                        users. Other functionality is limited to the administrative amadmin superuser.</p></dd><dt><span class="term">/json/tokens</span></dt><dd><p>Authorization: Supports the AdminAuthorizationFilter. Access limited to the amadmin
+                        superuser.</p></dd><dt><span class="term">/json/users</span></dt><dd><p>Authentication: Supports HTTP POST. Uses the _action query parameter with the following
+                        allowed values: register, confirm, forgotPassword, forgotPasswordReset.</p><p>Authorization: Supports the PassThroughAuthorizationFilter. No authorization logic is
+                        performed in the filter. Information is logged. The authorization logic is performed by the
+                        underlying identity services.</p></dd></dl></div></div></body></html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.3. Securing the Identity Provider Side</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sae-secure-idp"/>11.3. Securing the Identity Provider Side</h1></div></div></div><p>This configuration uses the default sample settings with a shared
+  secret of <code class="literal">secret12</code>, without encryption of the
+  attributes.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Login as <code class="literal">amadmin</code> to the OpenAM server console
+    where you set up the hosted identity provider (IDP).</p></li><li class="listitem"><p>As the sample includes a <code class="literal">branch</code> attribute not
+    found in user profiles by default, under Access Control &gt;
+    <em class="replaceable"><code>Realm Name</code></em> &gt; Authentication &gt; All Core
+    Settings..., set User Profile to Ignored, and then Save your work.</p></li><li class="listitem"><div class="itemizedlist"><p>Under Federation &gt; Entity Providers, click the name for the
+     Hosted IDP in order to access the IDP configuration.</p><ul class="itemizedlist"><li class="listitem"><p>Under Assertion Processing &gt; Attribute Mapper, add both
+      <code class="literal">mail=mail</code> and <code class="literal">branch=branch</code> to
+      the attribute map, and then Save your work.</p></li><li class="listitem"><p>Under Advanced &gt; SAE Configuration, make sure the IDP URL
+      reflects an endpoint on the IDP such as
+      <code class="literal">http://idp.example.com:8080/openam/idpsaehandler/metaAlias/idp</code>,
+      and then Save your work.</p></li><li class="listitem"><p>Also under Advanced &gt; SAE Configuration &gt; Application
+      Security Configuration, add the URL value for the kind of encryption you
+      are using, and then Save your work.</p><p>When using the defaults, the value is something like
+      <code class="literal">url=http://idp.example.com:8080/samples/saml2/sae/saeIDPApp.jsp|type=symmetric|secret=<em class="replaceable"><code>encoded-secret</code></em></code>, where the OpenAM SDK sample web
+      application is deployed on the IDP side with context root
+      <code class="literal">/samples</code> and the
+      <em class="replaceable"><code>encoded-secret</code></em> is something like
+      <code class="literal">AQICEcFhDWmb6sVmMuCJuVh43306HVacDte9</code>.</p><p>If you use a different mechanism to secure the communications
+      between the SAE application and the provider, read the online help in the
+      console to see how to construct your URL value.</p></li></ul></div></li><li class="listitem"><div class="itemizedlist"><p>Under Federation &gt; Entity Providers, click the name for the
+     Remote SP in order to access the SP configuration on the IDP side.</p><ul class="itemizedlist"><li class="listitem"><p>Under Assertion Processing &gt; Attribute Mapper, add both
+      <code class="literal">mail=mail</code> and <code class="literal">branch=branch</code> to
+      the attribute map, and then Save your work.</p></li><li class="listitem"><p>Under Advanced &gt; SAE Configuration, make sure the SP URL
+      reflects an endpoint on the SP such as
+      <code class="literal">http://sp.example.com:8080/openam/spsaehandler/metaAlias/sp</code>,
+      and then Save your work.</p></li><li class="listitem"><p>Also under Advanced &gt; SAE Configuration, add the URL to the
+      sample SAE application as the SP Logout URL such as
+      <code class="literal">http://sp.example.com:8080/samples/saml2/sae/saeSPApp.jsp</code>,
+      and then Save your work.</p></li></ul></div></li></ol></div></div></body></html>

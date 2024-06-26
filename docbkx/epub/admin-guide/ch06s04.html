@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.4. Delegating Agent Profile Creation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="delegate-agent-profile-creation"/>6.4. Delegating Agent Profile Creation</h1></div></div></div><a id="d0e7273" class="indexterm"/><p>If you want to create policy agent profiles when installing policy
+  agents, then you need the credentials of an OpenAM user who can read and
+  write agent profiles.</p><p>You can use the OpenAM administrator account when creating policy agent
+  profiles. If however you delegate policy agent installation, then you might
+  not want to share OpenAM administrator credentials with everyone who
+  installs policy agents.</p><div class="procedure"><a id="create-agent-administrators"/><p>Follow these steps to create <em class="firstterm">agent administrator</em>
+   users for a realm.</p><ol class="procedure"><li class="step"><p>In OpenAM console, browse to Access Control &gt; <em class="replaceable"><code>Realm
+    Name</code></em> &gt; Subjects.</p></li><li class="step"><p>Under Group click New... and create a group for agent
+    administrators.</p></li><li class="step"><p>Switch to the Privileges tab for the realm, and click the name of the
+    group you created.</p></li><li class="step"><p>Select "Read and write access to all configured Agents," and then
+    Save your work.</p></li><li class="step"><p>Return to the Subjects tab, and under User create as many agent
+    administrator users as needed.</p></li><li class="step"><p>For each agent administrator user, edit the user profile.</p><p>Under the Group tab of the user profile, add the user to agent
+    profile administrator group, and then Save your work.</p></li><li class="step"><p>Provide each system administrator who installs policy agents with
+    their agent administrator credentials.</p><p>When installing the policy agent with the
+    <code class="option">--custom-install</code> option, the system administrator can
+    choose the option to create the profile during installation, and then
+    provide the agent administrator user name and the path to a read-only
+    file containing the agent administrator password.</p></li></ol></div></div></body></html>

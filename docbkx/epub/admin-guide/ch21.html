@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 21. Troubleshooting</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-troubleshooting"/>Chapter 21. Troubleshooting</h1></div></div></div><a id="d0e20766" class="indexterm"/><p>This chapter covers how to get debugging information and troubleshoot
+ issues in OpenAM deployments.</p><div class="qandaset"><h2 class="title"><a id="solutions-to-common-issues"/>Solutions to Common Issues</h2><p>This section offers solutions to common problems when working with
+  OpenAM.</p><table border="0"><colgroup><col align="left" width="1%"/><col/></colgroup><tbody><tr class="qandadiv"><td align="left" valign="top" colspan="2"><h3 class="title"><a id="troubleshooting-openam-installation"/>21.1. OpenAM Installation</h3></td></tr><tr class="question"><td align="left" valign="top"><a id="cannot-write-to-config-directory"/><a id="d0e20780"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>OpenAM configuration could not write to the configuration directory.
+     Where must I change permissions, and what permissions are required?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>If the user running the web container has a $HOME directory, then
+     the configuration directory is stored there, and you probably do not have
+     this problem. If you do not know the user running the web container, use
+     the <span class="command"><strong>ps</strong></span> command to check. In the following example, the
+     user is <code class="literal">mark</code>, the web container
+     <code class="literal">tomcat</code>.</p><pre class="screen">$ ps -ef | grep tomcat
+mark      1739     1  0 14:47...</pre><p>For a container installed from native packages with a dedicated
+     user, $HOME may not be where you think it is. Look at the user's entry in
+     <code class="filename">/etc/passwd</code> to locate the home directory.
+     The user running the web container where you install OpenAM must
+     be able to read from and write in this directory.</p><p>If you cannot change the permissions to the user's home directory,
+     you can, as a workaround, unpack <code class="filename"/>, 
+     set the <code class="literal">configuration.dir</code> property in the
+     <code class="filename">WEB-INF/classes/bootstrap.properties</code> to a directory
+     with appropriate permissions, and repack <code class="filename">openam.war</code>
+     with the adjusted file before deploying that.</p><pre class="screen">$ cd ~/Downloads/openam/
+$ mkdir unpacked ; cd unpacked
+$ jar xf ../
+$ vi WEB-INF/classes/bootstrap.properties 
+$ grep ^config WEB-INF/classes/bootstrap.properties 
+configuration.dir=/my/readwrite/config/dir
+$ jar cf ../openam.war *</pre></td></tr><tr class="question"><td align="left" valign="top"><a id="deploy-failed-lack-of-memory"/><a id="d0e20820"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>Deployment failed due to lack of memory. What do I do?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>OpenAM requires at least a maximum heap size of 1024 MB, with a 256
+     MB maximum permanent generation heap size. For the Sun JVM, ensure the
+     container starts with <code class="literal">-Xmx1024m -XX:MaxPermSize=256m</code>
+     for these settings.</p><p>If you do not know the settings used when the web container was
+     started, use the <span class="command"><strong>ps</strong></span> command to check. In the following
+     example, the web container is <code class="literal">tomcat</code>.</p><pre class="screen">$ ps -ef | grep tomcat | grep Xm
+... -Xmx1024m -XX:MaxPermSize=256m ...</pre><p>Make sure you have at least 2 GB of RAM on the system where you
+     run OpenAM to avoid running out of memory.</p><p>If you make it through deployment and seem to be running out of
+     memory later, you can confirm memory errors in OpenAM by searching the
+     <code class="filename"><em class="replaceable"><code>config-dir</code></em>/openam/debug/*</code>
+     files for <code class="literal">java.lang.OutOfMemoryError</code>.</p></td></tr><tr class="question"><td align="left" valign="top"><a id="deploy-failed-invalid-hostname"/><a id="d0e20853"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>Deployment failed due to invalid hostname configuration. What do
+     I do?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>OpenAM requires that you use a fully qualified domain name (FQDN)
+     that the host can resolve.</p><pre class="screen">$ ping openam-ter.example.com
+PING openam-ter (192.168.56.2) 56(84) bytes of data.
+64 bytes from openam (192.168.56.2): icmp_seq=1 ttl=64 time=0.025 ms
+64 bytes from openam (192.168.56.2): icmp_seq=2 ttl=64 time=0.032 ms
+64 bytes from openam (192.168.56.2): icmp_seq=3 ttl=64 time=0.030 ms</pre><p>For a test deployment (at home, on a laptop), you can use fake FQDNs
+     in <code class="filename">/etc/hosts</code> (<code class="filename">%SystemRoot%\system32\drivers\etc\hosts</code> on Windows), depending
+     on how your network is configured.</p><pre class="screen">$ cat /etc/hosts | grep openam
+192.168.56.2 openam openam.example.com
+192.168.56.3 openam-bis openam-bis.example.com
+192.168.56.5 openam-ter openam-ter.example.com</pre></td></tr><tr class="question"><td align="left" valign="top"><a id="who-deleted-my-config"/><a id="d0e20874"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>I configured OpenAM, and now am seeing the configuration screen
+     again. Who deleted my configuration?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>OpenAM uses a file in <code class="filename">$HOME/.openamcfg/</code> to
+     bootstrap and find its configuration. The file is named after the path
+     to OpenAM and contains the path to the configuration. The following
+     example shows what the file looks like for OpenAM deployed in Apache
+     Tomcat under <code class="filename">/path/to/tomcat/webapps/openam</code>, and
+     running as user <code class="literal">amuser</code> with <code class="literal">$HOME</code>
+     <code class="filename">/home/amuser</code>.</p><pre class="screen">$ cat .openamcfg/AMConfig_path_to_tomcat_webapps_openam_ 
+/home/amuser/openam</pre><p>If OpenAM cannot find its configuration, then it displays the
+     configuration screen.</p></td></tr><tr class="qandadiv"><td align="left" valign="top" colspan="2"><h3 class="title"><a id="troubleshooting-openam-upgrades"/>21.2. OpenAM Upgrades</h3></td></tr><tr class="question"><td align="left" valign="top"><a id="general-tools-upgrade"/><a id="d0e20904"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>I have upgraded OpenAM, now my tools are not working properly. What
+     happened?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>Every OpenAM component must be upgraded, not just the main
+     OpenAM <code class="filename">.war</code> file. If you did not upgrade the tools
+     too, they may not work as intended.</p></td></tr><tr class="qandadiv"><td align="left" valign="top" colspan="2"><h3 class="title"><a id="troubleshooting-openam-administration"/>21.3. OpenAM Administration</h3></td></tr><tr class="question"><td align="left" valign="top"><a id="cannot-use-ssoadm-jsp"/><a id="d0e20917"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>I cannot use the browser-based equivalent of
+     <span class="command"><strong>ssoadm</strong></span>,
+     <code class="literal">http://openam.example.com:8080/openam/ssoadm.jsp</code>. Why
+     not?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>For security reasons, <code class="literal">ssoadm.jsp</code> is not activated
+     by default. To activate it, browse to Configuration &gt; Servers and Sites
+     &gt; Servers &gt; <em class="replaceable"><code>ServerName</code></em> &gt; Advanced,
+     and then add a property named <code class="literal">ssoadm.disabled</code> with
+     value <code class="literal">false</code>.</p></td></tr><tr class="question"><td align="left" valign="top"><a id="ssoadm-slow-on-vm"/><a id="d0e20942"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>The <span class="command"><strong>ssoadm</strong></span> command is very, very slow on my
+     virtual machine (VMWare, VirtualBox, etc.). How can I speed it up?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>Virtual machine random devices do not always produce enough random
+     data. The <span class="command"><strong>ssoadm</strong></span> command can hang while reading random
+     data from the virtual machine's random device, with the result that you
+     can wait a minute or more for a single command to finish.</p><p>To work around this limitation on virtual machines, make sure you
+     install something that generates enough random data, such as a <a class="link" href="http://www.vanheusden.com/te/" target="_blank">timer entropy
+     daemon</a>.</p></td></tr><tr class="question"><td align="left" valign="top"><a id="opendj-missing-schema"/><a id="d0e20960"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>I added OpenDJ as a data store, and now I cannot add a user. OpenAM
+     gives me the following error.</p><div class="literallayout"><p>ERROR: LDAPv3Repo.create failed. errorCode=65 Entry<br/>
+     uid=test,ou=people,dc=example,dc=com violates the Directory Server<br/>
+     schema configuration because it includes attribute inetUserStatus which<br/>
+     is not allowed by any of the objectclasses defined in that<br/>
+     entry</p></div></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>When you set up a New Data Store to use OpenDJ as an identity
+     repository under Access Control &gt; <em class="replaceable"><code>Realm Name</code></em>
+     &gt; Data Stores &gt; New..., you need to check the Load schema when
+     saved box if you want OpenAM to add the schema to OpenDJ. The box is
+     not selected by default.</p><p>The full version of OpenAM includes directory server schema in the
+     <code class="filename">~/Downloads/openam/ldif/</code> directory. To add the schema
+     to OpenDJ afterwards, you can try the following command.</p><pre class="screen">$ /path/to/OpenDJ/bin/ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --filename ~/Downloads/openam/ldif/fam_sds_schema.ldif
+Processing MODIFY request for CN=schema
+MODIFY operation successful for DN CN=schema</pre></td></tr><tr class="question"><td align="left" valign="top"><a id="openam-sfo-time-wait"/><a id="d0e20980"/><p><strong>Q:</strong></p></td><td align="left" valign="top"><p>I have session failover configured for an OpenAM site. I see many
+     connections in <code class="literal">TIME_WAIT</code> state, and the connections
+     seem to be used only for communication between OpenAM servers in that
+     site. What should I set to have fewer connections in
+     <code class="literal">TIME_WAIT</code>?</p></td></tr><tr class="answer"><td align="left" valign="top"><p><strong>A:</strong></p></td><td align="left" valign="top"><p>When you have session failover configured for a site, OpenAM servers
+     run health checks against other servers in the same site. By default, the
+     health checks are run every second (1000 milliseconds) with a timeout of 1
+     second (1000 milliseconds).</p><p>If there is network latency between servers in a site, for example
+     if you are running your servers in virtual machines, the default settings
+     might not be right for your deployment. In that case, consider changing the
+     following advanced server properties.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>By lengthening
+       <code class="literal">com.iplanet.am.session.failover.cluster.stateCheck.timeout</code>
+       and
+       <code class="literal">com.iplanet.am.session.failover.cluster.stateCheck.period</code>
+       to something longer than the default, you can work around issues with
+       network latency.</p></li><li class="listitem"><p>By setting <code class="literal">com.sun.identity.urlchecker.dorequest</code>
+       to <code class="literal">true</code> or <code class="literal">false</code>, you can change
+       whether OpenAM performs an HTTP GET request or only checks the Socket
+       connection of <code class="literal">com.sun.identity.urlchecker.targeturl</code>
+       as a health check.</p></li></ul></div><p>To set advanced properties, either use the OpenAM console page under
+     Configuration &gt; Servers and Sites &gt; Default Server Settings &gt;
+     Advanced, or set the properties using the
+     <span class="command"><strong>ssoadm update-server-cfg</strong></span> command as in the following
+     example, which updates the default server configuration:</p><pre class="screen">$ ./ssoadm update-server-cfg -s default -u amadmin -f /tmp/pwd.txt
+ -a com.iplanet.am.session.failover.cluster.stateCheck.timeout=2000</pre></td></tr></tbody></table></div></div></body></html>

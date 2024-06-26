@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>19.2. Configuring A Sample Policy Plugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-sample-policy-plugin"/>19.2. Configuring A Sample Policy Plugin</h1></div></div></div><p>This section shows how to configure the sample custom policy condition
+  that you built. Configuration involves defining the strings that describe
+  the policy condition, and plugging the policy condition into the
+  <code class="literal">iPlanetAMPolicyService</code>, and then restarting OpenAM
+  to be able to add the condition to your policies.</p><p>You need to update two files where the strings describing your plugin are
+  included as properties values.</p><p>In <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/classes/amPolicy.properties</code>
+  add this property:</p><pre class="literallayout">samplecondition-policy-name=Sample Condition</pre><p>In <code class="filename"><em class="replaceable"><code>war-file-name</code></em>/WEB-INF/classes/amPolicyConfig.properties</code>
+  add this property:</p><pre class="literallayout">x100=Sample Condition</pre><p>Add the schema that describes your plugin to OpenAM.</p><pre class="screen">$ ssoadm
+ add-plugin-schema
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMPolicyService
+ --interfacename Condition
+ --pluginname SampleCondition
+ --i18nname amPolicy
+ --i18nkey samplecondition-policy-name
+ --classname com.sun.identity.samples.policy.SampleCondition
+
+Plug-in schema, Condition was added to service, iPlanetAMPolicyService.</pre><p>Set the choice values of the schema to include your plugin with other
+  policy conditions in the policy service.</p><pre class="screen">$ ssoadm
+ set-attr-choicevals
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMPolicyConfigService
+ --schematype Organization
+ --attributename iplanet-am-policy-selected-conditions
+ --add
+ --choicevalues "x100=SampleCondition"
+
+Choice Values were set.</pre><p>Set the plugin policy condition as one of the default attibutes of the
+  policy service.</p><pre class="screen">$ ssoadm
+ add-attr-defs
+ --adminid amadmin
+ --password-file /tmp/pwd.txt
+ --servicename iPlanetAMPolicyConfigService
+ --schematype Organization
+ --attributevalues "iplanet-am-policy-selected-conditions=SampleCondition"
+
+Schema attribute defaults were added.</pre><p>After completing configuration, restart OpenAM or the web application
+  container.</p><pre class="screen">$ /etc/init.d/tomcat stop
+Password: 
+Using CATALINA_BASE:   /path/to/tomcat
+Using CATALINA_HOME:   /path/to/tomcat
+Using CATALINA_TMPDIR: /path/to/tomcat/temp
+Using JRE_HOME:        /path/to/jdk/jre
+Using CLASSPATH:       /path/to/tomcat/bin/bootstrap.jar:
+ /path/to/tomcat/bin/tomcat-juli.jar
+$ /etc/init.d/tomcat start
+Password: 
+Using CATALINA_BASE:   /path/to/tomcat
+Using CATALINA_HOME:   /path/to/tomcat
+Using CATALINA_TMPDIR: /path/to/tomcat/temp
+Using JRE_HOME:        /path/to/jdk/jre
+Using CLASSPATH:       /path/to/tomcat/bin/bootstrap.jar:
+ /path/to/tomcat/bin/tomcat-juli.jar</pre><p>In OpenAM console, browse to Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Policies &gt; <em class="replaceable"><code>Policy Name</code></em>
+  &gt; Conditions &gt; New... Notice in the list of conditions that you can
+  now apply your Sample Condition.</p><div class="mediaobject" style="text-align: center"><a id="figure-sample-condition"/><img src="images/sample-condition.png" style="text-align: middle" height="360" alt="Sample Condition in list of conditions"/></div></div></body></html>

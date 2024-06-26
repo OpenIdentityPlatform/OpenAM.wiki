@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.2. Main Directory JSP Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="maindirectory-jsp-endpoints"/>7.2. Main Directory JSP Endpoints</h1></div></div></div><a id="d0e42038" class="indexterm"/><p>If you're working in Tomcat, you'll find the endpoints in this subsection in the
+        /path/to/tomcat/webapps/openam directory. For other web application containers, you may find the endpoints
+    in a different openam subdirectory.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">Debug.jsp</code></span></dt><dd><p>Supports debug logging by service. For more information, see the <em class="citetitle">Administration Guide</em>
+                chapter on <span class="olink">
+            <em class="citetitle">Debug Logging by Service.</em></span></p></dd><dt><span class="term"><code class="literal">encode.jsp</code></span></dt><dd><p>Enables access to a page that encodes text passwords. The algorithm is based on PBEWithMD5AndDES,
+        password-based encryption (PBE) using the MD5 message-digest algorithm, configured with the data encryption
+            standard (DES)</p></dd><dt><span class="term"><code class="literal">getServerInfo.jsp</code></span></dt><dd><p>Supports requests for server information. As getServerInfo.jsp is encoded in some .java files, you should
+       retain getServerInfo.jsp in your deployment.</p></dd><dt><span class="term"><code class="literal">isAlive.jsp</code></span></dt><dd><p>Verifies the current status of the OpenAM service; the "Server is ALIVE:" message also verifies
+            activity on OpenAM systems behind load balancers. This can be a useful tool in a production environment.</p></dd><dt><span class="term"><code class="literal">proxyidpfinder.jsp</code></span></dt><dd><p>Supports access to a remote identity provider, through the federation broker.</p></dd><dt><span class="term"><code class="literal">services.jsp</code></span></dt><dd><p>Lists active services within OpenAM. The details shown on this page can be used with the
+            <code class="literal">ssoadm</code> command to create a second OpenAM server with matching services. Be aware, the
+        amadmin administrative user is hard-coded into this file. If you change the identity of the administrative user
+        to something other than amadmin, that user won't have access to services.jsp.</p></dd><dt><span class="term"><code class="literal">showServerConfig.jsp</code></span></dt><dd><p>Specifies configuration information for the system, including the URL, the OS, the Java VM, the
+            configuration directory, and more.</p></dd><dt><span class="term"><code class="literal">ssoadm.jsp</code></span></dt><dd><p>Supports GUI-based access to the options associated with the <code class="literal">ssoadm</code> command.
+            The ssoadm.jsp file is disabled by default. Instructions for enabling this feature are available from
+            the <em class="citetitle">Administration Guide</em> entry on <span class="olink"><em class="citetitle">OpenAM ssoadm.jsp.</em></span></p></dd><dt><span class="term"><code class="literal">validateWait.jsp</code></span></dt><dd><p>May be called by the validator.jsp or validatorMain.jsp files, to display progress in verifying the status
+        of federation.</p></dd><dt><span class="term"><code class="literal">validator.jsp</code></span></dt><dd><p>Refers to the ValidateSAML2 function to identify the realm, IdP and SP for the federation.</p></dd><dt><span class="term"><code class="literal">validatorAuthFail.jsp</code></span></dt><dd><p>Starts an "Authentication Failed" message.</p></dd><dt><span class="term"><code class="literal">validatorFooter.jsp</code></span></dt><dd><p>Incorporates a "Back to Login" button in validatorMain.jsp.</p></dd><dt><span class="term"><code class="literal">validatorMain.jsp</code></span></dt><dd><p>Sets up a federation connectivity test. If you've set up a Federation Circle of Trust, this file is
+            accessible from the "Test Federation Connectivity" option in the main OpenAM console.</p></dd><dt><span class="term"><code class="literal">validatorRpt.jsp</code></span></dt><dd><p>Opens a "Connectivity Test Results" window, specifying the status of a federation circle of trust.
+        Tests relate to IdP authentication, SP authentication, account linking, single log out, single sign on,
+        and account unlinking.</p></dd><dt><span class="term"><code class="literal">validatorStatus.jsp</code></span></dt><dd><p>Adds information to validator.jsp and validatorMain.jsp with federation status information as it relates
+            to the currently configured circle of trust.</p></dd></dl></div><p>All of the validat*.jsp files near the end of this list relate to testing and verifying federation. It requires
+    at least one identity
+provider (IDP) and one service provider (SP). At least one of these components must be configured remotely to set up
+a valid Circle of Trust (COT). If federation does not apply to your configuration, the validat*.jsp files
+are not essential to your configuration.</p></div></body></html>

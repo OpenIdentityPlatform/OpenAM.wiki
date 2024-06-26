@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE ncx
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="_d0"/></head><docTitle><text>OpenAM Web Policy Agent Reference</text></docTitle><navMap><navPoint id="d0e2" playOrder="1"><navLabel><text>OpenAM Web Policy Agent Reference</text></navLabel><content src="index.html"/><navPoint id="d0e114" playOrder="2"><navLabel><text>1. Web Agent Configuration Properties</text></navLabel><content src="ch01.html"/><navPoint id="d0e119" playOrder="3"><navLabel><text>1.1. Bootstrap Configuration Properties</text></navLabel><content src="ch01.html#web-bootstrap-configuration-properties"/></navPoint><navPoint id="d0e576" playOrder="4"><navLabel><text>1.2. Agent Configuration Properties</text></navLabel><content src="ch01s02.html"/></navPoint></navPoint></navPoint></navMap></ncx>

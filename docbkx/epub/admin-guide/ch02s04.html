@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.4. Post Authentication Plugins</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="authn-post-auth-plugins"/>2.4. Post Authentication Plugins</h1></div></div></div><a id="d0e5663" class="indexterm"/><p>Post authentication plugins include custom processing at the end of the
+  authentication process, immediately before the subject is authenticated.
+  Common uses of post authentication plugins include setting cookies and
+  session variables. Post authentication plugins are often used in conjunction
+  with policy agents. The post authentication plugin sets custom session
+  properties, and then the policy agent injects the custom properties into the
+  request header to the protected application.</p><p>In the OpenAM console, you add post authentication plugins to an
+  authentication chain. Navigate to Access Control &gt; <em class="replaceable"><code>Realm
+  Name</code></em> &gt; Authentication &gt; Authentication Chaining &gt;
+  <em class="replaceable"><code>Auth Chain Name</code></em>. Scroll down to the Post Authentication
+  Processing Class list.</p><div class="variablelist"><p class="title"><strong>Standard Post Authentication Plugins</strong></p><p>OpenAM provides some post authentication plugins as part of the
+   standard product delivery.</p><dl class="variablelist"><dt><span class="term">Class name: <code class="literal">org.forgerock.openam.authentication.modules.adaptive.Adaptive</code></span></dt><dd><p>The adaptive authentication plugin serves to save cookies and profile
+     attributes after successful authentication.</p><p>Add it to your authentication chains that use the adaptive
+     authentication module configured to save cookies and profile
+     attributes.</p></dd><dt><span class="term">Class name: <code class="literal">org.forgerock.openam.authentication.modules.oauth2.OAuth2PostAuthnPlugin</code></span></dt><dd><p>The OAuth 2.0 post authentication plugin builds a global logout URL
+     used by <code class="filename">/oauth2c/OAuthLogout.jsp</code> after successful
+     OAuth 2.0 client authentication. This logs the resource owner out
+     with the OAuth 2.0 provider when logging out of OpenAM.</p><p>Before using this plugin, configure the OAuth 2.0 authentication
+     module with the correct OAuth 2.0 Provider logout service URL, and set
+     the Logout options to Log out or Prompt. This plugin cannot succeed unless
+     those parameters are correctly set.</p><p>Sometimes OAuth 2.0 providers change their endpoints, including
+     their logout URLs. When using a provider like Facebook, Google, or MSN
+     make sure you are aware when they change their endpoint locations so that
+     you can change your client configuration accordingly.</p></dd><dt><span class="term">Class name: <code class="literal">org.forgerock.openam.authentication.plugins.AccountExpirePlugin</code></span></dt><dd><p>The account expiration post authentication plugin sets an account
+     expiration date after successful authentication. OpenAM uses this to
+     prevent expired accounts from being used to authenticate.</p><p>The default of 30 days can be changed using the advanced OpenAM
+     server property,
+     <code class="literal">org.forgerock.openam.authentication.accountExpire.days</code>.</p></dd></dl></div><p>If necessary, you can also write your own custom post authentication
+  plugin as described in the <em class="citetitle">Developer's Guide</em> chapter
+  on <span class="olink"><em class="citetitle">Creating a Post
+  Authentication Plugin</em></span>.</p></div></body></html>

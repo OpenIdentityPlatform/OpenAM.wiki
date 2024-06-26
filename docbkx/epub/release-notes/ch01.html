@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. What's New in OpenAM ${serverDocTargetVersion}</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-whats-new"/>Chapter 1. What's New in OpenAM ${serverDocTargetVersion}</h1></div></div></div><div class="important" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Important</h3><p>
+   OpenAM ${serverDocTargetVersion} is a maintenance release
+   that resolves a number of issues, including security issues in OpenAM.
+   It is strongly recommended that you update to this release
+   to make your deployment more secure,
+   and to take advantage of important functional fixes.
+   ForgeRock customers can contact support for help and further information.
+  </p></div><div class="itemizedlist"><p>
+   Before you install OpenAM or update your existing OpenAM installation,
+   read these release notes.
+   Then update or install OpenAM.</p><ul class="itemizedlist"><li class="listitem"><p>
+    If you have already installed OpenAM, see <span class="olink"><em class="citetitle">To Update OpenAM From 11.0</em></span>.
+   </p><p>
+    Do <span class="emphasis"><em>not</em></span> perform an upgrade
+    by deploying the new version
+    and then importing an existing configuration
+    by running the <span class="command"><strong>ssoadm import-svc-config</strong></span> command.
+    Importing an outdated configuration can result in a corrupted installation.
+   </p></li><li class="listitem"><p>
+    If you are installing OpenAM for the first time, see <span class="olink"><em class="citetitle">To Install OpenAM</em></span>.
+   </p></li></ul></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="product-enhancements"/>1.1. Product Enhancements</h1></div></div></div><p>
+   In addition to fixes,
+   this release includes the following limited product enhancements.
+  </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>
+     <span class="bold"><strong>OAuth 2.0 Refresh Token Renewal</strong></span>.
+     OpenAM now issues a new refresh token when an access token is refreshed (
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3951" target="_blank">OPENAM-3951</a>).
+    </p></li><li class="listitem"><p>
+     <span class="bold"><strong>Quicker UI Customization</strong></span>.
+     While customizing the UI, you can set the advanced server property,
+     <code class="literal">org.forgerock.openam.core.resource.lookup.cache.enabled</code>,
+     to <code class="literal">false</code> to allow OpenAM immediately to pick up changes
+     to the files as you customize them (
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3989" target="_blank">OPENAM-3989</a>).
+     You can set advanced server properties in OpenAM Console under
+     Configuration &gt; Servers and Sites &gt; <em class="replaceable"><code>Server Name</code></em> &gt; Advanced.
+     For production servers, leave this set to the default, <code class="literal">true</code>.
+    </p></li><li class="listitem"><p>
+     <span class="bold"><strong>Whitelist for Custom Login URIs</strong></span>.
+     OpenAM now includes a property that specifies
+     a whitelist for custom login URIs
+     so that the CDCServlet and the Distributed Authentication UI (DAS)
+     can check login URI values against those in the whitelist.
+    </p><p>
+     The property name is <code class="literal">org.forgerock.openam.cdc.validLoginURIs</code>.
+     If you use custom login URIs in your deployment, add them to the whitelist,
+     separating URIs with commas,
+     setting <code class="literal">org.forgerock.openam.cdc.validLoginURIs</code>
+     to <code class="literal">/UI/Login,/customLoginURI</code> for example.
+     You can set this property in OpenAM console under
+     Configuration &gt; Servers and Sites &gt; Default Server Settings &gt; Advanced.
+     The default value is <code class="literal">/UI/Login</code>.
+    </p><p>
+     The CDCServlet and DAS accept only <code class="literal">loginURI</code> values
+     that match one of the values in the whitelist.
+     OpenAM strips query strings from <code class="literal">loginURI</code> values
+     before comparing them with the values in the whitelist,
+     so only include the URIs, not query string parameters.
+    </p></li><li class="listitem"><p>
+      <span class="bold"><strong>Configurable DN Cache for LDAP Data Stores</strong></span>.
+      OpenAM now has the capability to enable and disable DN caching.
+      DN caching helps avoid DN lookups
+      that can happen in bursts during authentication.
+      (
+      <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3822" target="_blank">OPENAM-3822</a>
+      ).
+     </p><p>
+      You can configure this feature as part of a Data Store profile.
+      To configure DN caching in OpenAM console,
+      browse to Access Control &gt; <em class="replaceable"><code>Realm Name</code></em>
+      &gt; Data Stores &gt; <em class="replaceable"><code>Data Store Name</code></em> &gt; Cache Control.
+     </p></li><li class="listitem"><p>
+     <span class="bold"><strong>CTS Connection Management Improvement</strong></span> (
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-3219" target="_blank">OPENAM-3219</a>).
+    </p></li><li class="listitem"><p>
+     <span class="bold"><strong>Debug Log Improvements</strong></span>.
+     AMSetupServlet now displays all configuration parameters
+     in debug logs when the log level is set to ERROR (
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-2089" target="_blank">OPENAM-2089</a>).
+    </p><p>
+     Debug log improvements have also reduced spurious stack traces
+     that were logged during authentication processing (
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-371" target="_blank">OPENAM-371</a>).
+    </p></li><li class="listitem"><p>
+     <span class="bold"><strong>Attributes Populated on Dynamic User Creation</strong></span>.
+     When creating users dynamically, OpenAM now populates all attributes
+     that are provided and mapped for SAML 2.0 federation (
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-474" target="_blank">OPENAM-474</a>).
+    </p></li><li class="listitem"><p>
+     <span class="bold"><strong>Policies Support Additional HTTP Operations</strong></span>.
+     Policies now support all types of HTTP operations, not just GET and POST (
+     <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENAM-336" target="_blank">OPENAM-336</a>).
+    </p></li></ul></div></div></div></body></html>

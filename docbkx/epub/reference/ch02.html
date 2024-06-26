@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2. Log Files and Messages</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-log-messages"/>Chapter 2. Log Files and Messages</h1></div></div></div><p>
+  This chapter gives information about the different log files and messages
+  for OpenAM's classic Logging Service, which is based on the Java SDK.
+ </p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>
+   OpenAM 13.0.0 introduces a new Audit Logging Service, which is an
+   audit logging framework common across all ForgeRock products. Both
+   logging services are available in OpenAM ${serverDocTargetVersion}, but
+   the classic Logging Service will be deprecated in a future release.
+  </p></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="log-files"/>2.1. Log Files</h1></div></div></div><p>This section describes the different OpenAM log files.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-audit-files"/>2.1.1. Audit Log Files</h2></div></div></div><p>
+    This chapter describes OpenAM audit log files:
+   </p><div class="variablelist"><p>Audit logs record information about OpenAM events. You can adjust the
+     amount of detail in the administrative logs under Configuration &gt; System &gt;
+     Logging.</p><a id="d0e16921" class="indexterm"/><dl class="variablelist"><dt><span class="term">amAuthentication.access</span></dt><dd><p>Contains log data for when users log into and out of OpenAM, including failed
+       authentications</p></dd><dt><span class="term">amAuthentication.error</span></dt><dd><p>Contains log data about errors encountered when users login and out of OpenAM</p></dd><dt><span class="term">amConsole.access</span></dt><dd><p>Contains data about actions run as the administrator in the console, including
+       changes to realms and policies</p></dd><dt><span class="term">amConsole.error</span></dt><dd><p>Contains data on errors encountered during administrator sessions</p></dd><dt><span class="term">amPasswordReset.access</span></dt><dd><p>Contains data about password resets</p></dd><dt><span class="term">amPolicy.access</span></dt><dd><p>Contains data about authorization actions permitted by policies, including
+       policy creation, removal, or modification</p></dd><dt><span class="term">amPolicy.error</span></dt><dd><p>Contains data on errors encountered during actions related to the policy</p></dd><dt><span class="term">amPolicyDelegation.access</span></dt><dd><p>Contains data about actions as part of the policy delegation, including any
+       changes to the delegation</p></dd><dt><span class="term">amRemotePolicy.access</span></dt><dd><p>Contains data about policies accessed remotely</p></dd><dt><span class="term">amRest.access</span></dt><dd><p>
+       Contains data about access to REST endpoints
+      </p></dd><dt><span class="term">amRest.authz</span></dt><dd><p>
+       Contains data about authorizations to access REST endpoints
+      </p></dd><dt><span class="term">amSSO.access</span></dt><dd><p>Contains data about user sessions, including times of access, session time outs,
+       session creation, and session termination for stateful sessions; contains data about
+       session creation and session termination for stateless sessions</p></dd><dt><span class="term">CoreToken.access</span></dt><dd><p>Contains data about actions run against the core token</p></dd><dt><span class="term">CoreToken.error</span></dt><dd><p>Contains data on errors encountered regarding the core token</p></dd><dt><span class="term">COT.access</span></dt><dd><p>Contains data about the circle of trust</p></dd><dt><span class="term">COT.error</span></dt><dd><p>Contains data on errors encountered for the circle of trust</p></dd><dt><span class="term">Entitlement.access</span></dt><dd><p>Contains data about entitlement actions or changes</p></dd><dt><span class="term">IDFF.access</span></dt><dd><p>Contains data about federation actions, including the creation of
+       authentication domains or the hosted providers</p></dd><dt><span class="term">IDFF.error</span></dt><dd><p>Contains data on errors encountered during federation actions</p></dd><dt><span class="term">Liberty.access</span></dt><dd><p>Contains data about actions run for the federation Liberty schema</p></dd><dt><span class="term">Liberty.error</span></dt><dd><p>Contains data on errors encountered for the federation Liberty schema</p></dd><dt><span class="term">OAuth2Provider.access</span></dt><dd><p>Contains data about actions for the OAuth 2.0 provider</p></dd><dt><span class="term">OAuth2Provider.error</span></dt><dd><p>Contains data about errors encountered by the OAuth 2.0 provider</p></dd><dt><span class="term">SAML2.access</span></dt><dd><p>Contains data about SAML 2 actions, including changes to assertions, artifacts,
+       response, and requests</p></dd><dt><span class="term">SAML2.error</span></dt><dd><p>Contains data about errors encountered during SAML 2 actions</p></dd><dt><span class="term">SAML.access</span></dt><dd><p>Contains data about SAML actions, including changes to assertions, artifacts,
+       response, and requests</p></dd><dt><span class="term">SAML.error</span></dt><dd><p>Contains data about errors encountered during SAML actions</p></dd><dt><span class="term">ssoadm.access</span></dt><dd><p>Contains data about actions completed for SSO as admin</p></dd><dt><span class="term">WebServicesSecurity.access</span></dt><dd><p>Contains data about activity for Web Services Security</p></dd><dt><span class="term">WebServicesSecurity.error</span></dt><dd><p>Contains data on errors encountered by Web Services Security</p></dd><dt><span class="term">WSFederation.access</span></dt><dd><p>Contains data about activity for WS Federation, including changes and
+       access information</p></dd><dt><span class="term">WSFederation.error</span></dt><dd><p>Contains data on errors encountered during WS Federation</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-debug-files"/>2.1.2. Debug Log Files</h2></div></div></div><p>
+    Debug log files provide information to help troubleshoot
+    OpenAM problems.
+   </p><p>
+    The number of messages that OpenAM logs to the debug log files
+    varies depends on the debug logging level. The default debug
+    logging level is Error. With other logging levels, such as Warning and
+    Message, OpenAM logs many more debug log messages and creates many
+    more debug log files than it does by default.
+   </p><p>
+    When configured with the Message logging level, OpenAM can produce
+    more than a hundred debug log files.
+    Use the debug log file names to determine the type of troubleshooting
+    information in each file. For example, the OpenAM command-line interface
+    logs debug messages to the <code class="filename">amCLI</code> debug file.
+    The OpenAM OAuth2 provider logs debug messages to the
+    <code class="filename">OAuth2Provider</code> debug file. The OpenAM Naming Service
+    logs messages to the <code class="filename">amNaming</code> debug file.
+   </p><p>
+    For information about configuring the location and verbosity of
+    debug log files, see
+    <span class="olink">????</span>.
+   </p></div></div></div></body></html>

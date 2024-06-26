@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.13. Realm Management</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="rest-api-crud-realm"/>3.13. Realm Management</h1></div></div></div><a id="d0e2096" class="indexterm"/><p>This section shows how to create, read, update, and delete realms 
+  using the RESTful APIs.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Under the <code class="literal">/json/realms</code> endpoint, you find the 
+    newer JSON-based API.</p><div class="itemizedlist"><p>The following sections cover this JSON-based API.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch03s13.html#rest-api-parameters-realm" title="3.13.1. Default Parameters for Realms">Section 3.13.1, “Default Parameters for Realms”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s13.html#rest-api-create-realm" title="3.13.2. Creating Realms">Section 3.13.2, “Creating Realms”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s13.html#rest-api-read-realm" title="3.13.3. Reading Realms">Section 3.13.3, “Reading Realms”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s13.html#rest-api-update-realm" title="3.13.4. Updating Realms">Section 3.13.4, “Updating Realms”</a></p></li><li class="listitem"><p><a class="xref" href="ch03s13.html#rest-api-delete-realm" title="3.13.5. Deleting Realms">Section 3.13.5, “Deleting Realms”</a></p></li></ul></div></li></ul></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-parameters-realm"/>3.13.1. Default Parameters for Realms</h2></div></div></div><p>Realms have a number of fields entered with the default loading.
+    The following table provides information on what the default realm settings are,
+    and these settings can be updated, added, or deleted when updating
+    a realm.</p><div class="table"><a id="realm-parameter"/><p class="title"><strong>Table 3.1. Realm Parameters for JSON-based API</strong></p><div class="table-contents"><table class="table" summary="Realm Parameters for JSON-based API" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Realm Parameter</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td>realm</td><td>None - the only required field to add a realm</td><td><p>The name of the realm</p>
+         <p>Example: <code class="literal">testRealm</code></p></td></tr><tr><td>sunOrganizationStatus</td><td>None</td><td><p>The status of the realm</p>
+         <p><code class="literal">Active</code> or <code class="literal">Inactive</code></p></td></tr><tr><td>sunOrganizationAliases</td><td>None</td><td><p>Any applicable aliases associated with the realm. Be aware that
+        an alias can only be used once. Entering an alias used by another realm
+        will remove the alias from that realm and you will lose configuration.</p>
+         <p>Example: <code class="literal">opensso.example.com</code></p></td></tr><tr><td>serviceNames</td><td><code class="literal">sunAMAuthHOTPService</code>
+        <code class="literal">iPlanetAMAuthConfiguration</code>        
+        <code class="literal">sunAMAuthFederationService</code>
+        <code class="literal">sunIdentityRepositoryService</code>
+        <code class="literal">iPlanetAMPolicyConfigService</code>
+        <code class="literal">iPlanetAMAuthService</code>
+        <code class="literal">iPlanetAMAuthLDAPService</code>
+        <code class="literal">sunAMAuthDataStoreService</code>
+        <code class="literal">sunAMAuthSAEService</code>
+        <code class="literal">sunAMDelegationService</code>
+        <code class="literal">sunAMAuthWSSAuthModuleService</code>
+        <code class="literal">iPlanetAMAuthOATHService</code>
+        </td><td>Services needed for the realm, including authentication modules</td></tr></tbody></table></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-create-realm"/>3.13.2. Creating Realms</h2></div></div></div><p>OpenAM lets administrators create a realm by making 
+   an HTTP POST of the JSON representation of the profile to
+   <code class="literal">/json/realms/?_action=create</code>.</p><p>You can create realms using an HTTP POST of the JSON representation 
+    of the profile to <code class="literal">/json/realms/?_action=create</code>, as shown in 
+    the following example. The only required field is <code class="literal">realm</code>, 
+    but the realm will not be active if the status is not set.</p><pre class="screen">$ curl --request POST --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ --header "Content-Type: application/json"
+ --data '{ "realm": "testRealm" }'
+ https://openam.example.com:8443/openam/json/realms/?_action=create
+{"realmCreated":"/testRealm"}</pre><p>You can also set the <code class="literal">sunOrganizationAliases</code> parameter,
+    but it can only be assigned to one realm (usually the top level realm). Before
+    setting this parameter, make sure it is not already assigned elsewhere. If you 
+    replace remove it from another realm, you will lose your configuration.</p><p>Alternatively, administrators can create realms by the specific realm
+    name using the HTTP PUT of the JSON representation of the changes to 
+    <code class="literal">/json/realms/<em class="replaceable"><code>realm-id</code></em></code>, as
+    shown in the following example.</p><pre class="screen">$ curl --request PUT --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ --header "Content-Type: application/json"
+ --data '{ "sunOrganizationStatus": "Active" }'
+ https://openam.example.com:8443/openam/json/realms/testRealm
+{</pre><p>As shown in the examples, OpenAM returns the JSON representation of
+    the profile on successful creation. On failure, OpenAM returns a JSON
+    representation of the error including the
+    <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-read-realm"/>3.13.3. Reading Realms</h2></div></div></div><p>OpenAM lets administrators read realms by requesting an HTTP GET on 
+   <code class="literal">/json/realms/<em class="replaceable"><code>realm-id</code></em></code>. This 
+   allows administrators to review all active realm services for the realm, 
+   like policy configuration and modules. If users or administrators see missing 
+   information (such as Active status) or incorrect information, they can write 
+   down the correct information and add it using <a class="xref" href="ch03s13.html#rest-api-update-realm" title="3.13.4. Updating Realms">Section 3.13.4, “Updating Realms”</a></p><p>The following example shows an administrator receiving information about
+    the <code class="literal">testRealm</code>.</p><pre class="screen">$ curl --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/realms/testRealm
+{
+    "serviceNames":[
+                  "sunAMAuthHOTPService",
+                  "iPlanetAMAuthConfiguration",
+                  "sunAMAuthFederationService",
+                  "sunIdentityRepositoryService",
+                  "iPlanetAMPolicyConfigService",
+                  "iPlanetAMAuthService",
+                  "iPlanetAMAuthLDAPService",
+                  "sunAMAuthDataStoreService",
+                  "sunAMAuthSAEService",
+                  "sunAMDelegationService",
+                  "sunAMAuthWSSAuthModuleService",
+                  "iPlanetAMAuthOATHService"
+    ]
+}</pre><p>As shown in the example, OpenAM returns the JSON representation of the
+    profile on success. On failure, OpenAM returns a JSON representation of the
+    error including the
+    <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-update-realm"/>3.13.4. Updating Realms</h2></div></div></div><p>OpenAM lets administrators update realms. To update a realm, do an HTTP PUT 
+   of the JSON representation of the changes to
+   <code class="literal">/json/realms/<em class="replaceable"><code>realm-id</code></em></code>.</p><p>The following example shows how to update a realm.</p><pre class="screen">$ curl --request PUT --header "iplanetDirectoryPro: AQIC5...Y3MTAx*"
+ --header "Content-Type: application/json"
+ --data '{ "sunOrganizationStatus": "Active" }'
+ https://openam.example.com:8443/openam/json/realms/testRealm</pre><p>As shown in the example, OpenAM returns the JSON representation of the
+    profile on success. On failure, OpenAM returns a JSON representation of the
+    error including the
+    <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rest-api-delete-realm"/>3.13.5. Deleting Realms</h2></div></div></div><p>OpenAM lets administrators delete a realm by making an HTTP DELETE call to
+   <code class="literal">/json/realms/<em class="replaceable"><code>realm-id</code></em></code>.</p><p>The following example deletes a realm. The top level realm cannot
+    be deleted. Only administrators should delete realms. The name of the realm
+    is the only field required to delete the realm.</p><p>Make sure that you do not have any information you need within a realm 
+    before deleting it. Once a realm is deleted, the only way to restore it is 
+    to return to a backed up deployment of OpenAM.</p><pre class="screen">$ curl --request DELETE --header "iplanetDirectoryPro: AQIC5w...2NzEz*"
+ https://openam.example.com:8443/openam/json/realms/testRealm
+ {"success":"true"}</pre><p>On success, OpenAM returns a JSON object indicating success. On
+    failure, OpenAM returns a JSON representation of the error including the
+    <a class="link" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank">HTTP status code</a>.</p></div></div></body></html>

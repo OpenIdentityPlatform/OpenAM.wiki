@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.3. Configuring the XUI</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="basic-xui-configuration"/>5.3. Configuring the XUI</h1></div></div></div><p>XUI is a new, still evolving UI for OpenAM, based on the Backbone.js
+     JavaScript Model-View-Controller (MVC) framework, Handlebars.js for
+     templating the "View" in the MVC framework, Underscore.js for the
+     JavaScript-related utility functions, and a programmable LESS CSS, working
+     with the OpenAM REST API.</p><p>Interface Stability: <span class="olink">Internal</span> (not supported)</p><p>XUI is not supported for production use.</p><p>The main XUI configuration file is based on LESS CSS; for more
+     information, see <a class="link" href="http://lesscss.org/" target="_blank"><em class="citetitle">LESS, the Dynamic Stylesheet Language</em></a>.
+     If desired, you can incorporate additional LESS CSS features in the XUI,
+     above and beyond what is shown in the <code class="filename">themeConfig.json</code>
+     file described in this section.</p><p>If you want to test the XUI, the first step is to enable it on the login screen. To do so, login
+     to the OpenAM console as the administrator, and browse to Configuration &gt; Authentication &gt;
+     Core &gt; XUI Interface &gt; Enabled. The next time you start OpenAM, you will see the following screen:</p><div class="mediaobject" style="text-align: center"><a id="figure-xui-login"/><img src="images/xui-login.png" style="text-align: middle" height="360" alt="The XUI Login Screen"/></div><p>The look and feel of this login screen and user profile page are defined by the main XUI configuration
+     file, <code class="filename">themeConfig.json</code>. You can find this file in the
+     <code class="filename">/path/to/openam/webapps/XUI</code> directory.</p><p>You can customize the settings in the <code class="filename">themeConfig.json</code> file. For
+     more information on each parameter in this file, see the Reference Guide chapter on <span class="olink">
+     <em class="citetitle">XUI Configuration Parameters</em></span>.</p><p>If desired, you can create themes for different realms. This assumes that you have already
+     configured a realm named <code class="literal">realm1</code>. For more information, see <span class="olink">
+     <em class="citetitle">Configuring Realms</em></span> in the OpenAM Administration Guide.</p><p>Now to create a theme for the second realm, open the
+     <code class="filename">themeConfig.json</code> file in a text editor. Make a copy of all lines between the
+     left curly bracket <code class="literal">{</code> after the <code class="literal">themes</code> parameter, and the corresponding
+     right curly bracket <code class="literal">}</code> towards the end of the file.</p><pre class="screen">{
+     "themes": [
+        {
+            "name": "default",
+            "path": "",
+            "realms": [".*"],
+            "regex": true,
+
+        . . .
+
+                "footer": {
+                    "mailto": "info@forgerock.com",
+                    "phone": "+47 2150108"
+                }
+            }
+        }
+     ]
+}</pre><p>For a new realm named <code class="literal">realm1</code>, the revised <code class="filename">themeConfig.json</code> file
+     should look similar to:</p><pre class="screen">{
+     "themes": [
+         {
+            "name": "default",
+            "path": "",
+            "realms": [".*"],
+            "regex"" true,
+
+         . . .
+
+                 "footer": {
+                    "mailto": "info@forgerock.com",
+                    "phone": "+47 2150108"
+                 }
+             }
+         },
+         {
+            "name": "realm1",
+            "path": "path/to/realm1/",
+            "realms": ["realm1.*"],
+            "regex": true,
+
+         . . .
+
+                "footer": {
+                    "mailto": "info@example.com",
+                    "phone": "+1 555 555 5555"
+                }
+            }
+         }
+     ]
+}</pre><p>Be careful with the syntax. Do not forget the comma between realms. If in doubt about your JSON syntax,
+     refer to a validation tool such as <a class="link" href="http://jsonlint.com" target="_blank"><em class="citetitle">The
+     JSON Validator</em></a>.</p><p>If you want to keep a parameter used in the default realm, just delete it from the later realm. Except
+     for the following parameters, realm parameters inherit values from the default: <code class="literal">name</code>,
+     <code class="literal">path</code>, <code class="literal">realms</code>, and <code class="literal">regex</code>.</p><p>When configuring new or revised parameters, keep the following tips in mind:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>The <code class="literal">path</code> to the directory with custom realm settings require a
+             trailing forward slash <code class="literal">/</code>.</p></li><li class="listitem"><p>Logos may require custom height and width parameters.</p></li><li class="listitem"><p>Each of the <code class="literal">lessVars</code> parameters are based on variables defined in files
+             in the <code class="filename">/path/to/webapps/openam/XUI/css/user</code> directory.</p></li><li class="listitem"><p>After making changes, use available tools to make sure the file uses correct JSON syntax.</p></li><li class="listitem"><p>Each realm after the default requires at least the <code class="literal">name</code>,
+             <code class="literal">path</code>, <code class="literal">realms</code>, and <code class="literal">regex</code>
+             parameters.</p></li></ul></div><p>When testing different options, make sure to clear the browser cache on a regular basis. Otherwise, changes
+     that you have made may not be shown in your browser.</p></div></body></html>
