@@ -14,18 +14,18 @@ Open the OpenAM administration console using the link [http://openam.example.org
 
 Open the root realm, in the left menu, select Authentication → Modules, and press the `Add Module` button. In the form enter the name of the module, for example, `totp` and choose the module type `Authenticator (OATH)`. Press the `Create` button.
 
-![OpenAM new module](./images/openam-2fa/0-openam-new-module.png)
+![OpenAM new module](images/openam-2fa/0-openam-new-module.png)
 
 Set the `OATH Algorithm to Use` setting to `TOTP`, set the `Name of the Issuer` field to any non-empty value, for example, `OpenAM` and click the `Save Changes` button.
 
-![OATH module settings](./images/openam-2fa/1-oath-module-settings.png)
+![OATH module settings](images/openam-2fa/1-oath-module-settings.png)
 
 ## Device Registration Authentication Chain Setup
 
 In the administration console in the realm settings in the left menu select Authentication → Chains and in the chain list press the `Add Chain` button.
 Enter the authentication chain name `totp-register` and press the `Create` button. In the chain settings press the `Add a Module` button and add the `totp` authentication module as shown in the picture below. Press the `OK` button and next `Save Changes`.
 
-![Devide registration chain](./images/openam-2fa/2-device-registration-chain.pngg)
+![Devide registration chain](images/openam-2fa/2-device-registration-chain.pngg)
 
 
 ## Login Authentication Chain Setup
@@ -34,7 +34,7 @@ Enter the authentication chain name `totp-register` and press the `Create` butto
 In the administration console in the realm settings in the left menu select Authentication → Chains and in the chain list press the `Add Chain` button.
 Enter the authentication chain name `totp-login` and press the `Create` button. Add the login and password `DataStore` authentication module. Next, add the one-time password `totp` authentication module. Press the `Save Changes` button.
 
-![2FA login chain](./images/openam-2fa/3-2fa-login-chain.png)
+![2FA login chain](images/openam-2fa/3-2fa-login-chain.png)
 
 # Test the Solution
 
@@ -49,11 +49,11 @@ Log in to the console with the `demo` user account. To do this, log out of the a
 
 Press the `Register Device` button. There will be a QR code in the browser. Open the authenticator application on your mobile device and tap the add account button. Scan the QR code from the browser. A `demo` user account for OpenAM will be added to the authenticator mobile app.
 
-![QR device registration](./images/openam-2fa/4-qr-device-registration.png)
+![QR device registration](images/openam-2fa/4-qr-device-registration.png)
 
 Next, click the `Login Using Verification Code` button in the browser. Enter the code from the mobile app and click `Submit`. 
 
-![Enter TOTP form](./images/openam-2fa/5-enter-totp.png)
+![Enter TOTP form](images/openam-2fa/5-enter-totp.png)
 
 The application has been registered.
 
