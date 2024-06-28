@@ -14,7 +14,7 @@ Open the OpenAM administration console using the link [http://openam.example.org
 
 Open the root realm, in the left menu, select Authentication → Modules, and press the `Add Module` button. In the form enter the name of the module, for example, `totp` and choose the module type `Authenticator (OATH)`. Press the `Create` button.
 
-![OpenAM new module](images/openam-2fa/0-openam-new-module.png)
+![OpenAM new module](/images/openam-2fa/0-openam-new-module.png)
 
 Set the `OATH Algorithm to Use` setting to `TOTP`, set the `Name of the Issuer` field to any non-empty value, for example, `OpenAM` and click the `Save Changes` button.
 
