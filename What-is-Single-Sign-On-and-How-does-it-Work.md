@@ -14,4 +14,4 @@ To simplify user account management, Acme Corp starts to use the SSO system. So,
 
 When an employee tries to login into an information system, SSO checks if he already logged in in SSO. If the employee is not logged in, SSO asks the employee for authentication. After authentication, SSO creates a session for the employee and redirects him to the desired system. If the employee is authenticated in SSO, SSO provides account information to the desired system, the employee tries to access.
 
-![Single Sing On Flowchart](images/sso/sso-flowchart.png)
+![Single Sing On Flowchart](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/sso/sso-flowchart.png)

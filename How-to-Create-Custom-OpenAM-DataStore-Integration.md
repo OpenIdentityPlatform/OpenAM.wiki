@@ -263,7 +263,7 @@ Add MongoDB subschema to subschema list to [openam-server-only/src/main/resource
 
 If you have an existing OpenAM deployment, connect to OpenDJ instance for OpenAM configuration in any LDAP client Application, for example, Apache Directory Studio, and add sub schema to `sunIdentityRepositoryService` xml configuration as shown in the picture below. Then restart OpenAM instance.
 
-![Add ID Repo to OpenDJ](images/openam-idrepo/idrepo-ldap.png)
+![Add ID Repo to OpenDJ](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-idrepo/idrepo-ldap.png)
 
 ## IdRepo Plugin in Action
 
@@ -293,12 +293,12 @@ db.users.insertMany([
 ```
 Open the OpenAM console, create a new realm `/clients`, remove the existing DataStore, and add a new MongoDB DataStore to the realm.
 
-![MongoDB IdRepo](images/openam-idrepo/idrepo-mongodb.png)
+![MongoDB IdRepo](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-idrepo/idrepo-mongodb.png)
 
 Open the Subjects tab and see if there are user entries:
 
 
-![MongoDB User Entries](images/openam-idrepo/idrepo-subjects.png)
+![MongoDB User Entries](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-idrepo/idrepo-subjects.png)
 
 Test authentication via API, using Universal Id value as login and password from the script above.
 

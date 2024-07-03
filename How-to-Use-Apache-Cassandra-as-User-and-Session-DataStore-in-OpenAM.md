@@ -50,7 +50,7 @@ export CATALINA_OPTS=" ... \
 
 Open OpenAM administration console, goto `Realms` select target realm, then goto `DataStores` and create new DataStore.
 
-![OpenAM Create Cassandra DataStore](images/cassandra/create-datastore.png)
+![OpenAM Create Cassandra DataStore](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/cassandra/create-datastore.png)
 
 Then setup following settings:
 
@@ -89,7 +89,7 @@ Click the `Save` button
 
 You can check datastore. Goto `Subjects -> Users` and create a new user account. For example:
 
-![OpenAM Create Cassandra User Account](images/cassandra/create-user.png)
+![OpenAM Create Cassandra User Account](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/cassandra/create-user.png)
 
 Click `Save` and make sure, the record exists in Cassandra:
 

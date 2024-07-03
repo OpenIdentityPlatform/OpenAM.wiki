@@ -77,17 +77,17 @@ openidentityplatform-docker-opendj-1  | OpenDJ is started
 After OpenAM and OpenDJ are started, open OpenAM URL in the browser, for example [http://auth.example.com:8080/openam](http://auth.example.com:8080/openam)
 
 OpenAM configuration window should appear:
-![OpenAM Configuration Start](images/openam-opendj-docker/openam-conf-start.png)
+![OpenAM Configuration Start](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-opendj-docker/openam-conf-start.png)
 
 Select Custom Configuration and press Create New Configuration. Read and accept the license agreement.
 
 Enter and confirm amAdmin password, then press the Next button.
 
-![OpenAM Configuration 1 General](images/openam-opendj-docker/openam-conf1-general.png)
+![OpenAM Configuration 1 General](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-opendj-docker/openam-conf1-general.png)
 
 Leave server settings unchanged and press the Next button.
 
-![OpenAM Configuration 2 Server Settings](images/openam-opendj-docker/openam-conf2-server-settings.png)
+![OpenAM Configuration 2 Server Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-opendj-docker/openam-conf2-server-settings.png)
 
 On the Configuration Data Store Settings step set the following settings:
 
@@ -100,11 +100,11 @@ If you changed base DN for OpenDJ, set the required Root Suffix as well.
 
 Then press the Next button.
 
-![OpenAM Configuration 3 Data Store Settings](images/openam-opendj-docker/openam-conf3-datastore.png)
+![OpenAM Configuration 3 Data Store Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-opendj-docker/openam-conf3-datastore.png)
 
 On the User datastore settings set OpenDJ password as it has been set in the previous step and press the Next button.
 
-![OpenAM Configuration 5 User Data Store Settings](images/openam-opendj-docker/openam-conf4-userdatastore.png)
+![OpenAM Configuration 5 User Data Store Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-opendj-docker/openam-conf4-userdatastore.png)
 
 If this instance is behind a load balancer, set the site configuration settings. If it's not, just press the Next button.
 
@@ -112,7 +112,7 @@ On the Step 6: Default Policy Agent User, enter and confirm default policy agent
 
 Review configuration summary and press the Create Configuration button.
 
-![OpenAM Configuration Summary](images/openam-opendj-docker/openam-conf-summary.png)
+![OpenAM Configuration Summary](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-opendj-docker/openam-conf-summary.png)
 
 If everything is ok, proceed to login page.
 

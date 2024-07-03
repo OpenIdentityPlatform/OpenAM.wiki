@@ -7,7 +7,7 @@ You have Windows Server and user accounts stored in the Active directory. You mu
 # Windows setup
 Create an account for Kerberos authentication in the Active Directory. When creating an account, set checkboxes `User cannot change password` и `Password never expires enabled` as shown in the picture below.
 
-![Kerberos Account Settings](images/kerberos/kerberos-account.png)
+![Kerberos Account Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/kerberos/kerberos-account.png)
 
 In user account properties in the Account tab in Account Options enable the checkbox `This account supports Kerberos AES-256 bit encryption`.
 
@@ -46,18 +46,18 @@ Edit the created `sso` authentication module settings.
 
 Set `Service Principal`, as in `ktpass` command. `Keytab File Name` should be `openamKerberos.keytab` file location on the OpenAM server. Set `Kerberos Realm`,  `Kerberos Server Name`, and `Trusted Kerberos realms` according to your environment.
 
-![SSO Kerberos New Authentication Module](images/kerberos/1-kerberos-module.png)
+![SSO Kerberos New Authentication Module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/kerberos/1-kerberos-module.png)
 
 ## Setup Authentication Chain
 Go to the admin console, select the root realm, and select Authentication → Chains from the menu. Create an `sso` authentication chain with the recently created `sso` module.
 
-![SSO Kerberos Authentication Chain Settings](images/kerberos/2-kerberos-chain.png)
+![SSO Kerberos Authentication Chain Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/kerberos/2-kerberos-chain.png)
 
 ## Realm Configuration
 
 Go to Authentication → Chains for realm and on the User Profile tab, set the `User Profile` setting to `Ignore`.
 
-![OpenAM Realm User Profile Settings](images/kerberos/3-openam-realm-auth-settings.png)
+![OpenAM Realm User Profile Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/kerberos/3-openam-realm-auth-settings.png)
 
 So, you can authenticate with Kerberos without setting up Active Directory as a User Data Store in OpenAM.
 

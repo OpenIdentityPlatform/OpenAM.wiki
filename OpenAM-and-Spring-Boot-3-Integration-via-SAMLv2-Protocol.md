@@ -10,15 +10,15 @@ If you have not installed OpenAM yet, you could run OpenAM as a [Docker image](
 
 Go to the target realm and in the Common Tasks section. Open OpenAM console in a browser and press the Configure SAMLv2 Provider button.
 
-![Realm Common Tasks](images/openam-spring-boot-saml/realm-common-tasks.png)
+![Realm Common Tasks](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-saml/realm-common-tasks.png)
 
 Then press the Create Hosted Identity Provider button.
 
-![Realm Create Hosted Identity Provider](images/openam-spring-boot-saml/realm-create-hosted-idp.png)
+![Realm Create Hosted Identity Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-saml/realm-create-hosted-idp.png)
 
 Select a Signing Key (for demonstration purposes we will use **test**), enter the Circle of Trust name, and then map user's attributes to OpenAM. For demonstration the OpenAM users will be mapped by email.
 
-![Hosted Identity Provider Configuration](images/openam-spring-boot-saml/hosted-idp-conf.png)
+![Hosted Identity Provider Configuration](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-saml/hosted-idp-conf.png)
 
 Press the Configure button.
 
@@ -171,7 +171,7 @@ Open the OpenAM administration console, goto desired realm, click **Configure SA
 
 Set the metadata URL: `http://localhost:8081/saml2/service-provider-metadata/openam` and select the existing circle of trust created in the Create Hosted Identity Provider Step.
 
-![Remote Service Provider Config](images/openam-spring-boot-saml/remote-sp-conf.png)
+![Remote Service Provider Config](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-saml/remote-sp-conf.png)
 
 # Test the Solution
 
@@ -179,12 +179,12 @@ Logout form OpenAM if you are logged in.
 
 Run the Spring application an open its URL in a browser: [http://localhost:8081](http://localhost:8081/)
 
-![Test App Index](images/openam-spring-boot-saml/test-app.png)
+![Test App Index](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-saml/test-app.png)
 
 Enter the user’s login and password and then press the LOG IN button.
 
-![OpenAM Authentication](images/openam-spring-boot-saml/openam-authentication.png)
+![OpenAM Authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-saml/openam-authentication.png)
 
 After pressing the Log In button, you will be redirected to the Spring Security Application as an authenticated user.
 
-![Test App Authenticated](images/openam-spring-boot-saml/test-app-authenticated.png)
+![Test App Authenticated](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-saml/test-app-authenticated.png)

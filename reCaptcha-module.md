@@ -9,11 +9,11 @@ To use this module, at first you should receive recevie ReCaptcha's **key** and 
 ## Setup Authentication Module Gobally
 To configure the [[reCaptcha module]] globally in the AM console, navigate to [[Configuration]] > [[Authentication]], and then, click **ReCaptcha**.
 Module settings are shown on the picture below:
-![ReCaptcha Settings](images/recaptcha/recaptcha-settings.png)
+![ReCaptcha Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/recaptcha/recaptcha-settings.png)
 
 ## Setup Authentication Chain
 
-![ReCaptcha Authentication Chain](images/recaptcha/recaptcha-auth-chain.png)
+![ReCaptcha Authentication Chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/recaptcha/recaptcha-auth-chain.png)
 In this picture, at first, user solves recaptcha, and then recaptcha module allows him to authenticate in DataStore authentication module.
 As there is no Pricipal at authentication chain start, if user solves ReCaptcha, it returns ignore and skips user to DataStore authentication module.
 If users does not solve ReCaptcha, authentication starts over.

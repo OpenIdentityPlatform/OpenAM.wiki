@@ -20,15 +20,15 @@ docker run -h openam.example.org -p 8080:8080 --name openam openidentityplatform
 2. Перейдите в нужный realm
 3. Выберите в разделе Common Tasks **Configure SAMLv2 Provider**
 
-![OpenAM Realm Common Tasks](images/saml-yandex-cloud/realm-common-tasks.png)
+![OpenAM Realm Common Tasks](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/realm-common-tasks.png)
 
 4. Далее **Create Hosted Identity Provider**
 
-![Configure SAML v2 Provider](images/saml-yandex-cloud/configure-saml-provider.png)
+![Configure SAML v2 Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/configure-saml-provider.png)
 
 5. Выберите ключ для подписи (для демонстрационных целей будем использовать **test**), введите имя круга доверия а так же свяжите атрибуты пользователей Yandex Cloud Organization c OpenAM. Для демонстрационных целей пользователи будут связаны по email.
 
-![Configure SAML Identity Provider](images/saml-yandex-cloud/configure-saml-identity-provider.png)
+![Configure SAML Identity Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/configure-saml-identity-provider.png)
 
 6. Нажмите кнопку Configure.
 
@@ -102,7 +102,7 @@ docker run -h openam.example.org -p 8080:8080 --name openam openidentityplatform
 3. Выберите в разделе Common Tasks **Configure SAMLv2 Provider**
 4. Далее **Configure Remote Service Provider**
 
-![SAML Remote Service Provider](images/saml-yandex-cloud/saml-remote-service-provider.png)
+![SAML Remote Service Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/saml-remote-service-provider.png)
 
 1. В качестве метаданных загрузите созданный на предыдущем этапе файл `metadata.xml`
 2. Выберите существующий Circle Of Trust, созданный на этапе **Создание и настройка Identity Provider в OpenAM**

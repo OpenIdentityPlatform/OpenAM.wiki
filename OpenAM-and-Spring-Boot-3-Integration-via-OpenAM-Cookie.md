@@ -16,7 +16,7 @@ To test the example on the local machine, add the following lines to your hosts 
 
 Open OpenAM administration console. In the top menu go to Configure → Global Services → Platform. Set Cookie Domains as the common domain for the both applications: `example.org`
 
-![OpenAM Cookie Domain](images/openam-spring-boot-cookie/openam-cookie-domain.png)
+![OpenAM Cookie Domain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-cookie/openam-cookie-domain.png)
 
 # Spring Application Configuration
 
@@ -214,7 +214,7 @@ public class OpenAmAuthenticationToken extends AbstractAuthenticationToken {
 
 Create the `demo` user for the top level realm for testing purposes. Open OpenAM console, open the top level realm. In the left menu click the `Subjects` element. In the list of subject click the `New` button.
 
-![OpenAM Create User](images/openam-spring-boot-cookie/openam-create-user.png)
+![OpenAM Create User](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-cookie/openam-create-user.png)
 
 Fill the attributes and press the `OK`  button.
 
@@ -222,14 +222,14 @@ Logout form OpenAM.
 
 Run the Spring application an open its URL in a browser: [http://app.example.org:8081](http://test.example.org:8081). 
 
-![Test App Index](images/openam-spring-boot-cookie/test-app-index.png)
+![Test App Index](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-cookie/test-app-index.png)
 
 Click the OpenAM Cookie link. You will be redirected to the OpenAM authentication page.
 
-![OpenAM Authentication](images/openam-spring-boot-cookie/openam-authentication.png)
+![OpenAM Authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-cookie/openam-authentication.png)
 
 Enter desired credentials and press the Log In button. After successful authentication you will be redirected to the Spring Boot application page as an authenticated user.
 
-![Test App Authenticated](images/openam-spring-boot-cookie/test-app-authenticated.png)
+![Test App Authenticated](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-cookie/test-app-authenticated.png)
 
 PS. Thanks to [https://www.tune-it.ru/web/adpashnin/blog/-/blogs/spring-security-i-openam](https://www.tune-it.ru/web/adpashnin/blog/-/blogs/spring-security-i-openam) for the idea for this manual.

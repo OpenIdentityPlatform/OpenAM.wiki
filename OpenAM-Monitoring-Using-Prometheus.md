@@ -28,7 +28,7 @@ Open OpenAM URL and create a basic configuration (see [OpenAM Quick Start Gude](
 
 Enable SNMP in OpenAM. Login into OpenAM console, goto **Configure -> Global Services -> Monitoring**
 
-![OpenAM monitoring](images/openam-prometheus/openam-monitoring.png)
+![OpenAM monitoring](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/openam-monitoring.png)
 
 Enable checkboxes **Monitoring Status** and **Monitoring SNMP interface status**
 
@@ -40,7 +40,7 @@ Open SNMP exporter URL
 
 [http://localhost:9116/](http://localhost:9116/)
 
-![SNMP exporter](images/openam-prometheus/snmp-exporter.png)
+![SNMP exporter](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/snmp-exporter.png)
 
 Fill the fields:
 Target: OpenAM hostname and port, for example `openam:8085`
@@ -94,12 +94,12 @@ Run Prometheus and check targets:
 [http://localhost:9090/targets](http://localhost:9090/targets)
 You should see something like this:
 
-![Prometheus target](images/openam-prometheus/prometheus-target.png)
+![Prometheus target](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/prometheus-target.png)
 
 Then go to Graph and you will be able to add OpenAM metrics to monitor.
 
 [http://localhost:9090/graph](http://localhost:9090/graph)
 
-![Prometheus graph](images/openam-prometheus/prometheus-graph.png)
+![Prometheus graph](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/prometheus-graph.png)
 
 If you have any additional questions, [feel free to ask us](https://github.com/OpenIdentityPlatform/OpenAM/discussions)!

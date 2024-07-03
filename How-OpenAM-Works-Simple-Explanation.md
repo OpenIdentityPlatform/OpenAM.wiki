@@ -30,7 +30,7 @@ Persistent storage for session information. If OpenAM restarts or a request swit
 ### Scheme
 Simple OpenAM scheme shown on the picture below.
 
-![OpenAM Scheme](images/openam-simple/openam-scheme.png)
+![OpenAM Scheme](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-simple/openam-scheme.png)
 
 ## How Resource Protection Works
 User tries to access a protected resource, Web Agent asks OpenAM whether user request satisfies the security policy or not.
@@ -41,7 +41,7 @@ If the user is not authenticated or the user session violates a policy, Web Agen
 
 The process is shown on the image below:
 
-![OpenAM Scheme](images/openam-simple/openam-protected-access.png)
+![OpenAM Scheme](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-simple/openam-protected-access.png)
 
 ## How User Authentication Works
 While authentication OpenAM asks the user to provide his credentials. OpenAM checks if the user exists User Data Store and validates credentials.
@@ -53,7 +53,7 @@ If credentials are invalid, OpenAM denies authentication.
 After successful authentication, the user is redirected to the protected resource.
 This process is shown in the diagram below.
 
-![OpenAM Scheme](images/openam-simple/openam-authentication.png)
+![OpenAM Scheme](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-simple/openam-authentication.png)
 
 ## Conclusion
 Of course, this document does not fully cover all OpenAM functionality as Federation Authentication, adaptive authentication, how to organize high availability and many more other functionalities. Its purpose just is just to make a more familiar and basic understanding of how OpenAM works.

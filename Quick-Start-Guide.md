@@ -40,15 +40,15 @@ Change the name in the above command if you run into errors saying the container
 
 ### Basic OpenAM Setup
 Open your browser, goto url http://openam.example.org:8080/openam.
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenAM Configuration Start](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-conf-start.png)
 
 Click __Create Default Configuration__.
 
-![OpenAM License Agreement](images/quickstart/openam-conf-license.png)
+![OpenAM License Agreement](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-conf-license.png)
 
 Accept License Agreement
 
-![OpenAM Set Passwords](images/quickstart/openam-conf-passwords.png)
+![OpenAM Set Passwords](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-conf-passwords.png)
 
 Set password for default admin user and policy agent
 
@@ -58,21 +58,21 @@ After configuration successfully created, press __Proceed to Login__ or open htt
 
 ### Policy Configuration
 
-![OpenAM Console Realm](images/quickstart/openam-console-realm.png)
+![OpenAM Console Realm](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-console-realm.png)
 
 In administration console select realm, then go to __Authorization -> Policy Sets__, select __Default Policy Set__ and add new Policy
 
 Set Policy Name as you wish, Resource Type set URL, and add new Resource _\*://example.org:*/\*_ and click __Create__ to save new policy.
 
-![OpenAM Console New Policy](images/quickstart/openam-console-newpolicy.png)
+![OpenAM Console New Policy](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-console-newpolicy.png)
 
 On new policy settings select Actions tab and add two actions __GET__ and __POST__
 
-![OpenAM Policy Actions](images/quickstart/openam-console-policy-actions.png)
+![OpenAM Policy Actions](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-console-policy-actions.png)
 
 Then select Subjects tab and set type to __Authenticated Users__
 
-![OpenAM Policy Subjects](images/quickstart/openam-console-policy-subjects.png)
+![OpenAM Policy Subjects](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-console-policy-subjects.png)
 
 Click __Save Changes__ to save your policy
 
@@ -80,11 +80,11 @@ Click __Save Changes__ to save your policy
 
 Then, in left menu, go to  __Applications -> Web Agents__ and create new Agent
 
-![OpenAM Web Agents](images/quickstart/openam-console-webagents.png)
+![OpenAM Web Agents](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-console-webagents.png)
 
 Set name as you wish, for example `apache_agent`, set agent password.
 
-![OpenAM Create Web Agent](images/quickstart/openam-console-webagents-create.png)
+![OpenAM Create Web Agent](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-console-webagents-create.png)
 
 Server URL set http://openam.example.org:8080/openam
 
@@ -147,4 +147,4 @@ Change apache_agent to httpd in the above command.
 apache_agent is not available on docker hub.
 
 Open in browser link http://example.org, and you will be redirected to OpenAM Authentication. After authentication you should see default Apache HTTP Server page
-![Apache Default Page](images/quickstart/apache-default.png)
+![Apache Default Page](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/apache-default.png)

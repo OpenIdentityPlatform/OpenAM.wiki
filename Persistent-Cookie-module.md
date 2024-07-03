@@ -2,15 +2,15 @@
 
 > If Secure Cookie is enabled [[Configuration]] > [[Servers and Sites]] > [[Default Server Settings]] > **Security** > **Cookie**, the [[Persistent Cookie module]] only works over HTTPS.
 >
->![Configuration > Servers and Sites > Default Server Settings > Security > Cookie](images/Configuration-Servers%20and%20Sites-Default%20Server%20Settings-Security-Cookie.png)
+>![Configuration > Servers and Sites > Default Server Settings > Security > Cookie](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/Configuration-Servers%20and%20Sites-Default%20Server%20Settings-Security-Cookie.png)
 
 Before you begin, make sure a public key alias is defined in AM. The [[Persistent Cookie module]] encrypts a [[JSON Web Token (JWT)]] using a public key from the AM keystore. The keystore must be configured under [[Realms]] > **Realm Name** > [[Authentication]] > [[All Core Settings]] > [[Security]] > **Persistent Cookie Encryption Certificate Alias**. If the keystore changes and the default test key is no longer present, the public key alias must be updated to reflect the change, otherwise the module will fail. Similarly, in multi-instance deployments, the keypair must be available on all AM instances.
 
-![Realms > Realm Name > Authentication > All Core Settings > Security](images/Realms-Realm%20Name-Authentication-All%20Core%20Settings-Security.png)
+![Realms > Realm Name > Authentication > All Core Settings > Security](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/Realms-Realm%20Name-Authentication-All%20Core%20Settings-Security.png)
 
 To configure the [[Persistent Cookie module]] globally in the AM console, navigate to [[Configuration]] > [[Authentication]], and then click **Persistent Cookie**. In the window that appears you should see the following attributes:
 
-![Module Instances > Persistent Cookie](images/Module%20Instances-Persistent%20Cookie.png)
+![Module Instances > Persistent Cookie](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/Module%20Instances-Persistent%20Cookie.png)
 
 >For example, to generate an HMAC signing key, run the following:
 >```sh
@@ -26,7 +26,7 @@ When the [[Persistent Cookie module]] enforces the client IP address, and AM lie
 
 The [[Persistent Cookie module]] belongs with a second module in an [[Authentication Chaining]]. To see how this works, navigate to [[Realms]] > **Realm Name** > [[Authentication]] > [[Authentication Chaining]]. Create a new chain and add modules as shown in the figure. The following example shows how a [[Persistent Cookie module]] is sufficient. If the persistent cookie does not yet exist, authentication relies on LDAP:
 
-![Module Instances > Persistent Cookie > Chain](images/Module%20Instances-Persistent%20Cookie-Chain.png)
+![Module Instances > Persistent Cookie > Chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/Module%20Instances-Persistent%20Cookie-Chain.png)
 
 You should now be able to authenticate automatically, as long as the cookie exists for the associated domain.
 

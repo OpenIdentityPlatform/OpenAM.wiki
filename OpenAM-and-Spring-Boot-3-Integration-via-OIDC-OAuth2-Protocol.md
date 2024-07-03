@@ -8,17 +8,17 @@ If you have not installed OpenAM yet, you could run OpenAM as a [Docker image](h
 
 Go to the target realm and in the Common Tasks section. Open OpenAM console in a browser and create OAuth2 Provider. Press the `Configure OAuth Provider` button, and then the `Configure OpenID Connect` button.
 
-![Realm Common Tasks](images/openam-spring-boot-oauth/realm-common-tasks.png)
+![Realm Common Tasks](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/realm-common-tasks.png)
 
-![Realm Setup OIDC](images/openam-spring-boot-oauth/realm-oidc.png)
+![Realm Setup OIDC](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/realm-oidc.png)
 
 Ajust the required setting and press the Create button.
 
-![OIDC configuration](images/openam-spring-boot-oauth/configure-oidc.png)
+![OIDC configuration](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/configure-oidc.png)
 
 Go back to the realm and select in the realm’s dashboard Applications → OAuth 2.0 in the right menu.
 
-![Realm OAuth2 Applications](images/openam-spring-boot-oauth/realm-applications-oauth.png)
+![Realm OAuth2 Applications](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/realm-applications-oauth.png)
 
 Create a new Agent, set name (client id) and password (client secret) and press the Next button. Go to the new created agent and set the following settings
 
@@ -150,16 +150,16 @@ Logout form OpenAM if you are logged in.
 
 Run the Spring application an open its URL in a browser: http://localhost:8081
 
-![Spring Boot App Index](images/openam-spring-boot-oauth/test-app.png)
+![Spring Boot App Index](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/test-app.png)
 
 Click on the OAuth2/OIDC navigation link, and you will be redirected to the OpenAM authentication page.
 
-![OpenAM Authentication](images/openam-spring-boot-oauth/openam-auth.png)
+![OpenAM Authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/openam-auth.png)
 
 Enter the user’s login and password and then press the LOG IN button.
 
-![OpenAM Consent](images/openam-spring-boot-oauth/openam-consent.png)
+![OpenAM Consent](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/openam-consent.png)
 
 After pressing the Allow button, you will be redirected to the Spring Security Application as an authenticated user.
 
-![Spring Boot App Authenticated](images/openam-spring-boot-oauth/test-app-authenticated.png)
+![Spring Boot App Authenticated](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spring-boot-oauth/test-app-authenticated.png)

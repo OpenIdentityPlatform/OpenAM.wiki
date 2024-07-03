@@ -76,16 +76,16 @@ Open the OpenAM administration console at [http://localhost:8080/openam/XUI/#log
 In the login field enter the `amadmin` value, in the password field enter the value from the `ADMIN_PWD` parameter of the setup command, in this case, `passw0rd`.
 Select the root realm and then goto Authentication → Modules in the left menu. Create a new authentication module `WebAuthn Registration`
 
-![OpenAM Create WebAuthn Registration Authentication Module](images/webauthn/0-webauthn-registration-new-module.png)
+![OpenAM Create WebAuthn Registration Authentication Module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/0-webauthn-registration-new-module.png)
 
 The default module settings can be left unchanged.
 
-![OpenAM  WebAuthn Registration Authentication Module Settings](images/webauthn/1-webauthn-registration-module.png)
+![OpenAM  WebAuthn Registration Authentication Module Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/1-webauthn-registration-module.png)
 
 ### Authentication Chain Setup
 
 Go to the admin console, select the root realm and select Authentication → Chains from the menu. Create a `webauthn-registration` authentication chain with the created `webauthn-registration` module.
-![OpenAM  WebAuthn Registration Authentication Chain](images/webauthn/2-webauthn-registration-chain.png)
+![OpenAM  WebAuthn Registration Authentication Chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/2-webauthn-registration-chain.png)
 
 ## WebAuthn Authentication Setup
 
@@ -93,17 +93,17 @@ Go to the admin console, select the root realm and select Authentication → Cha
 
 Open the OpenAM administration console. Select the root realm and then goto Authentication → Modules in the left menu. Create a new authentication module `WebAuthn Authentication`
 
-![OpenAM Create WebAuthn Authentication Module](images/webauthn/3-webauthn-authentication-new-module.png)
+![OpenAM Create WebAuthn Authentication Module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/3-webauthn-authentication-new-module.png)
 
 The default module settings can be left unchanged.
 
-![OpenAM WebAuthn Authentication Module Settings](images/webauthn/4-webauthn-authentication-module.png)
+![OpenAM WebAuthn Authentication Module Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/4-webauthn-authentication-module.png)
 
 
 ### Authentication Chain Setup
 Go to the admin console, select the root realm and select Authentication → Chains from the menu. Create a `webauthn-authentication` authentication chain with the created `webauthn-authentication` module.
 
-![OpenAM  WebAuthn Authentication Chain](images/webauthn/5-webauthn-authentication-chain.png)
+![OpenAM  WebAuthn Authentication Chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/5-webauthn-authentication-chain.png)
 
 # Test the Solution
 
@@ -115,22 +115,22 @@ For demonstration purposes, we will use the WebAuthn emulator built into the bro
 
 Add a virtual authenticator with Supports resident keys and Supports user verification settings enabled.
 
-![WebAuthn New Chrome Authenticator](images/webauthn/6-webauthn-chrome-new-authenticator.png)
+![WebAuthn New Chrome Authenticator](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/6-webauthn-chrome-new-authenticator.png)
 
 Open the registration authentication chain at [http://localhost:8080/openam/XUI/#login&service=webauthn-registration](http://localhost:8080/openam/XUI/#login&service=webauthn-registration) and click the `Register` button. 
 
-![WebAuthn New Chrome Authenticator](images/webauthn/7-webauthn-registration.png)
+![WebAuthn New Chrome Authenticator](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/7-webauthn-registration.png)
 
 You will be immediately redirected back to the console with the `demo` account, and in the developer tools for the authenticator you will see the registered credentials for the demo user.
 
-![WebAuthn Chrome Authenticator Credentials](images/webauthn/8-webauthn-authenticator-credentials.png)
+![WebAuthn Chrome Authenticator Credentials](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/8-webauthn-authenticator-credentials.png)
 
 ## Authentication
 In the Console under the user `demo` click on the user icon and select Logout
-![OpenAM Logout](images/webauthn/9-openam-demo-logout.png)
+![OpenAM Logout](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/9-openam-demo-logout.png)
 
 Go to [http://localhost:8080/openam/XUI/#login&service=webauthn-authentication](http://localhost:8080/openam/XUI/#login&service=webauthn-authentication) and click the `Log In` button. An account selection window will pop up.
 
-![Authenticator Account Selection](images/webauthn/10-account-selection.png)
+![Authenticator Account Selection](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/webauthn/10-account-selection.png)
 
 Select the `demo` account and click Continue. You will be authenticated with the `demo` account .

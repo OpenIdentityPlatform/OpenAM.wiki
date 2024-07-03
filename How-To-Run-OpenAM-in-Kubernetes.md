@@ -179,15 +179,15 @@ kubectl port-forward svc/openam 8080
 Open [http://openam-0.openam.default.svc.cluster.local:8080/openam/](http://openam-0.openam.default.svc.cluster.local:8080/openam/) url in your browser.
 
 You will be redirected to the configuration screen
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenAM Configuration Start](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-conf-start.png)
 
 Click __Create Default Configuration__.
 
-![OpenAM License Agreement](images/quickstart/openam-conf-license.png)
+![OpenAM License Agreement](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-conf-license.png)
 
 Accept License Agreement
 
-![OpenAM Set Passwords](images/quickstart/openam-conf-passwords.png)
+![OpenAM Set Passwords](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/quickstart/openam-conf-passwords.png)
 
 Set password for default admin user and policy agent
 
@@ -203,12 +203,12 @@ For example you need OpenAM address be [http://openam.acme.org/openam](http://op
 Goto OpenAM console, __Deployment__ -> __Sites__ and create new site, for example,
 http://openam.acme.org:80/openam
 
-![OpenAM Add Site](images/kubernetes/openam-add-site.png)
+![OpenAM Add Site](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/kubernetes/openam-add-site.png)
 
 Then goto  OpenAM console, __Configure__ -> __Global Services__ -> __Platform__
 and add Cookie domain as shown on the picture below
 
-![OpenAM Add Cookie Domain](images/kubernetes/openam-add-cookie-domain.png)
+![OpenAM Add Cookie Domain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/kubernetes/openam-add-cookie-domain.png)
 
 ### Setup ingress
 

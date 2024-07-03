@@ -7,7 +7,7 @@ For the demonstration purposes, we will run services in Docker containers with t
 
 The authorization diagram is in the picture below:
 
-![OpenAM OpenIG auth scheme](images/openam-openig/openam-openig-auth-scheme.png)
+![OpenAM OpenIG auth scheme](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-openig/openam-openig-auth-scheme.png)
 
 # Run the Test Application
 
@@ -106,7 +106,7 @@ To configure STS, go to the administrator console URL
 [http://openam.example.org:8080/openam/XUI/#login/](http://openam.example.org:8080/openam/XUI/#login/)
 In the login field enter the `amadmin` value, in the password field enter the value from the `ADMIN_PWD` parameter of the setup command, in this case, `passw0rd`.
 
-![OpenAM Console Realm](images/openam-openig/openam-console-realm.png)
+![OpenAM Console Realm](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-openig/openam-console-realm.png)
 
 In the left menu click **STS** and create a new **STS Instance** with the following settings:
 
@@ -342,11 +342,11 @@ OpenIG, via OpenAM, converted the authentication token passed in the `iPlanetDir
 Log out of the OpenAM administrator console or open the browser in Incognito mode
 Open the [http://openig.example.org:8081/protected-jwt](http://openig.example.org:8081/protected-jwt) URL in your browser. OpenIG will not find the authentication token cookie and will redirect the browser to OpenAM authentication. Enter the login `demo`, and password and click the `Log In` button.
 
-![OpenAM demo login](images/openam-openig/openam-demo-login.png)
+![OpenAM demo login](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-openig/openam-demo-login.png)
 
 After successful authentication, the gateway will redirect the request to the Spring Boot application. It will receive a cookie with an authentication token from the http request, convert the token in OpenAM in STS service to JWT, and pass the received JWT to the demo application. The demo application will verify the JWT and return a successful response.
 
-![OpenAM demo login](images/openam-openig/protected-app.png)
+![OpenAM demo login](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-openig/protected-app.png)
 
 The source code for the demo application is available at [https://github.com/OpenIdentityPlatform/spring-security-openam-example](https://github.com/OpenIdentityPlatform/spring-security-openam-example).
 

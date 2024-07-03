@@ -20,15 +20,15 @@ Detailed description of the installation and initial configuration of OpenAM at 
 2. Goto desired realm
 3. Select **Configure SAMLv2 Provider** in the Common Tasks section
 
-![OpenAM Realm Common Tasks](images/saml-yandex-cloud/realm-common-tasks.png)
+![OpenAM Realm Common Tasks](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/realm-common-tasks.png)
 
 4. Then **Create Hosted Identity Provider**
 
-![Configure SAML v2 Provider](images/saml-yandex-cloud/configure-saml-provider.png)
+![Configure SAML v2 Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/configure-saml-provider.png)
 
 5. Select a Signing Key (for demonstration purposes we will use **test**), enter the Circle of Trust name, and then map user's attributes to OpenAM. For demonstration users will be mapped by email.
 
-![Configure SAML Identity Provider](images/saml-yandex-cloud/configure-saml-identity-provider.png)
+![Configure SAML Identity Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/configure-saml-identity-provider.png)
 
 6. Press the Configure button.
 
@@ -102,7 +102,7 @@ While authenticating, the Cloud Organization service should be able to verify th
 3. Choose **Configure SAMLv2 Provider** in the  Common Tasks section
 4. Then click **Configure Remote Service Provider**
 
-![SAML Remote Service Provider](images/saml-yandex-cloud/saml-remote-service-provider.png)
+![SAML Remote Service Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/saml-remote-service-provider.png)
 
 1. Load the `metadata.xml` file created in the previous step as metadata.
 2. Select the existing Circle Of Trust, created on the **Create and Configure Identity Provider in OpenAM** stage

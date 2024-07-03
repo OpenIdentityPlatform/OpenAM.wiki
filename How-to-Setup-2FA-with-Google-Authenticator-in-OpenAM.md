@@ -12,9 +12,9 @@ Google Authenticator is one of the most commonly used applications for two-facto
 ## Setup Authentication Module
 For example, we have realm `staff` where we want to set up 2FA with Google Authenticator. Login into admin console as `amadmin` user, go to realm `staff`, and create new `OATH` module `google-authenticator` with the following settings:
 
-![New Google Authenticator Module](images/google-authenticator/new-google-authenticator-module.png)
+![New Google Authenticator Module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/google-authenticator/new-google-authenticator-module.png)
 
-![Google Authenticator Module Settings](images/google-authenticator/google-authenticator-module-settings.png)
+![Google Authenticator Module Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/google-authenticator/google-authenticator-module-settings.png)
 
 There are some important settings:
 * **One Time Password Length**: Should be 6 as in Google Authenticator by default
@@ -27,7 +27,7 @@ There are some important settings:
 ## Setup Authentication Chain
 By default, there is `ldapService` authentication chain, which uses only `DataStore` authentication module. Add `google-authenticator` module in the chain.
 
-![Authentication Chain](images/google-authenticator/authentication-chain.png)
+![Authentication Chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/google-authenticator/authentication-chain.png)
 
 ## Setup User Accounts
 The next part would be a little bit tricky. To authenticate in Google Authenticator we need to set up user accounts first. Then generate for each user account shared secret. As an example, we will take `test` account and for this account shared secret will be `s3cr3tw0rd`.
@@ -43,7 +43,7 @@ Base16 encoded value is `73336372337477307264`.
 
 Open User account properties in Apache Directory Studio (or any other LDAP client application) and add `sunIdentityServerPPEncryptKey` value `73336372337477307264` as shown on the picture below.
 
-![Apache DS User Properties](images/google-authenticator/apache-ds-user-properties.png)
+![Apache DS User Properties](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/google-authenticator/apache-ds-user-properties.png)
 
 Then generate a QR code to register the user in the Google Authenticator application. QR for Google Authenticator is URI in the following format `otpauth://totp/<account id>@<issuer>?secret=<base32 encoded secret>&issuer=<Issuer Name>`
 
@@ -63,16 +63,16 @@ The final URI will be:
 
 Let's use the online service [https://www.the-qrcode-generator.com](https://www.the-qrcode-generator.com) to generate a QR code image:
  
-![Google Authenticator QR Code](images/google-authenticator/qr-code.png)
+![Google Authenticator QR Code](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/google-authenticator/qr-code.png)
 
 Scan QR in Google Authenticator application. A new account will be added.
 
 # Test Solution
 Let’s sign in into realm `staff` с with `test` account:
-![Auth Staff Login Password](images/google-authenticator/auth-staff-login-password.png)
+![Auth Staff Login Password](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/google-authenticator/auth-staff-login-password.png)
 You will be prompted for OTP from Google Authenticator.
 
-![Auth Staff OTP 2FA](images/google-authenticator/login-staff-otp.png)
+![Auth Staff OTP 2FA](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/google-authenticator/login-staff-otp.png)
 
 Enter the code from Google Authenticator, and you will be successfully authenticated.
 

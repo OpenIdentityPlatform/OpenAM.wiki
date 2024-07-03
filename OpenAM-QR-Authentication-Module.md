@@ -27,11 +27,11 @@ At first, we will set up OpenAM, create an authentication module instance and an
 
 Go to the desired realm, then on the left side of the Authentication → Modules menu. The list of modules opens. Press the Add Module button. Enter the name of the module qr and choose QR code confirm from other session module type.
 
-![New QR module Instance](images/openam-qr/new-qr-module.png)
+![New QR module Instance](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-qr/new-qr-module.png)
 
 Press the Create button.
 
-![New QR module Settings](images/openam-qr/qr-module-settings.png)
+![New QR module Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-qr/qr-module-settings.png)
 
 Set desired QR code lifetime and authentication level and press the Save Changes button.
 
@@ -39,7 +39,7 @@ Set desired QR code lifetime and authentication level and press the Save Changes
 
 Go to **Authentication → Chains**. And create a new **qr** authentication chain. Add the created **qr** module to the chain.
 
-![QR authentication chain Settings](images/openam-qr/qr-auth-chain.png)
+![QR authentication chain Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-qr/qr-auth-chain.png)
 
 # Mobile Application Configuration
 
@@ -57,17 +57,17 @@ flutter run
 
 Press the Settings icon in the upper-right corner of the application and go to the settings menu. Enter OpenAM URL, realm, OpenAM username and password. Press the Back button in the upper-left corner. Settings data will be stored in the device's secure storage. 
 
-![QR mobile application settings](images/openam-qr/qr-mobile-settings.png)
+![QR mobile application settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-qr/qr-mobile-settings.png)
 
 # Testing Solution
 
 If you were logged in, log out from OpenAM. Open OpenAM URL with QR authentication chain. For example, [http://openam.example.org:8080/openam/XUI/#login/&realm=/&service=qr](http://openam.example.org:8080/openam/XUI/#login/&realm=/&service=qr) Replace [http://openam.example.org:8080/openam](http://openam.example.org:8080/openam) with your OpenAM URL. You will see a QR code that you need to scan. As well as the same code in the form of text as shown in the image below
 
-![OpenAM QR code page](images/openam-qr/qr-code-page.png)
+![OpenAM QR code page](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-qr/qr-code-page.png)
 
 Open the mobile application, press the Login button. The application will authenticate in OpenAM in the specified realm with specified credentials. If authentication succeeds, you'll see the user name and first symbols of the OpenAM authentication token
 
-![QR mobile mobile authentication successful](images/openam-qr/qr-mobile-successful.png)
+![QR mobile mobile authentication successful](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-qr/qr-mobile-successful.png)
 
 Then press the "Scan QR to authenticate" button, scan the QR code and you will a message about successful authentication. Meanwhile, the browser will authenticate the scanned QR code.
 If it is not possible to scan a QR code, you can enter the code manually in the "Enter a code from QR" field and press Authenticate. If you entered the code correctly, you will also be authenticated.
