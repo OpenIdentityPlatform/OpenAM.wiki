@@ -66,7 +66,7 @@ In the login field enter the value `amadmin`, in the password field enter the va
 
 Select the root realm and select Authentication → Modules from the menu. Create a new Active Directory authentication module.
 
-![OpenAM new Active Directory Module](./images/openam-ad-springboot/0-openam-new-ad-module.png)
+![OpenAM new Active Directory Module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-ad-springboot/0-openam-new-ad-module.png)
 
 Set the module settings according to the table
 
@@ -82,13 +82,13 @@ You can leave other settings unchanged.
 
 Go to the admin console, select the root realm and select Authentication → Chains from the menu. Create an `activeDirectory` authentication chain with the recently created `activeDirectory` module.
 
-![OpenAM Active Directory Authentication Chain](./images/openam-ad-springboot/1-openam-ad-auth-chain.png)
+![OpenAM Active Directory Authentication Chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-ad-springboot/1-openam-ad-auth-chain.png)
 
 ## Configure realm
 
 Go to Authentication → Chains for realm and on the User Profile tab, set the `User Profile` setting to `Ignore`.
 
-![OpenAM Realm User Profile Settings](./images/openam-ad-springboot/2-openam-realm-auth-settings.png)
+![OpenAM Realm User Profile Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-ad-springboot/2-openam-realm-auth-settings.png)
 
 So, you can authenticate to Active Directory without setting up Active Directory as a User Data Store in OpenAM.
 
@@ -168,15 +168,15 @@ docker run -h app.example.org -p 8081:8081 --network openam --name spring-securi
 
 Exit the console and open the demo application link in your browser. http://app.example.org:8081/ Click the `OpenAM Cookie` link.
 
-![Example Spring Boot Application](./images/openam-ad-springboot/3-example-spring-boot-application.png)
+![Example Spring Boot Application](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-ad-springboot/3-example-spring-boot-application.png)
 
 The filter will not find a valid session and will redirect to OpenAM authentication. Enter the user's credentials from Active Directory. 
 
-![OpenAM Authentication](./images/openam-ad-springboot/4-openam-authentication.png)
+![OpenAM Authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-ad-springboot/4-openam-authentication.png)
 
 After successful authentication, the user will be redirected back to the application. The `openam.userId` attribute of the HttpServletRequest object will be set to the user ID from Active Directory. 
 
-![Seccuessful Authentication](./images/openam-ad-springboot/5-successful-auth.png)
+![Seccuessful Authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-ad-springboot/5-successful-auth.png)
 
 **Further reading**
 

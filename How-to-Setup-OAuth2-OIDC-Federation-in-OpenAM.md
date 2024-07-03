@@ -97,29 +97,29 @@ Open the OpenAM console, which will be in the role of the OAuth2/OIDC server at 
 
 Go to the root realm and in the Dashboard select `Configure OAuth Provider`. 
 
-![OpenAM realm overview](./images/openam-oauth/0-openam-idp-realm-overview.png)
+![OpenAM realm overview](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/0-openam-idp-realm-overview.png)
 
 Next, `Configure OpenID Connect`.
 
-![OpenAM Configure OpenID Connect](./images/openam-oauth/1-openam-configure-openid-connect.png)
+![OpenAM Configure OpenID Connect](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/1-openam-configure-openid-connect.png)
 
 Leave the settings unchanged and click the `Create` button.
 
-![OpenAM OpenID Connect Settings](./images/openam-oauth/2-openam-openidconnect-settings.png)
+![OpenAM OpenID Connect Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/2-openam-openidconnect-settings.png)
 
 ## Create a Client Application
 
 Open the OAuth2/OIDC server admin console, navigate to the desired realm and select `Applications` → `OAuth 2.0` from the left menu
 
-![OpenAM create OAuth2 Client](./images/openam-oauth/3-openam-applications-oauth2.png)
+![OpenAM create OAuth2 Client](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/3-openam-applications-oauth2.png)
 
 In the list, click the `New` button.
 
-![OpenAM OAuth2 OIDC client list](./images/openam-oauth/4-oauth2-oidc-client-list.png)
+![OpenAM OAuth2 OIDC client list](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/4-oauth2-oidc-client-list.png)
 
 Fill the `Name` (client_id) and `Password` (client_secret) fields. Repeat the password and press the `Create` button.
 
-![OpenAM new OAuth2 client](./images/openam-oauth/5-oauth2-new-client.png)
+![OpenAM new OAuth2 client](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/5-oauth2-new-client.png)
 
 Open the created application and fill the settings.
 |Setting|Value|
@@ -137,11 +137,11 @@ Open the console of OpenAM, which will be in the role of OAuth2/OIDC client at [
 
 Open the realm and select `Authentication` → `Modules` from the left menu. Click the `Add Module` button.
 
-![Untitled](./images/openam-oauth/6-openam-authenticaion-modules.png)
+![Untitled](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/6-openam-authenticaion-modules.png)
 
 Тип модуля выберите `OAuth2/OpenID Connect`, имя модуля может быть любым, путь оно будет `oauth`.
 
-![OpenAM new module](./images/openam-oauth/7-openam-new-module.png)
+![OpenAM new module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/7-openam-new-module.png)
 
 Press the `Create` button.
 
@@ -172,21 +172,21 @@ In the list, open the settings of the created module and fill in the settings:
 
 Open the OpenAM Service Provider administrator console. Select the realm and in the left menu go to `Authentication` → `Chains`.
 
-![OpenAM Authenticaion Chains](./images/openam-oauth/8-openam-authentication-chains.png)
+![OpenAM Authenticaion Chains](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/8-openam-authentication-chains.png)
 
 Create a new authentication chain
 
-![OpenAM new authenticaion chain](./images/openam-oauth/9-openam-new-auth-chain.png)
+![OpenAM new authenticaion chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/9-openam-new-auth-chain.png)
 
 Click the `Add a Module` button and add the `oauth` module. Set the Criteria to `Requisite`. Click `OK` and then `Save Changes`.
 
-![Untitled](./images/openam-oauth/10-openam-auth-chain-settings.png)
+![Untitled](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/10-openam-auth-chain-settings.png)
 
 ## Realm Setup
 
 Go to the OpenAM SP administrator console. In the left menu, go to `Authentication` → `Settings`. On the `User Profile` tab, select `Ignore`. Save the changes.
 
-![OpenAM realm user profile settings](./images/openam-oauth/11-openam-realm-user-profile-settings.png)
+![OpenAM realm user profile settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/11-openam-realm-user-profile-settings.png)
 
 # Test the Solution
 
@@ -194,7 +194,7 @@ Go to the OpenAM OAuth2/OIDC Server admin console, select realm, under Dashboard
 
 This will open a list of users. Create a new `testIdp` account
 
-![OpenAM create new user](./images/openam-oauth/12-openam-create-new-user.png)
+![OpenAM create new user](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/12-openam-create-new-user.png)
 
 Log out of the OpenAM OAuth2/OIDC Server administration console and the OpenAM OAuth2/OIDC Client administration console or open a browser in incognito mode.
 
@@ -204,8 +204,8 @@ You will be redirected to authenticate to the OAuth2/OIDC Server. Enter the user
 
 Confirm consent to access the `test_client` application user data
 
-![OpenAM User Consent](./images/openam-oauth/13-openam-user-access-consent.png)
+![OpenAM User Consent](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/13-openam-user-access-consent.png)
 
 After accepting the consent, you well be redirected to OpenAM OAuth2/OIDC Client console with the OpenAM OAuth2/OIDC Server user credentials.
 
-![OpenAM Authenticated](./images/openam-oauth/14-openam-authenticated.png)
+![OpenAM Authenticated](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/14-openam-authenticated.png)

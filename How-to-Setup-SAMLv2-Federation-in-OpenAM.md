@@ -99,15 +99,15 @@ Open the OpenAM Identity provider administartion console at [http://idp.acme.org
 
 Go to the root realm and in the Dashboard select `Configure SAMLv2 Provider`.
 
-![OpenAM realm overview](./images/openam-saml/0-openam-idp-realm-overview.png)
+![OpenAM realm overview](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/0-openam-idp-realm-overview.png)
 
 Then `Create Hosted Identity Provider` 
 
-![OpenAM Create Hosted Identity Provider](./images/openam-saml/1-openam-create-hosted-idp.png)
+![OpenAM Create Hosted Identity Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/1-openam-create-hosted-idp.png)
 
 In the `Signing Key` setting for the demonstration purposes select the `test` value, then enter any `Circle of Trust` value. Then add `uid` in the `Attribute Mapping` setting.
 
-![Hosted identity provider settings](./images/openam-saml/2-openam-hosted-idp-settings.png)
+![Hosted identity provider settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/2-openam-hosted-idp-settings.png)
 
 Press the `Configure` button. Next, OpenAM will prompt you to configure the Remote Service Provider. Since we do not have it configured yet, click the `Finish` button 
 
@@ -116,15 +116,15 @@ Press the `Configure` button. Next, OpenAM will prompt you to configure the Remo
 Open the OpenAM Service Provider administarion console at [http://sp.mycompany.org:8081/openam](http://sp.mycompany.org:8081/openam). In the login field enter the `amadmin` value. In the password field enter the value from `ADMIN_PWD` option, in this case `passw0rd`. 
 Go to the root realm and in the Dashboard select `Configure SAMLv2 Provider`. Next `Create Hosted Service Provider`.
 
-![OpenAM create hosted service provider](./images/openam-saml/3-openam-create-hosted-sp.png)
+![OpenAM create hosted service provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/3-openam-create-hosted-sp.png)
 
 Enter the circle of trust name, you can leave the other settings unchanged.
 
-![OpenAM hosted service provider settings](./images/openam-saml/4-openam-hosted-sp-settings.png)
+![OpenAM hosted service provider settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/4-openam-hosted-sp-settings.png)
 
 Press the `Configure` button.
 
-![Create remote identity provider promts](./images/openam-saml/4-remote-idp-prompt.png)
+![Create remote identity provider promts](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/4-remote-idp-prompt.png)
 
 You will be prompted to configure the remote identity provider. Since we have already configured the Identity Provider in the previous step, you can click `Yes`. This will open the remote identity provider configuration window. 
 
@@ -134,7 +134,7 @@ Select the identity provider metadata location - URL. Enter the identity provide
 
 [http://idp.acme.org:8080/openam/saml2/jsp/exportmetadata.jsp](http://idp.acme.org:8080/openam/saml2/jsp/exportmetadata.jsp)
 
-![OpenAM remote identity provider settings](./images/openam-saml/6-openam-idp-settings.png)
+![OpenAM remote identity provider settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/6-openam-idp-settings.png)
 
 Click the `Configure` button.
 
@@ -142,15 +142,15 @@ Click the `Configure` button.
 
 Open the OpenAM SP admin console. In the Dashboard in the left menu go to `Applications` → `SAML 2.0`
 
-![OpenAM goto saml](./images/openam-saml/7-openam-sp-goto-saml.png)
+![OpenAM goto saml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/7-openam-sp-goto-saml.png)
 
 This will open the SAML federation configuration window. Navigate to `Entity Providers` → [`http://sp.mycompany.org:8081/openam`](http://sp.mycompany.org:8081/openam)
 
-![OpenAM SP circle of trust configuration](./images/openam-saml/8-openam-sp-circle-of-trunt.png)
+![OpenAM SP circle of trust configuration](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/8-openam-sp-circle-of-trunt.png)
 
 Next, click the `Assertions Processing` tab. Enable automatic federation by the `uid` attribute.
 
-![Untitled](./images/openam-saml/9-openam-sp-auto-federation.png)
+![Untitled](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/9-openam-sp-auto-federation.png)
 
 Press the `Save` button.
 
@@ -158,17 +158,17 @@ Press the `Save` button.
 
 Go to the OpenAM SP administrator console. In the left menu, go to `Authentication` → `Settings` . On the `User Profile` tab, select `Ignore` . Save the changes.
 
-![OpenAM realm user profile settings](./images/openam-saml/10-openam-realm-user-profile.png)
+![OpenAM realm user profile settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/10-openam-realm-user-profile.png)
 
 ## Remote Service Provider Setup
 
 Go to OpenAM IdP administration console at [`http://openam-idp.example.org:8080/openam`](http://openam-idp.example.org:8080/openam). Open the root realm and in the Dashboard select `Configure SAMLv2 Provider`, then `Configure Remote Service Provider`.
 
-![OpenAM configure remote service provider](./images/openam-saml/11-openam-configure-remote-sp.png)
+![OpenAM configure remote service provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/11-openam-configure-remote-sp.png)
 
 Add the service provider metadata URL [http://sp.mycompany.org:8080/openam/saml2/jsp/exportmetadata.jsp](http://openam-sp.example.org:8080/openam/saml2/jsp/exportmetadata.jsp). Note that the OpenAM Service Provider port is `8080` since the OpenAM instances are on the same network OpenAM IdP connects to the SP container on port `8080`. 
 
-![OpenAM remote service provider settings](./images/openam-saml/12-openam-remote-sp-settings.png)
+![OpenAM remote service provider settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/12-openam-remote-sp-settings.png)
 
 Click the `Configure` button. A message indicating that the remote service provider has been successfully created will be displayed.
 
@@ -178,7 +178,7 @@ Go to the OpenAM IdP admin console, select realm, in the Dashboard in the left h
 
 A list of users will open. Create a new `testIdp` account
 
-![OpenAM new account creation](./images/openam-saml/13-openam-new-account.png)
+![OpenAM new account creation](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/13-openam-new-account.png)
 
 # Test the Solution
 
@@ -186,8 +186,8 @@ Log out of both OpenAM consoles and open the Service Provider authentication ini
 
 You will be redirected to the Identity Provider authentication. Enter the credentials for the user `testIdP`.
 
-![OpenAM sign in](./images/openam-saml/14-openam-sign-in.png)
+![OpenAM sign in](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/14-openam-sign-in.png)
 
 After successful authentication, the SP console with the authenticated user `testIdP` will be opened 
 
-![OpenAM authenticated](./images/openam-saml/15-openam-authenticated.png)
+![OpenAM authenticated](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/15-openam-authenticated.png)

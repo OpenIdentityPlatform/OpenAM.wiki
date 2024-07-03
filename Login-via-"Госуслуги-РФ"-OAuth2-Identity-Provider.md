@@ -80,7 +80,7 @@ In the console, select the root realm and then select Authentication → Modules
 
 Enter the module name, for example, `esia` and the module type - `OAuth 2.0 / OpenID Connect`.
 
-![OpenAM new ESIA module](./images/openam-esia/0-openam-new-esia-module.png)
+![OpenAM new ESIA module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-esia/0-openam-new-esia-module.png)
 
 Press the `Create` button . Fill in the settings according to the table:
 
@@ -109,11 +109,11 @@ Press the `Create` button . Fill in the settings according to the table:
 
 Open the OpenAM admin console, select realm and from the left menu select `Authentication → Chains` . Click the `Add Chain` button and enter a name for the chain, for example `esia` . Click the `Create` button.
 
-![OpenAM new ESIA auth chain](./images/openam-esia/1-openam-new-esia-chain.png)
+![OpenAM new ESIA auth chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-esia/1-openam-new-esia-chain.png)
 
 Press the `Add a Module` button.
 
-![OpenAM ESIA auth chain settings](./images/openam-esia/2-openam-esia-chain.png)
+![OpenAM ESIA auth chain settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-esia/2-openam-esia-chain.png)
 
 Add module `esia` , `Criteria` set to `Requisite`. Press the `OK button .
 
