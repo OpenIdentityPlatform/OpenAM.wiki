@@ -1,7 +1,7 @@
  ### [README](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md)
 * [OpenAM License](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/LICENSE.md)
 * [OpenAM Downloads](https://github.com/OpenIdentityPlatform/OpenAM#downloads) 
-* [OpenAM Support](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md#support-and-mailing-list-information)
+* [OpenAM Support](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md#support)
 * [OpenAM Bug tracking](https://github.com/OpenIdentityPlatform/OpenAM/issues)
 * [OpenAM Contributing](https://github.com/OpenIdentityPlatform/OpenAM/pulls)
 
