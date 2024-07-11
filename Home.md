@@ -51,6 +51,7 @@
 * [[Passwordless Authenticaion Methods]]
 * [[Authentication in a Single‐Page Application via OpenAM using OAuth2 OIDC Protocol]]
 * [[SAML Authentication in Yandex Cloud via OpenAM]]
+* [Setup Tracing with OpenTelemetry and Jaeger](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Setup-Tracing-with--OpenTelemetry-and-Jaeger)
 * [IAM Benchmark: OpenAM vs WSO2 vs SimpleSAMLphp vs Shibboleth](https://thehftguy.com/2015/10/14/iam-benchmarks-openam-vs-wso2-vs-simplesamlphp-vs-shibboleth-2/)
 
 
