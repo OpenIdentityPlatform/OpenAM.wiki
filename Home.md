@@ -44,6 +44,9 @@
 * [[How to Setup OAuth2 OIDC Federation in OpenAM]]
 * [[How to Setup SAMLv2 Federation in OpenAM]]
 * [[How to Setup Two Factor Authentication in OpenAM]]
+* [[OpenAM QR Authentication Module]]
+* [[Authentication in a Single‐Page Application via OpenAM using OAuth2 OIDC Protocol]]
+
 
 ### Spring Boot Integraion Examples
 * [[OpenAM and Spring Boot 3 Integration via OIDC OAuth2 Protocol]]
