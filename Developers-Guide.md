@@ -3,6 +3,7 @@ OpenAM Developer's Guide https://doc.openidentityplatform.org/openam/dev-guide
 
 * [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md#how-to-build)
 * [[How to disable XUI by default]]
+* [[How to make OpenAM log more verbose]]
 * [[How to Customise OpenAM]]
 * [[How to Devleop a Custom Authentication Module]]
 * [[How to Create Custom OpenAM DataStore Integration]]
