@@ -56,15 +56,15 @@ In the login field enter the value `amadmin`, in the password field enter the va
 
 Select the desired realm. In the Dashboard section, click the Configure OAuth Provider item.
 
-![OpenAM Configure OAuth2 Provider](images/openam-spa-oauth2/0-configure-oauth2-provider.png)
+![OpenAM Configure OAuth2 Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/0-configure-oauth2-provider.png)
 
 Next, Configure OpenID Connect
 
-![OpenAM Configure OpenID Connect](images/openam-spa-oauth2/1-configure-openid-connect.png)
+![OpenAM Configure OpenID Connect](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/1-configure-openid-connect.png)
 
 In the opened form, leave all settings unchanged and click the `Create` button
 
-![OpenAM Configure OpenID Connect Properties](images/openam-spa-oauth2/2-configure-openid-connect-props.png)
+![OpenAM Configure OpenID Connect Properties](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/2-configure-openid-connect-props.png)
 
 Now let's create an OAuth2/OIDC client that will use SPA application for authentication.
 
@@ -72,7 +72,7 @@ Go to the admin console, select the required realm, select Applications and then
 
 In the Agents table click the `New` button
 
-![OpenAM Agents Table](images/openam-spa-oauth2/3-agents-table.png)
+![OpenAM Agents Table](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/3-agents-table.png)
 
 - Enter the Name (client_id) `test_client_id` and Password (client_secret) `changeit` of the new application
 - Open the application settings
@@ -88,11 +88,11 @@ SPA performs cross-domain queries to get access_token and id_token. To prevent t
 
 Open the administrator console. In the top menu, select Configure → Global Services.
 
-![OpenAM Global Services](images/openam-spa-oauth2/4-global-services.png)
+![OpenAM Global Services](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/4-global-services.png)
 
 Next, go to CORS Settings and enable CORS support
 
-![OpenAM CORS settings](images/openam-spa-oauth2/5-cors-settings.png)
+![OpenAM CORS settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/5-cors-settings.png)
 
 Pres the `Save Changes` button.
 
@@ -219,16 +219,16 @@ npm run dev
 
 Open the application in your browser by URL http://localhost:5173/
 
-![SPA not authenticated](images/openam-spa-oauth2/7-spa-no-authenticated.png)
+![SPA not authenticated](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/7-spa-no-authenticated.png)
 
 Click the `Login` button. You will be redirected to OpenAM authentication. Enter the user login `demo` and password `changeit`. 
 
-![OpenAM demo user authentication](images/openam-spa-oauth2/8-demo-user-authentication.png)
+![OpenAM demo user authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/8-demo-user-authentication.png)
 
 Confirm consent to access the data
 
-![OpenAM demo user consent](images/openam-spa-oauth2/9-user-consent.png)
+![OpenAM demo user consent](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/9-user-consent.png)
 
 After that, the browser will redirect back to the SPA application and successfully authenticate the user. If everything is configured correctly, the SPA application will display a message about successful authentication:
 
-![alt text](images/openam-spa-oauth2/10-spa-demo-user-authenticated.png)
+![SPA user demo authenticated](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/10-spa-demo-user-authenticated.png)
