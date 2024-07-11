@@ -38,6 +38,7 @@
 * [OpenAM Monitoring Using Prometheus](https://github.com/OpenIdentityPlatform/OpenAM/wiki/OpenAM-Monitoring-Using-Prometheus)
 * [[How to Devleop a Custom Authentication Module]]
 * [[How to Create Custom OpenAM DataStore Integration]]
+* [[Adaptive-Authentication: How to Improve Security Without Annoying Users]]
 
 ### Spring Boot Integraion Examples
 * [[OpenAM and Spring Boot 3 Integration via OIDC OAuth2 Protocol]]
