@@ -40,6 +40,7 @@
 * [[How to Create Custom OpenAM DataStore Integration]]
 * [[Adaptive-Authentication: How to Improve Security Without Annoying Users]]
 * [[How to Setup 2FA with Google Authenticator in OpenAM]]
+* [[How to Setup Active Directory Authentication in a Spring Boot Application]]
 
 ### Spring Boot Integraion Examples
 * [[OpenAM and Spring Boot 3 Integration via OIDC OAuth2 Protocol]]
