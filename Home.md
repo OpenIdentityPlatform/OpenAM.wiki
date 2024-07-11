@@ -49,6 +49,7 @@
 * [ReCaptcha Authentication Module](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Captcha-module)
 * [[Login and Password Authentication]]
 * [[Passwordless Authenticaion Methods]]
+* [[Stateful vs Stateless Authentication]]
 * [[Authentication in a Single‐Page Application via OpenAM using OAuth2 OIDC Protocol]]
 * [[SAML Authentication in Yandex Cloud via OpenAM]]
 * [Setup Tracing with OpenTelemetry and Jaeger](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Setup-Tracing-with--OpenTelemetry-and-Jaeger)
