@@ -45,6 +45,7 @@
 * [[How to Setup SAMLv2 Federation in OpenAM]]
 * [[How to Setup Two Factor Authentication in OpenAM]]
 * [[OpenAM QR Authentication Module]]
+* [[Persistent Cookie module]]
 * [[Login and Password Authentication]]
 * [[Passwordless Authenticaion Methods]]
 * [[Authentication in a Single‐Page Application via OpenAM using OAuth2 OIDC Protocol]]
