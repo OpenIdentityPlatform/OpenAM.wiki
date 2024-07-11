@@ -42,6 +42,7 @@
 * [[How to Setup 2FA with Google Authenticator in OpenAM]]
 * [[How to Setup Active Directory Authentication in a Spring Boot Application]]
 * [[How to Setup OAuth2 OIDC Federation in OpenAM]]
+* [[How to Setup SAMLv2 Federation in OpenAM]]
 
 ### Spring Boot Integraion Examples
 * [[OpenAM and Spring Boot 3 Integration via OIDC OAuth2 Protocol]]
