@@ -46,7 +46,7 @@
 * [[How to Setup Two Factor Authentication in OpenAM]]
 * [[OpenAM QR Authentication Module]]
 * [[Persistent Cookie module]]
-* [[reCaptcha module]]
+* [ReCaptcha Authentication Module](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Captcha-module)
 * [[Login and Password Authentication]]
 * [[Passwordless Authenticaion Methods]]
 * [[Authentication in a Single‐Page Application via OpenAM using OAuth2 OIDC Protocol]]
