@@ -123,6 +123,6 @@ fil["55"]= "prepare-java-ibm.html@@@1.2.2. Settings For IBM Java Environments@@
 fil["56"]= "chap-uninstall.html@@@Chapter 8. Removing OpenAM Software@@@null";
 fil["57"]= "figure-openam-start.html@@@@@@null";
 fil["58"]= "chap-session-failover.html@@@Chapter 7. Setting Up OpenAM Session Failover@@@null";
-fil["59"]= "joining-the-community.html@@@4. Joining the ForgeRock Community@@@null";
+fil["59"]= "joining-the-community.html@@@4. Joining the Open Identity Platform Community@@@null";
 fil["60"]= "prepare-apache-tomcat.html@@@1.7. Preparing Apache Tomcat@@@null";
 fil["61"]= "prepare-glassfish-v2.html@@@1.8.1. Preparing GlassFish v2@@@null";

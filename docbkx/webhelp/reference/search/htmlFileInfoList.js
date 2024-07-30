@@ -114,5 +114,5 @@ fil["51"]= "saml2-jsp-endpoints.html@@@7.22. SAML2 JSP Endpoints@@@null";
 fil["52"]= "wsfederation-jsp-endpoints.html@@@7.23. WS Federation JSP Endpoints@@@null";
 fil["53"]= "console-policy-jsp-endpoints.html@@@7.12. Policy Console JSP Endpoints@@@null";
 fil["54"]= "log-files.html@@@2.1. Log Files@@@null";
-fil["55"]= "joining-the-community.html@@@4. Joining the ForgeRock Community@@@null";
+fil["55"]= "joining-the-community.html@@@4. Joining the Open Identity Platform Community@@@null";
 fil["56"]= "ampassword-1.html@@@ampassword@@@null";

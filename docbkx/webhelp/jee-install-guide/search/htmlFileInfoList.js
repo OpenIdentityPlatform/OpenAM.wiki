@@ -99,4 +99,4 @@ fil["44"]= "figure-jee-pa-overview.html@@@@@@null";
 fil["45"]= "install-jetty-agent.html@@@6.2. Installing the Jetty Policy Agent@@@null";
 fil["46"]= "j2ee-agent-configuration.html@@@1.2. How J2EE Policy Agents are Configured@@@null";
 fil["47"]= "example-j2ee-agent-interaction.html@@@1.1. How the User, Application, Policy Agent, & OpenAM Interact@@@null";
-fil["48"]= "joining-the-community.html@@@4. Joining the ForgeRock Community@@@null";
+fil["48"]= "joining-the-community.html@@@4. Joining the Open Identity Platform Community@@@null";

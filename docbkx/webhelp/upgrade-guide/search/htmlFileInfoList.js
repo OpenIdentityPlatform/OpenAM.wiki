@@ -35,4 +35,4 @@ fil["12"]= "chap-upgrade-servers.html@@@Chapter 2. Upgrading OpenAM Servers@@@
 fil["13"]= "legalnotice.html@@@Legal Notice@@@null";
 fil["14"]= "chap-about-upgrades.html@@@Chapter 1. About Upgrading OpenAM@@@null";
 fil["15"]= "upgrade-best-practices.html@@@1.2. Best Practices for Upgrades@@@null";
-fil["16"]= "joining-the-community.html@@@4. Joining the ForgeRock Community@@@null";
+fil["16"]= "joining-the-community.html@@@4. Joining the Open Identity Platform Community@@@null";
