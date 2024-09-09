@@ -124,7 +124,7 @@ $(document).ready(function () {
      * then show a link.
      */
 //    var project = "openam";       // E.g. "OpenAM"
-//    var version = "15.0.5-SNAPSHOT";    // E.g. "11.0.0"
+//    var version = "15.1.0";    // E.g. "11.0.0"
 //    var jsonUrl = "http://docs.forgerock.org/latest.json";        // E.g. "http://docs.forgerock.org/latest.json"
 //    var language = "en";
 //    var latestUrl, latest;
