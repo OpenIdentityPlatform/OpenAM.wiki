@@ -2,6 +2,7 @@ Docker containers are stateless. So, if you want persist the OpenAM's configurat
 Example with `docker-compose.yaml`
 
 ```yaml
+services:
   openam:
     image: openidentityplatform/openam:latest
     ports:
@@ -14,7 +15,7 @@ Example with `docker-compose.yaml`
 
 With `docker run` command:
 ```
-docker run -v ./openam-data:/usr/openam/config \ 
+docker run -v ./openam-data:/usr/openam/config \
     -h openam.example.org \
     -p 8080:8080 \
     --name openam \
