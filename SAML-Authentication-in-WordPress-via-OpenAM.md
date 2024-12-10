@@ -160,7 +160,7 @@ In the console, open `Top Level Realm`, click `Configure SAMLv2 Provider` → `C
 
 ![OpenAM Configure SAMLv2 Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-wordpress/3-openam-configure-saml-provider.png)
 
-![OpenAM Create Hosted Identity Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-wordpress/4-openam-create-hosted-idp.pngg)
+![OpenAM Create Hosted Identity Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-wordpress/4-openam-create-hosted-idp.png)
 
 Complete the settings as shown in the screenshot and click the "Configure" button.
 
