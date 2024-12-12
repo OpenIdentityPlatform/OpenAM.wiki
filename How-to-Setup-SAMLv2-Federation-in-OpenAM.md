@@ -184,6 +184,8 @@ A list of users will open. Create a new `testIdp` account
 
 Log out of both OpenAM consoles and open the Service Provider authentication initialization link in your browser. [http://sp.mycompany.org:8081/openam/spssoinit?metaAlias=/sp&idpEntityID=http%3A//idp.acme.org%3A8080/openam&RelayState=http%3A//sp.mycompany.org%3A8081/openam](http://sp.mycompany.org:8081/openam/spssoinit?metaAlias=/sp&idpEntityID=http%3A//idp.acme.org%3A8080/openam&RelayState=http%3A//sp.mycompany.org%3A8081/openam)
 
+As an alternative, you can use the Identity Provider authentication initalization link [http://idp.acme.org:8080/openam/idpssoinit?metaAlias=/idp&spEntityID=http%3A//sp.mycompany.org%3A8081/openam&RelayState=http%3A//sp.mycompany.org%3A8081/openam](http://idp.acme.org:8080/openam/idpssoinit?metaAlias=/idp&spEntityID=http%3A//sp.mycompany.org%3A8081/openam&RelayState=http%3A//sp.mycompany.org%3A8081/openam)
+
 You will be redirected to the Identity Provider authentication. Enter the credentials for the user `testIdP`.
 
 ![OpenAM sign in](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-saml/14-openam-sign-in.png)
