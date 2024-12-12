@@ -47,6 +47,7 @@
 * [[TIP: How to Pass Additional System Property to CATALINA_OPTS to OpenAM Docker Container]]
 * [[TIP: Quick OpenAM Docker Configuration From a Command Line]]
 * [[TIP: How to Persist OpenAM Docker Container Data Between Restarts]]
+* [[TIP: How to Enable CORS]]
 * [Migrate OpenAM to Apache Cassandra without Single Point of Failure](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Migrate-OpenAM-to-Apache-Cassandra-without-Single-Point-of-Failure)
 * [[How to Use Apache Cassandra as User and Session DataStore in OpenAM]]
 * [[How to Devleop a Custom Authentication Module]]
