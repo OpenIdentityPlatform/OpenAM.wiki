@@ -21,3 +21,17 @@ docker run -v ./openam-data:/usr/openam/config \
     --name openam \
     openidentityplatform/openam
 ```
+
+If you are facing permisson issues in Lunux, use a named volume
+
+```
+docker volume create openam-data
+```
+
+```
+docker run -v openam-data:/usr/openam/config \
+    -h openam.example.org \
+    -p 8080:8080 \
+    --name openam \
+    openidentityplatform/openam
+```
