@@ -1,5 +1,5 @@
 OpenAM Developer's Guide 
->https://doc.openidentityplatform.org/openam/dev-guide
+>https://doc.openidentityplatform.org/openam/dev-guide/
  ([pdf](https://github.com/OpenIdentityPlatform/OpenAM/wiki/asciidoc/pdf/Developers_Guide.pdf))
 
 * [Build OpenAM from source](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md#how-to-build)
