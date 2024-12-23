@@ -1,5 +1,5 @@
 OpenAM Getting Started 
-https://doc.openidentityplatform.org/openam/getting-started ([pdf](https://github.com/OpenIdentityPlatform/OpenAM/wiki/asciidoc/pdf/Getting_Started_With_OpenAM.pdf))
+>https://doc.openidentityplatform.org/openam/getting-started/ ([pdf](https://github.com/OpenIdentityPlatform/OpenAM/wiki/asciidoc/pdf/Getting_Started_With_OpenAM.pdf))
 
 OpenAM 13.5 Getting Started 
 >https://github.com/OpenIdentityPlatform/OpenAM/wiki/old/OpenAM-13.5-Getting-Started.pdf
