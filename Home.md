@@ -8,15 +8,16 @@
 ### Documentation
 * [[Quick Start Guide]]
 * [[Installation Guide]] 
+* [[Upgrade Guide]]
 * [[Administration Guide]] 
 * [[Developers Guide]] 
-* [Reference](https://doc.openidentityplatform.org/openam/reference): ([pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/pdf/OpenAM-Reference.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/epub/OpenAM-Reference.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/html/reference.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/xhtml/reference.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/webhelp/reference.zip))
-* [Upgrade Guide](https://doc.openidentityplatform.org/openam/upgrade-guide) ([pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/pdf/OpenAM-Upgrade-Guide.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/epub/OpenAM-Upgrade-Guide.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/html/upgrade-guide.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/xhtml/upgrade-guide.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/docbkx/webhelp/upgrade-guide.zip))
-* Deployment Planning: ([pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/old/OpenAM-13.5-Deployment-Planning.pdf))
+* [[Deployment Planning]]
+* [[Reference]]
 * Authorization endpoint (policy agent):
   * [OpenIG gateway](https://github.com/OpenIdentityPlatform/OpenIG/wiki#documentation)
-  * [Java Policy Agent](https://github.com/OpenIdentityPlatform/OpenAM-JEE-Agents/wiki#documentation) 
+  * [[Java Policy Agent]]
   * [Apache/IIS Web Policy Agent](https://github.com/OpenIdentityPlatform/OpenAM-Web-Agents/wiki#documentation) 
+  * [[Web Policy Agent User’s Guide]]
   * [.Net SDK and IIS policy agent](https://github.com/OpenIdentityPlatform/OpenAM-.Net-Agent/blob/master/README.md)
 
 ### How To Guides
