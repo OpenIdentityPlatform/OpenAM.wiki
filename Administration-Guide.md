@@ -1,5 +1,5 @@
-OpenAM Deployment Planning Guide 
->https://doc.openidentityplatform.org/openam/admin-guide ([pdf](https://github.com/OpenIdentityPlatform/OpenAM/wiki/asciidoc/pdf/Administration_Guide.pdf ))
+OpenAM Administration Guide
+>https://doc.openidentityplatform.org/openam/admin-guide/ ([pdf](https://github.com/OpenIdentityPlatform/OpenAM/wiki/asciidoc/pdf/Administration_Guide.pdf ))
 
 * [[Authentication modules]]
 * [[How To Guides]]
