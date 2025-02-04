@@ -59,6 +59,7 @@
 * [OpenAM Monitoring Using Prometheus](https://github.com/OpenIdentityPlatform/OpenAM/wiki/OpenAM-Monitoring-Using-Prometheus)
 * [Setup Tracing with OpenTelemetry and Jaeger](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Setup-Tracing-with--OpenTelemetry-and-Jaeger)
 * [IAM Benchmark: OpenAM vs WSO2 vs SimpleSAMLphp vs Shibboleth](https://thehftguy.com/2015/10/14/iam-benchmarks-openam-vs-wso2-vs-simplesamlphp-vs-shibboleth-2/)
+* [LDAP Benchmark: 10 million users with OpenAM](https://thehftguy.com/2015/10/23/10-millions-users-accounts-with-ldap-yes-we-can/)
 
 ### Spring Boot Integraion Examples
 * [[How to Setup Active Directory Authentication in a Spring Boot Application]]
