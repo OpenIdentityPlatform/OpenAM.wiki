@@ -45,7 +45,6 @@
 * [How to make OpenAM log more verbose](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-make-OpenAM-log-more-verbose)
 * [How to Start OpenAM and OpenDJ in Separate Docker Contaners](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Start-OpenAM-and-OpenDJ-in-Separate-Docker-Contaners)
 * [How To Run OpenAM in Kubernetes](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-To-Run-OpenAM-in-Kubernetes)
-
 * [How to Pass Additional System Property to CATALINA_OPTS to OpenAM Docker Container](https://github.com/OpenIdentityPlatform/OpenAM/wiki/TIP%3A-How-to-Pass-Additional-System-Property-to-CATALINA_OPTS-to-OpenAM-Docker-Container)
 * [Quick OpenAM Docker Configuration From a Command Line](https://github.com/OpenIdentityPlatform/OpenAM/wiki/TIP%3A-Quick-OpenAM-Docker-Configuration-From-a-Command-Line)
 * [How to Persist OpenAM Docker Container Data Between Restarts](https://github.com/OpenIdentityPlatform/OpenAM/wiki/TIP%3A-How-to-Persist-OpenAM-Docker-Container-Data-Between-Restarts)
