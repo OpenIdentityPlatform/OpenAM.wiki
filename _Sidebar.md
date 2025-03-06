@@ -1,3 +1,4 @@
+[![Open Identity Platform](https://www.openidentityplatform.org/assets/img/oip-star.png?ver3)](https://github.com/OpenIdentityPlatform)
 * [OpenDJ: Directory Services](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/README.md)
 * [OpenAM: Access Management](https://github.com/OpenIdentityPlatform/OpenAM/blob/master/README.md)
 * [OpenIG: Identity Gateway](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md)
