@@ -11,3 +11,5 @@
 [![Code size in bytes](https://img.shields.io/github/languages/code-size/OpenIdentityPlatform/OpenAM.svg)](https://github.com/OpenIdentityPlatform/OpenAM)
 
 Open Access Management (OpenAM) is an access management solution that includes Authentication, SSO, Authorization, Federation, Entitlements and Web Services Security.
+
+[![Sponsors](https://opencollective.com/OpenAM/sponsors.svg?width=891)](https://opencollective.com/OpenAM)
