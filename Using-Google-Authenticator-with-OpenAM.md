@@ -76,7 +76,7 @@ After successful authentication, open the device registration chain link in your
 
 Open the Goole Authenticator app and tap the `Add code` button.
 
-![Google Authenticator Add Code](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/ms-authenticator/9-goolge-authenticator.png)
+![Google Authenticator Add Code](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/ms-authenticator/9-google-authenticator.png)
 
 You will be prompted to scan a QR code. Scan the QR code displayed in the OpenAM browser window. After scanning, the OpenAM account will be added to the Google Authenticator app. 
 
