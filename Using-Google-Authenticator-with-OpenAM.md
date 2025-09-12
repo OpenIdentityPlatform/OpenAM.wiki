@@ -52,7 +52,7 @@ In the chain settings, click the `Add a Module` button and add the created `totp
 
 ### **Configuring the Authentication Chain**
 
-In this chain, we will configure authentication so that after authenticating with a username and password, the user is required to enter a one-time password from the Microsoft Authenticator mobile app.
+In this chain, we will configure authentication so that after authenticating with a username and password, the user is required to enter a one-time password from the Google Authenticator mobile app.
 
 In the administrator console, in the realm settings in the left menu, select Authentication → Chains and click the `Add Chain` button in the list that opens.
 
@@ -78,7 +78,7 @@ Open the Goole Authenticator app and tap the `Add code` button.
 
 ![Google Authenticator Add Code](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/ms-authenticator/9-goolge-authenticator.png)
 
-You will be prompted to scan a QR code. Scan the QR code displayed in the OpenAM browser window. After scanning, the OpenAM account will be added to the Microsoft Authenticator app. 
+You will be prompted to scan a QR code. Scan the QR code displayed in the OpenAM browser window. After scanning, the OpenAM account will be added to the Google Authenticator app. 
 
 Locate the newly added account. A one-time password will be displayed.
 
