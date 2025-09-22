@@ -1,6 +1,6 @@
 Let OpenAM hostname is `openam.example.org` Before starting, add the hostname and IP address to the `hosts` file, for example `127.0.0.0.1 openam.example.org`. 
 
-On Windows systems, the `hosts` file is located at `C:Windows/System32/drivers/etc/hosts` , on Linux and Mac it is located at `/etc/hosts`.
+On Windows systems, the `hosts` file is located at `C:\Windows/System32/drivers/etc/hosts` , on Linux and Mac it is located at `/etc/hosts`.
 
 Next, start the OpenAM Docker container. Run the following command:
 
