@@ -1,8 +1,8 @@
 ## Introduction
 
-Large language model (LLM) agents can perform various tasks, from writing code or texts to booking airline tickets. Agents consist of a client that interacts with the user and a server that performs the required tasks. The interaction between the client, server, and LLM occurs via the Model Context Protocol (MCP) (https://modelcontextprotocol.io/docs/getting-started/intro).
+Large language model (LLM) agents can perform various tasks, from writing code or texts to booking airline tickets. Agents consist of a client that interacts with the user and a server that performs the required tasks. The interaction between the client, server, and LLM occurs via the Model Context Protocol [MCP](https://modelcontextprotocol.io/docs/getting-started/intro).
 
-MCP servers often have access to sensitive information, such as an internal source code repository or a customer database. Of course, not all users should have access to this data, even through an agent. To protect against unauthorized access, the Model Context Protocol specification describes the possibility of authorization based on OAuth 2.1: [https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization] (https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization).
+MCP servers often have access to sensitive information, such as an internal source code repository or a customer database. Of course, not all users should have access to this data, even through an agent. To protect against unauthorized access, the Model Context Protocol specification describes the possibility of authorization based on OAuth 2.1: [https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization).
 
 In this article, we will deploy a simple MCP server developed based on [Spring AI](https://spring.io/projects/spring-ai) and close it with the [OpenIG](https://github.com/OpenIdentityPlatform/OpenIG) authorization gateway. The [OpenAM](https://github.com/OpenIdentityPlatform/OpenAM) authentication service will be responsible for authentication. 
 
@@ -92,7 +92,7 @@ public class TimeService {
 }
 ```
 
-For more details on creating an MCP server, please refer to the [documentation](https://docs.spring.io/spring-ai/ reference/api/mcp/mcp-server-boot-starter-docs.html) or in the Spring AI [blog](https://spring.io/blog/2025/09/16/spring-ai-mcp-intro-blog).
+For more details on creating an MCP server, please refer to the [documentation](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) or in the Spring AI [blog](https://spring.io/blog/2025/09/16/spring-ai-mcp-intro-blog).
 
 Start the OpenAM, OpenIG, and MCP server Docker containers with the command:
 
@@ -231,7 +231,7 @@ In the Realm settings, select Services from the menu on the left and open the OA
 
 Add the value `profile` to the `Scopes` and `Default Clients Scopes` settings. This scope will allow you to obtain basic information about the user. Enable the `Issue Refresh Tokens` and `Issue Refresh Tokens on Refreshing Access Tokens` options. Also, allow dynamic client registration by enabling the `Allow Open Dynamic Client Registration` option. This will allow the MCP client (VS Code) to automatically register with OpenAM without requiring any additional action from the user.
 
-For more information on configuring OpenAM, please refer to the documentation (https://doc.openidentityplatform.org/openam/).
+For more information on configuring OpenAM, please refer to the [documentation](https://doc.openidentityplatform.org/openam/).
 
 ## Configuring OpenIG
 
