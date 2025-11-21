@@ -512,7 +512,7 @@ Allow access to the function for obtaining the current time in the MCP server:
 
 Copilot will receive information about the current time from the MCP server and return the correct response.
 
-![Copilot Successfol response](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-openig-mcp/14-copilot-successful-response.png)
+![Copilot Successful response](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-openig-mcp/14-copilot-successful-response.png)
 
 ## Conclusion
 
