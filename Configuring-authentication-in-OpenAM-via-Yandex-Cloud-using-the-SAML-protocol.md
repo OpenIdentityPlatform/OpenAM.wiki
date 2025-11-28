@@ -176,7 +176,8 @@ Log in to the administrator console at [http://localhost:8080/openam](http://loc
 6. Click →
     ![Yandex Cloud Authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/yandex-cloud-idp-saml/9-yandex-cloud-auth.png)
 
-7 After successful authentication, you will be redirected to the OpenAM console with your Yandex Cloud credentials.
+7. After successful authentication, you will be redirected to the OpenAM console with your Yandex Cloud credentials.
+
     ![OpenAM User Profile](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/yandex-cloud-idp-saml/10-openam-user-profile.png)
 
 ## What's next
