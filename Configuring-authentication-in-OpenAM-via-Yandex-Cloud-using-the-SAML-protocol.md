@@ -169,16 +169,14 @@ Log in to the administrator console at [http://localhost:8080/openam](http://loc
 ## Verifying the solution
 
 1. Exit the admin console, Yandex console, or open your browser in incognito mode.
-2. Follow the authentication link: [http://localhost:8080/openam/spssoinit?metaAlias=/sp&idpEntityID=https%3A%2F%2Fauth.yandex.cloud%2Fsaml%2Fek0pduu9hrclvnque14v& RelayState=http%3A%2F%2Flocalhost%3A8080%2Fopenam](http://localhost:8080/openam/spssoinit?metaAlias=/sp&idpEntityID=https%3A%2F%2Fauth.yandex.cloud%2Fsaml% 2Fek0pduu9hrclvnque14v&RelayState=http%3A%2F%2Flocalhost%3A8080%2Fopenam)
+2. Follow the authentication link: [http://localhost:8080/openam/spssoinit?metaAlias=/sp&idpEntityID=https%3A%2F%2Fauth.yandex.cloud%2Fsaml%2Fek0pduu9hrclvnque14v&RelayState=http%3A%2F%2Flocalhost%3A8080%2Fopenam](http://localhost:8080/openam/spssoinit?metaAlias=/sp&idpEntityID=https%3A%2F%2Fauth.yandex.cloud%2Fsaml%2Fek0pduu9hrclvnque14v&RelayState=http%3A%2F%2Flocalhost%3A8080%2Fopenam)
 3. The Yandex Cloud authentication window will open.
 4. In the email field, enter your user ID: `demo-saml@openam-saml.idp.yandexcloud.net`  and click →
 5. In the password field, enter the corresponding password for your account
 6. Click →
-
     ![Yandex Cloud Authentication](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/yandex-cloud-idp-saml/9-yandex-cloud-auth.png)
 
-7 d. After successful authentication, you will be redirected to the OpenAM console with your Yandex Cloud credentials.
-
+7 After successful authentication, you will be redirected to the OpenAM console with your Yandex Cloud credentials.
     ![OpenAM User Profile](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/yandex-cloud-idp-saml/10-openam-user-profile.png)
 
 ## What's next
