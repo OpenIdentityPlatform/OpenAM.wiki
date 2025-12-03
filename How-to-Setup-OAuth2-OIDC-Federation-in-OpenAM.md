@@ -139,7 +139,7 @@ Open the realm and select `Authentication` → `Modules` from the left menu. Cli
 
 ![Untitled](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/6-openam-authenticaion-modules.png)
 
-Тип модуля выберите `OAuth2/OpenID Connect`, имя модуля может быть любым, путь оно будет `oauth`.
+Select the module type `OAuth2/OpenID Connect`, the module name can be anything, the path will be `oauth`.
 
 ![OpenAM new module](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-oauth/7-openam-new-module.png)
 
