@@ -95,6 +95,8 @@ Realm support for isolation of identities and authentication processes
 | MySQL | ✅  | ✅ |
 | Oracle Database | ✅  | ✅ |
 | PostgreSQL | ✅  | ✅ |
+| Flat file | ✅  | ⛔️ |
+| Custom identity repository | ✅ [doc](https://doc.openidentityplatform.org/openam/dev-guide/chap-customizing#sec-identity-repo-spi)  | ✅ [doc](https://www.keycloak.org/docs/latest/server_development/index.html#_user-storage-spi) |
 
 ## Architecture and Deployment
 
