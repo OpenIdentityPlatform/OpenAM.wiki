@@ -32,7 +32,7 @@ Supported authentication methods:
 | --- | --- | --- |
 | Login and password authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#data-store-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_authentication-flows) |
 | Microsoft Active Directory authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#active-directory-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_user-storage-federation) |
-|  Authentication for demo access | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#anonymous-module-ref) | ⛔️ |
+| Authentication for demo access | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#anonymous-module-ref) | ⛔️ |
 | Adaptive authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#adaptive-risk--module-ref) | ⛔️ |
 | Authentication in an LDAPv3-compatible directory | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#ldap-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_user-storage-federation) |
 | Persistent cookie authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#persistent-cookie-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#enabling-remember-me) |
@@ -46,7 +46,7 @@ Supported authentication methods:
 | RADIUS authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#radius-module-ref) | ⛔️ |
 | HOTP via SMS or email | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#hotp-module-ref) | ⛔️ |
 | One time password with HOTP or TOTP authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#oath-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#one-time-password-otp-policies) |
-| Custom Scripted authentication module | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#scripted-module-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#script-authenticator) |
+| Custom scripted authentication provider| ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#scripted-module-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#script-authenticator) |
 | SAMLv2 authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#saml2-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_saml) |
 | ReCaptcha | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#recaptcha-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#proc-enabling-recaptcha_server_administration_guide) |
 | QR-code authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#qr-code-confirm-from-other-session-module-ref) | ⛔️ |
@@ -65,7 +65,7 @@ Realm support for isolation of identities and authentication processes
 
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
-| Realms support [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-realms) | ✅ | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_configuring-realms) |
+| Realms support | ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-realms) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_configuring-realms) |
 | Realm hierarchy | ✅ | ⛔️ |
 
 ## Interfaces
@@ -83,7 +83,7 @@ Realm support for isolation of identities and authentication processes
 
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
-| [Stateful][1] | Random session ID |  |
+| [Stateful][1] | Random session ID | JWT |
 | [Stateless][1] | JWT | JWT |
 | REST Security Token Service | ✅  | ✅ |
 | SOAP Security Token Service | ✅  | ⛔️ |
@@ -121,7 +121,6 @@ Realm support for isolation of identities and authentication processes
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
 | Kubernetes support | ⚠️ StatefulSet  | ✅ Kubernetes Operator |
-| OpenShift template | ⛔️  | ⛔️ |
 | Docker container | ✅ [DockerHub](https://hub.docker.com/r/openidentityplatform/openam) | ✅ [doc](https://www.keycloak.org/server/containers) |
 | [Has State](https://www.redhat.com/en/topics/cloud-native-apps/stateful-vs-stateless) | Stateful | Stateless |
 | Nodes shared state | ⛔️ | ✅ |
