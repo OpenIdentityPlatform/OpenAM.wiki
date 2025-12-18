@@ -24,7 +24,7 @@
 
 Supported authentication methods:
 
-| **Модуль аутентификации** | **OpenAM** | **Keycloak** |
+| **Authentication method* | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
 | Login and password authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#data-store-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_authentication-flows) |
 | Microsoft Active Directory authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#active-directory-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_user-storage-federation) |
