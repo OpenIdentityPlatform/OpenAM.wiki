@@ -15,8 +15,11 @@
 
 |  | OpenAM | Keycloak |
 | --- | --- | --- |
-| Applications deployment behind an auth gateway | ✅ with OpenIG out of the box, third-party vendor gateway | ✅ third-party vendor gateway |
-| Policy Agent | ✅ | ⛔️ |
+| Applications deployment behind an auth gateway | ✅ | ✅ |
+| Apache Web Server Policy Agent | ✅ | ⛔️ |
+| IIS Policy Agent | ✅ | ⛔️ |
+| J2EE Policy Agent (for Tomcat, Jetty, etc) | ✅ | ⛔️ |
+| ISS Policy Agent | ✅ | ⛔️ |
 | OAuth 2.0/OIDC federation | ✅ | ✅ |
 | SAMLv2 federation | ✅ | ✅ |
 
@@ -66,7 +69,7 @@ Realm support for isolation of identities and authentication processes
 
 ## Interfaces
 
-| **Interface** | OpenAM  | **Keycloak** |
+| **Interface** | **OpenAM**  | **Keycloak** |
 | --- | --- | --- |
 | Administrator GUI | ✅ | ✅ |
 | Admin REST API | ✅ | ✅ |
@@ -77,11 +80,12 @@ Realm support for isolation of identities and authentication processes
 
 ## Authentication sessions
 
-|  | OpenAM | Keycloak |
+|  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
 | Stateful | ✅  random session ID | ✅ JWT |
 | Stateless | ✅ JWT | ✅ JWT |
-| Security Token Service | ✅  | ✅ |
+| REST Security Token Service | ✅  | ✅ |
+| SOAP Security Token Service | ✅  | ⛔️ |
 
 ## Identity Repositories
 
