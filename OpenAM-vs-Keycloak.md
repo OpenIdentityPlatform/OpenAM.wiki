@@ -46,7 +46,7 @@ Supported authentication methods:
 | RADIUS authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#radius-module-ref) | ⛔️ |
 | HOTP via SMS or email | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#hotp-module-ref) | ⛔️ |
 | One time password with HOTP or TOTP authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#oath-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#one-time-password-otp-policies) |
-| Custom scripted authentication provider| ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#scripted-module-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#script-authenticator) |
+| Custom scripted authentication provider | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#scripted-module-module-ref) | ⛔️ |
 | SAMLv2 authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#saml2-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_saml) |
 | ReCaptcha | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#recaptcha-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#proc-enabling-recaptcha_server_administration_guide) |
 | QR-code authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#qr-code-confirm-from-other-session-module-ref) | ⛔️ |
@@ -78,6 +78,7 @@ Realm support for isolation of identities and authentication processes
 | Authentication GUI | ✅ | ✅ |
 | Authentication GUI customization | ✅ [doc](https://doc.openidentityplatform.org/openam/install-guide/chap-custom-ui) | ✅ [doc](https://www.keycloak.org/guides#ui-customization) |
 | Authentication REST API | ✅ [doc](https://doc.openidentityplatform.org/openam/dev-guide/chap-client-dev#sec-rest) | ⛔️ |
+| Authentication XML-RPC API | ✅ [doc](https://doc.openidentityplatform.org/openam/dev-guide/chap-client-dev#sec-sdk) | ⛔️ |
 
 ## Authentication Sessions
 
@@ -98,8 +99,8 @@ Realm support for isolation of identities and authentication processes
 | LDAP (OpenDJ, OpenLDAP, etc.) | ✅  | ✅  |
 | Active Directory | ✅  | ✅  |
 | Apache Cassandra | ✅  | ⛔️ |
-| MariaDB Server | ✅  | ✅ |
-| Microsoft SQL Server | ✅  | ✅ |
+| MariaDB Server | ✅ | ✅ |
+| Microsoft SQL Server | ✅ | ✅ |
 | MySQL | ✅  | ✅ |
 | Oracle Database | ✅  | ✅ |
 | PostgreSQL | ✅  | ✅ |
@@ -114,19 +115,6 @@ Realm support for isolation of identities and authentication processes
 | HTTP-based Monitoring| ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-monitoring#monitoring-web-pages) | ✅ [doc](https://www.keycloak.org/server/management-interface) |
 | SNMP Monitoring | ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-monitoring#monitoring-snmp) | ⛔️ |
 | JMX Monitoring | ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-monitoring#monitoring-jmx) | ⛔️ |
-
-
-## Architecture and Deployment
-
-|  | **OpenAM** | **Keycloak** |
-| --- | --- | --- |
-| Kubernetes support | ⚠️ StatefulSet  | ✅ Kubernetes Operator |
-| Docker container | ✅ [DockerHub](https://hub.docker.com/r/openidentityplatform/openam) | ✅ [doc](https://www.keycloak.org/server/containers) |
-| [Has State](https://www.redhat.com/en/topics/cloud-native-apps/stateful-vs-stateless) | Stateful | Stateless |
-| Nodes shared state | ⛔️ | ✅ |
-| Nodes shared config | ⛔️ | ✅ |
-| Nodes separate config | ✅ | ⛔️ |
-
 
 ## Useful Links
 
