@@ -5,7 +5,7 @@
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
 | Initial release | 2008 | 2014 |
-| Maintainer | Open Identity Platform Community | Read Hat |
+| Maintainer | Open Identity Platform Community | Red Hat |
 | Current version | 16.0.4 | 26.4.7 |
 | Release and patches | Regular | Regular |
 | Open Source | ✅ | ✅ |
@@ -15,7 +15,7 @@
 
 |  | OpenAM | Keycloak |
 | --- | --- | --- |
-| Applications deplyment behind and auth gateway | ✅ with OpenIG out of the box, third-party vendor gateway | ✅ third-party vendor gateway |
+| Applications deployment behind an auth gateway | ✅ with OpenIG out of the box, third-party vendor gateway | ✅ third-party vendor gateway |
 | Policy Agent | ✅ | ⛔️ |
 | OAuth 2.0/OIDC federation | ✅ | ✅ |
 | SAMLv2 federation | ✅ | ✅ |
@@ -24,7 +24,7 @@
 
 Supported authentication methods:
 
-| **Authentication method* | **OpenAM** | **Keycloak** |
+| **Authentication method** | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
 | Login and password authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#data-store-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_authentication-flows) |
 | Microsoft Active Directory authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#active-directory-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_user-storage-federation) |
@@ -32,7 +32,7 @@ Supported authentication methods:
 | Adaptive authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#adaptive-risk--module-ref) | ⛔️ |
 | Authentication in an LDAPv3-compatible directory | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#ldap-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_user-storage-federation) |
 | Persistent cookie authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#persistent-cookie-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#enabling-remember-me) |
-| RDMS authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#jdbc-module-ref) | ✅ [doc](https://www.keycloak.org/server/db) |
+| RDBMS authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#jdbc-module-ref) | ✅ [doc](https://www.keycloak.org/server/db) |
 | Self-registration | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#membership-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#con-user-registration_server_administration_guide) |
 | HTTP Header enrichment authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#msisdn-module-ref) | ⛔️ |
 | Windows NT authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#windows-nt-module-ref) | ⛔️ |
@@ -45,7 +45,6 @@ Supported authentication methods:
 | Custom Scripted authentication module | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#scripted-module-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#script-authenticator) |
 | SAMLv2 authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#saml2-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_saml) |
 | ReCaptcha | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#recaptcha-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#proc-enabling-recaptcha_server_administration_guide) |
-| WebAuthn | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#webauthn-registration-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#webauthn_server_administration_guide) |
 | QR-code authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#qr-code-confirm-from-other-session-module-ref) | ⛔️ |
 | NTLM authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#ntlm-module-ref) | ⛔️ |
 | Docker HTTP Basic Authentication | ⛔️ | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#docker-authentication-flow) |
@@ -56,7 +55,7 @@ Supported authentication methods:
 
 ## Isolation (realms)
 
-Realm support for identities and authentication processes isolation
+Realm support for isolation of identities and authentication processes
 
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
@@ -65,7 +64,7 @@ Realm support for identities and authentication processes isolation
 
 ## Interfaces
 
-| **Intefrace** | OpenAM  | **Keycloak** |
+| **Interface** | OpenAM  | **Keycloak** |
 | --- | --- | --- |
 | Administrator GUI | ✅ | ✅ |
 | Admin REST API | ✅ | ✅ |
@@ -78,7 +77,7 @@ Realm support for identities and authentication processes isolation
 
 |  | OpenAM | Keycloak |
 | --- | --- | --- |
-| Stateful | ✅  random symbol sequence | ✅ JWT |
+| Stateful | ✅  random session ID | ✅ JWT |
 | Stateless | ✅ JWT | ✅ JWT |
 | Security Token Service | ✅  | ✅ |
 
@@ -86,7 +85,7 @@ Realm support for identities and authentication processes isolation
 
 | Repository type | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
-| LDAP (OpenDJ, OpenLDAP и т.д.) | ✅  | ✅  |
+| LDAP (OpenDJ, OpenLDAP, etc.) | ✅  | ✅  |
 | Active Directory | ✅  | ✅  |
 | Apache Cassandra | ✅  | ⛔️ |
 | MariaDB Server | ✅  | ✅ |
