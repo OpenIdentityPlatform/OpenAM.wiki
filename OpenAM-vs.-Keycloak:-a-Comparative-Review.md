@@ -9,7 +9,7 @@
 | Current version | 16.0.4 | 26.4.7 |
 | Release and patches | Regular | Regular |
 | Open Source | ✅ | ✅ |
-| Лицензия | CDDL | Apache License 2.0 |
+| License | CDDL | Apache License 2.0 |
 
 ## Single Sign On (SSO) and Federation
 
