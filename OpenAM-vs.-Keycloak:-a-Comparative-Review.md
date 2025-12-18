@@ -17,6 +17,7 @@
 |  | OpenAM | Keycloak |
 | --- | --- | --- |
 | Applications deployment behind an auth gateway | ✅ | ✅ |
+| API gateway control | ✅ [doc](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Add-Authorization-and-Protect-Your-Application-With-OpenAM-and-OpenIG-Stack) | ⛔️ |
 | Apache Web Server Policy Agent | ✅ | ⛔️ |
 | IIS Policy Agent | ✅ | ⛔️ |
 | J2EE Policy Agent (for Tomcat, Jetty, etc) | ✅ | ⛔️ |
@@ -105,6 +106,16 @@ Realm support for isolation of identities and authentication processes
 | PostgreSQL | ✅  | ✅ |
 | Flat file | ✅  | ⛔️ |
 | Custom identity repository | ✅ [doc](https://doc.openidentityplatform.org/openam/dev-guide/chap-customizing#sec-identity-repo-spi)  | ✅ [doc](https://www.keycloak.org/docs/latest/server_development/index.html#_user-storage-spi) |
+
+
+## Audit logging and Monitoring
+|  | **OpenAM** | **Keycloak** |
+| --- | --- | --- |
+| Audit Logging | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-audit-log-messages) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#configuring-auditing-to-track-events) |
+| HTTP-based Monitoring| ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-monitoring#monitoring-web-pages) | ✅ [doc](https://www.keycloak.org/server/management-interface) |
+| SNMP Monitoring | ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-monitoring#monitoring-snmp) | ⛔️ |
+| JMX Monitoring | ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-monitoring#monitoring-jmx) | ⛔️ |
+
 
 ## Architecture and Deployment
 
