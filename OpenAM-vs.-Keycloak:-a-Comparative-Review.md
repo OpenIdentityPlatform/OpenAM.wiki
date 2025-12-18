@@ -16,12 +16,11 @@
 
 |  | OpenAM | Keycloak |
 | --- | --- | --- |
-| Applications deployment behind an auth gateway | ✅ | ✅ |
+| Applications deployment behind an auth gateway | ✅ [doc](https://doc.openidentityplatform.org/openam/deployment-planning/chap-topologies#logical-topology) | ✅ [doc](https://www.krakend.io/docs/authorization/keycloak/) |
 | API gateway control | ✅ [doc](https://github.com/OpenIdentityPlatform/OpenAM/wiki/How-to-Add-Authorization-and-Protect-Your-Application-With-OpenAM-and-OpenIG-Stack) | ⛔️ |
-| Apache Web Server Policy Agent | ✅ | ⛔️ |
-| IIS Policy Agent | ✅ | ⛔️ |
-| J2EE Policy Agent (for Tomcat, Jetty, etc) | ✅ | ⛔️ |
-| ISS Policy Agent | ✅ | ⛔️ |
+| Apache Web Server Policy Agent | ✅ [doc](https://doc.openidentityplatform.org/openam/web-users-guide/chap-apache) | ⛔️ |
+| IIS Policy Agent | ✅ [doc](https://doc.openidentityplatform.org/openam/web-users-guide/chap-msiis-7) | ⛔️ |
+| J2EE Policy Agent (for Tomcat, Jetty, etc) | ✅ [doc](https://doc.openidentityplatform.org/openam/jee-users-guide/) | ⛔️ |
 | OAuth 2.0/OIDC federation | ✅ [Google example](https://www.keycloak.org/docs/latest/server_admin/index.html#_github)| ✅ [GitHub example](https://www.keycloak.org/docs/latest/server_admin/index.html#_github) |
 | SAMLv2 federation | ✅ [WordPress example](https://github.com/OpenIdentityPlatform/OpenAM/wiki/SAML-Authentication-in-WordPress-via-OpenAM)| ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_github) |
 
@@ -66,7 +65,7 @@ Realm support for isolation of identities and authentication processes
 
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
-| Realms support | ✅ | ✅ |
+| Realms support [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-realms) | ✅ | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_configuring-realms) |
 | Realm hierarchy | ✅ | ⛔️ |
 
 ## Interfaces
