@@ -113,7 +113,7 @@ Realm support for isolation of identities and authentication processes
 | Kubernetes support | ⚠️ StatefulSet  | ✅ Kubernetes Operator |
 | OpenShift template | ⛔️  | ⛔️ |
 | Docker container | ✅ [DockerHub](https://hub.docker.com/r/openidentityplatform/openam) | ✅ [doc](https://www.keycloak.org/server/containers) |
-| Has State | Stateful | Stateless |
+| [Has State](https://www.redhat.com/en/topics/cloud-native-apps/stateful-vs-stateless) | Stateful | Stateless |
 | Nodes shared state | ⛔️ | ✅ |
 | Nodes shared config | ⛔️ | ✅ |
 | Nodes separate config | ✅ | ⛔️ |
