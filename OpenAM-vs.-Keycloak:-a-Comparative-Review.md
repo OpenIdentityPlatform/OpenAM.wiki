@@ -10,6 +10,7 @@
 | Programming Language | Java | Java |
 | Supported Java version | 11+ LTS | 17+ LTS |
 | License | CDDL | Apache License 2.0 |
+| Multiple languages supported | ✅ | ✅ |
 
 ## Single Sign On (SSO) and Federation
 
@@ -20,8 +21,8 @@
 | IIS Policy Agent | ✅ | ⛔️ |
 | J2EE Policy Agent (for Tomcat, Jetty, etc) | ✅ | ⛔️ |
 | ISS Policy Agent | ✅ | ⛔️ |
-| OAuth 2.0/OIDC federation | ✅ | ✅ |
-| SAMLv2 federation | ✅ | ✅ |
+| OAuth 2.0/OIDC federation | ✅ [Google example](https://www.keycloak.org/docs/latest/server_admin/index.html#_github)| ✅ [GitHub example](https://www.keycloak.org/docs/latest/server_admin/index.html#_github) |
+| SAMLv2 federation | ✅ [WordPress example](https://github.com/OpenIdentityPlatform/OpenAM/wiki/SAML-Authentication-in-WordPress-via-OpenAM)| ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_github) |
 
 ### Authentication
 
@@ -73,19 +74,22 @@ Realm support for isolation of identities and authentication processes
 | --- | --- | --- |
 | Administrator GUI | ✅ | ✅ |
 | Admin REST API | ✅ | ✅ |
-| Admin UI customization | ⚠️ technically possible but requires significant effort | ✅ [doc](https://www.keycloak.org/ui-customization/creating-your-own-console) |
+| Admin UI customization | ⛔️ | ✅ [doc](https://www.keycloak.org/ui-customization/creating-your-own-console) |
 | Authentication GUI | ✅ | ✅ |
 | Authentication GUI customization | ✅ [doc](https://doc.openidentityplatform.org/openam/install-guide/chap-custom-ui) | ✅ [doc](https://www.keycloak.org/guides#ui-customization) |
 | Authentication REST API | ✅ [doc](https://doc.openidentityplatform.org/openam/dev-guide/chap-client-dev#sec-rest) | ⛔️ |
 
-## Authentication sessions
+## Authentication Sessions
 
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
-| Stateful | ✅  random session ID | ✅ JWT |
-| Stateless | ✅ JWT | ✅ JWT |
+| [Stateful][1] | Random session ID |  |
+| [Stateless][1] | JWT | JWT |
 | REST Security Token Service | ✅  | ✅ |
 | SOAP Security Token Service | ✅  | ⛔️ |
+
+[1]:https://github.com/OpenIdentityPlatform/OpenAM/wiki/Stateful-vs-Stateless-Authentication
+
 
 ## Identity Repositories
 
@@ -104,11 +108,16 @@ Realm support for isolation of identities and authentication processes
 
 ## Architecture and Deployment
 
-|  | OpenAM | Keycloak |
+|  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
-| Kubernetes support | ⚠️ StatefulSet using Docker container  | ✅ Kubernetes Operator |
-| Has state | Stateful | Stateless |
-| Replication between nodes | ✅  | ⛔️ |
+| Kubernetes support | ⚠️ StatefulSet  | ✅ Kubernetes Operator |
+| OpenShift template | ⛔️  | ⛔️ |
+| Docker container | ✅ [DockerHub](https://hub.docker.com/r/openidentityplatform/openam) | ✅ [doc](https://www.keycloak.org/server/containers) |
+| Has State | Stateful | Stateless |
+| Nodes shared state | ⛔️ | ✅ |
+| Nodes shared config | ⛔️ | ✅ |
+| Nodes separate config | ✅ | ⛔️ |
+
 
 ## Useful Links
 
