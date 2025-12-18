@@ -1,7 +1,5 @@
 ## General Information
 
----
-
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
 | Initial release | 2008 | 2014 |
@@ -9,6 +7,8 @@
 | Current version | 16.0.4 | 26.4.7 |
 | Release and patches | Regular | Regular |
 | Open Source | ✅ | ✅ |
+| Programming Language | Java | Java |
+| Supported Java version | 11+ LTS | 17+ LTS |
 | License | CDDL | Apache License 2.0 |
 
 ## Single Sign On (SSO) and Federation
@@ -52,6 +52,8 @@ Supported authentication methods:
 | Recovery codes authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/admin-guide/chap-auth-services#authn-mfa-accessing-recovery-codes) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_recovery-codes) |
 | WebAuthn | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#webauthn-registration-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#webauthn_server_administration_guide) |
 | X509 certificate authentication | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-auth-modules#certificate-module-ref) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#_x509) |
+| Custom authentication provider| ✅ [doc](https://doc.openidentityplatform.org/openam/dev-guide/chap-customizing#sec-auth-spi) | ✅ [doc](https://www.keycloak.org/docs/latest/server_development/index.html#implementing-an-authenticator) |
+
 
 ## Isolation (realms)
 
