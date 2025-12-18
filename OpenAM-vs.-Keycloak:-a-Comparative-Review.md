@@ -1,5 +1,3 @@
-# OpenAM vs. Keycloak: a Comparative Review
-
 ## General Information
 
 ---
