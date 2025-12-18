@@ -109,6 +109,7 @@ Realm support for isolation of identities and authentication processes
 
 
 ## Audit logging and Monitoring
+
 |  | **OpenAM** | **Keycloak** |
 | --- | --- | --- |
 | Audit Logging | ✅ [doc](https://doc.openidentityplatform.org/openam/reference/chap-audit-log-messages) | ✅ [doc](https://www.keycloak.org/docs/latest/server_admin/index.html#configuring-auditing-to-track-events) |
