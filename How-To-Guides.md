@@ -1,1 +1,1 @@
-see https://github.com/OpenIdentityPlatform/OpenAM/wiki#how-to-guides
+See [OpenAM How-To Guides](https://doc.openidentityplatform.org/openam/how-to/index).

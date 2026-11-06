@@ -1,9 +1,5 @@
-Open the administrator console. In the top menu, select Configure → Global Services.
+This article has moved to the Open Identity Platform documentation site:
 
-![OpenAM Global Services](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/4-global-services.png)
+[How to Enable CORS](https://doc.openidentityplatform.org/openam/how-to/how-to-enable-cors).
 
-Next, go to CORS Settings and enable CORS support
-
-![OpenAM CORS settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-spa-oauth2/5-cors-settings.png)
-
-Pres the `Save Changes` button.
+Please use the documentation site for the current version.

@@ -1,119 +1,53 @@
-# How to Use Apache Cassandra as User and Session DataStore in OpenAM
+This article has moved to the Open Identity Platform documentation site:
 
-## Introduction
-One of the performance bottlenecks of authentication is User DataStore. This becomes noticeable when the total number of user accounts exceeds `4 000 000`.
+[How to Use Apache Cassandra as User and Session DataStore in OpenAM](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam).
 
-To maintain acceptable performance, the most obvious solution is to scale User DataStore horizontally or vertically. But with an increasing amount of data, DataStore scaling does not affect performance.
+Please use the documentation site for the current version.
 
-With the increasing load on the authentication system, the most obvious solution is to scale horizontally or vertically the number of user repository nodes.
+<a name="how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam"></a>
 
-Another alternative solution is to use storage specifically designed for working with large amounts of data. One of such storages is [Apache Cassandra](https://cassandra.apache.org/). It has proved itself as a high-availability and high-performance datastore.
+**[How to Use Apache Cassandra as User and Session DataStore in OpenAM](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam)**
 
-# Prepare Apache Cassandra 
+<a name="introduction"></a>
 
-Allow materialized views for Cassandra 4+ (in version 3 enabled by default) in conf/cassandra.yaml:
-```yaml
-# Enables materialized view creation on this node.
-# Materialized views are considered experimental and are not recommended for production use.
-enable_materialized_views: true
-```
+**[Introduction](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-introduction)**
 
-## Prepare Apache Cassandra to use as User DataStore
+<a name="prepare-apache-cassandra"></a>
 
-Сreate the corresponding Keyspaces and tables, for each OpenAM realm, from template [import.cql](https://raw.githubusercontent.com/OpenIdentityPlatform/OpenAM/master/openam-cassandra/openam-cassandra-datastore/src/test/resources/cassandra/import.cql)  
-```bash
-bin/cqlsh -f import.cql
-```
-## Prepare Apache Cassandra to use as CTS
+**[Prepare Apache Cassandra](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-prepare-apache-cassandra)**
 
-Сreate the corresponding Keyspaces and tables, for OpenAM CTS, from template [schema.cqlsh](https://raw.githubusercontent.com/OpenIdentityPlatform/OpenAM/master/openam-cassandra/openam-cassandra-cts/src/test/resources/schema.cqlsh)  
-```bash
-bin/cqlsh -f schema.cqlsh
-```
+<a name="prepare-apache-cassandra-to-use-as-user-datastore"></a>
 
+**[Prepare Apache Cassandra to use as User DataStore](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-prepare-apache-cassandra-to-use-as-user-datastore)**
 
-# OpenAM Setup
+<a name="prepare-apache-cassandra-to-use-as-cts"></a>
 
-Add cassandra contact-points info in bin/setenv.sh and restart OpenAM:
-```bash
-export CATALINA_OPTS=" ... \
--Ddatastax-java-driver.basic.contact-points.0=ip1:9042 \
--Ddatastax-java-driver.basic.contact-points.1=ip2:9042 \
--Ddatastax-java-driver.basic.load-balancing-policy.local-datacenter=datacenter1 \
--Ddatastax-java-driver.advanced.auth-provider.class=PlainTextAuthProvider \
--Ddatastax-java-driver.advanced.auth-provider.username=user \
--Ddatastax-java-driver.advanced.auth-provider.password=password \
-"
-```
+**[Prepare Apache Cassandra to use as CTS](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-prepare-apache-cassandra-to-use-as-cts)**
 
-## OpenAM create DataStore
+<a name="openam-setup"></a>
 
-Open OpenAM administration console, goto `Realms` select target realm, then goto `DataStores` and create new DataStore.
+**[OpenAM Setup](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-openam-setup)**
 
-![OpenAM Create Cassandra DataStore](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/cassandra/create-datastore.png)
+<a name="openam-create-datastore"></a>
 
-Then setup following settings:
+**[OpenAM create DataStore](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-openam-create-datastore)**
 
-### Server settings
+<a name="server-settings"></a>
 
-|Setting|Value|
-|-------|---------------------------------------------------|
-|Servers|don't use (leave blank)|
-|User name|don't use (leave blank)|
-|Password| don't use (leave blank)|
-|Password (confirm)| don't use (leave blank)|
-|Keyspace| Cassandra keyspace for this realm `realm_name`|
+**[Server settings](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-server-settings)**
 
-### Plugin configuration
+<a name="plugin-configuration"></a>
 
-|Setting|Value|
-|-------|---------------------------------------------------|
-|Database Repository Plugin Class Name| `org.openidentityplatform.openam.cassandra.Repo` |
-|Tables|`group=group`<br>`user=user`<br>`realm=realm`|
-|Operations| `realm=read,create,edit,delete,service`<br>` group=read,create,edit,delete`<br> `user=read,create,edit,delete,service`|
+**[Plugin configuration](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-plugin-configuration)**
 
-### User Configuration
+<a name="user-configuration"></a>
 
-|Setting|Value|
-|-------|---------------------------------------------------|
-|TTL|`realm:attr1=86400`<br>` user:attr2=86400` <br> `group:attr3=86400`|
-|Attribute Name of User Status|inetuserstatus|
-|User Status Active Value|Active|
+**[User Configuration](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-user-configuration)**
 
-### Group Configuration
-|Setting|Value|
-|-------|---------------------------------------------------|
-|Attribute Name for Group Membership|memberOf|
+<a name="group-configuration"></a>
 
-Click the `Save` button
+**[Group Configuration](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-group-configuration)**
 
-You can check datastore. Goto `Subjects -> Users` and create a new user account. For example:
+<a name="openam-cts-setup"></a>
 
-![OpenAM Create Cassandra User Account](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/cassandra/create-user.png)
-
-Click `Save` and make sure, the record exists in Cassandra:
-
-```
-cassandra@cqlsh:realm_name> SELECT * FROM realm_name.values ;
-
-```
-
-## OpenAM CTS Setup
-
-Add cassandra external CTS settings in bin/setenv.sh:
-```bash
-export CATALINA_OPTS=" ... \
--Dorg.forgerock.openam.sm.datalayer.module.CTS_ASYNC=org.openidentityplatform.openam.cassandra.CTSAsyncConnectionModule  \
--Dorg.forgerock.openam.sm.datalayer.module.CTS_MAX_SESSION_TIMEOUT_WORKER=org.openidentityplatform.openam.cassandra.CTSConnectionModule  \
--Dorg.forgerock.openam.sm.datalayer.module.CTS_SESSION_IDLE_TIMEOUT_WORKER=org.openidentityplatform.openam.cassandra.CTSConnectionModule  \
--Dorg.forgerock.openam.sm.datalayer.module.CTS_EXPIRY_DATE_WORKER=org.openidentityplatform.openam.cassandra.CTSConnectionModule  \
--Dorg.forgerock.services.cts.store.root.suffix=cts.tokens  \
-"
-```
-
-restart OpenAM, login and check session info in Cassandra
-
-```
-cassandra@cqlsh:cts> SELECT * FROM cts.tokens ;
-
-```
+**[OpenAM CTS Setup](https://doc.openidentityplatform.org/openam/how-to/how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam#how-to-use-apache-cassandra-as-user-and-session-datastore-in-openam-openam-cts-setup)**

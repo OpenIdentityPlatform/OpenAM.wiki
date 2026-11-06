@@ -1,105 +1,25 @@
-# OpenAM Monitoring Using Prometheus
+This article has moved to the Open Identity Platform documentation site:
 
-## Preface
+[OpenAM Monitoring Using Prometheus](https://doc.openidentityplatform.org/openam/how-to/openam-monitoring-using-prometheus).
 
-[OpenAM](https://github.com/OpenIdentityPlatform/OpenAM) can expose SNMP metrics. To expose these metrics to Prometheus we will use [snmp_exporter](https://github.com/prometheus/snmp_exporter) tool, provided by the Prometheus community.
+Please use the documentation site for the current version.
 
-To follow the current manual Docker and Docker Compose should be installed 
+<a name="openam-monitoring-using-prometheus"></a>
 
-Configuration files located in this project [https://github.com/maximthomas/openam-prometheus](https://github.com/maximthomas/openam-prometheus) 
+**[OpenAM Monitoring Using Prometheus](https://doc.openidentityplatform.org/openam/how-to/openam-monitoring-using-prometheus)**
 
-Just clone it and run with docker-compose:
+<a name="preface"></a>
 
-```bash
-git clone https://github.com/maximthomas/openam-prometheus.git
-```
-```bash
-cd ./openam-prometheus
-```
+**[Preface](https://doc.openidentityplatform.org/openam/how-to/openam-monitoring-using-prometheus#openam-monitoring-using-prometheus-preface)**
 
-```bash
-docker-compose up
-```
+<a name="setup-openam-and-snmp-monitoring"></a>
 
+**[Setup OpenAM and SNMP Monitoring](https://doc.openidentityplatform.org/openam/how-to/openam-monitoring-using-prometheus#openam-monitoring-using-prometheus-setup-openam-and-snmp-monitoring)**
 
-## Setup OpenAM and SNMP Monitoring
+<a name="setup-snmp-exporter"></a>
 
-Open OpenAM URL and create a basic configuration (see [OpenAM Quick Start Gude](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Quick-Start-Guide))
+**[Setup SNMP Exporter](https://doc.openidentityplatform.org/openam/how-to/openam-monitoring-using-prometheus#openam-monitoring-using-prometheus-setup-snmp-exporter)**
 
-Enable SNMP in OpenAM. Login into OpenAM console, goto **Configure -> Global Services -> Monitoring**
+<a name="setup-prometheus"></a>
 
-![OpenAM monitoring](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/openam-monitoring.png)
-
-Enable checkboxes **Monitoring Status** and **Monitoring SNMP interface status**
-
-Restart OpenAM instance
-
-## Setup SNMP Exporter
-
-Open SNMP exporter URL
-
-[http://localhost:9116/](http://localhost:9116/)
-
-![SNMP exporter](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/snmp-exporter.png)
-
-Fill the fields:
-Target: OpenAM hostname and port, for example `openam:8085`
-Module: SNMP exporter module, for example `openam`
-
-Press the Submit, then you should see something like this:
-
-```
-# HELP authenticationFailureCount Count of unsuccessful authentications - 1.3.6.1.4.1.42.2.230.3.1.1.2.1.10.2
-# TYPE authenticationFailureCount counter
-authenticationFailureCount 0
-# HELP authenticationFailureRate Current Auth failure rate / second based on a fixed preconfigured window. - 1.3.6.1.4.1.42.2.230.3.1.1.2.1.10.4
-# TYPE authenticationFailureRate gauge
-authenticationFailureRate 0
-# HELP authenticationSuccessCount Count of successful authentications - 1.3.6.1.4.1.42.2.230.3.1.1.2.1.10.1
-# TYPE authenticationSuccessCount counter
-authenticationSuccessCount 0
-# HELP authenticationSuccessRate Current Auth success rate / second based on a fixed preconfigured window. - 1.3.6.1.4.1.42.2.230.3.1.1.2.1.10.3
-# TYPE authenticationSuccessRate gauge
-authenticationSuccessRate 0
-# HELP averageDuration Average duration of tokens of the specified type in OpenAM in seconds - 1.3.6.1.4.1.36733.1.2.3.5.1.2
-# TYPE averageDuration counter
-averageDuration{tokenTableIndex="1"} 1532
-averageDuration{tokenTableIndex="10"} 0
-averageDuration{tokenTableIndex="11"} 0
-averageDuration{tokenTableIndex="12"} 0
-averageDuration{tokenTableIndex="13"} 0
-averageDuration{tokenTableIndex="14"} 0
-averageDuration{tokenTableIndex="15"} 0
-averageDuration{tokenTableIndex="16"} 340
-......
-```
-
-
-## Setup Prometheus
-
-If you have an existing prometheus instance add to `prometheus.yml` job `openam` with a target to SNMP exporter host and port:
-
-```yaml
-  - job_name: "openam"
-    params:
-      target: ["openam:8085"]
-      module: ["openam"]
-    metrics_path: /snmp
-    static_configs:
-      - targets: ["snmp-exporter:9116"]
-```
-
-Run Prometheus and check targets:
-
-[http://localhost:9090/targets](http://localhost:9090/targets)
-You should see something like this:
-
-![Prometheus target](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/prometheus-target.png)
-
-Then go to Graph and you will be able to add OpenAM metrics to monitor.
-
-[http://localhost:9090/graph](http://localhost:9090/graph)
-
-![Prometheus graph](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/openam-prometheus/prometheus-graph.png)
-
-If you have any additional questions, [feel free to ask us](https://github.com/OpenIdentityPlatform/OpenAM/discussions)!
+**[Setup Prometheus](https://doc.openidentityplatform.org/openam/how-to/openam-monitoring-using-prometheus#openam-monitoring-using-prometheus-setup-prometheus)**

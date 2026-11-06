@@ -1,51 +1,47 @@
+This article has moved to the Open Identity Platform documentation site:
 
-# ReCaptcha Authentication Module
-ReCaptcha authentication module allows use Google ReCaptcha to make sure that authenticating user is a real person and not a Robot.
+[Captcha module](https://doc.openidentityplatform.org/openam/how-to/captcha-module).
 
-This module included in OpenAM distribution since [14.1.1 version](https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/14.1.1)
+Please use the documentation site for the current version.
 
-To use this module, at first you should receive recevie ReCaptcha's **key** and **secret key** from **Google**.
+<a name="recaptcha-authentication-module"></a>
 
-## Setup Authentication Module Gobally
-To configure the [[reCaptcha module]] globally in the AM console, navigate to [[Configuration]] > [[Authentication]], and then, click **ReCaptcha**.
-Module settings are shown on the picture below:
-![ReCaptcha Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/recaptcha/recaptcha-settings.png)
+**[ReCaptcha Authentication Module](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-recaptcha-authentication-module)**
 
-## Setup Authentication Chain
+<a name="setup-authentication-module-gobally"></a>
 
-![ReCaptcha Authentication Chain](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/recaptcha/recaptcha-auth-chain.png)
-In this picture, at first, user solves recaptcha, and then recaptcha module allows him to authenticate in DataStore authentication module.
-As there is no Pricipal at authentication chain start, if user solves ReCaptcha, it returns ignore and skips user to DataStore authentication module.
-If users does not solve ReCaptcha, authentication starts over.
+**[Setup Authentication Module Gobally](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-setup-authentication-module-gobally)**
 
-## [[ssoadm]] service name: **sunAMAuthReCaptchaService**
+<a name="setup-authentication-chain"></a>
 
-### Key
-Specifies the key, obtained from Google in ReCaptcha administartion console
+**[Setup Authentication Chain](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-setup-authentication-chain)**
 
-[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.key**
+<a name="ssoadm-service-name-sunamauthrecaptchaservice"></a>
 
-### Secret Key
-Specifies the secret key, obtained from Google in ReCaptcha administartion console
+**[
+ssoadm service name: sunAMAuthReCaptchaService
+](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-ssoadm-service-name-sunamauthrecaptchaservice)**
 
-[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.secret**
+<a name="key"></a>
 
-### ReCaptcha JavaScript URL
-Google's ReCaptcha JavaScript library URL
+**[Key](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-key)**
 
-[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.jsUrl**
+<a name="secret-key"></a>
 
-### ReCaptcha Verify URL
-Google's ReCaptcha verification endpoint
+**[Secret Key](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-secret-key)**
 
-[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.verifyUrl**
+<a name="recaptcha-javascript-url"></a>
 
-### ReCaptcha Verify URL connect timeout
-Google's ReCaptcha verification endpoint connect timeout (default 1500 ms)
+**[ReCaptcha JavaScript URL](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-recaptcha-javascript-url)**
 
-[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.connect.timeout**
+<a name="recaptcha-verify-url"></a>
 
-### ReCaptcha Verify URL read timeout
-Google's ReCaptcha verification endpoint read timeout (default 2500 ms)
+**[ReCaptcha Verify URL](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-recaptcha-verify-url)**
 
-[[ssoadm]] attribute: **org.openidentityplatform.openam.authentication.modules.recaptcha.ReCaptcha.read.timeout**
+<a name="recaptcha-verify-url-connect-timeout"></a>
+
+**[ReCaptcha Verify URL connect timeout](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-recaptcha-verify-url-connect-timeout)**
+
+<a name="recaptcha-verify-url-read-timeout"></a>
+
+**[ReCaptcha Verify URL read timeout](https://doc.openidentityplatform.org/openam/how-to/captcha-module#captcha-module-recaptcha-verify-url-read-timeout)**

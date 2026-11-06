@@ -1,55 +1,17 @@
-## Preface
+This article has moved to the Open Identity Platform documentation site:
 
-If your organization uses Microsoft Active Directory for user storage, it is a good practice to use Active Directory user accounts to authenticate in all your enterprise applications. OpenAM supports Microsoft Active Directory 
+[How To Setup Active Directory Authentication In OpenAM](https://doc.openidentityplatform.org/openam/how-to/how-to-setup-active-directory-authentication-in-openam).
 
-But setting up Microsoft Active Directory as a user data store could be tricky. In this article, we'll help you to set up user data store in OpenAM
+Please use the documentation site for the current version.
 
-## Setup Active Directory User Data Store
+<a name="preface"></a>
 
-Enterprise users should be in a separate realm. 
+**[Preface](https://doc.openidentityplatform.org/openam/how-to/how-to-setup-active-directory-authentication-in-openam#how-to-setup-active-directory-authentication-in-openam-preface)**
 
----
+<a name="setup-active-directory-user-data-store"></a>
 
-**NOTE**
+**[Setup Active Directory User Data Store](https://doc.openidentityplatform.org/openam/how-to/how-to-setup-active-directory-authentication-in-openam#how-to-setup-active-directory-authentication-in-openam-setup-active-directory-user-data-store)**
 
-*Of course, you can use an existing realm or even use different data stores in a single realm in OpenAM. But in this manual, we will create a separate realm and a sigle data store for employees*
+<a name="test-data-store-and-authentication"></a>
 
----
-
-So login in OpenAM console as amadmin and create realm `/staff`. Delete default user Data Store in `/staff` realm.
-
-Then create Active Directory data store with type Active Directory.
-
-There are the most important settings in a table below:
-
-| Setting | Value|
-|-|-|
-|**Ldap Server**| AD host and port, for example: ad.example.com:389 |
-|**LDAP Bind DN** | Bund DN or user name for AD, for example `EXAMPLE\Administrator` |
-|**LDAP Bind Password** | Bind DN password|
-|**LDAP Organization DN** | DN where users are located DC=ad,DC=example,DC=com|
-|**LDAP Connection Pool Maximum Size** | 128|
-|**Attribute Name Mapping** | uid=sAMAccountName <br> userPassword=unicodePwd|
-|**LDAPv3 Plug-in Supported Types and Operations** | user=read <br> group=read <br> realm=read |
-|**LDAP Users Search Attribute:** | sAMAccountName |
-|**LDAP Users Search Filter** | (objectclass=person)|
-|**DN Cache** | Enabled |
-
-
-## Test Data Store and Authentication
-
-If you set all settings correctly, you should see user account form your active directory, in Subjects tab in the realm.
-
-Then test authentication:
-Open OpenAM URL in your browser, for example
-
-For XUI:
-
-[http://openam.example.org:8080/openam/XUI/?org=/staff#login/](http://openam.example.org:8080/openam/XUI/?org=/staff#login/)
-
-For legacy UI:
-
-[http://openam.example.org:8080/openam/UI/Login?org=/staff](http://openam.example.org:8080/openam/UI/Login?org=/staff)
-
-Enter your Active Directory credentials, and you should be successfully authenticated
-
+**[Test Data Store and Authentication](https://doc.openidentityplatform.org/openam/how-to/how-to-setup-active-directory-authentication-in-openam#how-to-setup-active-directory-authentication-in-openam-test-data-store-and-authentication)**

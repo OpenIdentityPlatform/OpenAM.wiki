@@ -1,35 +1,29 @@
+This article has moved to the Open Identity Platform documentation site:
 
-# Legacy UI
-## For one instance in cluster
+[How to disable XUI by default](https://doc.openidentityplatform.org/openam/how-to/how-to-disable-xui-by-default).
 
-Goto [[Configuration]] > [[Servers and Sites]] > [[Default Server Settings]] > [[Advanced]] and add:
+Please use the documentation site for the current version.
 
-``` 
-XUI.enable=false
-```
+<a name="legacy-ui"></a>
 
-or change java system property:
+**[Legacy UI](https://doc.openidentityplatform.org/openam/how-to/how-to-disable-xui-by-default#how-to-disable-xui-by-default-legacy-ui)**
 
-``` bash
--DXUI.enable=false
-```
+<a name="for-one-instance-in-cluster"></a>
 
-## For all instances in cluster 
+**[For one instance in cluster](https://doc.openidentityplatform.org/openam/how-to/how-to-disable-xui-by-default#how-to-disable-xui-by-default-for-one-instance-in-cluster)**
 
-Goto [[Configuration]] > [[Servers and Sites]] > Select server > [[Advanced]] and add:
+<a name="for-all-instances-in-cluster"></a>
 
-``` 
-XUI.enable=false
-```
+**[For all instances in cluster](https://doc.openidentityplatform.org/openam/how-to/how-to-disable-xui-by-default#how-to-disable-xui-by-default-for-all-instances-in-cluster)**
 
-# XUI Interface
-## For one instance in cluster
-Goto [[Deployment]] > [[Servers]] > Choose server > [[Advanced]] and add:
-``` 
-XUI.enable=false
-```
-## For all instances in cluster 
-Goto [[Configure]] > [[Server Defaults]] > [[Advanced]] and add:
-``` 
-XUI.enable=false
-```
+<a name="xui-interface"></a>
+
+**[XUI Interface](https://doc.openidentityplatform.org/openam/how-to/how-to-disable-xui-by-default#how-to-disable-xui-by-default-xui-interface)**
+
+<a name="for-one-instance-in-cluster-1"></a>
+
+**[For one instance in cluster](https://doc.openidentityplatform.org/openam/how-to/how-to-disable-xui-by-default#how-to-disable-xui-by-default-for-one-instance-in-cluster-1)**
+
+<a name="for-all-instances-in-cluster-1"></a>
+
+**[For all instances in cluster](https://doc.openidentityplatform.org/openam/how-to/how-to-disable-xui-by-default#how-to-disable-xui-by-default-for-all-instances-in-cluster-1)**

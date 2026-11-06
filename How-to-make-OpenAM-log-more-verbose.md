@@ -1,1 +1,5 @@
-To make OpenAM log more verbose please add **-Dcom.iplanet.services.debug.level=message** to Tomcat's **setenv.sh** file. Hope this will help to figure out the cause of the problem
+This article has moved to the Open Identity Platform documentation site:
+
+[How to make OpenAM log more verbose](https://doc.openidentityplatform.org/openam/how-to/how-to-make-openam-log-more-verbose).
+
+Please use the documentation site for the current version.

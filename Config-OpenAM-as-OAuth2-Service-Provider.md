@@ -1,5 +1,5 @@
-* [[Login via Facebook OAuth2 Identity Provider]]
-* [[Login via MSLiveID OAuth2 Identity Provider]]
-* [[Login via VK OAuth2 Identity Provider]]
-* [[Login via Odnoklassniki OAuth2 Identity Provider]]
-* [[Login via "Госуслуги РФ" OAuth2 Identity Provider]]
+This article has moved to the Open Identity Platform documentation site:
+
+[Config OpenAM as OAuth2 Service Provider](https://doc.openidentityplatform.org/openam/how-to/config-openam-as-oauth2-service-provider).
+
+Please use the documentation site for the current version.

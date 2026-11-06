@@ -1,50 +1,33 @@
-- [Introduction](#introduction)
-- [Implementation](#implementation)
-- [Pros and Cons](#pros-and-cons)
-- [Conclusion](#conclusion)
+This article has moved to the Open Identity Platform documentation site:
 
-## Introduction
+[Login and Password Authentication](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication).
 
-The following article is intended for newbies, who want to develop authentication for their services. In the article, we will look at the most common authentication method - login and password authentication, its implementation, advantages, and disadvantages.
+Please use the documentation site for the current version.
 
-**Authentication** is an identity verification process. For software, authentication is used for verifying the identities of users or client applications. The most common way to authenticate users is login and password authentication.
+<a name="introduction"></a>
 
-User login could be public but the password should be only in the user's memory (and not on a piece of paper under the keyboard or taped to the monitor!) and used for verification than login belongs to the only user who knows the password.
+**[Introduction](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication#login-and-password-authentication-introduction)**
 
-## Implementation
+<a name="implementation"></a>
 
-User identity data usually stored in a user database. And the only authentication system should have access to the database to minimize the risk of credentials leak.
+**[Implementation](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication#login-and-password-authentication-implementation)**
 
-Login in user database stored in plaintext to quick search for the user account. Password should be stored as its hash and never in plaintext. During authentication, the hash of the password entered by the user is calculated, compared with the value stored in the database and, if the values match, authentication is successful.
+<a name="password-hashing"></a>
 
-### Password Hashing
+**[Password Hashing](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication#login-and-password-authentication-password-hashing)**
 
-To store a password in a database relatively secure, not the password itself is stored in the database, but password hash. The hash is calculated by the formula: `password_hash = hash(password)`. To slow-down dictionary password attack, it is necessary to add so-called **salt** to password. **Salt** - is a random value, stored within the password hash. And password hash is calculated with function from password itself and hash `password_hash = hash(password, salt)`. More information about salt in Wikipedia:  [Salt_(cryptography)](https://en.wikipedia.org/wiki/Salt_(cryptography)).
+<a name="database-authentication"></a>
 
-### Database Authentication
+**[Database Authentication](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication#login-and-password-authentication-database-authentication)**
 
-Some databases support internal authentication. In this case, the database itself is responsible for login and password authentication. Authentication service sends authentication request with login and password to the database, and the database returns authentication result: whether it is successful or not. For example, such an approach uses Microsoft Active Directory.
+<a name="implementation-tips"></a>
 
-### Implementation Tips
+**[Implementation Tips](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication#login-and-password-authentication-implementation-tips)**
 
-- If authentication was failed, do not tell users whether login exists or not
-- Implement user account lock policy to prevent possible password brute force
-- Use strong hashing function for example `[bcrypt](https://en.wikipedia.org/wiki/Bcrypt)`, `[scrypt](https://en.wikipedia.org/wiki/Scrypt)`  or `[PBKDF2](https://en.wikipedia.org/wiki/PBKDF2)`to prevent hash passwords reverse engineering in case user credentials database was stolen
-- Use salt when hashing a password
+<a name="pros-and-cons"></a>
 
-## Pros and Cons
+**[Pros and Cons](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication#login-and-password-authentication-pros-and-cons)**
 
-Pros:
+<a name="conclusion"></a>
 
-- relatively simple implementation
-
-Cons:
-
-- the need for users to remember a password for each service.
-- the need to implement additional service to recover/change password
-- the security policy of some organizations requires periodic password changes, which impairs user experience
-- the password could be stolen using fishing or social engineering
-
-## Conclusion
-
-Login and password authentication is the most common way to authenticate users, but it is also one of the most insecure, so it is recommended to use authentication without a password (login through social networks, biometrics, use of hardware security keys), or strengthen security by using the second authentication factor.
+**[Conclusion](https://doc.openidentityplatform.org/openam/how-to/login-and-password-authentication#login-and-password-authentication-conclusion)**

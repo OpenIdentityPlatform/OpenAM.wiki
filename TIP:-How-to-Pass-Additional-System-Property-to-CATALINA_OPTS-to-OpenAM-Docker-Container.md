@@ -1,8 +1,5 @@
-Sometimes it is necessary to append a new system property to existing CATALINA_OTPS environment variable, for example -DXUI.enable=false
+This article has moved to the Open Identity Platform documentation site:
 
-You could do this with the following command:
+[How to Pass Additional System Property to CATALINA_OPTS to OpenAM Docker Container](https://doc.openidentityplatform.org/openam/how-to/how-to-pass-additional-system-property-to-catalina-opts-to-openam-docker-container).
 
-```bash
-docker run --rm -h openam.example.org -p 8080:8080 --network openam --name openam openidentityplatform/openam \
- "sh" "-c" "CATALINA_OPTS=\"\$CATALINA_OPTS -DXUI.enable=false\" && /usr/local/tomcat/bin/catalina.sh run"
-```
+Please use the documentation site for the current version.

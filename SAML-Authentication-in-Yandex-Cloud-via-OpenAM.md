@@ -1,134 +1,57 @@
-[Russian version](https://github.com/OpenIdentityPlatform/OpenAM/wiki/%D0%90%D1%83%D1%82%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BF%D0%BE-%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D1%83-SAML-%D1%81-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E-OpenAM-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B5-Yandex-Cloud)
-# Getting started
+This article has moved to the Open Identity Platform documentation site:
 
-To configure SAML authentication, there are the following prerequisites:
+[SAML Authentication in Yandex Cloud via OpenAM](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam).
 
-1. Docker platform installed and running Docker Engine
-2. Locally running OpenAM instance. To launch OpenAM, run the following command.
+Please use the documentation site for the current version.
 
-```bash
-docker run -h openam.example.org -p 8080:8080 --name openam openidentityplatform/openam
-```
+<a name="getting-started"></a>
 
-Detailed description of the installation and initial configuration of OpenAM at [this link](https://github.com/OpenIdentityPlatform/OpenAM/wiki/Quick-Start-Guide) 
+**[Getting started](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-getting-started)**
 
-# Setting up Federation in OpenAM
+<a name="setting-up-federation-in-openam"></a>
 
-## Create and Configure Identity Provider in OpenAM
+**[Setting up Federation in OpenAM](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-setting-up-federation-in-openam)**
 
-1. Open the administration console
-2. Goto desired realm
-3. Select **Configure SAMLv2 Provider** in the Common Tasks section
+<a name="create-and-configure-identity-provider-in-openam"></a>
 
-![OpenAM Realm Common Tasks](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/realm-common-tasks.png)
+**[Create and Configure Identity Provider in OpenAM](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-create-and-configure-identity-provider-in-openam)**
 
-4. Then **Create Hosted Identity Provider**
+<a name="setting-up-the-user-mapping-in-openam"></a>
 
-![Configure SAML v2 Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/configure-saml-provider.png)
+**[Setting up the User Mapping in OpenAM](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-setting-up-the-user-mapping-in-openam)**
 
-5. Select a Signing Key (for demonstration purposes we will use **test**), enter the Circle of Trust name, and then map user's attributes to OpenAM. For demonstration users will be mapped by email.
+<a name="creating-openam-users"></a>
 
-![Configure SAML Identity Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/configure-saml-identity-provider.png)
+**[Creating OpenAM Users](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-creating-openam-users)**
 
-6. Press the Configure button.
+<a name="creating-and-setting-up-a-federation-in-yandex-cloud-organization"></a>
 
-## Setting up the User Mapping in OpenAM
+**[Creating and Setting up a Federation in Yandex Cloud Organization](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-creating-and-setting-up-a-federation-in-yandex-cloud-organization)**
 
-1. Open the administration console
-2. Goto desired realm
-3. From the menu on the left, select the Applications section and navigate to SAML 2.0
-4. In the Entity Providers list select `http://openam.example.org:8080/openam`
-5. On the Assertion Content tab, under **NameID Format** in the **NameID Value Map** list, add the element `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified=mail`
-6. Press the Save button
+<a name="create-a-federation"></a>
 
-## Creating OpenAM Users
+**[Create a Federation](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-create-a-federation)**
 
-1. Open the administration console
-2. Goto desired realm
-3. Create a new user and fill the Email Address attribute
+<a name="add-certificates"></a>
 
-# Creating and Setting up a Federation in Yandex Cloud Organization
+**[Add Certificates](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-add-certificates)**
 
-## Create a Federation
+<a name="creating-a-remote-service-provider-в-openam"></a>
 
-1. Gotot [Yandex Cloud Organization](https://org.cloud.yandex.ru/).
-2. On the left panel choose [Federations](https://org.cloud.yandex.ru/federations) .
-3. Click the **Create Federation** button.
-4. Give your federation a name. It must be unique within the folder.
-5. You can also add a description, if required.
-6. In the Cookie lifetime field, specify the time before the browser asks the user to re-authenticate.
-7. In the **IdP Issuer** field, enter a link to the OpenAM: `http://openam.example.org:8080/openam`
-8. In the Link to the **IdP login page** field, enter a link: `http://openam.example.org:8080/openam/SSORedirect/metaAlias/idp`    
-11. Click the **Create federation** button.
+**[Creating a Remote Service Provider в OpenAM](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-creating-a-remote-service-provider-в-openam)**
 
-## Add Certificates
+<a name="creating-a-metadata-file-for-openam"></a>
 
-While authenticating, the Cloud Organization service should be able to verify the IdP server certificate. To enable this, add the certificate to the federation:
+**[Creating a Metadata file for OpenAM](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-creating-a-metadata-file-for-openam)**
 
-1. Open the OpenAM link `http://openam.example.org:8080/openam/saml2/jsp/exportmetadata.jsp` and copy the `ds:X509Certificate` tag value
-2. Save the certificate in a text file with a `.cer` extension in the following format:
+<a name="creating-a-service-provider-in-openam"></a>
 
-```bash
-----BEGIN CERTIFICATE-----
-<value ds:X509Certificate>
-----END CERTIFICATE-----
-```
+**[Creating a Service Provider in OpenAM](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-creating-a-service-provider-in-openam)**
 
-1. In the left panel, select [Federations](https://org.cloud.yandex.ru/federations).
-2. Click the the federation for which you want to add the certificate.
-3. At the bottom of the page, click **Adding a certificate**.
-4. Enter the certificate name and description.
-5. Click **Choose a file** and specify the path to the certificate file.
-6. Click the **Add** button.
+<a name="adding-users-to-yandex-cloud-organization"></a>
 
-# Creating a Remote Service Provider в OpenAM
+**[Adding Users to Yandex Cloud Organization](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-adding-users-to-yandex-cloud-organization)**
 
-## Creating a Metadata file for OpenAM
+<a name="testing-authentication"></a>
 
-1. Create a `metadata.xml` file with the following contents where federation_ID - is a federation identifier in [Yandex Cloud Organization](https://org.cloud.yandex.ru), [Federations](https://org.cloud.yandex.ru/federations) section
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://console.cloud.yandex.ru/federations/<federation_ID>">
-    <md:SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
-        <md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://console.cloud.yandex.ru/federations/<federation_ID>" index="1"/>
-    </md:SPSSODescriptor>
-</md:EntityDescriptor>
-```
-
-## Creating a Service Provider in OpenAM
-
-1. Open the administration console
-2. Goto desired realm
-3. Choose **Configure SAMLv2 Provider** in the  Common Tasks section
-4. Then click **Configure Remote Service Provider**
-
-![SAML Remote Service Provider](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenAM/images/saml-yandex-cloud/saml-remote-service-provider.png)
-
-1. Load the `metadata.xml` file created in the previous step as metadata.
-2. Select the existing Circle Of Trust, created on the **Create and Configure Identity Provider in OpenAM** stage
-3. Нажмите Configure
-
-# Adding Users to Yandex Cloud Organization
-
-If the **Automatically create users** option is enabled, a federation will only add users logging in to a cloud for the first time. You can only add a federated user again manually after deleting them from a federation.
-
-1. [Login to account](https://passport.yandex.ru/) that belongs to an organization administrator or owner.
-2. Goto [Yandex Cloud Organization](https://org.cloud.yandex.ru/) service.
-3. In the left panel, select [Users](https://org.cloud.yandex.ru/users).
-4. In the top-right corner, click  **Add federated users**.
-5. Select the identity federation to add users from.
-6. Enter emails of the OpenAM users
-7. Click the **Add** button. This will give the OpenAM users access to the organization.
-
-# Testing Authentication
-
-When you finish setting up SSO, test that everything works properly:
-
-1. Open your browser in guest or private browsing mode.
-2. Follow the URL to log in to the management console:
-    
-    `https://console.cloud.yandex.ru/federations/<federation_ID>`
-    
-3. Enter OpenAM user credentials and click Login.
-
-On successful authentication, the IdP server will redirect you to URL `https://console.cloud.yandex.ru/federations/<federation_ID>`, which you have set in the `metadata.xml` file for the Service Provider in the OpenAM settings and then to the [management console](https://console.cloud.yandex.ru/) home page. In the top-right corner, you will be able to see you are logged in to the console as a federated user.
+**[Testing Authentication](https://doc.openidentityplatform.org/openam/how-to/saml-authentication-in-yandex-cloud-via-openam#saml-authentication-in-yandex-cloud-via-openam-testing-authentication)**
